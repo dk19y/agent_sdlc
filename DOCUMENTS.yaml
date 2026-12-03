@@ -1,0 +1,367 @@
+# DOCUMENTS.yaml
+#
+# Every document that passes between the owner and the agents: who writes it, who it goes to,
+# from which tier, and the standard it must meet. Each has one maker (`written_by`) and one
+# checker (`checked_by`); `answers` is the question the document exists to answer.
+#
+# status: draft, 2026-11-23. Not yet approved by the owner.
+#
+# A document's standard is not written here. `rules` lists rule-id prefixes; the rules
+# themselves stay in rules/*.yaml. `sections` are quoted from the rule or template named in
+# `sections_from`. An entry marked `proposed: true` has no rule behind it yet.
+
+roles:           # the owner's four, plus the owner and a draft observer; `owns` is draft wording
+  owner:
+    name: Owner
+    kind: person
+    owns: "The request, and every approval."
+  communicator:
+    name: Communicator
+    kind: agent
+    owns: "Every word to and from the Owner. No other agent speaks to the Owner."
+  bookkeeper:
+    name: Bookkeeper
+    kind: agent
+    owns: "The record: the issue, who holds the work, the result of every check, the merge, the tag."
+  builder:
+    name: Builder
+    kind: agent
+    owns: "The documents and the code of its function."
+  reviewer:
+    name: Reviewer
+    kind: agent
+    owns: "The verdict on what a Builder of the same function wrote."
+  observer:
+    name: Observer
+    kind: agent
+    owns: "No work. It watches the flow for one concern and can stop it."
+
+functions:       # the kind of work an agent does; an agent is a role in a function
+  product:      {name: Product}
+  ui_design:    {name: UI design}
+  architecture: {name: Architecture}
+  development:  {name: Development}
+  security:     {name: Security}
+  release:      {name: Release}
+  operations:   {name: Operations}
+  performance:  {name: Performance}
+  correctness:  {name: Correctness}
+  compliance:   {name: Compliance}
+
+# The four autonomy levels are named by the rule "Every agent lane has a named autonomy level".
+# What each means, and what the owner must specify before work starts, is draft.
+autonomy:
+  investigate:
+    name: Investigate
+    icon: search
+    means: The Builder says what would be built. Nothing else changes.
+    specify: ["The request, in one line."]
+  draft:
+    name: Draft
+    icon: pencil-line
+    means: The agents do the work. You approve the plan and the merge.
+    specify: ["The request, in one line.", "The tier and the tags."]
+  merge_on_green:
+    name: Merge on green
+    icon: git-merge
+    means: The change merges when every verification passes, and you are told.
+    specify: ["The request, in one line.", "The tier and the tags.", "What done means, as sentences a test can be written against."]
+  unattended:
+    name: Fully unattended
+    icon: fast-forward
+    means: The change merges when every verification passes. You hear only if it fails.
+    specify: ["The request, in one line.", "The tier and the tags.", "What done means, as sentences a test can be written against.", "What it must not do.", "The limits: time, cost, and what it may not touch."]
+
+# Which documents a kind of change requires at T2 and above. Each line is one rule.
+changes:
+  feature:    {name: a new user-facing feature,               rule: DESIGN_REQUIRED_ARTIFACTS_001, requires: {prd: "", mocks: "if it has UI", design_doc: "if it takes more than a week"}}
+  component:  {name: a new service or component,              rule: DESIGN_REQUIRED_ARTIFACTS_002, requires: {prd: "", design_doc: "", adr: "", api_review: "", threat_model: ""}}
+  api:        {name: a new or changed public API,             rule: DESIGN_REQUIRED_ARTIFACTS_003, requires: {design_doc: "", api_review: ""}}
+  dependency: {name: "a new dependency, framework or datastore", rule: DESIGN_REQUIRED_ARTIFACTS_004, requires: {design_doc: "", adr: "", threat_model: ""}}
+  schema:     {name: a data model or schema change,           rule: DESIGN_REQUIRED_ARTIFACTS_005, requires: {design_doc: "", threat_model: "if PII is involved"}}
+  cross_team: {name: a cross-team or cross-service change,    rule: DESIGN_REQUIRED_ARTIFACTS_006, requires: {prd: "", design_doc: "", adr: "", api_review: ""}}
+  irreversible: {name: a hard-to-reverse change,              rule: DESIGN_REQUIRED_ARTIFACTS_007, requires: {design_doc: ""}}
+  small:      {name: a small change or a bug fix,             rule: null, requires: {}}   # proposed: no rule names this case
+
+documents:
+  request:
+    name: Request
+    answers: "What does the owner want?"
+    checked_by: {role: communicator}
+    short: One line
+    what: The owner's one line.
+    written_by: {role: owner}
+    goes_to: [communicator]
+    from_tier: 0
+    proposed: true
+
+  one_pager:
+    name: One-pager
+    answers: "What is this thing, in words the owner can say yes or no to?"
+    checked_by: {role: owner}
+    short: One-pager
+    what: What the thing is, before anything is built.
+    written_by: {role: builder, function: product}
+    goes_to: [owner, builder, reviewer]
+    from_tier: 0
+    proposed: true          # no rule defines a document for "what it is" below the PRD
+    by_tier:
+      - {what: "One paragraph: what it is and what it does.", sections: [], location: README.md}
+      - {what: "One page. Every requirement is one sentence that a test can be written against.", sections: [problem, users and scenarios, requirements, non-goals, open questions], location: "issue, first comment"}
+      - {what: "One page. Every requirement is one sentence that a test can be written against.", sections: [problem, users and scenarios, requirements, non-goals, open questions], location: "issue, first comment"}
+      - {what: "One page. Every requirement is one sentence that a test can be written against.", sections: [problem, users and scenarios, requirements, non-goals, open questions], location: "issue, first comment"}
+    sections_from: a subset of DESIGN_PRD_001, so a one-pager grows into a PRD
+
+  prd:
+    name: PRD
+    answers: "What are we building, for whom, and how will we know it worked?"
+    checked_by: {role: owner}
+    short: PRD
+    what: What is being built, for whom, and how success is measured.
+    written_by: {role: builder, function: product}
+    goes_to: [owner, builder, reviewer]
+    from_tier: 2
+    sections: [problem, users and scenarios, goals, non-goals, success metrics, requirements, glossary terms, open questions]
+    sections_from: DESIGN_PRD_001
+    rules: [DESIGN_PRD_]
+
+  mocks:
+    name: UI mocks
+    answers: "What will a person see and do, in every state?"
+    checked_by: {role: owner}
+    needs_pack: ui
+    short: UI mocks
+    what: Every screen and state, before any UI is built.
+    written_by: {role: builder, function: ui_design}
+    goes_to: [owner, builder, reviewer]
+    from_tier: 2
+    sections: ["states: empty, loading, error, partial, success, permission-denied, offline", "edge cases: long text, missing data, large numbers, RTL, localization", "breakpoints: mobile, tablet, desktop", "focus order, keyboard interaction, screen-reader labels"]
+    sections_from: DESIGN_MOCKS_003 to DESIGN_MOCKS_007
+    rules: [DESIGN_MOCKS_]
+
+  design_doc:
+    name: Design doc
+    answers: "How will we build it, and what else did we consider?"
+    checked_by: {role: owner}
+    short: Design doc
+    what: How it will be built, and what else was considered.
+    written_by: {role: builder, function: architecture}
+    goes_to: [owner, builder, reviewer]
+    from_tier: 1
+    location: docs/design/YYYY-MM-<slug>.md
+    sections: [metadata, context, goals and non-goals, proposed design, "alternatives considered, including do nothing", "cross-cutting concerns: security, privacy, observability, performance, cost, accessibility", testing strategy, rollout and rollback, "new metrics, logs, traces and SLOs", open questions with owners and deadlines]
+    sections_from: DESIGN_RFC_002 to DESIGN_RFC_008
+    rules: [DESIGN_RFC_]
+
+  adr:
+    name: ADR
+    answers: "What one decision are we locking in, so it is not argued again?"
+    checked_by: {role: owner}
+    short: ADR
+    what: One decision, recorded so it is not argued twice.
+    written_by: {role: builder, function: architecture}
+    goes_to: [owner, builder]
+    from_tier: 1
+    location: docs/adr/NNNN-<slug>.md
+    sections: ["status, date, deciders, links", context, decision, alternatives considered, consequences]
+    sections_from: the template in DESIGN_DISCIPLINE.md section 6
+    rules: [DESIGN_ADR_]
+
+  threat_model:
+    name: Threat model
+    answers: "What could go wrong with the data and the access, and what do we do about each?"
+    checked_by: {role: owner}
+    short: Threat model
+    what: What can go wrong with the data and the boundaries, and what is done about each.
+    written_by: {role: builder, function: security}
+    goes_to: [builder, reviewer]
+    from_tier: 2
+    sections: [assets and trust boundaries, data-flow diagram, "threats, each with a mitigation or an accepted risk with an owner", "data classification, PII fields, retention"]
+    sections_from: SECURITY_THREAT_MODEL_002 to SECURITY_THREAT_MODEL_005
+    rules: [SECURITY_THREAT_MODEL_]
+
+  api_review:
+    name: API review
+    answers: "Has someone other than the author checked the interface before others call it?"
+    checked_by: {role: owner}
+    short: API review
+    what: A verdict on every new or changed public interface, before it is built.
+    written_by: {role: reviewer, function: architecture}
+    goes_to: [builder, owner]
+    from_tier: 2
+    rules: [DESIGN_API_REVIEW_]
+
+  code:
+    name: Code and tests
+    answers: "Does it do what the one-pager or PRD says?"
+    checked_by: {role: reviewer, function: development}
+    short: Code, tests
+    what: The change itself, with its tests.
+    written_by: {role: builder, function: development}
+    goes_to: [bookkeeper, reviewer]
+    from_tier: 0
+    rules: []               # its standard is every rule verified on a commit or a pull request
+
+  pr_description:
+    name: PR description
+    answers: "What changed, why, and how do we know it works?"
+    checked_by: {role: reviewer, function: development}
+    short: PR description
+    what: The page a reviewer reads before the diff. The rules also call it the PR one-pager.
+    written_by: {role: builder, function: development}
+    goes_to: [reviewer, owner]
+    from_tier: 1
+    sections: [what, why, how tested, rollback plan, link to the issue, proof matched to the change]
+    sections_from: RELEASE_PULL_REQUESTS_006 and RELEASE_PULL_REQUESTS_011
+    rules: [RELEASE_PULL_REQUESTS_006, RELEASE_PULL_REQUESTS_010, RELEASE_PULL_REQUESTS_011, RELEASE_PULL_REQUESTS_012, AI_REVIEW_004, AI_REVIEW_005]
+
+  check_record:
+    name: Check record
+    answers: "Did every scripted check pass?"
+    checked_by: {role: reviewer, function: development}
+    short: Check record
+    what: The result of every scripted verification.
+    written_by: {role: bookkeeper}
+    goes_to: [builder, reviewer, communicator]
+    from_tier: 0
+    proposed: true
+    sections: ["one line per check: the rule, pass or fail or unknown or error, the command, its output"]
+    sections_from: the finding values in RULE_SCHEMA.md section 10
+
+  review_verdict:
+    name: Review verdict
+    answers: "Did a reader other than the author pass it?"
+    checked_by: {role: bookkeeper}
+    short: Review verdict
+    what: Pass or fail on each point that needs reading, and where.
+    written_by: {role: reviewer, function: development}
+    goes_to: [bookkeeper, builder]
+    from_tier: 1
+    proposed: true
+    sections: ["one line per point: the rule, pass or fail, the file and line"]
+    rules: [AI_REVIEW_002, RELEASE_PULL_REQUESTS_002, RELEASE_PULL_REQUESTS_007, RELEASE_PULL_REQUESTS_008]
+
+  handoff:
+    name: Handoff note
+    answers: "Where does the work stand, for whoever picks it up?"
+    checked_by: {role: bookkeeper}
+    short: Handoff
+    what: What every agent writes when it hands work on.
+    written_by: {role: any}
+    goes_to: [bookkeeper]
+    from_tier: 1
+    location: the issue or the pull request
+    sections: [current state, what is done, what is next, known problems]
+    sections_from: COLLABORATION_HANDOFFS_001
+    rules: [COLLABORATION_HANDOFFS_001]
+
+  approval_request:
+    name: Approval request
+    answers: "What exactly is the owner being asked to decide?"
+    checked_by: {role: owner}
+    short: Asks
+    what: The one thing the owner is asked to decide.
+    written_by: {role: communicator}
+    goes_to: [owner]
+    from_tier: 0
+    proposed: true
+    sections: [what is asked, "the documents, as written", the check record, what happens on yes, what happens on no]
+
+  report:
+    name: Report
+    answers: "What happened?"
+    checked_by: {role: owner}
+    short: Reports
+    what: What the owner is told when the work is merged or has failed.
+    written_by: {role: communicator}
+    goes_to: [owner]
+    from_tier: 0
+    proposed: true
+    sections: [current state, what is done, what is next, known problems]
+    sections_from: COLLABORATION_HANDOFFS_001
+
+  changelog_entry:
+    name: Changelog entry
+    answers: "What changed for the people who use it?"
+    checked_by: {role: owner}
+    short: Changelog
+    what: What changed for the people who use it.
+    written_by: {role: bookkeeper, function: release}
+    goes_to: [owner]
+    from_tier: 2            # the owner, 2026-11-23: no release discipline below T2. RELEASE_CHANGELOG_001 still says T1.
+    location: CHANGELOG.md
+    sections: [Added, Changed, Deprecated, Removed, Fixed, Security]
+    sections_from: RELEASE_CHANGELOG_003
+    rules: [RELEASE_CHANGELOG_]
+
+  readme:
+    name: README
+    answers: "What is this project, and how do I run and test it?"
+    checked_by: {role: reviewer, function: development}
+    short: README
+    what: What the project is and how to run and test it.
+    written_by: {role: builder, function: development}
+    goes_to: [builder, reviewer]
+    from_tier: 1
+    location: README.md
+    sections: [purpose, owner, quickstart, how to test, links to architecture and runbooks]
+    sections_from: DOCS_STANDARDS_003
+    rules: [DOCS_STANDARDS_003]
+
+  runbook:
+    name: Runbook
+    answers: "An alert fired. What do I do?"
+    checked_by: {role: owner}
+    needs_pack: service
+    short: Runbook
+    what: What to do when an alert fires.
+    written_by: {role: builder, function: operations}
+    goes_to: [owner]
+    from_tier: 2
+    location: docs/runbooks/
+    sections: ["service overview: what it does, owners, dependencies, dashboards", "per alert: meaning, impact, diagnosis steps with queries, mitigation, escalation"]
+    sections_from: OPERATIONS_RUNBOOKS_001 and OPERATIONS_RUNBOOKS_002
+    rules: [OPERATIONS_RUNBOOKS_]
+
+  postmortem:
+    name: Postmortem
+    answers: "What went wrong, and what changes because of it?"
+    checked_by: {role: owner}
+    needs_pack: service
+    short: Postmortem
+    what: What happened in an incident, and what changes because of it.
+    written_by: {role: builder, function: operations}
+    goes_to: [owner]
+    from_tier: 2
+    sections: [summary, impact, timeline, root causes, contributing factors, what went well, action items]
+    sections_from: OPERATIONS_INCIDENTS_002
+    rules: [OPERATIONS_INCIDENTS_]
+
+  # Things a tag brings (TAGS.yaml). `step` says where in the flow it is made and checked.
+  load_test_report:
+    name: Load test report
+    answers: "Does it hold at twice the expected peak?"
+    checked_by: {role: reviewer, function: performance}
+    short: Load test
+    what: What load was applied, what happened, and whether that is good enough to release.
+    written_by: {role: builder, function: performance}
+    goes_to: [reviewer, owner]
+    from_tier: 2
+    step: release
+    proposed: true          # the rule asks for the test; no rule defines the report
+    sections: [expected peak and where the number comes from, load applied, results against the targets, what broke first, decision]
+    rules: [OPERATIONS_READINESS_002]
+
+  correctness_proof:
+    name: Correctness proof
+    answers: "Are the invariants proven, not only tested?"
+    checked_by: {role: reviewer, function: correctness}
+    short: Proof
+    what: The invariants, stated, and a machine-checked argument that they hold.
+    written_by: {role: builder, function: correctness}
+    goes_to: [reviewer, owner]
+    from_tier: 1
+    step: merge
+    proposed: true          # the rule asks for proofs at T3 "where feasible"; the owner asks from T1 for a datastore
+    sections: [the invariants, the model or proof, the tool and how to run it again, what is not covered]
+    rules: [TESTING_FORMAL_VERIFICATION_]

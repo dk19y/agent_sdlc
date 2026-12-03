@@ -1,0 +1,85 @@
+{
+  "format": "apogee-outline/1",
+  "id": "reading-17",
+  "title": "Who takes responsibility for an AI-assisted change?",
+  "blocks": [
+    {
+      "id": "reading-17-lead",
+      "text": "An agent proposes a new package and a passing test. A reviewer needs to know whether the package is the intended one and whether the test would have failed before the change.",
+      "children": []
+    },
+    {
+      "id": "reading-17-p1",
+      "text": "A package name that resolves is only a first check. Compare its publisher and upstream project with the intended dependency. Then inspect the diff and its tests directly, including any change that makes a failing assertion easier to pass.",
+      "children": [
+        {
+          "id": "reading-17-quote-AI_GENERATED_CODE_006",
+          "text": "“((AI_GENERATED_CODE_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-17-quote-AI_REVIEW_002",
+          "text": "“((AI_REVIEW_002))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-17-p2",
+      "text": "Responsibility also begins before the diff exists. The available tools and data determine what an agent can read or change. The review needs a named human for approval and a clear boundary for operational actions.",
+      "children": [
+        {
+          "id": "reading-17-quote-AI_PERMISSIONS_001",
+          "text": "“((AI_PERMISSIONS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-17-quote-AI_WORKFLOW_005",
+          "text": "“((AI_WORKFLOW_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-17-question",
+      "text": "What can this agent do on its own, and what evidence must the human have before accepting the change?",
+      "children": [],
+      "type": "question"
+    },
+    {
+      "id": "reading-17-library",
+      "text": "Read the complete rules for this decision",
+      "children": [
+        {
+          "id": "reading-17-link-AI_GENERATED_CODE",
+          "text": "[[Generated-code quality · AI]] · 9 rules",
+          "children": []
+        },
+        {
+          "id": "reading-17-link-AI_REVIEW",
+          "text": "[[Review and attribution · AI]] · 6 rules",
+          "children": []
+        },
+        {
+          "id": "reading-17-link-AI_PERMISSIONS",
+          "text": "[[Permissions and safety · AI]] · 7 rules",
+          "children": []
+        },
+        {
+          "id": "reading-17-link-AI_DATA",
+          "text": "[[Data and IP · AI]] · 3 rules",
+          "children": []
+        },
+        {
+          "id": "reading-17-link-AI_WORKFLOW",
+          "text": "[[Agents in the workflow · AI]] · 5 rules",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

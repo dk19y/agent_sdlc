@@ -1,0 +1,27 @@
+{
+  "format": "apogee-view/1",
+  "title": "Review progress",
+  "question": {
+    "scope": "vault",
+    "fields": [
+      "rule",
+      "done"
+    ]
+  },
+  "measures": [
+    {
+      "field": "rule",
+      "op": "count",
+      "label": "Rules"
+    },
+    {
+      "field": "done",
+      "op": "sum",
+      "label": "Blessed"
+    }
+  ],
+  "layout": {
+    "kind": "custom",
+    "entry": "index.html"
+  }
+}

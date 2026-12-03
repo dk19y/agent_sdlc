@@ -1,0 +1,379 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-bc877ad3d272",
+  "title": "Abuse resistance · SECURITY",
+  "blocks": [
+    {
+      "id": "SECURITY_ABUSE-intro",
+      "text": "The app holds up against users, and inputs, that are trying to cheat or break it. Read with [[What crosses a trust boundary here?]].",
+      "children": []
+    },
+    {
+      "id": "topic-bc877ad3d272-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-SECURITY_ABUSE_001",
+          "text": "“((SECURITY_ABUSE_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_ABUSE_002",
+          "text": "“((SECURITY_ABUSE_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_ABUSE_003",
+          "text": "“((SECURITY_ABUSE_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_ABUSE_004",
+          "text": "“((SECURITY_ABUSE_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_ABUSE_005",
+          "text": "“((SECURITY_ABUSE_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-bc877ad3d272-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "SECURITY_ABUSE_001",
+          "text": "Scores, balances, permissions, prices, and eligibility are computed and enforced on the server and never trusted from the client.",
+          "children": [
+            {
+              "id": "SECURITY_ABUSE_001-review",
+              "text": "[ ] Trust-bearing state is decided on the server #rule [rule:: SECURITY_ABUSE_001] [tier:: T1] [status:: proposed] [pillar:: SECURITY] [topic:: ABUSE] [pack:: service] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "SECURITY_ABUSE_001-why",
+                  "text": "Anything a user can change with browser tools will be changed.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_ABUSE_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_ABUSE_001-how",
+                      "text": "Find where trust-bearing values are computed and validated; fail if the server accepts them from the client without recomputing.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_ABUSE_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_ABUSE_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_ABUSE_001-remedy",
+                      "text": "Move the computation to the server and treat client values as requests.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_ABUSE_001-source",
+                  "text": "PROPOSED - · rules/SECURITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_ABUSE_001-scope",
+                  "text": "is_service · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_ABUSE_002",
+          "text": "User-submitted text is validated before use, and any pipeline that feeds it to a model treats it as data and guards against prompt injection.",
+          "children": [
+            {
+              "id": "SECURITY_ABUSE_002-review",
+              "text": "[ ] User text is hostile input, even to agents #rule [rule:: SECURITY_ABUSE_002] [tier:: T1] [status:: proposed] [pillar:: SECURITY] [topic:: ABUSE] [pack:: base] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "SECURITY_ABUSE_002-why",
+                  "text": "Text from users reaches databases, pages, and now agents that can act on it.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_ABUSE_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_ABUSE_002-how",
+                      "text": "Trace user-supplied text to where it is stored, rendered, or passed to a model; check for validation and for instructions that mark it as untrusted data.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_ABUSE_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_ABUSE_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_ABUSE_002-remedy",
+                      "text": "Validate at the boundary and wrap user text as data in every prompt that includes it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_ABUSE_002-source",
+                  "text": "PROPOSED - · rules/SECURITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_ABUSE_002-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "SECURITY_ABUSE_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-6716d45d31ff833b8d5c",
+                  "text": "The statement joins input validation with prompt-injection guarding for model pipelines: 'validated before use, and any pipeline that feeds it to a model ... guards against prompt injection'. 'Guards against' has no observable threshold, and the second clause applies only to some apps while the first applies to all.",
+                  "children": [
+                    {
+                      "id": "finding-6716d45d31ff833b8d5c-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-6716d45d31ff833b8d5c-suggest",
+                      "text": "Split into 'user-submitted text is validated at its boundary' and 'every pipeline that passes user text to a model wraps it as untrusted data, with the guard stated as an observable check'.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|SECURITY_ABUSE_002|The statement joins input validation with prompt-injection g"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_ABUSE_003",
+          "text": "Every action a user can repeat at no cost has a rate limit, a cap, or a recorded review showing it cannot be exploited.",
+          "children": [
+            {
+              "id": "SECURITY_ABUSE_003-review",
+              "text": "[ ] Repeatable free actions are bounded #rule [rule:: SECURITY_ABUSE_003] [tier:: T2] [status:: proposed] [pillar:: SECURITY] [topic:: ABUSE] [pack:: service] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "SECURITY_ABUSE_003-why",
+                  "text": "Every free repeatable action is an exploit until shown otherwise.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_ABUSE_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_ABUSE_003-how",
+                      "text": "List user actions with no cost or limit and check each for a rate limit, cap, or recorded abuse review.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_ABUSE_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_ABUSE_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_ABUSE_003-remedy",
+                      "text": "Add limits, and ask of each action what happens when it is done a thousand times.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_ABUSE_003-source",
+                  "text": "PROPOSED - · rules/SECURITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_ABUSE_003-scope",
+                  "text": "is_service · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_ABUSE_004",
+          "text": "Any form or endpoint open to the public ships with rate limiting, input validation, and, where content is shown to others, moderation.",
+          "children": [
+            {
+              "id": "SECURITY_ABUSE_004-review",
+              "text": "[ ] Public input ships with abuse controls #rule [rule:: SECURITY_ABUSE_004] [tier:: T2] [status:: proposed] [pillar:: SECURITY] [topic:: ABUSE] [pack:: service] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "SECURITY_ABUSE_004-why",
+                  "text": "Abuse arrives within hours of launch; controls added afterwards arrive too late.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_ABUSE_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_ABUSE_004-how",
+                      "text": "List public forms and unauthenticated endpoints and check each for rate limiting, validation, and moderation where content is displayed.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_ABUSE_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_ABUSE_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_ABUSE_004-remedy",
+                      "text": "Put shared rate-limit and validation middleware in front of every public input.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_ABUSE_004-source",
+                  "text": "PROPOSED - · rules/SECURITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_ABUSE_004-scope",
+                  "text": "is_service · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_ABUSE_005",
+          "text": "Debug panels and internal-only code paths are excluded from client builds; hiding them behind a feature flag does not count.",
+          "children": [
+            {
+              "id": "SECURITY_ABUSE_005-review",
+              "text": "[ ] Debug paths do not ship to clients #rule [rule:: SECURITY_ABUSE_005] [tier:: T2] [status:: proposed] [pillar:: SECURITY] [topic:: ABUSE] [pack:: ui] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "SECURITY_ABUSE_005-why",
+                  "text": "A flag is a runtime check the user controls, not a security boundary.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_ABUSE_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_ABUSE_005-how",
+                      "text": "Inspect the production client build for debug panels or internal tools reachable by toggling a flag.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_ABUSE_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_ABUSE_005-tool",
+                      "text": "Bundle inspection",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_ABUSE_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_ABUSE_005-remedy",
+                      "text": "Strip debug code at build time instead of gating it at runtime.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_ABUSE_005-source",
+                  "text": "PROPOSED - · rules/SECURITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_ABUSE_005-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "SECURITY_ABUSE_005-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-50476e4626c184816d78",
+                  "text": "left to agent judgment but names a tool: Bundle inspection",
+                  "children": [
+                    {
+                      "id": "finding-50476e4626c184816d78-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|SECURITY_ABUSE_005|left to agent judgment but names a tool: Bundle inspection"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

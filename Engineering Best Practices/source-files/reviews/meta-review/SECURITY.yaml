@@ -1,0 +1,51 @@
+pillar: SECURITY
+rules_reviewed: 32
+findings:
+  - rule_id: SECURITY_DEPENDENCIES_001
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins two separate conditions with 'and': 'New direct dependencies are justified in the PR; major ones require an ADR.' A PR can state its justification while a major dependency lacks an ADR, and the two are fixed by different work (PR template versus writing ADRs)."
+    suggestion: "Split into one rule that every new direct dependency is justified in its PR, and one rule that each new framework, datastore, or runtime has an ADR."
+    confidence: high
+
+  - rule_id: SECURITY_DEPENDENCIES_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement bundles bot enablement with SLA performance: 'Automated update PRs are enabled; security updates merge within SLA.' A repo can have the bot configured while security PRs sit past the SLA, and the first is a one-time setting while the second is ongoing operations."
+    suggestion: "Split into 'an update bot is configured for every ecosystem' and 'security update PRs merge within the documented SLA'."
+    confidence: medium
+
+  - rule_id: SECURITY_DEPENDENCIES_009
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement and check bundle three separate conditions: 'Lockfiles are committed; dependencies are pinned to exact versions or hashes', and the check says 'pass if all hold' across lockfile commits, frozen CI installs, and pinned container images and CI actions, which are fixed by different work."
+    suggestion: "Split into 'every package manifest has a committed lockfile and CI installs in locked mode' and 'container base images and CI actions are pinned by digest'."
+    confidence: high
+
+  - rule_id: SECURITY_DEPENDENCIES_007
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement requires two things: 'Vendored or forked code has an owner and an upstream-tracking plan.' A directory can have a CODEOWNERS entry with no upstream note, or a note with no owner, and the check tests both as separate pass conditions."
+    suggestion: "Split into 'vendored code is covered by a CODEOWNERS entry' and 'vendored code has a note recording its upstream source and update procedure'."
+    confidence: medium
+
+  - rule_id: SECURITY_DEPENDENCIES_006
+    meta_rule: META_RULE_FORM_005
+    explanation: "The statement is advice, 'The standard library is preferred', and the check depends on the judgment of what is 'trivial' or what 'a few lines of code would cover', with no observable threshold."
+    suggestion: "Move to FOUNDATIONS.md as a guideline, or rewrite check.how to list direct dependencies that are imported for a single function that the standard library provides."
+    confidence: medium
+
+  - rule_id: SECURITY_DEPENDENCIES_008
+    meta_rule: META_TIERS_001
+    explanation: "A single dedupe check (npm ls, pnpm dedupe --check, or syncpack, as tool_hint names) is cheap, needs no specialist, and prevents conflicting behavior between modules, which a second contributor hits when changing shared dependencies, yet the rule sits at T3."
+    suggestion: "Move the rule to T1 and keep the check as a PR-time command."
+    suggested_tier: 1
+    confidence: medium
+
+  - rule_id: SECURITY_DATA_PROTECTION_001
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins 'No passwords, tokens, keys, card numbers, or unredacted PII in logs' with 'redaction is enforced in the logging library', and the check passes only if both hold: 'pass if redaction is enforced in the library and no such statements are found'. These are separate controls fixed by different work (library change versus removing log statements)."
+    suggestion: "Split into 'no sensitive values appear in log output' and 'the shared logging library enforces field redaction'."
+    confidence: medium
+
+  - rule_id: SECURITY_ABUSE_002
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins input validation with prompt-injection guarding for model pipelines: 'validated before use, and any pipeline that feeds it to a model ... guards against prompt injection'. 'Guards against' has no observable threshold, and the second clause applies only to some apps while the first applies to all."
+    suggestion: "Split into 'user-submitted text is validated at its boundary' and 'every pipeline that passes user text to a model wraps it as untrusted data, with the guard stated as an observable check'."
+    confidence: medium

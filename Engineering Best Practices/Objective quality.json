@@ -1,0 +1,698 @@
+{
+  "format": "apogee-outline/1",
+  "id": "guide-objective-quality",
+  "title": "Objective quality",
+  "blocks": [
+    {
+      "id": "doc-5db96ab557db0c56a630",
+      "text": "Philosophy",
+      "children": [
+        {
+          "id": "doc-fe7550431966fee01a07",
+          "text": "Code quality should be measured, not debated. A quality rule belongs here only if a tool can check it and produce a pass/fail result that any two reviewers would agree on.",
+          "children": []
+        },
+        {
+          "id": "doc-1e5acab594d71f658f26",
+          "text": "Companion to [[Testing philosophy]]: testing verifies behavior; objective quality verifies structure, contracts, and vocabulary.",
+          "children": []
+        },
+        {
+          "id": "doc-2017ec3ba8a9bf6cddf5",
+          "text": "Core principles",
+          "children": [
+            {
+              "id": "doc-b05c9a614c4c4f684779",
+              "text": "If it can't be checked mechanically, it isn't a rule — it's a guideline.",
+              "children": []
+            },
+            {
+              "id": "doc-4c6ad7d40c6f8b504794",
+              "text": "Turn taste into thresholds; arbitrary-but-consistent beats perfect-but-debatable.",
+              "children": []
+            },
+            {
+              "id": "doc-e6e5d64cb724392321ba",
+              "text": "One vocabulary from PRD → Design → IDL → Code.",
+              "children": []
+            },
+            {
+              "id": "doc-96f57dbe6d86810b5fb9",
+              "text": "Contracts first: interfaces are defined in an IDL before they are implemented.",
+              "children": []
+            },
+            {
+              "id": "doc-d73161187615b71aac27",
+              "text": "Every exception is explicit, justified, and auditable.",
+              "children": []
+            },
+            {
+              "id": "doc-fb1a3f866c9a256dcbfd",
+              "text": "Enforce in CI, not in code review.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-32234bf8bb8ec4d163eb",
+      "text": "1. Domain vocabulary (Ubiquitous Language)",
+      "children": [
+        {
+          "id": "doc-00bc719ec7d8d3a128ed",
+          "text": "Talking about the code should sound like talking about the product. Names come from a shared domain vocabulary, not from the individual developer.",
+          "children": []
+        },
+        {
+          "id": "doc-17f1363c4a561e9687a0",
+          "text": "Inspired by Domain-Driven Design (Eric Evans).",
+          "children": []
+        },
+        {
+          "id": "doc-e1952d47e96f03b96060",
+          "text": "Source of truth: GLOSSARY.yaml",
+          "children": [
+            {
+              "id": "doc-ab3f8a18b5fcc1558b1b",
+              "text": "```yaml\nterms:\n  Order:\n    definition: A customer's confirmed request to buy one or more Items.\n    synonyms_banned: [purchase, cart, request]\n  Customer:\n    definition: A person or org with a billing account.\n    synonyms_banned: [client, user, buyer]\nqualifiers:            # allowed modifiers\n  [pending, confirmed, cancelled, active, primary, total, max, min]\ntechnical_suffixes:    # allowed non-domain words\n  [id, count, list, map, repo, service, handler, request, response]\n```",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "doc-1b2f53445b3f10a1e735",
+          "text": "Checks",
+          "children": [
+            {
+              "id": "doc-80aea4bab6eb8b60d106",
+              "text": "Check · Applies to · Pass condition",
+              "children": [
+                {
+                  "id": "doc-856bcf185f0f1c6ebabc",
+                  "text": "Banned synonyms",
+                  "children": [
+                    {
+                      "id": "doc-0fec3a6d28c0431affc3",
+                      "text": "Applies to — PRD, design docs, IDL, code",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-fee0c16b4a4eea84a917",
+                      "text": "Pass condition — No banned synonym appears anywhere.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-17eb4f14402e0a91d181",
+                  "text": "Doc ↔ glossary",
+                  "children": [
+                    {
+                      "id": "doc-14c353eaf1dd625069f5",
+                      "text": "Applies to — PRD, design docs",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-18b8d568232c351f99d5",
+                      "text": "Pass condition — Every domain noun used is defined in the glossary.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-7d8e4fca026ece424a93",
+                  "text": "IDL ↔ glossary",
+                  "children": [
+                    {
+                      "id": "doc-d57ecbaf17d43e560688",
+                      "text": "Applies to — IDL",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-07c1e735f0984d5a74e0",
+                      "text": "Pass condition — Every entity, message, and enum name is a glossary term.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-12e42d4369d9cc53df55",
+                  "text": "Identifier decomposition",
+                  "children": [
+                    {
+                      "id": "doc-9aa4ff02cddcab284b57",
+                      "text": "Applies to — Code (domain layer)",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-dd1e30d4a862f8139466",
+                      "text": "Pass condition — Every identifier splits into qualifier* + term + suffix?. pendingOrderCount ✅ — procData2 ❌",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-0e6c7cf725e5d54f5444",
+                  "text": "Vocabulary coverage",
+                  "children": [
+                    {
+                      "id": "doc-5adcaa52794246e2dafc",
+                      "text": "Applies to — Code (domain layer)",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-c8696fbecd8095a7fc49",
+                      "text": "Pass condition — ≥ 95% of identifier tokens are glossary terms, qualifiers, or technical suffixes.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-83dfbe42a815d2043531",
+                  "text": "New-term discipline",
+                  "children": [
+                    {
+                      "id": "doc-575b42a30f608da3595f",
+                      "text": "Applies to — Pull requests",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-5a575a7f1a347c5d480e",
+                      "text": "Pass condition — A new domain noun in code requires a glossary diff in the same PR.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "doc-923f023e388bfd0c95f2",
+              "text": "Subjective part, made explicit: choosing the right word is decided once, in glossary review (product + design + engineering). Enforcement after that is mechanical.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-71f95efff0a23de3e9ea",
+      "text": "2. Contracts (IDL)",
+      "children": [
+        {
+          "id": "doc-2792639183835d0611a3",
+          "text": "Check · Pass condition",
+          "children": [
+            {
+              "id": "doc-b2f4f826462896d50263",
+              "text": "IDL present",
+              "children": [
+                {
+                  "id": "doc-ee112caae38b9f97783c",
+                  "text": "Pass condition — Every public service, API, event, and cross-module boundary is defined in an IDL (Protobuf, Thrift, OpenAPI, AsyncAPI, etc.).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e8b04d52cda4a4a7f5a9",
+              "text": "IDL compiles",
+              "children": [
+                {
+                  "id": "doc-5a01eb5e28bd6c238ac2",
+                  "text": "Pass condition — All IDL files compile/validate with zero errors.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2413d089809ec2a4c88a",
+              "text": "Generated code in sync",
+              "children": [
+                {
+                  "id": "doc-d742b7f71648bb8ca39d",
+                  "text": "Pass condition — Regenerating from IDL produces no diff.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d4af6d2e48f4ae38239c",
+              "text": "Breaking-change detection",
+              "children": [
+                {
+                  "id": "doc-097187500c6211c9c90e",
+                  "text": "Pass condition — No backward-incompatible IDL change without an explicit version bump (e.g. buf breaking, openapi-diff).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-ca9eea6a861a8ddcee6f",
+              "text": "IDL documented",
+              "children": [
+                {
+                  "id": "doc-ff04acc5915a593744c5",
+                  "text": "Pass condition — 100% of IDL messages, fields, and methods have descriptions.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-3c4291f8231f2424cdad",
+      "text": "3. Type quality",
+      "children": [
+        {
+          "id": "doc-b38d891f74254456bc5b",
+          "text": "Check · Pass condition",
+          "children": [
+            {
+              "id": "doc-1d92cf89ff755bb02e08",
+              "text": "Strict mode",
+              "children": [
+                {
+                  "id": "doc-8d6a12aaebfa2a3aab40",
+                  "text": "Pass condition — Type checker runs in strictest mode with zero errors (mypy --strict, tsc --strict, -Werror, etc.).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-32f4ba8e82d22e01ceea",
+              "text": "Type coverage",
+              "children": [
+                {
+                  "id": "doc-a60698fd19466e985e52",
+                  "text": "Pass condition — ≥ 95% of expressions/declarations are typed.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-bfbfefd5b8548af65696",
+              "text": "No escape hatches at boundaries",
+              "children": [
+                {
+                  "id": "doc-ec5071b46aef5baca9b3",
+                  "text": "Pass condition — No any / Any / interface{} / Object in public signatures.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3e510f483a5b1b308e72",
+              "text": "Justified suppressions",
+              "children": [
+                {
+                  "id": "doc-760fc7bd737e70e2e507",
+                  "text": "Pass condition — Every type: ignore, @ts-ignore, unsafe, or cast carries a written reason.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0f9387036f0ea6ee3ccd",
+              "text": "Domain types over primitives",
+              "children": [
+                {
+                  "id": "doc-8961e2e338350b0c0172",
+                  "text": "Pass condition — Domain identifiers and quantities use named types (OrderId, Money), not raw string/int, at public boundaries.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-ff02e18f7966481186c1",
+      "text": "4. Size and complexity",
+      "children": [
+        {
+          "id": "doc-b26a248cdf1bc378e902",
+          "text": "Metric · Threshold",
+          "children": [
+            {
+              "id": "doc-4c5dc23f2abd48838a29",
+              "text": "Module / file length",
+              "children": [
+                {
+                  "id": "doc-f55e40da3d8b3759c649",
+                  "text": "Threshold — ≤ 1000 lines",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3ec5c1ddbe2aa65e5569",
+              "text": "Function length",
+              "children": [
+                {
+                  "id": "doc-623a18201f7f0f28943d",
+                  "text": "Threshold — ≤ 80 lines",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-4951c68461b3d00705b4",
+              "text": "Cyclomatic complexity",
+              "children": [
+                {
+                  "id": "doc-8657637fd6e359ecd1fe",
+                  "text": "Threshold — ≤ 10 per function",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0811e350f58c5ba2e714",
+              "text": "Cognitive complexity",
+              "children": [
+                {
+                  "id": "doc-d426e700d76e5c635106",
+                  "text": "Threshold — ≤ 15 per function",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-890eff45ba4d30e695c6",
+              "text": "Parameters per function",
+              "children": [
+                {
+                  "id": "doc-28b8c893ecf8e5cd9e54",
+                  "text": "Threshold — ≤ 5",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-16c0838245e111e40f8d",
+              "text": "Nesting depth",
+              "children": [
+                {
+                  "id": "doc-433bd3fc55282956026d",
+                  "text": "Threshold — ≤ 4",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-20665928c48a27d35526",
+              "text": "Duplicated code",
+              "children": [
+                {
+                  "id": "doc-903da29d33ade1072e4d",
+                  "text": "Threshold — < 3%",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-db06d20081272b7ba434",
+          "text": "Generated code is excluded from size and complexity limits.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-874473f83abda1517751",
+      "text": "5. Naming conventions",
+      "children": [
+        {
+          "id": "doc-0ab3078285fc834eeca9",
+          "text": "Beyond vocabulary (Section 1), names must follow mechanical rules:",
+          "children": []
+        },
+        {
+          "id": "doc-214e8f4b3122b2342e8e",
+          "text": "Check · Pass condition",
+          "children": [
+            {
+              "id": "doc-673d0aa06f87e05aba0b",
+              "text": "Case convention",
+              "children": [
+                {
+                  "id": "doc-8b1bc4022a91e0125685",
+                  "text": "Pass condition — Matches language convention (snake_case, camelCase, PascalCase) — enforced by linter.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-458cdeaafecbfcfc7be4",
+              "text": "Minimum length",
+              "children": [
+                {
+                  "id": "doc-8509bc63b913de9dbbed",
+                  "text": "Pass condition — ≥ 3 characters, except conventional loop indices (i, j, k).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3150259f1f7d11887728",
+              "text": "Banned generic names",
+              "children": [
+                {
+                  "id": "doc-ddcae11d781bf3411b73",
+                  "text": "Pass condition — No data, info, tmp, temp, obj, val, foo, bar, stuff, thing, manager, helper, util.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-50964a4774b5e6b07faf",
+              "text": "No numeric suffixes",
+              "children": [
+                {
+                  "id": "doc-bfaee2df85bda501859c",
+                  "text": "Pass condition — No order2, customerNew, handlerFinal.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7e1c1be0e193d9bef532",
+              "text": "Booleans read as predicates",
+              "children": [
+                {
+                  "id": "doc-1bffaeecb7aafb2ebfc9",
+                  "text": "Pass condition — Booleans start with is, has, can, should.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-810d814986d5d7897d42",
+      "text": "6. Structure and hygiene",
+      "children": [
+        {
+          "id": "doc-7d336b32aebf8f011f70",
+          "text": "Check · Pass condition",
+          "children": [
+            {
+              "id": "doc-25595fdca1fc90039eb6",
+              "text": "Lint clean",
+              "children": [
+                {
+                  "id": "doc-4386ca779a2001605406",
+                  "text": "Pass condition — Zero linter warnings.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9153300d245059a6870c",
+              "text": "Format clean",
+              "children": [
+                {
+                  "id": "doc-8e4a9d85f7b54f5edec5",
+                  "text": "Pass condition — Formatter produces no diff.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a681e2f6885149cea572",
+              "text": "No import cycles",
+              "children": [
+                {
+                  "id": "doc-c1c04e8bf435aee722ea",
+                  "text": "Pass condition — Module dependency graph is acyclic.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-8ef31fd890c15faf9ce7",
+              "text": "Layering enforced",
+              "children": [
+                {
+                  "id": "doc-b54d4892be870481285b",
+                  "text": "Pass condition — Declared layer rules hold (e.g. domain does not import infrastructure).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-8ddd3fcac792743d3def",
+              "text": "Public API documented",
+              "children": [
+                {
+                  "id": "doc-eaa45f1ea9fa242028cc",
+                  "text": "Pass condition — 100% of exported symbols have doc comments.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9eecc1b361b1ad983fd7",
+              "text": "No dead code",
+              "children": [
+                {
+                  "id": "doc-9409007784daf60ea631",
+                  "text": "Pass condition — Zero unused functions, types, imports, and variables.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e3ef07f2d6ad68e12927",
+              "text": "Tracked TODOs",
+              "children": [
+                {
+                  "id": "doc-f5c78d314b8127da8c0d",
+                  "text": "Pass condition — Every TODO / FIXME references an issue.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-b4f5ba193e4675efb1aa",
+              "text": "Justified suppressions",
+              "children": [
+                {
+                  "id": "doc-3fc7c29bdf63ee045dfa",
+                  "text": "Pass condition — Every lint suppression carries a written reason.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-1c47840765869cd6ca75",
+      "text": "7. Exceptions",
+      "children": [
+        {
+          "id": "doc-928d21b65b8e56fd3183",
+          "text": "Thresholds are deliberately strict. Exceptions are allowed but must be:",
+          "children": []
+        },
+        {
+          "id": "doc-072698d36d46d1ba12e6",
+          "text": "Listed in a single allowlist file (e.g. quality-exceptions.yaml).",
+          "children": []
+        },
+        {
+          "id": "doc-5e7daae7b76ce0747dd9",
+          "text": "Accompanied by a written reason and owner.",
+          "children": []
+        },
+        {
+          "id": "doc-c12eb11188e07d1e1a03",
+          "text": "Reviewed periodically; the allowlist should shrink over time.",
+          "children": []
+        },
+        {
+          "id": "doc-76f420a2e5d77be54f74",
+          "text": "Inline suppressions without a reason fail the build.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-61020e60fcdd9387d68f",
+      "text": "8. Enforcement stages",
+      "children": [
+        {
+          "id": "doc-e5e2ec5ce22f5948e6fa",
+          "text": "Stage · Checks",
+          "children": [
+            {
+              "id": "doc-2bf4bb48ac4bfe56300b",
+              "text": "Developer loop",
+              "children": [
+                {
+                  "id": "doc-be77770e68fe1795ba8d",
+                  "text": "Checks — Lint, format, type check, naming conventions",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-ee4fd0c2ffb666d791b4",
+              "text": "Pull request",
+              "children": [
+                {
+                  "id": "doc-70e810c4e4cf2f05d83b",
+                  "text": "Checks — All of the above + size/complexity, IDL sync and breaking-change, glossary checks, new-term discipline",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6d6eb3d4ebbda387fc3b",
+              "text": "Nightly",
+              "children": [
+                {
+                  "id": "doc-4d797f5f69331b6816ae",
+                  "text": "Checks — Vocabulary coverage report, duplication report, exception-allowlist trend",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-70eea686ce33075bddc0",
+              "text": "Release qualification",
+              "children": [
+                {
+                  "id": "doc-f9e1caebf68c370e9a99",
+                  "text": "Checks — Zero unjustified exceptions; all gates green",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-f5d0efc1b805f5b18fee",
+          "text": "Guiding principle:",
+          "children": []
+        },
+        {
+          "id": "doc-a2ad3d9115f6ddb43198",
+          "text": "Speak the product's language. Define contracts before code. Make the type system carry the meaning. Keep units small. Measure everything; argue about nothing.",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "source": "OBJECTIVE_QUALITY.md",
+  "revision": "0.7.0"
+}

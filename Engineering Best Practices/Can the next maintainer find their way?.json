@@ -1,0 +1,90 @@
+{
+  "format": "apogee-outline/1",
+  "id": "reading-19",
+  "title": "Can the next maintainer find their way?",
+  "blocks": [
+    {
+      "id": "reading-19-lead",
+      "text": "Give a new contributor a failing service and its repository. Time how long it takes to find the owner, run the checks, and identify the component that controls the failure.",
+      "children": []
+    },
+    {
+      "id": "reading-19-p1",
+      "text": "The catalog identifies the service. Ownership rules connect paths to reviewers. An architecture diagram helps the contributor choose where to look when a request crosses component boundaries.",
+      "children": [
+        {
+          "id": "reading-19-quote-OWNERSHIP_CODE_OWNERS_001",
+          "text": "“((OWNERSHIP_CODE_OWNERS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-19-quote-DOCS_ARCHITECTURE_001",
+          "text": "“((DOCS_ARCHITECTURE_001))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-19-p2",
+      "text": "Now change a build command. The onboarding guide and agent instructions are two entry points into the same engineering workflow. Decide where the command lives and who notices when those entry points drift apart.",
+      "children": [
+        {
+          "id": "reading-19-quote-ENVIRONMENT_AGENT_INSTRUCTIONS_003",
+          "text": "“((ENVIRONMENT_AGENT_INSTRUCTIONS_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-19-quote-DOCS_STANDARDS_009",
+          "text": "“((DOCS_STANDARDS_009))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-19-question",
+      "text": "Which document or command would the new maintainer reach first, and who is responsible for keeping that entry point accurate?",
+      "children": [],
+      "type": "question"
+    },
+    {
+      "id": "reading-19-library",
+      "text": "Read the complete rules for this decision",
+      "children": [
+        {
+          "id": "reading-19-link-DOCS_STANDARDS",
+          "text": "[[Docs as code · DOCS]] · 10 rules",
+          "children": []
+        },
+        {
+          "id": "reading-19-link-DOCS_ARCHITECTURE",
+          "text": "[[Architecture diagrams · DOCS]] · 5 rules",
+          "children": []
+        },
+        {
+          "id": "reading-19-link-OWNERSHIP_CODE_OWNERS",
+          "text": "[[Code ownership · OWNERSHIP]] · 6 rules",
+          "children": []
+        },
+        {
+          "id": "reading-19-link-OWNERSHIP_CATALOG",
+          "text": "[[Service catalog · OWNERSHIP]] · 3 rules",
+          "children": []
+        },
+        {
+          "id": "reading-19-link-ENVIRONMENT_ONBOARDING",
+          "text": "[[Onboarding · ENVIRONMENT]] · 2 rules",
+          "children": []
+        },
+        {
+          "id": "reading-19-link-ENVIRONMENT_AGENT_INSTRUCTIONS",
+          "text": "[[Agent instruction files · ENVIRONMENT]] · 7 rules",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

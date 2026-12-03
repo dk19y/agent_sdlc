@@ -1,0 +1,570 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-34f786474277",
+  "title": "Traces · OPERATIONS",
+  "blocks": [
+    {
+      "id": "OPERATIONS_TRACES-intro",
+      "text": "Every request is traceable end to end. Read with [[Can one failed request explain itself?]].",
+      "children": []
+    },
+    {
+      "id": "topic-34f786474277-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-OPERATIONS_TRACES_001",
+          "text": "“((OPERATIONS_TRACES_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_TRACES_002",
+          "text": "“((OPERATIONS_TRACES_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_TRACES_003",
+          "text": "“((OPERATIONS_TRACES_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_TRACES_004",
+          "text": "“((OPERATIONS_TRACES_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_TRACES_005",
+          "text": "“((OPERATIONS_TRACES_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_TRACES_006",
+          "text": "“((OPERATIONS_TRACES_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_TRACES_007",
+          "text": "“((OPERATIONS_TRACES_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_TRACES_008",
+          "text": "“((OPERATIONS_TRACES_008))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-34f786474277-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "OPERATIONS_TRACES_001",
+          "text": "Trace context is propagated across every HTTP, RPC, queue, and async boundary.",
+          "children": [
+            {
+              "id": "OPERATIONS_TRACES_001-review",
+              "text": "[ ] Trace context propagated across boundaries [rule:: OPERATIONS_TRACES_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_TRACES_001-why",
+                  "text": "One boundary that drops context splits the trace, so a request can no longer be followed end to end.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_001-how",
+                      "text": "For each HTTP and RPC client and server, queue producer and consumer, and async hand-off, confirm trace context (W3C traceparent) is extracted on the way in and injected on the way out; pass if no boundary drops it.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_TRACES_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_001-remedy",
+                      "text": "Use OpenTelemetry instrumentation for the clients and servers in use, and carry context in message headers and across async task hand-offs.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_001-source",
+                  "text": "OPERATIONAL_READINESS.md §4 · rules/OPERATIONS.yaml · OPERATIONS_TRACES_001",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_001-scope",
+                  "text": "service pack · is_service · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_TRACES_002",
+          "text": "Every request handler creates a server span.",
+          "children": [
+            {
+              "id": "OPERATIONS_TRACES_002-review",
+              "text": "[ ] Server span on every request handler [rule:: OPERATIONS_TRACES_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_TRACES_002-why",
+                  "text": "Requests without a server span are missing from traces and from any span-derived latency data.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_002-how",
+                      "text": "Check that the server framework is instrumented so each inbound request starts a server span, and that no handler is registered outside the instrumented path; pass if all handlers are covered.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_TRACES_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_002-remedy",
+                      "text": "Install tracing middleware or an interceptor at the server level so every handler gets a server span.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_002-source",
+                  "text": "OPERATIONAL_READINESS.md §4 · rules/OPERATIONS.yaml · OPERATIONS_TRACES_002",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_002-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_TRACES_003",
+          "text": "Every DB query, cache call, external API call, and queue publish creates a client span.",
+          "children": [
+            {
+              "id": "OPERATIONS_TRACES_003-review",
+              "text": "[ ] Client span on every outbound operation [rule:: OPERATIONS_TRACES_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_TRACES_003-why",
+                  "text": "Without client spans a trace shows that time was spent but not which dependency consumed it.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_003-how",
+                      "text": "List database, cache, external API, and queue-publish call paths and confirm each is wrapped by client instrumentation that creates a client span; pass if none are uninstrumented.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_TRACES_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_003-remedy",
+                      "text": "Enable OpenTelemetry instrumentation for each client library, or create spans in the shared client wrapper.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_003-source",
+                  "text": "OPERATIONAL_READINESS.md §4 · rules/OPERATIONS.yaml · OPERATIONS_TRACES_003",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_003-scope",
+                  "text": "service pack · is_service, makes_outbound_calls · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_TRACES_004",
+          "text": "Significant internal steps get their own spans.",
+          "children": [
+            {
+              "id": "OPERATIONS_TRACES_004-review",
+              "text": "[ ] Spans for significant internal steps [rule:: OPERATIONS_TRACES_004] [status:: active] [tier:: T3]",
+              "children": [
+                {
+                  "id": "OPERATIONS_TRACES_004-why",
+                  "text": "A single handler span cannot show which internal step is slow.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_004-how",
+                      "text": "Identify the expensive or business-significant internal steps in core flows (validation, pricing, large serialization) and check that each is wrapped in its own span; pass if the main steps of each core flow are visible as spans.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_TRACES_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_004-remedy",
+                      "text": "Wrap each significant internal step in a named span.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_004-source",
+                  "text": "OPERATIONAL_READINESS.md §4 · rules/OPERATIONS.yaml · OPERATIONS_TRACES_004",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_004-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_TRACES_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-f7a41193bf6c373eb26e",
+                  "text": "statement uses 'Significant'",
+                  "children": [
+                    {
+                      "id": "finding-f7a41193bf6c373eb26e-source",
+                      "text": "validator · META_RULE_FORM_007 · open",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "finding-2ffabd4f15c4cfa4eba7",
+                  "text": "'Significant internal steps get their own spans' depends on the word 'significant' and on 'the main steps of each core flow', with no observable threshold for which steps qualify.",
+                  "children": [
+                    {
+                      "id": "finding-2ffabd4f15c4cfa4eba7-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-2ffabd4f15c4cfa4eba7-suggest",
+                      "text": "Rewrite the statement to name the step types that must have spans (for example validation, pricing, and serialization above a stated size) so the check can list them.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_TRACES_005",
+          "text": "Span names and attributes follow OpenTelemetry semantic conventions.",
+          "children": [
+            {
+              "id": "OPERATIONS_TRACES_005-review",
+              "text": "[ ] Spans follow OpenTelemetry semantic conventions [rule:: OPERATIONS_TRACES_005] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_TRACES_005-why",
+                  "text": "Standard names and attributes let backends and shared dashboards interpret spans from every service the same way.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_005-how",
+                      "text": "Sample span creation sites and compare span names and attribute keys with the OpenTelemetry semantic conventions for HTTP, RPC, database, and messaging; pass if no custom key duplicates a standard one and span names contain no unbounded values.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_TRACES_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_005-remedy",
+                      "text": "Use the semantic-convention constants from the OpenTelemetry SDK and rename non-conforming spans and attributes.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_005-source",
+                  "text": "OPERATIONAL_READINESS.md §4 · rules/OPERATIONS.yaml · OPERATIONS_TRACES_005",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_005-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_TRACES_006",
+          "text": "Failed spans set error status and record the exception.",
+          "children": [
+            {
+              "id": "OPERATIONS_TRACES_006-review",
+              "text": "[ ] Failed spans record error and exception [rule:: OPERATIONS_TRACES_006] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_TRACES_006-why",
+                  "text": "Spans that do not mark failures make failed requests look successful in trace search and in error-based sampling.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_006-how",
+                      "text": "Inspect error paths inside manually created spans and the instrumentation config; pass if a failure sets the span status to error and records the exception on the span.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_TRACES_006-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_006-remedy",
+                      "text": "Set error status and record the exception in the span wrapper so every failure path is covered.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_006-source",
+                  "text": "OPERATIONAL_READINESS.md §4 · rules/OPERATIONS.yaml · OPERATIONS_TRACES_006",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_006-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_TRACES_007",
+          "text": "Background jobs link to the originating trace via span links.",
+          "children": [
+            {
+              "id": "OPERATIONS_TRACES_007-review",
+              "text": "[ ] Background jobs link to originating trace [rule:: OPERATIONS_TRACES_007] [status:: active] [tier:: T3]",
+              "children": [
+                {
+                  "id": "OPERATIONS_TRACES_007-why",
+                  "text": "Without a link, the effect of a request that completes in a background job cannot be traced back to its cause.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_007-how",
+                      "text": "Check that job and message payloads carry the originating trace context and that the worker starts its span with a span link to it; pass if every job type does both.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_TRACES_007-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_007-remedy",
+                      "text": "Store the trace context in the job or message headers at enqueue time and add a span link when the worker starts processing.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_007-source",
+                  "text": "OPERATIONAL_READINESS.md §4 · rules/OPERATIONS.yaml · OPERATIONS_TRACES_007",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_007-scope",
+                  "text": "service pack · is_service, uses_queues · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_TRACES_008",
+          "text": "Head sampling controls volume; tail sampling always keeps errors and slow requests.",
+          "children": [
+            {
+              "id": "OPERATIONS_TRACES_008-review",
+              "text": "[ ] Head and tail sampling configured [rule:: OPERATIONS_TRACES_008] [status:: active] [tier:: T3]",
+              "children": [
+                {
+                  "id": "OPERATIONS_TRACES_008-why",
+                  "text": "Uniform sampling discards most of the error and slow traces that are needed during an incident.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_008-how",
+                      "text": "Read the tracing SDK and collector sampling configuration; pass if a head sampling rate is set and a tail sampling policy retains all error traces and traces above a latency threshold.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_TRACES_008-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TRACES_008-remedy",
+                      "text": "Set a head sampling rate in the SDK and add collector tail-sampling policies that keep errors and slow requests.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TRACES_008-source",
+                  "text": "OPERATIONAL_READINESS.md §4 · rules/OPERATIONS.yaml · OPERATIONS_TRACES_008",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TRACES_008-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_TRACES_008-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-e5e34b93fc6bca3f58cc",
+                  "text": "'Head sampling controls volume; tail sampling always keeps errors and slow requests' combines an SDK head-sampling setting with a collector tail-sampling policy, which can pass or fail independently.",
+                  "children": [
+                    {
+                      "id": "finding-e5e34b93fc6bca3f58cc-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-e5e34b93fc6bca3f58cc-suggest",
+                      "text": "Split into a head-sampling rate rule and a tail-sampling rule that keeps all error traces and traces above a latency threshold.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

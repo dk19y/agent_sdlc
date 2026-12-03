@@ -1,0 +1,231 @@
+comments:
+- id: c0001
+  target: QUALITY_GATES_001
+  author: dhana
+  created: '2026-11-22T19:05:08Z'
+  status: open
+  text: Call this shift left ?
+- id: c0002
+  target: QUALITY_VOCABULARY_003
+  author: dhana
+  created: '2026-11-22T19:30:38Z'
+  status: open
+  text: "There has to be a clear Domain Language defined. \n\nPRD Glossary all the way to Variable name\
+    \ to make sure eveyrone speaks abound the same thing."
+- id: c0003
+  target: QUALITY_VOCABULARY_004
+  author: dhana
+  created: '2026-11-22T19:31:13Z'
+  status: open
+  text: This should be smithy / types / haskell lebvel depending on contexxt
+- id: c0004
+  target: QUALITY_VOCABULARY_008
+  author: dhana
+  created: '2026-11-22T19:31:53Z'
+  status: open
+  text: You need both - Local & Global
+- id: c0005
+  target: QUALITY_EXCEPTIONS_003
+  author: dhana
+  created: '2026-11-22T19:35:56Z'
+  status: open
+  text: This is over engineering. Remove this
+- id: c0006
+  target: TESTING_TEST_QUALITY_001
+  author: dhana
+  created: '2026-11-22T19:37:53Z'
+  status: open
+  text: More broadly - We need test suites & testing philosohy in every repo.
+- id: c0007
+  target: TESTING_CORE_001
+  author: dhana
+  created: '2026-11-22T19:38:51Z'
+  status: open
+  text: This is very vague. This is not actionable. IMO you need a way to see this clearly
+- id: c0008
+  target: TESTING_TEST_QUALITY_006
+  author: dhana
+  created: '2026-11-22T19:40:18Z'
+  status: open
+  text: IMO - We should have a metric for everything. Measuer everyting. Saying 80% coveraegr is needed
+    is better. ALso saying thigngs like - Thre are 80 nouns - 65 follow rules. Thre are 80 behaviors is
+    all going ot be better. This is a universal thing
+- id: c0009
+  target: TESTING_TEST_QUALITY_002
+  author: dhana
+  created: '2026-11-22T19:40:42Z'
+  status: open
+  text: There needs to be a bug template.
+- id: c0010
+  target: AI_GENERATED_CODE_006
+  author: dhana
+  created: '2026-11-22T19:53:53Z'
+  status: open
+  text: I dont understand this. Help me
+- id: c0011
+  target: QUALITY_CONTRACTS_002
+  author: dhana
+  created: '2026-11-22T20:06:17Z'
+  status: open
+  text: I thought this was a basic CI check no ?
+- id: c0012
+  target: QUALITY_GATES_004
+  author: dhana
+  created: '2026-11-22T20:07:07Z'
+  status: open
+  text: 'This is subjectie. Lets call this major. minor. patch release / commits . review - ALl these
+    have differnt bars right ?
+
+
+    The questio n is how do we make progress on all these ?'
+- id: c0013
+  target: QUALITY_TYPES_001
+  author: dhana
+  created: '2026-11-22T20:07:25Z'
+  status: open
+  text: You can supress. Only humans
+- id: c0014
+  target: QUALITY_VOCABULARY_008
+  author: dhana
+  created: '2026-11-22T20:07:36Z'
+  status: open
+  text: Mark this high
+- id: c0015
+  target: QUALITY_CONTRACTS_004
+  author: dhana
+  created: '2026-11-22T20:07:48Z'
+  status: open
+  text: Major. Minor. Path ?
+- id: c0016
+  target: QUALITY_HYGIENE_008
+  author: dhana
+  created: '2026-11-22T20:08:01Z'
+  status: open
+  text: And an ETA to clear ?
+- id: c0017
+  target: QUALITY_SIZE_007
+  author: dhana
+  created: '2026-11-22T20:08:13Z'
+  status: open
+  text: How do you find this ?
+- id: c0018
+  target: QUALITY_TYPES_003
+  author: dhana
+  created: '2026-11-22T20:08:44Z'
+  status: open
+  text: Yes, You have to have an optional rule which say you can ONLY write in constrained version of
+    a lanhauge coz you can reason better about it
+- id: c0019
+  target: QUALITY_EXCEPTIONS_001
+  author: dhana
+  created: '2026-11-22T20:09:58Z'
+  status: open
+  text: Lets speak about exception hierarchy, error codes, translation, user erreor , logging, metrics
+    all of that ?
+- id: c0020
+  target: QUALITY_EXCEPTIONS_002
+  author: dhana
+  created: '2026-11-22T20:10:24Z'
+  status: open
+  text: Dont getr this ?
+- id: c0021
+  target: QUALITY_TYPES_005
+  author: dhana
+  created: '2026-11-22T20:11:45Z'
+  status: open
+  text: This needs a more specodic xcample is it like orders are order-xxx ? cistemers arre customer-yy
+    ?
+- id: c0022
+  target: QUALITY_HYGIENE_006
+  author: dhana
+  created: '2026-11-22T20:12:15Z'
+  status: open
+  text: How do yo know this ? Reachbility analysis ?
+- id: c0023
+  target: QUALITY_CONTRACTS_005
+  author: dhana
+  created: '2026-11-22T20:13:01Z'
+  status: open
+  text: Decs / Exceptions, Reasom about null. validations, pre condotions post conditiomd akkl that
+- id: c0024
+  target: QUALITY_HYGIENE_004
+  author: dhana
+  created: '2026-11-22T20:13:21Z'
+  status: open
+  text: Needs better tirtle
+- id: c0025
+  target: QUALITY_SIZE_004
+  author: dhana
+  created: '2026-11-22T20:14:16Z'
+  status: open
+  text: What is cognitive complexity ? Did you make it up ?
+- id: c0026
+  target: QUALITY_GATES_003
+  author: dhana
+  created: '2026-11-22T20:16:21Z'
+  status: open
+  text: Per releaase ?
+- id: c0027
+  target: ENVIRONMENT_HOOKS_007
+  author: dhana
+  created: '2026-11-22T20:16:53Z'
+  status: open
+  text: every commit is becoming hard
+- id: c0028
+  target: ENVIRONMENT_HOOKS_001
+  author: dhana
+  created: '2026-11-22T20:18:47Z'
+  status: open
+  text: This is must
+- id: c0029
+  target: ENVIRONMENT_SETUP_006
+  author: dhana
+  created: '2026-11-22T20:19:04Z'
+  status: open
+  text: You also need good mocks for all external services :)
+- id: c0030
+  target: ENVIRONMENT_AGENT_INSTRUCTIONS_007
+  author: dhana
+  created: '2026-11-22T20:46:56Z'
+  status: open
+  text: "This has to be library level. I also think we need to impose global contraints. \n\nFunction\
+    \ ONLY 80 lines. Files 1000 lines. Only X types. Only y extrernal symbols - Beyond anyting small you\
+    \ need to think in mono-repos. Module can only be like 7,000 LOC. You should goto mono repo & consume\
+    \ parts NEVER keep seperatly"
+- id: c0031
+  target: ENVIRONMENT_VERIFIABILITY_002
+  author: dhana
+  created: '2026-11-22T20:47:15Z'
+  status: open
+  text: I dont what this means
+- id: c0032
+  target: ENVIRONMENT_VERIFIABILITY_007
+  author: dhana
+  created: '2026-11-22T20:47:38Z'
+  status: open
+  text: This is a good 1. We need to defie what this means in real life.
+- id: c0033
+  target: ENVIRONMENT_AGENT_INSTRUCTIONS_003
+  author: dhana
+  created: '2026-11-22T21:16:22Z'
+  status: open
+  text: I dont know what this means. You have to be specific
+- id: c0034
+  target: ENVIRONMENT_DEV_LOOP_002
+  author: dhana
+  created: '2026-11-22T21:16:57Z'
+  status: open
+  text: This feels made up - Is this some COE actions. General tenet - DONT ANTICIPATE OMETHING going
+    wrong
+- id: c0035
+  target: ENVIRONMENT_HOOKS_002
+  author: dhana
+  created: '2026-11-22T21:17:31Z'
+  status: open
+  text: You need to be specific on time & cost. We need to have thresholds & measure this
+- id: c0036
+  target: ENVIRONMENT_HOOKS_004
+  author: dhana
+  created: '2026-11-22T21:17:50Z'
+  status: open
+  text: You ned to be explicit about this hierarchy

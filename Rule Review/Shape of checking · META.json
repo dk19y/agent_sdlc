@@ -1,0 +1,210 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-c0efedb6b396",
+  "title": "Shape of checking · META",
+  "blocks": [
+    {
+      "id": "META_CHECKING-intro",
+      "text": "When and how rules are checked. Read with [[When should a rule belong in this collection?]].",
+      "children": []
+    },
+    {
+      "id": "topic-c0efedb6b396-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-META_CHECKING_001",
+          "text": "“((META_CHECKING_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_CHECKING_002",
+          "text": "“((META_CHECKING_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_CHECKING_003",
+          "text": "“((META_CHECKING_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-c0efedb6b396-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "META_CHECKING_001",
+          "text": "Every rule has a cadence: commit, PR, nightly, release, weekly, or quarterly.",
+          "children": [
+            {
+              "id": "META_CHECKING_001-review",
+              "text": "[ ] Every rule names the event that checks it [rule:: META_CHECKING_001] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_CHECKING_001-why",
+                  "text": "Without a cadence, no enforcement agent knows which rules are its job.",
+                  "children": []
+                },
+                {
+                  "id": "META_CHECKING_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_CHECKING_001-how",
+                      "text": "Run the validator; every rule must carry a valid cadence.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_CHECKING_001-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_CHECKING_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_CHECKING_001-remedy",
+                      "text": "Set the cadence from how the rule is checked.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_CHECKING_001-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_CHECKING_001",
+                  "children": []
+                },
+                {
+                  "id": "META_CHECKING_001-scope",
+                  "text": "meta pack · Always within this pack · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_CHECKING_002",
+          "text": "Every rule that a tool checks from the repository has a cadence of commit or PR.",
+          "children": [
+            {
+              "id": "META_CHECKING_002-review",
+              "text": "[ ] The cheapest checks run most often [rule:: META_CHECKING_002] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_CHECKING_002-why",
+                  "text": "A cheap deterministic check that runs rarely lets cheap mistakes live for days.",
+                  "children": []
+                },
+                {
+                  "id": "META_CHECKING_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_CHECKING_002-how",
+                      "text": "Run the validator; it lists tool-checked repo rules with a slower cadence.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_CHECKING_002-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_CHECKING_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_CHECKING_002-remedy",
+                      "text": "Move the check to the PR stage.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_CHECKING_002-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_CHECKING_002",
+                  "children": []
+                },
+                {
+                  "id": "META_CHECKING_002-scope",
+                  "text": "meta pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_CHECKING_003",
+          "text": "A rule that names a tool able to check it deterministically uses the tool method, not agent judgment.",
+          "children": [
+            {
+              "id": "META_CHECKING_003-review",
+              "text": "[ ] Tool-checkable rules are not left to judgment [rule:: META_CHECKING_003] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_CHECKING_003-why",
+                  "text": "Agent judgment costs more and varies between runs.",
+                  "children": []
+                },
+                {
+                  "id": "META_CHECKING_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_CHECKING_003-how",
+                      "text": "Run the validator; it lists agent-checked rules that carry a tool hint.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_CHECKING_003-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_CHECKING_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_CHECKING_003-remedy",
+                      "text": "Adopt the tool and change the method, or remove the hint.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_CHECKING_003-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_CHECKING_003",
+                  "children": []
+                },
+                {
+                  "id": "META_CHECKING_003-scope",
+                  "text": "meta pack · Always within this pack · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

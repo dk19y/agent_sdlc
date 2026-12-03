@@ -1,0 +1,592 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-6a9099cf60ef",
+  "title": "Integration flow · COLLABORATION",
+  "blocks": [
+    {
+      "id": "COLLABORATION_INTEGRATION-intro",
+      "text": "Changes from many actors reach main continuously and main stays green. Read with [[What does a reviewer need before merge?]].",
+      "children": []
+    },
+    {
+      "id": "topic-6a9099cf60ef-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-COLLABORATION_INTEGRATION_001",
+          "text": "“((COLLABORATION_INTEGRATION_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-COLLABORATION_INTEGRATION_002",
+          "text": "“((COLLABORATION_INTEGRATION_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-COLLABORATION_INTEGRATION_003",
+          "text": "“((COLLABORATION_INTEGRATION_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-COLLABORATION_INTEGRATION_004",
+          "text": "“((COLLABORATION_INTEGRATION_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-COLLABORATION_INTEGRATION_005",
+          "text": "“((COLLABORATION_INTEGRATION_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-COLLABORATION_INTEGRATION_006",
+          "text": "“((COLLABORATION_INTEGRATION_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-COLLABORATION_INTEGRATION_007",
+          "text": "“((COLLABORATION_INTEGRATION_007))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-6a9099cf60ef-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "COLLABORATION_INTEGRATION_001",
+          "text": "Merges to main go through a merge queue, or equivalent, that tests each change against the current tip before it lands.",
+          "children": [
+            {
+              "id": "COLLABORATION_INTEGRATION_001-review",
+              "text": "[ ] Merges go through a merge queue #rule [rule:: COLLABORATION_INTEGRATION_001] [tier:: T2] [status:: proposed] [pillar:: COLLABORATION] [topic:: INTEGRATION] [pack:: base] [severity:: high] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.3.0]",
+              "children": [
+                {
+                  "id": "COLLABORATION_INTEGRATION_001-why",
+                  "text": "Two changes that pass separately can break main together; the queue catches that before it lands.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_001-how",
+                      "text": "Check repository settings for a merge queue or required up-to-date checks on main.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_INTEGRATION_001-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_INTEGRATION_001-tool",
+                      "text": "Merge queue or merge-train feature",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_001-remedy",
+                      "text": "Enable the merge queue on main with the PR checks as its required checks.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_001-source",
+                  "text": "PROPOSED - · rules/COLLABORATION.yaml",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_001-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "COLLABORATION_INTEGRATION_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-8712f1a652a4af617612",
+                  "text": "left to agent judgment but names a tool: Merge queue or merge-train feature",
+                  "children": [
+                    {
+                      "id": "finding-8712f1a652a4af617612-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|COLLABORATION_INTEGRATION_001|left to agent judgment but names a tool: Merge queue or merg"
+                },
+                {
+                  "id": "finding-314f3fc686d3fc15e825",
+                  "text": "The rule accepts 'a merge queue, or equivalent', and its check looks for 'required up-to-date checks on main', which is a single branch-protection setting that needs no specialist and stops two separately green changes from breaking main, the failure a second contributor hits.",
+                  "children": [
+                    {
+                      "id": "finding-314f3fc686d3fc15e825-source",
+                      "text": "((META_TIERS_001)) [source:: review:meta-review] [decision:: open] [confidence:: high]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-314f3fc686d3fc15e825-suggest",
+                      "text": "Move the rule to T1, and keep the merge queue as the T2 upgrade if it is wanted. [suggested-tier:: T1]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_TIERS_001|COLLABORATION_INTEGRATION_001|The rule accepts 'a merge queue, or equivalent', and its che"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "COLLABORATION_INTEGRATION_002",
+          "text": "Open PRs are rebased on main at least daily; a PR more than 2 days behind is flagged.",
+          "children": [
+            {
+              "id": "COLLABORATION_INTEGRATION_002-review",
+              "text": "[ ] Open PRs stay close to main #rule [rule:: COLLABORATION_INTEGRATION_002] [tier:: T2] [status:: proposed] [pillar:: COLLABORATION] [topic:: INTEGRATION] [pack:: base] [severity:: low] [cadence:: weekly] [method:: tool] [evidence:: platform] [since:: 0.3.0]",
+              "children": [
+                {
+                  "id": "COLLABORATION_INTEGRATION_002-why",
+                  "text": "The longer a branch drifts, the larger and riskier its eventual conflict.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_002-how",
+                      "text": "List open PRs and how far each is behind main; pass if none exceed the limit or automation flags those that do.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_INTEGRATION_002-method",
+                      "text": "tool · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_002-remedy",
+                      "text": "Add automation that rebases or flags PRs that fall behind.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_002-source",
+                  "text": "PROPOSED - · rules/COLLABORATION.yaml",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_002-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "COLLABORATION_INTEGRATION_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-e17a68ec6bbb32f3f99a",
+                  "text": "The statement requires two things: 'Open PRs are rebased on main at least daily; a PR more than 2 days behind is flagged.' The check only counts how far each PR is behind main and never tests the daily rebase cadence.",
+                  "children": [
+                    {
+                      "id": "finding-e17a68ec6bbb32f3f99a-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-e17a68ec6bbb32f3f99a-suggest",
+                      "text": "Split into 'PRs more than 2 days behind main are flagged' (checkable from PR data) and, if kept, a separate rule on rebase cadence with an observable signal.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|COLLABORATION_INTEGRATION_002|The statement requires two things: 'Open PRs are rebased on "
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "COLLABORATION_INTEGRATION_003",
+          "text": "When main is failing, no other change merges until it is fixed or the breaking change is reverted; an unfixed break is reverted within 30 minutes.",
+          "children": [
+            {
+              "id": "COLLABORATION_INTEGRATION_003-review",
+              "text": "[ ] A red main stops merges #rule [rule:: COLLABORATION_INTEGRATION_003] [tier:: T1] [status:: proposed] [pillar:: COLLABORATION] [topic:: INTEGRATION] [pack:: base] [severity:: high] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.3.0]",
+              "children": [
+                {
+                  "id": "COLLABORATION_INTEGRATION_003-why",
+                  "text": "Every merge onto a broken main hides new failures behind the old one.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_003-how",
+                      "text": "Check CI history on main for failing periods and whether other merges landed during them, and how long each break lasted.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_INTEGRATION_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_003-remedy",
+                      "text": "Make main's status a required check and adopt revert-first as the written policy.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_003-source",
+                  "text": "PROPOSED - · rules/COLLABORATION.yaml",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_003-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "COLLABORATION_INTEGRATION_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-e084db55d7e71c69c88d",
+                  "text": "The statement bundles a merge freeze with a revert deadline: 'no other change merges until it is fixed or the breaking change is reverted; an unfixed break is reverted within 30 minutes'. A red main can have no merges during the break and still stay broken for two hours, and the freeze (a required status check) and the revert policy are separate work.",
+                  "children": [
+                    {
+                      "id": "finding-e084db55d7e71c69c88d-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-e084db55d7e71c69c88d-suggest",
+                      "text": "Split into 'no change merges to main while main's required checks are failing' and 'a break on main is reverted within 30 minutes if unfixed'.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|COLLABORATION_INTEGRATION_003|The statement bundles a merge freeze with a revert deadline:"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "COLLABORATION_INTEGRATION_004",
+          "text": "A PR waiting for review gets a first response within one business day.",
+          "children": [
+            {
+              "id": "COLLABORATION_INTEGRATION_004-review",
+              "text": "[ ] Reviews get a first response within a day #rule [rule:: COLLABORATION_INTEGRATION_004] [tier:: T2] [status:: proposed] [pillar:: COLLABORATION] [topic:: INTEGRATION] [pack:: base] [severity:: medium] [cadence:: weekly] [method:: tool] [evidence:: platform] [since:: 0.3.0]",
+              "children": [
+                {
+                  "id": "COLLABORATION_INTEGRATION_004-why",
+                  "text": "Slow reviews are why branches live long and work piles up in parallel.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_004-how",
+                      "text": "Compute time to first review on recent PRs; pass if the 90th percentile is within one business day.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_INTEGRATION_004-method",
+                      "text": "tool · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_INTEGRATION_004-tool",
+                      "text": "PR analytics",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_004-remedy",
+                      "text": "Set a review rotation and alert on PRs waiting longer than a day.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_004-source",
+                  "text": "PROPOSED - · rules/COLLABORATION.yaml",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_004-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "COLLABORATION_INTEGRATION_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-59a74ba2c1dbb8aea951",
+                  "text": "The statement says 'A PR waiting for review gets a first response within one business day', meaning every PR, while the check says 'pass if the 90th percentile is within one business day', which allows one PR in ten to wait longer.",
+                  "children": [
+                    {
+                      "id": "finding-59a74ba2c1dbb8aea951-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: high]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-59a74ba2c1dbb8aea951-suggest",
+                      "text": "Make the statement and check agree on one threshold, either every PR or the 90th percentile.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|COLLABORATION_INTEGRATION_004|The statement says 'A PR waiting for review gets a first res"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "COLLABORATION_INTEGRATION_005",
+          "text": "The number of open PRs per author, human or agent, has a stated cap.",
+          "children": [
+            {
+              "id": "COLLABORATION_INTEGRATION_005-review",
+              "text": "[ ] Open work per author is capped #rule [rule:: COLLABORATION_INTEGRATION_005] [tier:: T2] [status:: proposed] [pillar:: COLLABORATION] [topic:: INTEGRATION] [pack:: base] [severity:: low] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.3.0]",
+              "children": [
+                {
+                  "id": "COLLABORATION_INTEGRATION_005-why",
+                  "text": "Agents can open PRs faster than anyone can review them; a cap keeps the queue reviewable.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_005-how",
+                      "text": "Check for a documented cap and count open PRs per author against it.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_INTEGRATION_005-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_005-remedy",
+                      "text": "State the cap in CONTRIBUTING.md and AGENTS.md and have the agent launcher enforce it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_005-source",
+                  "text": "PROPOSED - · rules/COLLABORATION.yaml",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_005-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "COLLABORATION_INTEGRATION_006",
+          "text": "Cross-cutting changes such as mass renames, refactors, and formatter upgrades are announced in advance and landed in a scheduled window.",
+          "children": [
+            {
+              "id": "COLLABORATION_INTEGRATION_006-review",
+              "text": "[ ] Repo-wide changes land in an announced window #rule [rule:: COLLABORATION_INTEGRATION_006] [tier:: T2] [status:: proposed] [pillar:: COLLABORATION] [topic:: INTEGRATION] [pack:: base] [severity:: medium] [cadence:: quarterly] [method:: attestation] [evidence:: human] [since:: 0.3.0]",
+              "children": [
+                {
+                  "id": "COLLABORATION_INTEGRATION_006-why",
+                  "text": "A repo-wide change conflicts with every open branch at once.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_006-how",
+                      "text": "Look for a recorded attestation that recent cross-cutting changes were announced and scheduled.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_INTEGRATION_006-method",
+                      "text": "attestation · human · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_006-remedy",
+                      "text": "Announce the change, ask authors to merge or pause open work, then land it in one window.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_006-source",
+                  "text": "PROPOSED - · rules/COLLABORATION.yaml",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_006-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "COLLABORATION_INTEGRATION_007",
+          "text": "A PR that depends on another states the dependency, and dependent PRs merge in order.",
+          "children": [
+            {
+              "id": "COLLABORATION_INTEGRATION_007-review",
+              "text": "[ ] Dependent PRs declare their order #rule [rule:: COLLABORATION_INTEGRATION_007] [tier:: T2] [status:: proposed] [pillar:: COLLABORATION] [topic:: INTEGRATION] [pack:: base] [severity:: low] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.3.0]",
+              "children": [
+                {
+                  "id": "COLLABORATION_INTEGRATION_007-why",
+                  "text": "Undeclared dependencies get merged out of order and break main.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_007-how",
+                      "text": "Sample PRs whose base is not main or that reference another open PR; each must state the dependency.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_INTEGRATION_007-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_INTEGRATION_007-remedy",
+                      "text": "Add a depends-on line to the PR template and block merge until the dependency lands.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_007-source",
+                  "text": "PROPOSED - · rules/COLLABORATION.yaml",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_INTEGRATION_007-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "COLLABORATION_INTEGRATION_007-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-7ce4bf0c82bb3db7cd5f",
+                  "text": "The statement requires 'A PR that depends on another states the dependency, and dependent PRs merge in order', but the check only tests that each dependent PR states its dependency; merge order is never checked.",
+                  "children": [
+                    {
+                      "id": "finding-7ce4bf0c82bb3db7cd5f-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-7ce4bf0c82bb3db7cd5f-suggest",
+                      "text": "Split into 'a dependent PR states its dependency' and 'dependent PRs merge only after their dependency' and add a check for merge order.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|COLLABORATION_INTEGRATION_007|The statement requires 'A PR that depends on another states "
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

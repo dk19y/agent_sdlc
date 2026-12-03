@@ -1,0 +1,59 @@
+pillar: ENVIRONMENT
+rules_reviewed: 32
+findings:
+  - rule_id: ENVIRONMENT_SETUP_004
+    meta_rule: META_TIERS_001
+    suggested_tier: 1
+    explanation: "The rule is one CI job that runs the existing setup command on a clean checkout, which is cheap, needs no specialist, and is what a second contributor's first setup depends on, yet it sits at T2."
+    suggestion: "Move to T1."
+    confidence: high
+  - rule_id: ENVIRONMENT_SETUP_006
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins three conditions, 'The app runs', 'its tests pass locally' and 'no production or shared secret is required', which can each fail independently."
+    suggestion: "Split into one rule that the app runs locally with no real secrets and one rule that the test suite passes locally using stand-ins."
+    confidence: medium
+  - rule_id: ENVIRONMENT_DEV_LOOP_001
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement requires that 'make dev', 'make test' and 'make lint' 'work identically for everyone', where 'identically' has no observable threshold, and the check tests different things (targets exist, are documented, do not use undeclared state)."
+    suggestion: "Replace 'work identically for everyone' with the observable conditions the check uses: each target exists, is documented, and runs from a clean checkout after setup."
+    confidence: medium
+  - rule_id: ENVIRONMENT_DEV_LOOP_003
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins two separate conditions, 'can be run on their own' (test isolation) and 'finish in under 5 minutes' (speed), which are fixed by different work and can fail independently."
+    suggestion: "Split into one rule that a documented command runs the tests for a changed module in isolation and one rule that this command finishes in under 5 minutes."
+    confidence: high
+  - rule_id: ENVIRONMENT_HOOKS_001
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins 'Hooks are versioned in the repo' and 'installed automatically', which are separate conditions: hooks can be committed yet still need a manual install step."
+    suggestion: "Split into one rule that the hook configuration is committed and one rule that the standard setup or dependency-install step installs it."
+    confidence: medium
+  - rule_id: ENVIRONMENT_VERIFIABILITY_001
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement requires a command that puts the app 'into a known, seeded state' and is 'safe to run repeatedly', but the check only runs the command twice and confirms it succeeds, so the known-state part is never checked."
+    suggestion: "Rewrite the check to verify the resulting seeded state, and state idempotence as a separate condition, or split the rule in two."
+    confidence: medium
+  - rule_id: ENVIRONMENT_VERIFIABILITY_002
+    meta_rule: META_RULE_FORM_005
+    explanation: "The check says to 'Compare the list of critical flows with the named verification commands' but names no source for the list of critical flows, so an agent has no evidence to look at to decide which flows are critical."
+    suggestion: "Rewrite check.how to read the critical flows from the feature map in ENVIRONMENT_VERIFIABILITY_005 and match each one to a named command."
+    confidence: low
+  - rule_id: ENVIRONMENT_VERIFIABILITY_003
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins 'give the same result for the same input' (determinism) and 'print what they did' (output content), which are separate conditions fixed by different work."
+    suggestion: "Split into one rule for deterministic results and one rule for step-naming output."
+    confidence: medium
+  - rule_id: ENVIRONMENT_VERIFIABILITY_005
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins the content of the feature map ('lists the app's features, how to reach each, its flows, and its invariants') with a freshness condition ('changes in the same PR as the feature'), which can fail independently."
+    suggestion: "Split into one rule for the map's content and one rule that feature PRs update the map in the same change."
+    confidence: medium
+  - rule_id: ENVIRONMENT_ONBOARDING_001
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins 'can open a PR on day one' (an outcome) with 'time to first PR is measured' (a measurement), which can pass or fail independently."
+    suggestion: "Split into one rule that time to first PR is recorded for each new joiner and one rule that recent joiners open a PR on their first day."
+    confidence: medium
+  - rule_id: ENVIRONMENT_AGENT_INSTRUCTIONS_007
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins three separate conditions, 'It is short', 'owned in CODEOWNERS' and 'reviewed when tooling or conventions change', and 'short' is a judgment word in the statement that only the check's 200-line guide makes concrete."
+    suggestion: "Split into one rule for a length limit, one for a CODEOWNERS entry covering the instruction file, and one for updating the file in the same PR as a tooling or convention change."
+    confidence: high

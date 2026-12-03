@@ -1,0 +1,2196 @@
+{
+  "format": "apogee-outline/1",
+  "id": "guide-rule-schema",
+  "title": "Rule schema",
+  "blocks": [
+    {
+      "id": "doc-0b4e6b7fea87f90b4288",
+      "text": "Defines the records this system runs on: the rule (what we check), the finding (what an agent reports after checking), the waiver, and the attestation. Also defines rule packs, the closed vocabularies the records use, how a report is rolled up, and how the rule set is versioned.",
+      "children": []
+    },
+    {
+      "id": "doc-a82a79e90994b0ec9f82",
+      "text": "The rules about rules, which this schema implements: [[Constitution]].",
+      "children": []
+    },
+    {
+      "id": "doc-39399fb1f8d7a920872b",
+      "text": "What an app looks like at each tier, the tier membership test, and the tier questionnaire: [[Maturity matrix]].",
+      "children": []
+    },
+    {
+      "id": "doc-845ccb0eba4c11b2d465",
+      "text": "The dimension tree: [[Rule index]].",
+      "children": []
+    },
+    {
+      "id": "doc-df7c675879b3f4e1e9fa",
+      "text": "The human-readable index of every rule: [[Rule index]].",
+      "children": []
+    },
+    {
+      "id": "doc-0f94dc330376151a3713",
+      "text": "The full rule records: rules/<DIMENSION>.yaml, one file per dimension.",
+      "children": []
+    },
+    {
+      "id": "doc-7b0e5a4bdc6f48f913eb",
+      "text": "The current rule-set version: [[Start here]]. History: [[Changelog]].",
+      "children": []
+    },
+    {
+      "id": "doc-ed5bc48d69aa9ec3f6d7",
+      "text": "1. Maturity tiers",
+      "children": [
+        {
+          "id": "doc-3cae7d77a10f336ba224",
+          "text": "Tier · Name · Use it when",
+          "children": [
+            {
+              "id": "doc-3495051ccee0d0b38163",
+              "text": "0",
+              "children": [
+                {
+                  "id": "doc-888a7ce38549f8952eac",
+                  "text": "Name — Prototype",
+                  "children": []
+                },
+                {
+                  "id": "doc-52fbb41b8c0a1c4e1a3b",
+                  "text": "Use it when — Throwaway or solo exploration, no users.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-209d18b36e35b5a579c6",
+              "text": "1",
+              "children": [
+                {
+                  "id": "doc-a6f0c80e5d8a962a63ef",
+                  "text": "Name — Team",
+                  "children": []
+                },
+                {
+                  "id": "doc-082b923beb54f6c2f227",
+                  "text": "Use it when — Internal users, more than one contributor.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-c86dced402391f2f3bfc",
+              "text": "2",
+              "children": [
+                {
+                  "id": "doc-35cd51c30e7de84b2661",
+                  "text": "Name — Production",
+                  "children": []
+                },
+                {
+                  "id": "doc-2eeda48f9a984b8a1e33",
+                  "text": "Use it when — Real users or data, on-call exists.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-af8baf66afcbaf06c860",
+              "text": "3",
+              "children": [
+                {
+                  "id": "doc-603289db7bf03d2dd254",
+                  "text": "Name — Critical",
+                  "children": []
+                },
+                {
+                  "id": "doc-a9adc2e7405dec6c35a1",
+                  "text": "Use it when — Revenue, safety, or compliance impact; a platform others build on.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-b6e2b426b4e30ab2463e",
+          "text": "Tiers are cumulative. An app declares its target tier, its packs, and the rule-set version it is assessed against in catalog-info.yaml. It must pass every applicable rule whose maturity_level is at or below its tier. A rule above the app's tier is still evaluated and reported, but as advisory.",
+          "children": []
+        },
+        {
+          "id": "doc-f28a1d84273848bd4222",
+          "text": "How to choose an app's tier, and how to decide which tier a rule belongs to, are defined in MATURITY_MATRIX.md §2 and §3.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-f196ccbe8a417b86f826",
+      "text": "2. Rule record",
+      "children": [
+        {
+          "id": "doc-f24c08dd482c833d7c4d",
+          "text": "```yaml\n- id: OPERATIONS_ERROR_HANDLING_003\n  title: Explicit timeout on every outbound call\n  dimension: OPERATIONS\n  sub_dimension: ERROR_HANDLING\n  maturity_level: 2\n  severity: high\n  statement: Every outbound call has an explicit timeout.\n  rationale: One slow dependency without a timeout blocks threads and cascades into a full outage.\n  source:\n    doc: OPERATIONAL_READINESS.md\n    section: \"§5\"\n  applies_when: [makes_outbound_calls]\n  check:\n    method: agent\n    evidence: repo\n    how: Find every outbound client construction and call site; confirm a finite timeout is set explicitly or inherited from a shared wrapper that sets one.\n    tool_hint: Semgrep or lint rule on client constructors\n  cadence: nightly\n  remediation: Route outbound calls through a shared client factory that requires a timeout argument.\n  exception_policy: allowlist\n  pack: service\n  status: active\n  since: \"0.1.0\"\n```",
+          "children": []
+        },
+        {
+          "id": "doc-b256d193209447ea2767",
+          "text": "Fields",
+          "children": [
+            {
+              "id": "doc-96f8ef3d317a8a9f48cb",
+              "text": "Field · Required · Meaning",
+              "children": [
+                {
+                  "id": "doc-c93e48014ee574bc0c43",
+                  "text": "id",
+                  "children": [
+                    {
+                      "id": "doc-90866029a5f56758faba",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-9eab44caf4d9c8ab661f",
+                      "text": "Meaning — <PILLAR>_<SUB_DIMENSION>_<NNN>. The pillar code is one word, so it is always the first word of the ID. Never reused. Before 1.0.0 a rule that moves is renamed to match its new place and records its old ID in formerly; from 1.0.0 on, IDs are frozen and only the dimension and sub_dimension fields change.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-c7bb025055813ded8a5e",
+                  "text": "title",
+                  "children": [
+                    {
+                      "id": "doc-c6b23e8289a0968e8564",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-06fb373063ca97fc8650",
+                      "text": "Meaning — Short label, at most 8 words, no trailing period. Used in report tables.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-dfc0ada4bd0789e66315",
+                  "text": "dimension",
+                  "children": [
+                    {
+                      "id": "doc-6c6b1eca0d9e0a4c8b75",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-23a92a89dbdde187c8d6",
+                      "text": "Meaning — A dimension code from DIMENSIONS.yaml.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-31d505fc14c8ead4a87b",
+                  "text": "sub_dimension",
+                  "children": [
+                    {
+                      "id": "doc-dbeb0a172a6a41d28246",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-19493f6e9cef33258d5c",
+                      "text": "Meaning — A sub-dimension code under that dimension.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-c62819aed5311d5f000a",
+                  "text": "maturity_level",
+                  "children": [
+                    {
+                      "id": "doc-5fcac60fd8a36a476444",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-daf91d1f245c77ffa337",
+                      "text": "Meaning — 0–3: the lowest tier at which the rule is required. Assigned by the membership test in MATURITY_MATRIX.md §2.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-14110a3133cff933dd47",
+                  "text": "severity",
+                  "children": [
+                    {
+                      "id": "doc-84c56b62c0aaadac183b",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-1a2cbff3116d1b723f0a",
+                      "text": "Meaning — How bad a violation is once the rule applies. See §4.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-3e0eecbbd66fc2e01779",
+                  "text": "statement",
+                  "children": [
+                    {
+                      "id": "doc-4e2fd9222f6cce341597",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-4d5ea46e7349cf62140c",
+                      "text": "Meaning — The pass condition, written so two reviewers would agree on pass or fail.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-66be55242b24ee1b6a93",
+                  "text": "rationale",
+                  "children": [
+                    {
+                      "id": "doc-ee5856e9e7a739edc692",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-8937813a21179a669301",
+                      "text": "Meaning — One sentence on why the rule exists. Reports quote it as the explanation.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-bb2f61d3245a0cddcfa9",
+                  "text": "source.doc",
+                  "children": [
+                    {
+                      "id": "doc-9a919878d619d5c6e973",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-701519fbcd3b26933faa",
+                      "text": "Meaning — The discipline document the rule came from.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-4dd9cf76354f867371b9",
+                  "text": "source.section",
+                  "children": [
+                    {
+                      "id": "doc-30b2a8915d8910d1339a",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-2f6c716de46f8b6dd216",
+                      "text": "Meaning — The section in that document, e.g. \"§5\".",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-f50bc4a06a009f1dad68",
+                  "text": "gap",
+                  "children": [
+                    {
+                      "id": "doc-5f77fabe605cf44383eb",
+                      "text": "Required — no",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-9758e1c465c4656f643a",
+                      "text": "Meaning — true when the rule comes from FOUNDATIONS.md §5 and no discipline document states it yet.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-1743c800abc3be3943cb",
+                  "text": "applies_when",
+                  "children": [
+                    {
+                      "id": "doc-f407edd58353f23c28c8",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-cc50d60175e92146eef8",
+                      "text": "Meaning — List of app facts that must all be true for the rule to apply. Empty list means it applies to every app that has the rule's pack. See §5.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-3d77b8ce96532279c809",
+                  "text": "check.method",
+                  "children": [
+                    {
+                      "id": "doc-77be106065fa24df3181",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-f72d3ba921b5020a7ccd",
+                      "text": "Meaning — How the rule is checked. See §6.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-afcfd56130b7a57786d3",
+                  "text": "check.evidence",
+                  "children": [
+                    {
+                      "id": "doc-444110d2f171b6fdb28a",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-5698ac41118589e4d573",
+                      "text": "Meaning — Where the evidence lives. See §6.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-2544e4095e676acadb65",
+                  "text": "check.how",
+                  "children": [
+                    {
+                      "id": "doc-46e064a4d12082c97984",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-67ebf75962061ac298c0",
+                      "text": "Meaning — One or two sentences telling the checking agent what to look at and what counts as a pass.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-d50d9c66681e5931563e",
+                  "text": "check.tool_hint",
+                  "children": [
+                    {
+                      "id": "doc-f80d788a90fece2a76fd",
+                      "text": "Required — no",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-99d17f42c62779156175",
+                      "text": "Meaning — A tool or kind of tool that can check this deterministically.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-ae1514ed5b983c341c6d",
+                  "text": "cadence",
+                  "children": [
+                    {
+                      "id": "doc-bf1ee7ff3d65d93f8ffc",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-72a7aa788ddbdc6d4f12",
+                      "text": "Meaning — The event that checks the rule. See §6.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-90e28511066345c7ea72",
+                  "text": "tags",
+                  "children": [
+                    {
+                      "id": "doc-a8ca627acf760d875041",
+                      "text": "Required — no",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-6245e241caaed6214161",
+                      "text": "Meaning — Themes that cut across pillars, such as verification. A rule still has exactly one place in the tree.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-a0f24cc10646f6a3e375",
+                  "text": "formerly",
+                  "children": [
+                    {
+                      "id": "doc-3dd430cb6aae1e9f4240",
+                      "text": "Required — no",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-3004751fdc359dab432a",
+                      "text": "Meaning — The rule's previous ID, if it was renamed before 1.0.0.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-afffff25ae0c4b6ad7bf",
+                  "text": "remediation",
+                  "children": [
+                    {
+                      "id": "doc-5186283710f04707af98",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-841bc3230c7cb4d75b75",
+                      "text": "Meaning — One sentence on the usual fix.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-caccff06c87ce4f714d8",
+                  "text": "exception_policy",
+                  "children": [
+                    {
+                      "id": "doc-7171174fab59d0d11d88",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-f1581feae01ee382bce8",
+                      "text": "Meaning — allowlist if a waiver (§8) may suspend it; none if it can never be waived.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-63c839fae1a326983c01",
+                  "text": "pack",
+                  "children": [
+                    {
+                      "id": "doc-6a40ad09b9fa332615c7",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-b03eecf32c439cdcd347",
+                      "text": "Meaning — The rule pack the rule belongs to. See §3.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-022c20ae86c2ae131609",
+                  "text": "status",
+                  "children": [
+                    {
+                      "id": "doc-b59d97abca069ee46c57",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-bbea837ad8674c968c37",
+                      "text": "Meaning — proposed (drafted and open for review, not evaluated), active, deprecated (still evaluated, scheduled for retirement), or retired (a tombstone, never evaluated). A proposed rule has source.doc: PROPOSED until a discipline document states it. See §12.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-105cd9130dbf88220579",
+                  "text": "since",
+                  "children": [
+                    {
+                      "id": "doc-0e14777171fb5be37212",
+                      "text": "Required — yes",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-201d7c14275703729c5b",
+                      "text": "Meaning — The rule-set version that introduced the rule.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-df1309eb419db36cae61",
+                  "text": "revised",
+                  "children": [
+                    {
+                      "id": "doc-bf7e3843a1aebaab3e0c",
+                      "text": "Required — no",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-546bc097361e4ae11615",
+                      "text": "Meaning — The last rule-set version in which the rule's meaning, tier, or severity changed.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-43ad82cdb59ed795abf0",
+                  "text": "effective_from",
+                  "children": [
+                    {
+                      "id": "doc-3867e8f8137733a932e2",
+                      "text": "Required — no",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-86b8df9ec0691ca65658",
+                      "text": "Meaning — A date (YYYY-MM-DD). Before it, the rule is evaluated and reported as upcoming but does not count toward the verdict.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-c4174e9f6e763bc5b029",
+                  "text": "retired_reason",
+                  "children": [
+                    {
+                      "id": "doc-681bffb64e71af24cf33",
+                      "text": "Required — on retired",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-0dd1344cc39e34823197",
+                      "text": "Meaning — One of out_of_scope, insufficient_impact, not_practical, incorrect, duplicate.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-adb14989ffebf86116f0",
+                  "text": "superseded_by",
+                  "children": [
+                    {
+                      "id": "doc-bc03177dd54a36a94f92",
+                      "text": "Required — no",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-7d8c344cfdfe102fe88a",
+                      "text": "Meaning — On a retired rule: the ID or IDs that replace it (covers merges and splits).",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-bb4a92461eb66659a4f4",
+          "text": "Field standards",
+          "children": [
+            {
+              "id": "doc-70db9d15a06fe8d47a60",
+              "text": "How each text field is written. A report quotes these fields directly, so they are written to be read on their own.",
+              "children": []
+            },
+            {
+              "id": "doc-6a558810ad1366419685",
+              "text": "Field · Standard · Not this · This",
+              "children": [
+                {
+                  "id": "doc-8e27888da030822bc285",
+                  "text": "title",
+                  "children": [
+                    {
+                      "id": "doc-6002b3a5186381b1e56f",
+                      "text": "Standard — A phrase that names the subject, at most 8 words. No word of obligation, no trailing period. Reads well as a table cell.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-cc9bcc77142656d5cedd",
+                      "text": "Not this — Teams must always set timeouts.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-b5670eb40e7e7a82a412",
+                      "text": "This — Explicit timeout on every outbound call",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-b91b4bfffebeaae5b1c0",
+                  "text": "statement",
+                  "children": [
+                    {
+                      "id": "doc-6d4f25364d9f62b39f2c",
+                      "text": "Standard — One present-tense sentence, at most 40 words, describing the state in which the rule passes. One condition. No word of obligation, no word of taste. A threshold is given as a number. Ends with a period.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-62bd0130126a413af2de",
+                      "text": "Not this — Code should be clean and well tested.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-8462c5b913a3920c2609",
+                      "text": "This — Cyclomatic complexity is at most 10 per function.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-4d96c2f176eea731f70b",
+                  "text": "rationale",
+                  "children": [
+                    {
+                      "id": "doc-b5eae03d56670b8b8fa4",
+                      "text": "Standard — One sentence, at most 40 words, naming the failure the rule prevents. It does not restate the rule or call it important.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-35ec45e19e8f2dd93c86",
+                      "text": "Not this — Timeouts are important.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-60c120dce86bdb01992f",
+                      "text": "This — One slow dependency without a timeout blocks threads and cascades into a full outage.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-de7924c74515aefe700d",
+                  "text": "check.how",
+                  "children": [
+                    {
+                      "id": "doc-d8bd8521081234f11cce",
+                      "text": "Standard — One or two sentences saying where to look, what to count, and what counts as a pass. It tests exactly what the statement says: same scope, same threshold.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-aa1b592f7b8e1c1d84d2",
+                      "text": "Not this — Review the code for timeouts.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-c3abcde59440231fb70d",
+                      "text": "This — Find every outbound call site; pass if each sets a finite timeout.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-fd97615ed9e522e8c6e5",
+                  "text": "remediation",
+                  "children": [
+                    {
+                      "id": "doc-99336c120d50b3f4d231",
+                      "text": "Standard — One sentence in the imperative giving the usual fix, specific enough to act on. It does not say \"comply with the rule\". Ends with a period.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-bdfec9bcc83facc14511",
+                      "text": "Not this — Timeouts should be added.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-2fc779657f95c828abc6",
+                      "text": "This — Route outbound calls through a shared client factory that requires a timeout.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "doc-93a63083e564f2bbbd7c",
+              "text": "Words the validator flags:",
+              "children": []
+            },
+            {
+              "id": "doc-08baf04bfdc2e3283233",
+              "text": "Kind · Words · Why",
+              "children": [
+                {
+                  "id": "doc-f2ea70481fa75dc633d3",
+                  "text": "Obligation, in title and statement",
+                  "children": [
+                    {
+                      "id": "doc-e32dfb80fd3e0b186c8b",
+                      "text": "Words — should, shall, must, ought to, need to, has to, have to",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-5f453bc4fecf6d487cf4",
+                      "text": "Why — A statement describes the passing state. \"Every call has a timeout\" can be true or false; \"every call must have a timeout\" is an instruction.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-2a0e474027515a16be14",
+                  "text": "Taste, in statement",
+                  "children": [
+                    {
+                      "id": "doc-801f12b873c84835ee02",
+                      "text": "Words — clean, appropriate, proper, good, reasonable, adequate, sufficient, usable, graceful, significant, meaningful, clear, enough, trivial, complex, nice",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-df8e25a7c380e5ce2299",
+                      "text": "Why — Two reviewers will not agree on them. Replace the word with what would be observed.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-d646e91de983ab238287",
+                  "text": "Empty, in rationale",
+                  "children": [
+                    {
+                      "id": "doc-615b61d6481c210f6b59",
+                      "text": "Words — important, best practice, good practice, is required, is needed",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-95154da72caf5f3b2d5f",
+                      "text": "Why — They assert the rule matters without saying what goes wrong.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "doc-a272027dac0970893fc2",
+              "text": "A flagged word is a prompt to rewrite, not proof of a fault. Where a taste word is the honest name of something defined elsewhere (a \"critical\" user journey listed in the feature map), say where it is defined.",
+              "children": []
+            },
+            {
+              "id": "doc-29fa4988c703498c9140",
+              "text": "Whether the check really tests the statement, and whether the rationale really names a consequence, cannot be decided by word lists. Those are judged by review (META_RULE_FORM_008, META_RULE_FORM_009).",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-630810521519198b3dd9",
+      "text": "3. Rule packs",
+      "children": [
+        {
+          "id": "doc-06371d0fad6a08daa77c",
+          "text": "A pack is a set of rules for one kind of app. An app is assessed against the base pack plus every pack it declares. Packs are the coarse applicability switch; applies_when handles the fine conditions inside a pack.",
+          "children": []
+        },
+        {
+          "id": "doc-c836a414befb6993daae",
+          "text": "Pack · Assessed when the app...",
+          "children": [
+            {
+              "id": "doc-a373e198bbddf0c0060c",
+              "text": "base",
+              "children": [
+                {
+                  "id": "doc-5b3c5b8022709424221d",
+                  "text": "Assessed when the app... — Always.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-133d715d05b2901aa880",
+              "text": "service",
+              "children": [
+                {
+                  "id": "doc-f113413c12a77877d143",
+                  "text": "Assessed when the app... — is deployed and serves requests or runs jobs in production.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-4c83c91f5b1d78a2780e",
+              "text": "ui",
+              "children": [
+                {
+                  "id": "doc-c265ddff4472a1e00da3",
+                  "text": "Assessed when the app... — has a user interface of any kind.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-5db67c6bd40f60a33cbd",
+              "text": "web",
+              "children": [
+                {
+                  "id": "doc-27fb6f17f1b6cc945ae5",
+                  "text": "Assessed when the app... — delivers its user interface in a browser. Requires ui.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-bcf184fd3207de38efa4",
+              "text": "ai",
+              "children": [
+                {
+                  "id": "doc-c1a931e3a0c5f889df8e",
+                  "text": "Assessed when the app... — has AI agents contributing code or operating in its workflow.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e54f58e068070eadccdb",
+              "text": "meta",
+              "children": [
+                {
+                  "id": "doc-ead453f0c5ceec038524",
+                  "text": "Assessed when the app... — Never. These are the META rules, applied to the rule set itself by tools/validate.py.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-ffa6815d107551cdfe8f",
+          "text": "Every rule belongs to exactly one pack. A rule in a pack the app has not declared produces no finding at all. New kinds of app (mobile, machine learning, data pipeline, library) get a new pack, not new conditions on existing rules.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-3390a1043cd4ff2769f8",
+      "text": "4. Severity",
+      "children": [
+        {
+          "id": "doc-5358fac93503411722e2",
+          "text": "Severity is independent of tier: tier says when a rule starts to apply, severity says how much a violation matters once it does.",
+          "children": []
+        },
+        {
+          "id": "doc-d4b73294c8b37d13b0e4",
+          "text": "Severity · Meaning · Examples",
+          "children": [
+            {
+              "id": "doc-2634795b4e500fd545cf",
+              "text": "critical",
+              "children": [
+                {
+                  "id": "doc-44ef3e81a73844a0e272",
+                  "text": "Meaning — Security exposure, data loss, legal exposure, or no way to recover.",
+                  "children": []
+                },
+                {
+                  "id": "doc-372973fc5f6acc4d1719",
+                  "text": "Examples — Secrets in commits; no rollback path; restricted data sent to an unapproved service.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a5af25116159b841a764",
+              "text": "high",
+              "children": [
+                {
+                  "id": "doc-bcb2470a573f59e7ab5b",
+                  "text": "Meaning — Likely to cause a production incident, or blocks changing the system safely.",
+                  "children": []
+                },
+                {
+                  "id": "doc-4031eb46f978aade3294",
+                  "text": "Examples — No timeouts; no regression tests; main not protected.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-df55b464a75c65c24aef",
+              "text": "medium",
+              "children": [
+                {
+                  "id": "doc-17ed75868ebfeceb877c",
+                  "text": "Meaning — Slows the team or erodes maintainability over time.",
+                  "children": []
+                },
+                {
+                  "id": "doc-44d05a0f6ad88d8c4b46",
+                  "text": "Examples — Function too long; design doc missing alternatives; stale docs.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-cc3d5ab718f4f69e0e05",
+              "text": "low",
+              "children": [
+                {
+                  "id": "doc-29801cbaeefa96550ab3",
+                  "text": "Meaning — Consistency and polish.",
+                  "children": []
+                },
+                {
+                  "id": "doc-266cf98549ec89e3031b",
+                  "text": "Examples — Commit subject over 72 characters; naming conventions.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-0ea58d45308ea6febb77",
+      "text": "5. applies_when vocabulary",
+      "children": [
+        {
+          "id": "doc-d4bbc5bad4ee9972109e",
+          "text": "A closed list. A rule applies only if every listed fact is true of the app; otherwise the finding is not_applicable.",
+          "children": []
+        },
+        {
+          "id": "doc-c9ea8ce4a372b619de05",
+          "text": "Fact · True when the app...",
+          "children": [
+            {
+              "id": "doc-99b21493c3e8641e83a5",
+              "text": "has_ui",
+              "children": [
+                {
+                  "id": "doc-62534d3251a8b6c68a5e",
+                  "text": "True when the app... — has a user interface (web, mobile, desktop).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-468a839a46667067949e",
+              "text": "has_design_system",
+              "children": [
+                {
+                  "id": "doc-0306bd4b18dd6da9d348",
+                  "text": "True when the app... — uses or provides a design system package.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6ecdba1eff8b8420b77c",
+              "text": "is_service",
+              "children": [
+                {
+                  "id": "doc-9ce92a471d390e8b1c01",
+                  "text": "True when the app... — is deployed and serves requests or runs jobs in production.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-59240e7394e02279d784",
+              "text": "has_public_api",
+              "children": [
+                {
+                  "id": "doc-5d43708c59f476b4fdff",
+                  "text": "True when the app... — exposes an API, event, or library surface that other teams or users consume.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d484f5f1fe25e20b37a2",
+              "text": "has_idl",
+              "children": [
+                {
+                  "id": "doc-68cc7b45199070bd47ac",
+                  "text": "True when the app... — defines interfaces in an IDL (Protobuf, OpenAPI, Thrift, AsyncAPI).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-44ca801fb7d3b73ee914",
+              "text": "has_codegen",
+              "children": [
+                {
+                  "id": "doc-44f75cbd0864415f2607",
+                  "text": "True when the app... — generates code from IDL or another source.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a754e1e3bb1911284cbb",
+              "text": "makes_outbound_calls",
+              "children": [
+                {
+                  "id": "doc-f13ec0b955cd3040e53e",
+                  "text": "True when the app... — calls other services, databases, caches, or external APIs.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-512c6e13c54ab24b68ca",
+              "text": "has_datastore",
+              "children": [
+                {
+                  "id": "doc-3ca2bdc9ae9643361ec4",
+                  "text": "True when the app... — owns persistent data or a schema.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-f55e984fc902415400ea",
+              "text": "uses_queues",
+              "children": [
+                {
+                  "id": "doc-c89ab485d17c642cdf03",
+                  "text": "True when the app... — uses queues or asynchronous jobs.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-423e5f636addc91f8411",
+              "text": "uses_cache",
+              "children": [
+                {
+                  "id": "doc-01a1519600411ffcd799",
+                  "text": "True when the app... — uses a cache.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0e39ea1b5c8518a63ed9",
+              "text": "uses_feature_flags",
+              "children": [
+                {
+                  "id": "doc-482fa067a0f282557e72",
+                  "text": "True when the app... — uses feature flags.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e2958ce00e291eec18d7",
+              "text": "has_releases",
+              "children": [
+                {
+                  "id": "doc-97df5f7fc7e4b98040e7",
+                  "text": "True when the app... — publishes versioned releases (tags, packages, artifacts).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7c3242da4a4ed8a15989",
+              "text": "has_release_branches",
+              "children": [
+                {
+                  "id": "doc-567e276d0a45ed5500ff",
+                  "text": "True when the app... — maintains release branches or more than one supported release line.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-8d18a8d14c580186d44d",
+              "text": "has_dependencies",
+              "children": [
+                {
+                  "id": "doc-d097966efbe12e7b6f30",
+                  "text": "True when the app... — has third-party dependencies.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e612a8191f0d1a5dd266",
+              "text": "handles_sensitive_data",
+              "children": [
+                {
+                  "id": "doc-1a949240775432581aa8",
+                  "text": "True when the app... — handles PII, credentials, or other restricted data.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-b48eb07bf355814c7b56",
+              "text": "has_domain_model",
+              "children": [
+                {
+                  "id": "doc-83ac65ad617d374c077b",
+                  "text": "True when the app... — has a domain layer with business vocabulary.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d296bbf40df483362088",
+              "text": "uses_ai_agents",
+              "children": [
+                {
+                  "id": "doc-fbdbe42cbd9f51c62e7b",
+                  "text": "True when the app... — has AI agents contributing code or operating in its workflow.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2bfcc86d1d30c6f2d2cc",
+              "text": "is_memory_unsafe",
+              "children": [
+                {
+                  "id": "doc-01314ffe6cc29b81f6a5",
+                  "text": "True when the app... — contains code in a memory-unsafe language (C, C++, unsafe Rust).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-f6adad5c613035d2fe1b",
+              "text": "is_concurrent",
+              "children": [
+                {
+                  "id": "doc-376d755e6091d0e72a86",
+                  "text": "True when the app... — has shared-state concurrency.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9077706b425cffe8d5c5",
+              "text": "has_ffi",
+              "children": [
+                {
+                  "id": "doc-af98d5d70fc982cea243",
+                  "text": "True when the app... — crosses a language boundary through FFI or an ABI.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1d2d8bbe1dc9c02701c9",
+              "text": "has_formal_proofs",
+              "children": [
+                {
+                  "id": "doc-06d89c6c2b489ce491d1",
+                  "text": "True when the app... — has formally verified components.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e4bb72083b24a00c4c22",
+              "text": "has_reference_implementation",
+              "children": [
+                {
+                  "id": "doc-74d3430bdad73a3059aa",
+                  "text": "True when the app... — has an independent implementation or model to compare against.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7bbc7632ba060d874965",
+              "text": "implements_standard",
+              "children": [
+                {
+                  "id": "doc-295239bdce8f73da56b0",
+                  "text": "True when the app... — implements an external protocol or standard.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-59bd5b31a5090dd98163",
+              "text": "is_multi_platform",
+              "children": [
+                {
+                  "id": "doc-41b1be2d51412433a710",
+                  "text": "True when the app... — supports more than one OS, architecture, compiler, or runtime.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-03d2ace1ed34bd5124e0",
+              "text": "is_performance_sensitive",
+              "children": [
+                {
+                  "id": "doc-b5a51778a506b2b64f8e",
+                  "text": "True when the app... — has stated latency, throughput, or resource requirements.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-a67eb2a808d78675bfc5",
+      "text": "6. Check method and evidence",
+      "children": [
+        {
+          "id": "doc-aa26c683b814c7940034",
+          "text": "check.method · Meaning",
+          "children": [
+            {
+              "id": "doc-ed54264f8fa9ebfa5895",
+              "text": "tool",
+              "children": [
+                {
+                  "id": "doc-d3ee1466c38078493185",
+                  "text": "Meaning — A deterministic tool produces pass or fail (linter, type checker, CI job, scanner). The agent runs it or reads its output.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-59a1434817acda34e486",
+              "text": "agent",
+              "children": [
+                {
+                  "id": "doc-746cae9cbfb8172b59e3",
+                  "text": "Meaning — An agent reads the evidence and judges it against the statement.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-59f9196c216c241b50a4",
+              "text": "attestation",
+              "children": [
+                {
+                  "id": "doc-a76fc2fcc0daff8076e5",
+                  "text": "Meaning — Only a human can confirm it. The agent looks for a current attestation record (§9).",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-22a9bad65546986d5749",
+          "text": "check.evidence · Meaning",
+          "children": [
+            {
+              "id": "doc-108c32a6bd9c5f618972",
+              "text": "repo",
+              "children": [
+                {
+                  "id": "doc-6e218f8c2bc68375016b",
+                  "text": "Meaning — Everything needed is in the repository: code, config, docs, git history.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-c46d0b9c839646e6fec0",
+              "text": "platform",
+              "children": [
+                {
+                  "id": "doc-9f7bf8be48dc3d4c0d81",
+                  "text": "Meaning — Evidence lives outside the repo: branch protection, CI settings, dashboards, alerting, production telemetry, issue tracker.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-5daf653bbf29d601046a",
+              "text": "human",
+              "children": [
+                {
+                  "id": "doc-348f24c772f9ffa11974",
+                  "text": "Meaning — Evidence is a practice or behavior that leaves no reliable artifact.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-c40d9f83402c24bfb210",
+          "text": "cadence · The rule is checked... · Typical checker",
+          "children": [
+            {
+              "id": "doc-69de87ec92c8a60c7865",
+              "text": "commit",
+              "children": [
+                {
+                  "id": "doc-9f1eb70ba03b8b44c9f1",
+                  "text": "The rule is checked... — on every commit, in seconds",
+                  "children": []
+                },
+                {
+                  "id": "doc-4d0722cfbbf2115fcb77",
+                  "text": "Typical checker — Hooks and deterministic tools on changed files",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2c131a08af142efc3f6d",
+              "text": "pr",
+              "children": [
+                {
+                  "id": "doc-f5bdd2999a6ead90a69d",
+                  "text": "The rule is checked... — on every pull request, in minutes",
+                  "children": []
+                },
+                {
+                  "id": "doc-0fbc3424f9225810293d",
+                  "text": "Typical checker — Deterministic tools, plus the PR reviewer agent on the diff",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-ee00cb66c0d8a2850315",
+              "text": "nightly",
+              "children": [
+                {
+                  "id": "doc-780d814623531d09b3ec",
+                  "text": "The rule is checked... — once a day",
+                  "children": []
+                },
+                {
+                  "id": "doc-8da750baae8f9e794c78",
+                  "text": "Typical checker — The nightly auditor agent, reading the whole repository",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-b7caab0f3b90731551d1",
+              "text": "release",
+              "children": [
+                {
+                  "id": "doc-3bd59b4b772ef17ca995",
+                  "text": "The rule is checked... — when a release is cut or tagged",
+                  "children": []
+                },
+                {
+                  "id": "doc-d01a4e6ee1170132975d",
+                  "text": "Typical checker — The release gate agent",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-bb58cabd4aa294abc9f0",
+              "text": "weekly",
+              "children": [
+                {
+                  "id": "doc-e9240bf1f90d7803d1a0",
+                  "text": "The rule is checked... — once a week",
+                  "children": []
+                },
+                {
+                  "id": "doc-b6b42c8be51a93b5a0c3",
+                  "text": "Typical checker — The platform auditor agent, for evidence outside the repository",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-bfcbe354191d39d1ea26",
+              "text": "quarterly",
+              "children": [
+                {
+                  "id": "doc-5d793748fb6332c25e5e",
+                  "text": "The rule is checked... — once a quarter",
+                  "children": []
+                },
+                {
+                  "id": "doc-f4da12f47ce33e7a66f7",
+                  "text": "Typical checker — Humans renewing attestations; audits",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-2d8d3a5d6df659b07d8a",
+          "text": "Cadence follows cost: the cheapest checks run most often. The cadences in the current records are defaults derived from each rule's check method and place in the tree, and are open to review like any other field.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-7515d2e368a951345f24",
+      "text": "7. Finding record",
+      "children": [
+        {
+          "id": "doc-afbcaa8cc18875dc3932",
+          "text": "What an agent emits for each rule it evaluates against an app.",
+          "children": []
+        },
+        {
+          "id": "doc-955cd54f435953bfc801",
+          "text": "```yaml\n- rule_id: OPERATIONS_ERROR_HANDLING_003\n  status: fail\n  enforcement: enforced\n  severity: high\n  evidence:\n    - file: src/clients/payment.py\n      line: 42\n      note: requests.post() called with no timeout\n  explanation: 3 of 11 outbound call sites have no timeout.\n  remediation: Route these three calls through http_client.build(timeout=...).\n  confidence: high\n```",
+          "children": []
+        },
+        {
+          "id": "doc-367dec912d0f75937865",
+          "text": "Field · Required · Meaning",
+          "children": [
+            {
+              "id": "doc-ac01d3493eb18b8e58ca",
+              "text": "rule_id",
+              "children": [
+                {
+                  "id": "doc-6ff0643a9e33765c2257",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-98b2ef05e71468d83445",
+                  "text": "Meaning — The rule evaluated.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7baed1a5e00909d4cf49",
+              "text": "status",
+              "children": [
+                {
+                  "id": "doc-bfc7fa31cd9594225935",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-2267d00b1d94a599f3e0",
+                  "text": "Meaning — See the table below.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-dba9ad8c38ce0880b884",
+              "text": "enforcement",
+              "children": [
+                {
+                  "id": "doc-2d4d8b4616caa90437f2",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-58f20e2b3b3cd6d3491b",
+                  "text": "Meaning — enforced (counts toward the verdict), advisory (the rule's tier is above the app's), or upcoming (before the rule's effective_from).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9ddd0fec0bf06f7f4093",
+              "text": "severity",
+              "children": [
+                {
+                  "id": "doc-bb377df427866f1a6dab",
+                  "text": "Required — on fail",
+                  "children": []
+                },
+                {
+                  "id": "doc-6ede185161aa80d4aec7",
+                  "text": "Meaning — The rule's severity.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-f7e9df75d8b78adf74f4",
+              "text": "evidence",
+              "children": [
+                {
+                  "id": "doc-66becff59443cffcc78a",
+                  "text": "Required — on pass and fail",
+                  "children": []
+                },
+                {
+                  "id": "doc-19b2f81280b31e09abb1",
+                  "text": "Meaning — Where the agent looked: file and line, or a url, plus a note.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d9c1f387e1e81f991379",
+              "text": "explanation",
+              "children": [
+                {
+                  "id": "doc-beb35fea5ee17f8d94ba",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-64dfce5e6d506d663bab",
+                  "text": "Meaning — What was found, in one or two sentences, with counts where possible.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-33df2327eb17c34f5f58",
+              "text": "remediation",
+              "children": [
+                {
+                  "id": "doc-4eb876ce7db7d5bd17a4",
+                  "text": "Required — on fail",
+                  "children": []
+                },
+                {
+                  "id": "doc-e6ff7f507c621cfc869b",
+                  "text": "Meaning — The specific fix for this app, not the generic one.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2d8ad7acb64c47d5241b",
+              "text": "confidence",
+              "children": [
+                {
+                  "id": "doc-c7045211e0de5ffc9ce0",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-c9e25ab5646c27c56e53",
+                  "text": "Meaning — high, medium, or low.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-47570c1dd367e64440a8",
+              "text": "not_applicable_reason",
+              "children": [
+                {
+                  "id": "doc-1ca1e7c143a3490cc8d1",
+                  "text": "Required — on not_applicable",
+                  "children": []
+                },
+                {
+                  "id": "doc-4a1a3c8cf56c67bb7c09",
+                  "text": "Meaning — Which applies_when fact is false.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1b7eb3527a30846fe7c5",
+              "text": "waiver_id",
+              "children": [
+                {
+                  "id": "doc-5b3f664c2ab2930c98d6",
+                  "text": "Required — on exempt",
+                  "children": []
+                },
+                {
+                  "id": "doc-f02af953adf074a0788f",
+                  "text": "Meaning — The waiver that suspends the rule.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-d07e727abce279f3eae5",
+          "text": "status · Meaning · Counts in the denominator",
+          "children": [
+            {
+              "id": "doc-5f7090ef0208b8900785",
+              "text": "pass",
+              "children": [
+                {
+                  "id": "doc-edcc3dbc6b9ca00bfbfa",
+                  "text": "Meaning — The app meets the statement.",
+                  "children": []
+                },
+                {
+                  "id": "doc-6e6359eb872744120047",
+                  "text": "Counts in the denominator — Yes",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-361bda604c1772633b67",
+              "text": "fail",
+              "children": [
+                {
+                  "id": "doc-d3adcd7eebc4ffa5105f",
+                  "text": "Meaning — The app does not meet the statement.",
+                  "children": []
+                },
+                {
+                  "id": "doc-4bc01f8322420e7f575c",
+                  "text": "Counts in the denominator — Yes",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-4874ec831e4f1e728b77",
+              "text": "not_applicable",
+              "children": [
+                {
+                  "id": "doc-bd0c2dec335e11b08d68",
+                  "text": "Meaning — An applies_when fact is false for this app.",
+                  "children": []
+                },
+                {
+                  "id": "doc-71e8a047178b93f82e44",
+                  "text": "Counts in the denominator — No",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-40807907af753a475e5f",
+              "text": "exempt",
+              "children": [
+                {
+                  "id": "doc-ec982fa647dc28a0014f",
+                  "text": "Meaning — A current, approved waiver covers this rule.",
+                  "children": []
+                },
+                {
+                  "id": "doc-7d342827f02121bdfbb8",
+                  "text": "Counts in the denominator — No, reported separately",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7adb3de0b2a7dd954d3c",
+              "text": "unknown",
+              "children": [
+                {
+                  "id": "doc-bd1123e27b9d99671fff",
+                  "text": "Meaning — The agent could not see the evidence, or an attestation is missing or expired.",
+                  "children": []
+                },
+                {
+                  "id": "doc-14d32098e57069dffd59",
+                  "text": "Counts in the denominator — Yes, as not passed",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-34134c314a392bb49b34",
+              "text": "error",
+              "children": [
+                {
+                  "id": "doc-a0b787d56d9855a27bf9",
+                  "text": "Meaning — The check itself broke (tool crashed, timed out).",
+                  "children": []
+                },
+                {
+                  "id": "doc-e1cd860353deb2def75b",
+                  "text": "Counts in the denominator — Yes, as not passed",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-a85d22144662bafa65b0",
+          "text": "An agent must never guess: when it cannot see the evidence, the status is unknown.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-64c207169cf35ae626ab",
+      "text": "8. Waiver record",
+      "children": [
+        {
+          "id": "doc-54bf4a18a0509760ada1",
+          "text": "A waiver suspends one rule for one app for a limited time. Waivers live in the app's quality-exceptions.yaml. Only rules with exception_policy: allowlist can be waived.",
+          "children": []
+        },
+        {
+          "id": "doc-f9558a896f06baa35214",
+          "text": "```yaml\n- id: W-2026-014\n  rule_id: QUALITY_SIZE_002\n  reason: Generated parser exceeds the function length limit; replacement planned.\n  requested_by: orders-team\n  approved_by: quality-owners\n  approved_on: 2026-11-22\n  expires: 2027-02-20\n  issue: \"#482\"\n```",
+          "children": []
+        },
+        {
+          "id": "doc-909cc3f87eb2f21dcd40",
+          "text": "Field · Required · Meaning",
+          "children": [
+            {
+              "id": "doc-7bffff104262eb88752a",
+              "text": "id",
+              "children": [
+                {
+                  "id": "doc-512b00e7bdf925ec74be",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-71508a394a362ba7bc7e",
+                  "text": "Meaning — Unique within the app.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-358559c02bf4600f3dd8",
+              "text": "rule_id",
+              "children": [
+                {
+                  "id": "doc-304616097c28e74d6653",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-b5e8f898785a995677f9",
+                  "text": "Meaning — The rule being waived.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-8342ee583ef620f315e6",
+              "text": "reason",
+              "children": [
+                {
+                  "id": "doc-fc8e8b271dec409187e9",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-25a0a20751ea19bb4b7f",
+                  "text": "Meaning — Why the rule cannot be met now.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7b361f6050034af2d66e",
+              "text": "requested_by",
+              "children": [
+                {
+                  "id": "doc-43599bf0f64b606c082e",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-d977a023ce9d5384fcd6",
+                  "text": "Meaning — The owning team.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1ad85af536d85d4b6b90",
+              "text": "approved_by",
+              "children": [
+                {
+                  "id": "doc-e9213bd86761a21bc610",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-23d1a247bdc437f7927f",
+                  "text": "Meaning — The owner of the rule's dimension. A team cannot approve its own waiver.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7e46f48073c9c2611826",
+              "text": "approved_on",
+              "children": [
+                {
+                  "id": "doc-33b814a9273e71e80caa",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-352f3933dedd3044293a",
+                  "text": "Meaning — Date of approval.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-40a6318c37b4ffbbb472",
+              "text": "expires",
+              "children": [
+                {
+                  "id": "doc-444e16b7586ff93b5875",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-4de5b77d1046510053e1",
+                  "text": "Meaning — At most 90 days after approval. On expiry the rule is evaluated normally again.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-82d886d227d8729bf69d",
+              "text": "issue",
+              "children": [
+                {
+                  "id": "doc-084c2851fb53f5bd5492",
+                  "text": "Required — yes",
+                  "children": []
+                },
+                {
+                  "id": "doc-f787844b1bb42ce8606a",
+                  "text": "Meaning — The tracked work that will remove the need for the waiver. Waivers are tech debt.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-49a559c3057f1d713c39",
+          "text": "A waiver for the app's tier itself (declaring a lower tier than the questionnaire gives) uses the same record with rule_id: TIER.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-8c5ab7a84d80d0d1f2f3",
+      "text": "9. Attestation record",
+      "children": [
+        {
+          "id": "doc-1dd0915c4480e740976b",
+          "text": "For rules with check.method: attestation, a person states that the practice holds. Attestations live next to the waivers.",
+          "children": []
+        },
+        {
+          "id": "doc-8654b2a048fb2f955eda",
+          "text": "```yaml\n- rule_id: OPERATIONS_INCIDENTS_001\n  attested_by: jane.doe\n  attested_on: 2026-11-22\n  valid_until: 2027-05-22\n  note: Reviewed the last four postmortems; none assign individual blame.\n```",
+          "children": []
+        },
+        {
+          "id": "doc-02bf81fb36a8d7917fd8",
+          "text": "An attestation is valid for at most 180 days. Without a current attestation the finding is unknown.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-55fafc24888e59a9aa8b",
+      "text": "10. Report and tier verdict",
+      "children": [
+        {
+          "id": "doc-c1a6b184f9eee19bfe7b",
+          "text": "A report for one app records the app's declared tier, its packs, the rule-set version, a roll-up, and the findings.",
+          "children": []
+        },
+        {
+          "id": "doc-2c36639adaf1607cf37b",
+          "text": "Roll-up: counts of each status per dimension and per sub-dimension, for enforced findings only.",
+          "children": []
+        },
+        {
+          "id": "doc-ca0031b96c9609775304",
+          "text": "Tier verdict: the app meets tier N when, among enforced findings for rules at or below N, there is no fail, unknown, or error at critical or high severity.",
+          "children": []
+        },
+        {
+          "id": "doc-e52d902569cbe8589cf7",
+          "text": "Score: the share of enforced medium and low findings that pass, per dimension. It shows progress between tiers and does not affect the verdict.",
+          "children": []
+        },
+        {
+          "id": "doc-7730d8328fd69297872a",
+          "text": "Waivers: the verdict always states how many rules are exempt, for example \"meets T2 with 4 waivers\".",
+          "children": []
+        },
+        {
+          "id": "doc-da2002d5ae238c01460f",
+          "text": "Next to fix: the failing enforced rules, sorted by severity, then by tier, each explained as a gap against its cell in MATURITY_MATRIX.md.",
+          "children": []
+        },
+        {
+          "id": "doc-b0a3ce74a0a5c08b0483",
+          "text": "Advisory and upcoming findings are listed in their own sections.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-efb7f9892d1f21897ba9",
+      "text": "11. Versioning",
+      "children": [
+        {
+          "id": "doc-76c3873b13d026e42ad5",
+          "text": "The rule set has one semantic version, stored in VERSION and tagged in git.",
+          "children": []
+        },
+        {
+          "id": "doc-def276128c44ff9eabaf",
+          "text": "Bump · What may change · Effect on an app that meets its tier today",
+          "children": [
+            {
+              "id": "doc-a612ce9310c50a7d6b12",
+              "text": "Patch",
+              "children": [
+                {
+                  "id": "doc-8c3e9031227e8aa6015c",
+                  "text": "What may change — Wording, rationale, check instructions, remediation, tool hints. A rule may be loosened, never tightened.",
+                  "children": []
+                },
+                {
+                  "id": "doc-8cb8373142627b5aab96",
+                  "text": "Effect on an app that meets its tier today — Cannot stop meeting its tier.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a2f72f31d3b5db3aa7cb",
+              "text": "Minor",
+              "children": [
+                {
+                  "id": "doc-20cf8cfffe10c4203455",
+                  "text": "What may change — New rules (with an effective_from at least one minor release ahead), retired or deprecated rules, severity changes, a tier lowered, new packs or facts.",
+                  "children": []
+                },
+                {
+                  "id": "doc-918ffa451c17ec0a5141",
+                  "text": "Effect on an app that meets its tier today — May fail new rules once they take effect.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-f148248982b9ef95d577",
+              "text": "Major",
+              "children": [
+                {
+                  "id": "doc-df16f54f9f679b4dacb6",
+                  "text": "What may change — A tier raised, a rule's meaning changed, a matrix cell redefined, the tree restructured.",
+                  "children": []
+                },
+                {
+                  "id": "doc-9bbcd241ffccf9c11411",
+                  "text": "Effect on an app that meets its tier today — May fail existing rules.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-7537a569b99298efe2ac",
+          "text": "Rules for change:",
+          "children": []
+        },
+        {
+          "id": "doc-5f3837c7e49fb029bcad",
+          "text": "IDs are permanent. A retired rule stays in its file as a tombstone with status: retired, a retired_reason, and superseded_by where relevant.",
+          "children": []
+        },
+        {
+          "id": "doc-ed6eac3e9606e53dc560",
+          "text": "Every release has a changelog entry listing added, changed, moved, deprecated, and retired rules by ID.",
+          "children": []
+        },
+        {
+          "id": "doc-6d627995070ab17a6398",
+          "text": "Apps pin a version. A report is always made against the pinned version. Moving to a new major version is a deliberate step, and the last report against the old version is kept.",
+          "children": []
+        },
+        {
+          "id": "doc-57454e67ff5e8b823b96",
+          "text": "Before 1.0.0 the rule set is a draft: tiers, severities, and the tree may change in any release.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-44270e94dde8e8fcf29b",
+      "text": "12. Review and tracking",
+      "children": [
+        {
+          "id": "doc-fd5d55026737a6b4acbd",
+          "text": "Every change to the rule set goes through the same loop, so it can be reviewed before it is enforced and traced afterwards.",
+          "children": []
+        },
+        {
+          "id": "doc-9f466fb2bf43660f5626",
+          "text": "1. Propose. A new rule is added with status: proposed. It appears in the rule browser and the comment server but is never evaluated.",
+          "children": []
+        },
+        {
+          "id": "doc-8fd6767afa5758244e9b",
+          "text": "2. Review. Reviewers comment on the rule, or on its whole sub-dimension, in the comment server (python3 tools/server.py). Comments are stored in comments.yaml with a target, author, time, and status.",
+          "children": []
+        },
+        {
+          "id": "doc-eee9c627b9b47e737732",
+          "text": "3. Resolve. Each comment is answered by a change to the rule or by a reply, then marked resolved. A rule with open comments does not become active.",
+          "children": []
+        },
+        {
+          "id": "doc-a8ed6fa890abad63cbcb",
+          "text": "4. Activate. The rule becomes active in a minor release, with an effective_from date, a source document that states it, and a changelog entry.",
+          "children": []
+        },
+        {
+          "id": "doc-d255ab3da73d4fbb7955",
+          "text": "5. Track. The changelog lists every rule that was added, changed, moved, or retired, by ID. Existing rules are challenged the same way: comment, resolve, release.",
+          "children": []
+        },
+        {
+          "id": "doc-042eec3847fb71603bba",
+          "text": "comments.yaml is committed with the rule set, so the discussion behind a change stays with the change.",
+          "children": []
+        },
+        {
+          "id": "doc-c4224c4db72d6173dacc",
+          "text": "Recurring review",
+          "children": [
+            {
+              "id": "doc-8f20266a6da2dcbab5c3",
+              "text": "Every rule is re-read on a schedule, whether or not anything prompted it. The record of that lives in rule-reviews.yaml, one entry per rule, written by the Rule Manager.",
+              "children": []
+            },
+            {
+              "id": "doc-3b5f4223354b16bcf3f0",
+              "text": "```yaml\n- rule_id: OPERATIONS_ERROR_HANDLING_003\n  reviewed_on: '2026-11-22'\n  reviewed_by: dhana\n  fingerprint: 3f9a1c0b7e2d\n  flagged: false\n  flag_note: ''\n```",
+              "children": []
+            },
+            {
+              "id": "doc-850c6ef6ca85c96a521f",
+              "text": "Field · Meaning",
+              "children": [
+                {
+                  "id": "doc-7d5ee1d770419ef29e88",
+                  "text": "reviewed_on, reviewed_by",
+                  "children": [
+                    {
+                      "id": "doc-a4f6569be86a2b130f90",
+                      "text": "Meaning — When the rule was last blessed, and by whom.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-7dc5109ca0a8651ba309",
+                  "text": "fingerprint",
+                  "children": [
+                    {
+                      "id": "doc-d0f3f5e1f977acfb2b1b",
+                      "text": "Meaning — A hash of the rule's substantive fields at the moment it was blessed.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-5838f343fbfedb28b169",
+                  "text": "flagged, flag_note",
+                  "children": [
+                    {
+                      "id": "doc-dacf4a2cc06ccf56eaa8",
+                      "text": "Meaning — The reviewer wants to come back to this rule, and why. A flag does not change the last review.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "doc-57f1f3f616121e7edf5c",
+              "text": "A rule's review is in one of four states:",
+              "children": []
+            },
+            {
+              "id": "doc-4fa2a5bc4a1f8419fb48",
+              "text": "State · Meaning",
+              "children": [
+                {
+                  "id": "doc-29a852350baad0856962",
+                  "text": "Never reviewed",
+                  "children": [
+                    {
+                      "id": "doc-12a494022587305c7a60",
+                      "text": "Meaning — No one has blessed it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-d1f7c1ca6871559813ec",
+                  "text": "Current",
+                  "children": [
+                    {
+                      "id": "doc-b8c9c28119f72babe89b",
+                      "text": "Meaning — Blessed, unchanged since, and blessed within the last 90 days.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-7e75223d867b1fa5a388",
+                  "text": "Changed",
+                  "children": [
+                    {
+                      "id": "doc-3dd9408dedd83ff7e5bf",
+                      "text": "Meaning — Blessed, but its title, statement, rationale, check, tier, severity, applicability, cadence, remediation, pack, or status has changed since.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-6d2b7172be401ab5ccfb",
+                  "text": "Overdue",
+                  "children": [
+                    {
+                      "id": "doc-810be9ca8a2d9aff1ff3",
+                      "text": "Meaning — Blessed more than 90 days ago.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "doc-4eea137f11e27f0d77ec",
+              "text": "The review is kept beside the rule, not inside it, for two reasons: blessing a rule is not a change to the rule, and a review has to go stale by itself when the rule's text changes.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "RULE_SCHEMA.md",
+  "revision": "0.7.0"
+}

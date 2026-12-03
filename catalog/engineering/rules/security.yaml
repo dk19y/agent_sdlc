@@ -1,0 +1,1377 @@
+discipline: security
+name: Security
+means: Secrets, dependencies, the supply chain, threats, and sensitive data are controlled.
+rules:
+- identifier: no-secrets-in-any-commit
+  title: No secrets in any commit
+  former_identifiers:
+  - SECURITY_SECRETS_001
+  discipline: security
+  area: secrets
+  maturity_tier: T0
+  severity: critical
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: commit
+  status: active
+  introduced_in: 0.1.0
+  requirement: No credentials, keys, or tokens in any commit.
+  rationale: A secret in git history is readable by everyone with repository access and stays there after the file
+    is changed.
+  verification:
+    procedure: Run a secret scanner over the full git history and the working tree; pass if it reports no credentials,
+      keys, or tokens other than documented test dummies.
+    tooling: gitleaks, TruffleHog, or detect-secrets over full history
+  corrective_action: Revoke and rotate the exposed secret, remove it from the code, load it from a secret manager,
+    and add a pre-commit secret scan.
+  waiver_policy: not_waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §1
+  references:
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Separate structure from behavior
+    basis: same section
+- identifier: ci-scans-bundles-for-secrets
+  title: CI scans bundles for secrets
+  former_identifiers:
+  - SECURITY_SECRETS_002
+  discipline: security
+  area: secrets
+  maturity_tier: T1
+  severity: high
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: CI scans bundles for keys and tokens.
+  rationale: Anything in a client bundle is delivered to every user, so a key included there is public.
+  verification:
+    procedure: Read the CI configuration for a step that scans the built client bundles for keys and tokens and
+      fails the build on a finding; pass if the step exists and runs on every build that can be deployed.
+    tooling: Secret scanner run against the build output directory
+  corrective_action: Add a CI step that runs a secret scanner on the build output and move any server-side keys
+    out of client code.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: builds-are-bit-for-bit-reproducible
+  title: Builds are bit-for-bit reproducible
+  former_identifiers:
+  - SECURITY_SUPPLY_CHAIN_001
+  discipline: security
+  area: supply-chain
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Building the same tag twice produces bit-identical artifacts.
+  rationale: A reproducible build lets anyone confirm that a published artifact came from the tagged source.
+  verification:
+    procedure: Build the same release tag twice in clean environments and compare artifact digests, or read the
+      output of a CI job that does so; pass if the digests are identical.
+    tooling: Rebuild-and-compare job using diffoscope or reprotest
+  corrective_action: Pin the toolchain and remove timestamps, build paths, and unordered inputs from the build until
+    two builds match.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: release-artifacts-built-by-ci-only
+  title: Release artifacts built by CI only
+  former_identifiers:
+  - SECURITY_SUPPLY_CHAIN_002
+  discipline: security
+  area: supply-chain
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Release artifacts are built by CI only, never on developer machines.
+  rationale: An artifact built on a developer machine has unknown inputs and cannot be audited or reproduced.
+  verification:
+    procedure: Check who can publish to the package registry, artifact store, and release page, and how recent releases
+      were produced; pass if only the CI release pipeline has publish rights and recent artifacts trace to pipeline
+      runs.
+  corrective_action: Restrict publish credentials to the CI release pipeline and remove them from individual accounts.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: release-artifacts-are-signed
+  title: Release artifacts are signed
+  former_identifiers:
+  - SECURITY_SUPPLY_CHAIN_003
+  discipline: security
+  area: supply-chain
+  maturity_tier: T3
+  severity: high
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: test
+  determinism: deterministic
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Binaries, packages, and container images are signed.
+  rationale: Without a signature, consumers cannot tell an authentic artifact from a tampered one.
+  verification:
+    procedure: Verify the signatures of the latest released binaries, packages, and container images against the
+      project's documented identity or key; pass if every artifact type verifies.
+    tooling: cosign verify, gpg --verify, or the package registry's signature verification
+  corrective_action: Add a signing step to the release pipeline and document how consumers verify signatures.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: build-provenance-attestation-is-published
+  title: Build provenance attestation is published
+  former_identifiers:
+  - SECURITY_SUPPLY_CHAIN_004
+  discipline: security
+  area: supply-chain
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: test
+  determinism: deterministic
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Build provenance attestation is published (SLSA level 2 or higher).
+  rationale: Provenance records which source and builder produced an artifact, which is needed to detect a compromised
+    build.
+  verification:
+    procedure: Fetch the provenance attestation for the latest release artifacts and verify it; pass if a valid
+      attestation exists that names the source revision and a hosted builder, meeting SLSA level 2 or higher.
+    tooling: slsa-verifier, cosign verify-attestation, or gh attestation verify
+  corrective_action: Generate signed provenance in the hosted release pipeline and publish it with each artifact.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: sbom-published-with-every-release
+  title: SBOM published with every release
+  former_identifiers:
+  - SECURITY_SUPPLY_CHAIN_005
+  discipline: security
+  area: supply-chain
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: An SBOM is published with every release.
+  rationale: Without an SBOM, consumers cannot determine whether a newly disclosed vulnerability affects a given
+    release.
+  verification:
+    procedure: Inspect the assets of the most recent releases for an SBOM in SPDX or CycloneDX format; pass if every
+      release has one generated for that release's artifacts.
+    tooling: Syft, CycloneDX generators, or the SPDX tools in the release pipeline
+  corrective_action: Add SBOM generation to the release pipeline and attach the result to every release.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: no-critical-or-high-cves-shipped
+  title: No critical or high CVEs shipped
+  former_identifiers:
+  - SECURITY_SUPPLY_CHAIN_006
+  discipline: security
+  area: supply-chain
+  maturity_tier: T2
+  severity: critical
+  applicability: base
+  conditions:
+  - has_dependencies
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: No unresolved critical or high CVEs in shipped dependencies.
+  rationale: A known critical or high vulnerability in a shipped dependency is a documented way to attack the product.
+  verification:
+    procedure: Run a vulnerability scanner against the lockfiles and shipped images, or read the latest CI scan
+      output; pass if there are no critical or high findings without a fix or a recorded not-affected justification.
+    tooling: osv-scanner, Trivy, Grype, npm audit, pip-audit, or cargo audit
+  corrective_action: Upgrade or replace the affected dependencies and add the scan as a required CI check.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: new-dependencies-are-justified
+  title: New dependencies are justified
+  former_identifiers:
+  - SECURITY_DEPENDENCIES_001
+  discipline: security
+  area: dependency-governance
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions:
+  - has_dependencies
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: New direct dependencies are justified in the PR; major ones require an ADR.
+  rationale: Every dependency adds maintenance, security, and licensing obligations that should be accepted deliberately.
+  verification:
+    procedure: Find recent pull requests that added a direct dependency to a manifest and read their descriptions;
+      pass if each states why the dependency is needed, and each new framework, datastore, or runtime has an ADR
+      in the repo.
+  corrective_action: Add a dependency-justification line to the PR template and write ADRs for the major dependencies
+    that lack one.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §6
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: One-version rule
+    basis: same section
+- identifier: only-allowlisted-licenses-enforced-in-ci
+  title: Only allowlisted licenses, enforced in CI
+  former_identifiers:
+  - SECURITY_DEPENDENCIES_002
+  discipline: security
+  area: dependency-governance
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_dependencies
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Only allowlisted licenses are used; CI blocks others.
+  rationale: A dependency under an unapproved license can impose distribution or disclosure obligations on the product.
+  verification:
+    procedure: Find the license allowlist configuration and the CI job that checks dependencies against it, then
+      run the check or read its output; pass if the job exists, fails on violations, and currently reports none.
+    tooling: cargo-deny, license-checker, go-licenses, ORT, or FOSSA
+  corrective_action: Define the license allowlist, add a blocking CI check, and replace dependencies that violate
+    it.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §6
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: One-version rule
+    basis: same section
+- identifier: new-dependencies-evaluated-for-health
+  title: New dependencies evaluated for health
+  former_identifiers:
+  - SECURITY_DEPENDENCIES_003
+  discipline: security
+  area: dependency-governance
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_dependencies
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: New dependencies are evaluated for maintenance activity, maintainer count, and security history.
+  rationale: An unmaintained or single-maintainer dependency is a likely source of unpatched vulnerabilities and
+    takeover risk.
+  verification:
+    procedure: For recent pull requests that added a dependency, look for a recorded evaluation of maintenance activity,
+      maintainer count, and security history, such as a scorecard result or review comment; pass if each has one.
+    tooling: OpenSSF Scorecard
+  corrective_action: Add a dependency health check to the PR process and record its result in the PR.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §6
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: One-version rule
+    basis: same section
+- identifier: automated-updates-enabled-security-sla-met
+  title: Automated updates enabled, security SLA met
+  former_identifiers:
+  - SECURITY_DEPENDENCIES_004
+  discipline: security
+  area: dependency-governance
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_dependencies
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Automated update PRs are enabled; security updates merge within SLA (e.g. critical within 7 days).
+  rationale: Security fixes that are not merged promptly leave published vulnerabilities open.
+  verification:
+    procedure: Check that an update bot is configured for every package ecosystem in the repo, and review open and
+      recently merged security update PRs against the documented SLA; pass if the bot is active and no security
+      update is older than the SLA.
+    tooling: Dependabot or Renovate configuration and its PR history
+  corrective_action: Enable Dependabot or Renovate for all ecosystems, document the merge SLA, and assign ownership
+    of the update PRs.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §6
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: One-version rule
+    basis: same section
+- identifier: ci-flags-unused-dependencies
+  title: CI flags unused dependencies
+  former_identifiers:
+  - SECURITY_DEPENDENCIES_005
+  discipline: security
+  area: dependency-governance
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions:
+  - has_dependencies
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: CI detects and flags unused dependencies.
+  rationale: Unused dependencies add attack surface and update work with no benefit.
+  verification:
+    procedure: Check the CI configuration for an unused-dependency check and run it or read its output; pass if
+      the check runs in CI and reports unused dependencies.
+    tooling: depcheck, knip, cargo-machete, deptry, or go mod tidy with a diff check
+  corrective_action: Add an unused-dependency check to CI and remove the dependencies it reports.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §6
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: One-version rule
+    basis: same section
+- identifier: standard-library-preferred-over-trivial-dependencies
+  title: Standard library preferred over trivial dependencies
+  former_identifiers:
+  - SECURITY_DEPENDENCIES_006
+  discipline: security
+  area: dependency-governance
+  maturity_tier: T1
+  severity: low
+  applicability: base
+  conditions:
+  - has_dependencies
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The standard library is preferred; no dependencies for trivial functionality.
+  rationale: A dependency for trivial functionality carries the full cost of a dependency for almost no saved work.
+  verification:
+    procedure: Review the direct dependencies and how each is used; pass if none is used only for functionality
+      that the standard library provides or that a few lines of code would cover.
+  corrective_action: Replace trivial dependencies with standard-library calls or a small local function.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §6
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: One-version rule
+    basis: same section
+- identifier: vendored-code-has-owner-and-upstream-plan
+  title: Vendored code has owner and upstream plan
+  former_identifiers:
+  - SECURITY_DEPENDENCIES_007
+  discipline: security
+  area: dependency-governance
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_dependencies
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Vendored or forked code has an owner and an upstream-tracking plan.
+  rationale: Vendored code without an owner stops receiving upstream security fixes.
+  verification:
+    procedure: Find vendored and forked code directories; pass if each is covered by a CODEOWNERS entry and has
+      a note recording the upstream source, the version or commit, local changes, and how updates are pulled in.
+  corrective_action: Assign an owner in CODEOWNERS and add a README to each vendored directory with the upstream
+    reference and update procedure.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §6
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: One-version rule
+    basis: same section
+- identifier: one-version-of-each-dependency
+  title: One version of each dependency
+  former_identifiers:
+  - SECURITY_DEPENDENCIES_008
+  discipline: security
+  area: dependency-governance
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions:
+  - has_dependencies
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  gap: true
+  requirement: One version of each dependency across the codebase.
+  rationale: Multiple versions of one dependency cause conflicting behavior between modules and multiply patching
+    work.
+  verification:
+    procedure: List the resolved versions of every dependency across all manifests and lockfiles in the codebase;
+      pass if no dependency appears at more than one version, apart from recorded exceptions.
+    tooling: cargo tree -d, npm ls or pnpm dedupe --check, syncpack, or a single version catalog
+  corrective_action: Align all modules on one version through a shared version catalog or workspace-level constraint.
+  waiver_policy: waivable
+  source:
+    doc: FOUNDATIONS.md
+    section: §5
+  references: []
+- identifier: lockfiles-committed-and-dependencies-pinned
+  title: Lockfiles committed and dependencies pinned
+  former_identifiers:
+  - SECURITY_DEPENDENCIES_009
+  discipline: security
+  area: dependency-governance
+  maturity_tier: T1
+  severity: high
+  applicability: base
+  conditions:
+  - has_dependencies
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Lockfiles are committed; dependencies are pinned to exact versions or hashes.
+  rationale: Unpinned dependencies let a build change, or pull in compromised code, without any change in the repository.
+  verification:
+    procedure: Check that every package manifest has a committed lockfile, that CI installs in frozen or locked
+      mode, and that dependencies without lockfile support (container base images, CI actions, downloaded tools)
+      are pinned to exact versions or digests; pass if all hold.
+    tooling: Frozen install in CI (npm ci, cargo --locked, pip --require-hashes, go mod verify)
+  corrective_action: Commit the lockfiles, switch CI to frozen installs, and pin images and actions by digest.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: threat-model-exists-when-required
+  title: Threat model exists when required
+  former_identifiers:
+  - SECURITY_THREAT_MODEL_001
+  discipline: security
+  area: threat-model
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: A threat model exists when a design crosses a trust boundary, handles PII or secrets, or adds an
+    external dependency.
+  rationale: Threats found at design time cost far less to address than vulnerabilities found after release.
+  verification:
+    procedure: Identify designs in docs/design that cross a trust boundary, handle PII or secrets, or add an external
+      dependency, and look for a threat model section or linked document for each; pass if each has one, and report
+      not applicable if no design meets the conditions.
+  corrective_action: Write a threat model for each qualifying design using the DESIGN_DISCIPLINE section 8 template
+    and link it from the design doc.
+  waiver_policy: waivable
+  source:
+    doc: DESIGN_DISCIPLINE.md
+    section: §8
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Information hiding
+    basis: same document
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same document
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Tracer bullets
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Conceptual models
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Loosely coupled architecture
+    basis: same document
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: The log as a foundation
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Conceptual integrity
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Plan to throw one away
+    basis: same document
+  - work: Staff Engineer
+    author: Will Larson / The Staff Engineer's Path — Tanya Reilly
+    idea: Set technical direction
+    basis: same document
+- identifier: threat-model-lists-assets-boundaries-data-flow
+  title: Threat model lists assets, boundaries, data flow
+  former_identifiers:
+  - SECURITY_THREAT_MODEL_002
+  discipline: security
+  area: threat-model
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The threat model lists assets and trust boundaries with a data-flow diagram.
+  rationale: Threats cannot be enumerated completely without knowing what is protected and where untrusted data
+    enters.
+  verification:
+    procedure: Read each threat model; pass if it lists the assets being protected, marks where untrusted input
+      enters, and includes a data-flow diagram showing the trust boundaries.
+  corrective_action: Add an assets list and a data-flow diagram with marked trust boundaries to the threat model.
+  waiver_policy: waivable
+  source:
+    doc: DESIGN_DISCIPLINE.md
+    section: §8
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Information hiding
+    basis: same document
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same document
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Tracer bullets
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Conceptual models
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Loosely coupled architecture
+    basis: same document
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: The log as a foundation
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Conceptual integrity
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Plan to throw one away
+    basis: same document
+  - work: Staff Engineer
+    author: Will Larson / The Staff Engineer's Path — Tanya Reilly
+    idea: Set technical direction
+    basis: same document
+- identifier: threats-enumerated-using-stride
+  title: Threats enumerated using STRIDE
+  former_identifiers:
+  - SECURITY_THREAT_MODEL_003
+  discipline: security
+  area: threat-model
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Threats are enumerated using STRIDE.
+  rationale: A fixed set of categories prevents whole classes of threat from being overlooked.
+  verification:
+    procedure: Read each threat model; pass if threats are listed under all six STRIDE categories for each trust
+      boundary, with an explicit note where a category does not apply.
+  corrective_action: Go through each trust boundary against the six STRIDE categories and record the threats found.
+  waiver_policy: waivable
+  source:
+    doc: DESIGN_DISCIPLINE.md
+    section: §8
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Information hiding
+    basis: same document
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same document
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Tracer bullets
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Conceptual models
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Loosely coupled architecture
+    basis: same document
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: The log as a foundation
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Conceptual integrity
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Plan to throw one away
+    basis: same document
+  - work: Staff Engineer
+    author: Will Larson / The Staff Engineer's Path — Tanya Reilly
+    idea: Set technical direction
+    basis: same document
+- identifier: every-threat-has-mitigation-or-owned-risk
+  title: Every threat has mitigation or owned risk
+  former_identifiers:
+  - SECURITY_THREAT_MODEL_004
+  discipline: security
+  area: threat-model
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every threat has a mitigation or an accepted risk with an owner.
+  rationale: A threat that is listed but not mitigated or accepted is a known weakness nobody is responsible for.
+  verification:
+    procedure: For every threat listed in each threat model, check for a stated control or an accepted-risk entry
+      that names an owner; pass if no threat lacks both.
+  corrective_action: Add a mitigation to each open threat, or record it as an accepted risk with a named owner.
+  waiver_policy: waivable
+  source:
+    doc: DESIGN_DISCIPLINE.md
+    section: §8
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Information hiding
+    basis: same document
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same document
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Tracer bullets
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Conceptual models
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Loosely coupled architecture
+    basis: same document
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: The log as a foundation
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Conceptual integrity
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Plan to throw one away
+    basis: same document
+  - work: Staff Engineer
+    author: Will Larson / The Staff Engineer's Path — Tanya Reilly
+    idea: Set technical direction
+    basis: same document
+- identifier: data-classified-pii-identified-retention-stated
+  title: Data classified, PII identified, retention stated
+  former_identifiers:
+  - SECURITY_THREAT_MODEL_005
+  discipline: security
+  area: threat-model
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Data is classified, PII fields are identified, and retention is stated.
+  rationale: Data that is not classified is not protected to the level it needs, and PII without a retention period
+    is kept indefinitely.
+  verification:
+    procedure: Read the data classification section of each threat model or design doc; pass if each data set has
+      a classification level, PII fields are named, and a retention period is given.
+  corrective_action: Add a data classification table with the level, PII fields, and retention period for each data
+    set.
+  waiver_policy: waivable
+  source:
+    doc: DESIGN_DISCIPLINE.md
+    section: §8
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Information hiding
+    basis: same document
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same document
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Tracer bullets
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Conceptual models
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Loosely coupled architecture
+    basis: same document
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: The log as a foundation
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Conceptual integrity
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Plan to throw one away
+    basis: same document
+  - work: Staff Engineer
+    author: Will Larson / The Staff Engineer's Path — Tanya Reilly
+    idea: Set technical direction
+    basis: same document
+- identifier: no-sensitive-data-in-logs
+  title: No sensitive data in logs
+  former_identifiers:
+  - SECURITY_DATA_PROTECTION_001
+  discipline: security
+  area: data-protection-and-privacy
+  maturity_tier: T1
+  severity: critical
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: No passwords, tokens, keys, card numbers, or unredacted PII in logs; redaction is enforced in the
+    logging library.
+  rationale: Logs are widely readable and retained for long periods, so sensitive data written to them is exposed.
+  verification:
+    procedure: Check that the shared logging library applies redaction to sensitive fields, then search log statements
+      for passwords, tokens, keys, card numbers, and PII fields passed unredacted; pass if redaction is enforced
+      in the library and no such statements are found.
+    tooling: Semgrep rules on logging calls and a sensitive-data scan over sampled log output
+  corrective_action: Enforce field redaction in the logging library, remove the offending log statements, and purge
+    affected logs.
+  waiver_policy: not_waivable
+  source:
+    doc: OPERATIONAL_READINESS.md
+    section: §3
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: Site Reliability Engineering
+    author: Google (Beyer, Jones, Petoff, Murphy)
+    idea: Toil
+    basis: same document
+  - work: Release It!
+    author: Michael Nygard
+    idea: Design for production
+    basis: same document
+- identifier: no-sensitive-data-in-metrics-or-traces
+  title: No sensitive data in metrics or traces
+  former_identifiers:
+  - SECURITY_DATA_PROTECTION_002
+  discipline: security
+  area: data-protection-and-privacy
+  maturity_tier: T2
+  severity: critical
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: No sensitive data in metric labels or span attributes.
+  rationale: Telemetry backends are broadly accessible and often run by third parties, so sensitive values sent
+    there are disclosed.
+  verification:
+    procedure: Search metric label definitions and span attribute assignments for user identifiers, emails, tokens,
+      request bodies, or other sensitive values; pass if none are found.
+    tooling: Semgrep rules on metric and tracing calls, or attribute filtering in the telemetry collector
+  corrective_action: Remove or hash the sensitive labels and attributes and add an attribute allowlist to the telemetry
+    pipeline.
+  waiver_policy: not_waivable
+  source:
+    doc: OPERATIONAL_READINESS.md
+    section: §9
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: Site Reliability Engineering
+    author: Google (Beyer, Jones, Petoff, Murphy)
+    idea: Toil
+    basis: same document
+  - work: Release It!
+    author: Michael Nygard
+    idea: Design for production
+    basis: same document
+- identifier: analytics-and-tracking-respect-consent
+  title: Analytics and tracking respect consent
+  former_identifiers:
+  - SECURITY_DATA_PROTECTION_003
+  discipline: security
+  area: data-protection-and-privacy
+  maturity_tier: T2
+  severity: high
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Analytics and tracking respect user consent settings.
+  rationale: Tracking users without consent violates their stated choice and privacy law in many jurisdictions.
+  verification:
+    procedure: Find where analytics and tracking scripts are loaded and events are sent; pass if every one is gated
+      on the user's stored consent state and nothing is sent before consent or after it is withdrawn.
+    tooling: Browser network inspection with consent declined
+  corrective_action: Route all analytics and tracking through one wrapper that checks consent before loading scripts
+    or sending events.
+  waiver_policy: not_waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: no-unsanitized-html-injection
+  title: No unsanitized HTML injection
+  former_identifiers:
+  - SECURITY_WEB_001
+  discipline: security
+  area: web-security
+  maturity_tier: T1
+  severity: high
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: No `innerHTML` / `dangerouslySetInnerHTML` without sanitization; lint-enforced.
+  rationale: Unsanitized HTML insertion is the most direct route to cross-site scripting.
+  verification:
+    procedure: Confirm a lint rule banning raw HTML sinks is enabled in the lint configuration and run the linter;
+      pass if the rule is on and every remaining use passes its input through an approved sanitizer.
+    tooling: ESLint react/no-danger or eslint-plugin-no-unsanitized, or equivalent Semgrep rules
+  corrective_action: Render the content as text, or pass it through a vetted sanitizer such as DOMPurify inside
+    one shared wrapper component.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: strict-content-security-policy-deployed
+  title: Strict Content Security Policy deployed
+  former_identifiers:
+  - SECURITY_WEB_002
+  discipline: security
+  area: web-security
+  maturity_tier: T2
+  severity: high
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: A strict Content Security Policy is deployed; no inline scripts without nonces.
+  rationale: A strict policy limits what injected script can do when another defense fails.
+  verification:
+    procedure: Fetch the response headers of the deployed app and read the Content-Security-Policy; pass if script
+      sources are restricted without unsafe-inline or wildcards and every inline script carries a nonce or hash.
+    tooling: CSP Evaluator or Mozilla Observatory
+  corrective_action: Deploy a nonce-based policy, starting in report-only mode, and move inline scripts to files
+    or give them nonces.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: trust-bearing-state-is-decided-on-the-server
+  title: Trust-bearing state is decided on the server
+  former_identifiers:
+  - SECURITY_ABUSE_001
+  discipline: security
+  area: abuse-resistance
+  maturity_tier: T1
+  severity: high
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Scores, balances, permissions, prices, and eligibility are computed and enforced on the server and
+    never trusted from the client.
+  rationale: Anything a user can change with browser tools will be changed.
+  verification:
+    procedure: Find where trust-bearing values are computed and validated; fail if the server accepts them from
+      the client without recomputing.
+  corrective_action: Move the computation to the server and treat client values as requests.
+  waiver_policy: not_waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: user-text-is-hostile-input-even-to-agents
+  title: User text is hostile input, even to agents
+  former_identifiers:
+  - SECURITY_ABUSE_002
+  discipline: security
+  area: abuse-resistance
+  maturity_tier: T1
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: User-submitted text is validated before use, and any pipeline that feeds it to a model treats it
+    as data and guards against prompt injection.
+  rationale: Text from users reaches databases, pages, and now agents that can act on it.
+  verification:
+    procedure: Trace user-supplied text to where it is stored, rendered, or passed to a model; check for validation
+      and for instructions that mark it as untrusted data.
+  corrective_action: Validate at the boundary and wrap user text as data in every prompt that includes it.
+  waiver_policy: not_waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: repeatable-free-actions-are-bounded
+  title: Repeatable free actions are bounded
+  former_identifiers:
+  - SECURITY_ABUSE_003
+  discipline: security
+  area: abuse-resistance
+  maturity_tier: T2
+  severity: medium
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Every action a user can repeat at no cost has a rate limit, a cap, or a recorded review showing it
+    cannot be exploited.
+  rationale: Every free repeatable action is an exploit until shown otherwise.
+  verification:
+    procedure: List user actions with no cost or limit and check each for a rate limit, cap, or recorded abuse review.
+  corrective_action: Add limits, and ask of each action what happens when it is done a thousand times.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: public-input-ships-with-abuse-controls
+  title: Public input ships with abuse controls
+  former_identifiers:
+  - SECURITY_ABUSE_004
+  discipline: security
+  area: abuse-resistance
+  maturity_tier: T2
+  severity: high
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Any form or endpoint open to the public ships with rate limiting, input validation, and, where content
+    is shown to others, moderation.
+  rationale: Abuse arrives within hours of launch; controls added afterwards arrive too late.
+  verification:
+    procedure: List public forms and unauthenticated endpoints and check each for rate limiting, validation, and
+      moderation where content is displayed.
+  corrective_action: Put shared rate-limit and validation middleware in front of every public input.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: debug-paths-do-not-ship-to-clients
+  title: Debug paths do not ship to clients
+  former_identifiers:
+  - SECURITY_ABUSE_005
+  discipline: security
+  area: abuse-resistance
+  maturity_tier: T2
+  severity: high
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Debug panels and internal-only code paths are excluded from client builds; hiding them behind a feature
+    flag does not count.
+  rationale: A flag is a runtime check the user controls, not a security boundary.
+  verification:
+    procedure: Inspect the production client build for debug panels or internal tools reachable by toggling a flag.
+    tooling: Bundle inspection
+  corrective_action: Strip debug code at build time instead of gating it at runtime.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []

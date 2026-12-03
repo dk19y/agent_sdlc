@@ -1,0 +1,752 @@
+version: 0.7.0
+facets:
+  discipline:
+    label: Discipline
+    asks: What is the requirement about?
+    shape: tree
+    was: dimension, sub_dimension
+    values:
+      code-quality:
+        name: Code quality
+        means: Structure, contracts, and vocabulary of the code, checked mechanically.
+        observable:
+          T0: The code is formatted, lint-clean, and follows the language's naming conventions.
+          T1: Types are checked in strict mode. Files and functions are small. There is no dead code, no import
+            cycles, and no unexplained suppression. Every TODO points at an issue. A glossary of domain terms exists.
+          T2: Public interfaces are defined in an IDL with breaking-change detection. Complexity thresholds and
+            layering are enforced on every PR. Docs, IDL, and code use the same glossary words. Every exception
+            to a rule sits in one owned allowlist.
+          T3: Domain concepts are named types at every boundary. Vocabulary coverage is measured. The exception
+            list shrinks over time, and nightly reports show the trend.
+        areas:
+          domain-vocabulary:
+            name: Domain vocabulary
+            means: Names in docs, IDL, and code come from the shared glossary.
+          contracts-and-idl:
+            name: Contracts and IDL
+            means: Interfaces are defined in an IDL, kept in sync, and evolve compatibly.
+          type-quality:
+            name: Type quality
+            means: The type system is strict and carries domain meaning.
+          size-and-complexity:
+            name: Size and complexity
+            means: Files and functions stay within size and complexity thresholds.
+          naming-conventions:
+            name: Naming conventions
+            means: Mechanical naming rules beyond vocabulary.
+          structure-and-hygiene:
+            name: Structure and hygiene
+            means: Lint, format, layering, dead code, and tracked TODOs.
+          exceptions:
+            name: Exceptions
+            means: Every deviation from a quality rule is listed, justified, and owned.
+          quality-gates:
+            name: Quality gates
+            means: Which quality checks run at which stage, from developer loop to release.
+      testing:
+        name: Testing
+        means: 'How behavior is verified: test types, infrastructure, and release criteria.'
+        observable:
+          T0: Nothing required. The author tries it by hand.
+          T1: Unit and integration tests run on every change. Every fixed bug has a regression test. Tests are independent,
+            have clear assertions, and report enough to reproduce a failure.
+          T2: End-to-end tests cover real user workflows. Failure paths are tested as hard as success paths. Tests
+            are hermetic, flaky ones are quarantined, and performance regressions are caught automatically. A release
+            qualification suite gates every release.
+          T3: 'The app is attacked on purpose: fuzzing, fault injection, crash recovery, stress, and soak tests.
+            Mutation testing shows the tests detect defects. Critical invariants are proven where feasible. Deep
+            validation runs nightly and weekly.'
+        areas:
+          core-test-types:
+            name: Core test types
+            means: The kinds of functional tests that must exist.
+          isolation-and-infrastructure:
+            name: Isolation and infrastructure
+            means: Tests control their dependencies and are reproducible.
+          reliability-and-systems-testing:
+            name: Reliability and systems testing
+            means: Faults, crashes, concurrency, memory safety, and security are tested.
+          formal-verification:
+            name: Formal verification
+            means: Proofs of critical invariants and validation of generated code.
+          performance-and-compatibility:
+            name: Performance and compatibility
+            means: Benchmarks, regression detection, and platform compatibility.
+          test-quality:
+            name: Test quality
+            means: Properties every test must have to be trustworthy.
+          execution-stages:
+            name: Execution stages
+            means: Which tests run in the developer loop, PR, nightly, weekly, and release.
+          release-criteria:
+            name: Release criteria
+            means: Test results that must hold before a release proceeds.
+      release:
+        name: Release
+        means: How a change moves from a developer machine to production.
+        observable:
+          T0: Nothing required. Commits go straight to main.
+          T1: Main is protected and always releasable. Changes arrive as small, reviewed PRs with green CI. Commits
+            are atomic, conventional, and linked to issues. Versions follow SemVer and a changelog exists.
+          T2: Branches live for days, and unfinished work hides behind flags. The pipeline, not a person, produces
+            versions, tags, and artifacts. Rollouts are progressive with automated health gates, rollback is rehearsed,
+            migrations are backward compatible, and delivery metrics are tracked.
+          T3: Commits, tags, and artifacts are signed. Production runs only signed artifacts built from a release
+            tag. Stale branches, long-lived flags, and unsigned history are audited.
+        areas:
+          commits:
+            name: Commits
+            means: Commits are atomic, traceable, and well described.
+          branching:
+            name: Branching
+            means: Trunk-based development with short-lived and release branches.
+          pull-requests-and-merging:
+            name: Pull requests and merging
+            means: PRs are small, reviewed, green, and described.
+          versioning:
+            name: Versioning
+            means: Semantic versions derived from the commit history.
+          tagging:
+            name: Tagging
+            means: Release tags are formatted, signed, immutable, and automated.
+          release-process:
+            name: Release process
+            means: Cutting releases, backports, support windows, automation, and delivery metrics.
+          changelog-and-release-notes:
+            name: Changelog and release notes
+            means: Releases are explained to the people who consume them.
+          deployment-and-rollback:
+            name: Deployment and rollback
+            means: Rollouts are progressive, auditable, and reversible.
+      design:
+        name: Design
+        means: Decisions are written, reviewed, and recorded before code exists.
+        observable:
+          T0: Nothing required. The prototype is the design.
+          T1: Significant decisions are written down as design docs and ADRs in the repo.
+          T2: Features start from a PRD that says what the product is not, cites its evidence, and is checked against
+            its metrics after launch. Design docs weigh alternatives and are approved by named reviewers. Public
+            APIs get an API review. No UI is built without an approved mock.
+          T3: Drift between design and implementation is recorded. CI refuses new services or interfaces without
+            a linked design. Every observable API behavior is treated as a contract.
+        areas:
+          required-artifacts:
+            name: Required artifacts
+            means: Which design artifacts each kind of change needs.
+          product-requirements:
+            name: Product requirements
+            means: The PRD states the problem, goals, non-goals, and success metrics.
+          ui-mocks:
+            name: UI mocks
+            means: UI is designed and approved, in every state, before it is built.
+          design-docs-and-rfcs:
+            name: Design docs and RFCs
+            means: Design docs follow the template and a real review process.
+          architecture-decision-records:
+            name: Architecture decision records
+            means: Decisions are numbered, immutable, linked, and indexed.
+          api-review:
+            name: API review
+            means: Public APIs are reviewed for style, errors, pagination, idempotency, and compatibility.
+      operations:
+        name: Operations
+        means: You can tell what the code is doing in production and recover when it fails.
+        observable:
+          T0: Nothing required. The author watches it run.
+          T1: Logs are structured. Bad configuration fails at startup with a clear error. Errors keep their cause
+            chain.
+          T2: Every request is measured and traceable end to end. Every outbound call has a timeout and bounded
+            retries. The service has health probes, graceful shutdown, SLOs, and a standard dashboard. Alerts fire
+            on user impact and each one links to a runbook. Incidents end with a blameless postmortem and a regression
+            test.
+          T3: Error budgets decide whether risky releases go out. Unreliable dependencies sit behind circuit breakers.
+            Profiling is continuous, alert rules are tested, CI enforces instrumentation, and toil is measured and
+            capped.
+        areas:
+          signals:
+            name: Signals
+            means: Metrics, logs, traces, and profiles exist and are correlated.
+          metrics:
+            name: Metrics
+            means: What is measured and how metrics are named, labeled, and documented.
+          logs:
+            name: Logs
+            means: Logs are structured, stable, and economical.
+          traces:
+            name: Traces
+            means: Every request is traceable end to end.
+          error-handling:
+            name: Error handling
+            means: Errors are coded, classified, bounded by timeouts and retries, and contained.
+          health-lifecycle-and-configuration:
+            name: Health, lifecycle, and configuration
+            means: Probes, startup, shutdown, config validation, and flag visibility.
+          service-level-objectives:
+            name: Service level objectives
+            means: Reliability targets per user journey, with error budgets.
+          dashboards:
+            name: Dashboards
+            means: Standard service dashboards, kept as code.
+          alerts:
+            name: Alerts
+            means: Alerts fire on symptoms, are actionable, and link to runbooks.
+          runbooks:
+            name: Runbooks
+            means: Written procedures for every alert and common operation.
+          production-readiness:
+            name: Production readiness
+            means: What must be true before a service or feature ships.
+          incidents-and-postmortems:
+            name: Incidents and postmortems
+            means: Every incident ends with a blameless review and a permanent fix.
+          toil:
+            name: Toil
+            means: Manual, repetitive operational work is measured and capped.
+      user-interface:
+        name: User interface
+        means: The UI is consistent, accessible, fast, and faithful to the approved design.
+        observable:
+          T0: Nothing required. The happy path works.
+          T1: Loading, empty, error, and success states exist. Markup is semantic and every control has an accessible
+            name. Components are tested by role, not by CSS selector.
+          T2: The UI is built from design-system tokens and components and matches the approved mock in every state.
+            It meets WCAG 2.2 AA, checked by tools and by a screen reader. Text is externalized, performance budgets
+            fail the build, and visual, end-to-end, and cross-browser tests run in CI. Client errors and real-user
+            metrics are collected.
+          T3: Layouts survive right-to-left text and long translations. Design-tool components and code components
+            share names and tokens. Destructive actions can be undone.
+        areas:
+          design-system:
+            name: Design system
+            means: One source of tokens and components.
+          states-and-content:
+            name: States and content
+            means: Every state and content edge case is implemented, not just the happy path.
+          accessibility:
+            name: Accessibility
+            means: WCAG 2.2 AA, verified automatically and by hand.
+          internationalization-and-copy:
+            name: Internationalization and copy
+            means: Text is externalized, locale-aware, and uses product vocabulary.
+          performance-budgets:
+            name: Performance budgets
+            means: Core Web Vitals and bundle budgets, enforced in CI.
+          ui-testing:
+            name: UI testing
+            means: Component, visual, end-to-end, and cross-browser tests, plus mock fidelity.
+          frontend-observability:
+            name: Frontend observability
+            means: Errors, traces, real-user metrics, and analytics from the client.
+      ownership:
+        name: Ownership
+        means: Every piece of code, service, and debt has an owner.
+        observable:
+          T0: Nothing required. The author owns everything.
+          T1: Every path in the repo has an owner whose approval is required. Tech debt is tracked as issues, not
+            only as comments.
+          T2: Owners are teams with at least two active people. The service has a catalog entry naming its owner,
+            tier, and dependencies. Debt is described, ranked, and given a share of capacity. Deprecated code is
+            announced, marked, and removed on schedule.
+          T3: Stale owners are detected automatically. The catalog is validated in CI. Debt trends and deprecated-path
+            usage are measured, and a quarterly audit checks all of it.
+        areas:
+          code-ownership:
+            name: Code ownership
+            means: Every path has an owning team whose approval is required.
+          service-catalog:
+            name: Service catalog
+            means: Every service declares owner, lifecycle, tier, dependencies, and links.
+          tech-debt:
+            name: Tech debt
+            means: Debt is tracked, described, prioritized, and budgeted.
+          deprecation-and-removal:
+            name: Deprecation and removal
+            means: Old code is announced, marked, measured, and actually removed.
+      documentation:
+        name: Documentation
+        means: Written explanation lives next to the code, and every change can be traced to the artifacts behind
+          it.
+        observable:
+          T0: Nothing required.
+          T1: A README says what the project is and how to run and test it. Docs live in the repo and are reviewed
+            like code. One page states which written artifact each kind of change needs.
+          T2: The repo follows the standard layout. API and config reference is generated, never hand-written. Docs
+            change in the same PR as the behavior, and links and style are checked in CI. Architecture diagrams
+            exist as code. Any commit on main can be traced to its PR, its issue, and the design or decision behind
+            it.
+          T3: Docs are organized by purpose (tutorial, how-to, reference, explanation). Docs nobody has touched
+            in a year are reviewed or deleted. Complex parts have component diagrams and context maps.
+        areas:
+          docs-as-code:
+            name: Docs as code
+            means: Docs live in the repo, are reviewed, linted, generated where possible, and kept fresh.
+          architecture-diagrams:
+            name: Architecture diagrams
+            means: C4 diagrams as code, updated with the architecture.
+          traceability:
+            name: Traceability
+            means: 'Every change maps to written artifacts: PRD, design doc, ADR, PR one-pager, and changelog entry,
+              linked to each other.'
+      development-environment:
+        name: Development environment
+        means: Anyone, human or agent, can go from a clean checkout to running, testing, and verifying the app with
+          one command.
+        observable:
+          T0: Nothing required.
+          T1: One command turns a fresh checkout into a working environment, including the services the app needs,
+            with pinned tool versions and no real secrets. The same commands run locally and in CI, and hooks catch
+            cheap mistakes before they are committed. One command puts the app in a known state. A contributor guide
+            and an agent instruction file say how work is done here.
+          T2: Setup is proven on a clean checkout in CI. Every critical flow can be run by name and fails loudly.
+            A feature map lists features, flows, and invariants, and every invariant is checked by a command. Proof
+            for a PR can be captured by command. A new engineer or agent opens a PR on day one.
+          T3: Nothing further required.
+        areas:
+          setup:
+            name: Setup
+            means: A fresh checkout becomes a working environment reproducibly.
+          dev-loop:
+            name: Dev loop
+            means: The same run, test, and lint commands work for everyone and match CI.
+          git-hooks:
+            name: Git hooks
+            means: Fast local checks that CI re-runs.
+          verifiability:
+            name: Verifiability
+            means: The app can be put in a known state, exercised by named commands, and its invariants checked.
+          onboarding:
+            name: Onboarding
+            means: A new contributor knows how work is done here and ships on day one.
+          agent-instruction-files:
+            name: Agent instruction files
+            means: AGENTS.md / CLAUDE.md exist, link the rules, and state boundaries.
+      security:
+        name: Security
+        means: Secrets, dependencies, the supply chain, threats, and sensitive data are controlled.
+        observable:
+          T0: No credentials in any commit.
+          T1: Dependencies are locked and each new one is justified. No secrets ship in bundles, no sensitive data
+            lands in logs, and no unsanitized HTML reaches the page.
+          T2: Designs that cross a trust boundary have a threat model. Shipped dependencies have no critical or
+            high vulnerabilities, licenses are allowlisted, and updates are automated. Artifacts are built only
+            by CI. Telemetry carries no sensitive data and tracking respects consent.
+          T3: Builds are reproducible. Artifacts are signed and ship with provenance and a bill of materials. Threats
+            are enumerated systematically, and each dependency exists in one version.
+        areas:
+          secrets:
+            name: Secrets
+            means: Credentials never enter commits or shipped bundles.
+          supply-chain:
+            name: Supply chain
+            means: Artifacts are reproducible, built by CI, signed, attested, and scanned.
+          dependency-governance:
+            name: Dependency governance
+            means: Every dependency is justified, licensed, healthy, pinned, and updated.
+          threat-model:
+            name: Threat model
+            means: Designs that cross a trust boundary enumerate threats and mitigations.
+          data-protection-and-privacy:
+            name: Data protection and privacy
+            means: Sensitive data stays out of telemetry and user consent is respected.
+          web-security:
+            name: Web security
+            means: Browser-side protections against injection.
+          abuse-resistance:
+            name: Abuse resistance
+            means: The app holds up against users, and inputs, that are trying to cheat or break it.
+      ai-assisted-development:
+        name: AI-assisted development
+        means: Agents that write code, and standing agents that run continuously, follow the same rules with least
+          privilege and human ownership.
+        observable:
+          T0: Generated code compiles against real dependencies. New packages are verified to be real and intended.
+            No restricted data goes to an unapproved tool.
+          T1: A human who did not write the prompt reviews the diff. Agent code passes the same gates, tests are
+            not weakened, and commits show provenance. Agents hold no production credentials. Every standing agent
+            has a written role and a named autonomy level, and migrations, deploys, money, and credentials always
+            need a human.
+          T2: Agent permissions are minimal, versioned, and sandboxed. PRs disclose what was generated and how it
+            was verified. CI flags removed tests and new suppressions. No agent merges unattended outside approved
+            low-risk lanes, and new agents earn write access in stages. Routines run on events, stay silent when
+            nothing changed, and every run leaves a trace.
+          T3: Agent-assisted work is measured against the same outcomes as human work (revert rate, defect rate,
+            mutation score), and guardrails tighten when the numbers get worse.
+        areas:
+          generated-code-quality:
+            name: Generated-code quality
+            means: Agent-written code and tests meet the same bar and are not weakened.
+          review-and-attribution:
+            name: Review and attribution
+            means: A human reviews the diff, and history shows provenance.
+          permissions-and-safety:
+            name: Permissions and safety
+            means: What agents can touch, run, and read.
+          data-and-ip:
+            name: Data and IP
+            means: Which tools may see which code and data.
+          agents-in-the-workflow:
+            name: Agents in the workflow
+            means: Where agents act and where a human must decide.
+          measurement:
+            name: Measurement
+            means: Agent-assisted work is tracked against the same outcomes.
+          agent-roles:
+            name: Agent roles
+            means: Each standing agent has one written job, with stated limits.
+          autonomy-and-human-gates:
+            name: Autonomy and human gates
+            means: How much an agent may do unattended is set from the cost of being wrong.
+          routines:
+            name: Routines
+            means: Recurring agent work runs as often as its input changes, and no more.
+          traces-and-cost:
+            name: Traces and cost
+            means: Every agent run can be reconstructed and its cost seen.
+      collaboration:
+        name: Collaboration
+        means: Many people and agents change one repository at the same time without colliding.
+        observable:
+          T0: Nothing required. One person, one working copy.
+          T1: Every task has one owner, one branch, and its own worktree. Nobody touches work they do not own. Every
+            commit shows a real human or agent, and which human an agent acted for. Lockfile and generated-code
+            conflicts are resolved by regenerating. A red main stops all merges until it is fixed or reverted. Handoffs
+            are written down.
+          T2: A merge queue keeps main green while many changes land. Parallel worktrees run without colliding on
+            ports, databases, or caches. Migrations, changelogs, and shared registries are structured so concurrent
+            changes do not conflict. Reviews get a response within a day and open work is capped. Only the pipeline
+            or release owners can tag, freezes are enforced automatically, and deployments run one at a time.
+          T3: Conflict hot-spots are found from history and restructured. Every fix is tracked across each release
+            line it must reach.
+        areas:
+          work-claims:
+            name: Work claims
+            means: Every piece of work has one owner and one branch before it starts.
+          workspaces-and-worktrees:
+            name: Workspaces and worktrees
+            means: Concurrent work is isolated on disk and at runtime.
+          integration-flow:
+            name: Integration flow
+            means: Changes from many actors reach main continuously and main stays green.
+          conflict-hot-spots:
+            name: Conflict hot-spots
+            means: Files that everyone touches have a defined way to change.
+          release-coordination:
+            name: Release coordination
+            means: Everyone knows who may release, when, and what is frozen.
+          identity:
+            name: Identity
+            means: Every action shows who or what did it, and on whose behalf.
+          handoffs-and-shared-conventions:
+            name: Handoffs and shared conventions
+            means: Decisions and handoffs are written where the next actor will find them.
+      rules-about-rules:
+        name: Rules about rules
+        means: The constitution in checkable form. These rules are applied to the rule set itself, never to an app.
+        observable: {}
+        areas:
+          form-of-a-rule:
+            name: Form of a rule
+            means: What makes a statement a rule and how it is written.
+          shape-of-the-tree:
+            name: Shape of the tree
+            means: How pillars and sub-dimensions are kept healthy.
+          shape-of-the-tiers:
+            name: Shape of the tiers
+            means: How rules are spread across maturity tiers.
+          change-control:
+            name: Change control
+            means: How rules are proposed, changed, moved, and retired.
+          shape-of-checking:
+            name: Shape of checking
+            means: When and how rules are checked.
+          intake-and-upkeep:
+            name: Intake and upkeep
+            means: How proposed changes are decided and how rules that stop earning their place leave.
+  maturity_tier:
+    label: Maturity Tier
+    asks: From which tier is it required?
+    shape: chain
+    was: maturity_level
+    values:
+      T0:
+        name: Prototype
+        means: It runs, and I can show it to someone.
+        profile:
+          Who uses it: The author.
+          Who maintains it: One person, from memory.
+          What failure costs: Nothing.
+          How change happens: Straight to main.
+          What "done" means: It works on my machine.
+        placement_criterion: Breaking it can hurt someone other than the author even in a throwaway (a leaked secret,
+          restricted data sent to the wrong place, a typosquatted package), or following it costs nothing (a formatter).
+        classification_questions:
+          Who uses it?: Only me.
+          What happens if it is down for a day?: Nothing.
+          What data does it touch?: None, or synthetic.
+          How long will it live?: Days to weeks.
+      T1:
+        name: Team
+        means: A teammate can pick it up and change it safely without asking me.
+        profile:
+          Who uses it: Colleagues.
+          Who maintains it: A team, from the repo.
+          What failure costs: Colleagues' time.
+          How change happens: Reviewed PRs with tests in CI.
+          What "done" means: It passes CI and a teammate approved it.
+        placement_criterion: A second person needs it to change the code safely. It is cheap, needs no specialist,
+          and pays off within weeks.
+        classification_questions:
+          Who uses it?: My team or other colleagues.
+          What happens if it is down for a day?: Colleagues are inconvenienced.
+          What data does it touch?: Internal, non-sensitive.
+          How long will it live?: Months.
+      T2:
+        name: Production
+        means: Strangers depend on it, and we know it is broken before they tell us.
+        profile:
+          Who uses it: Customers or other teams.
+          Who maintains it: A team with on-call, from runbooks.
+          What failure costs: Users, money, or reputation.
+          How change happens: Designed in writing, rolled out progressively, reversible.
+          What "done" means: It is observable, documented, and can be rolled back.
+        placement_criterion: It prevents or shortens a user-facing incident, or makes a production change traceable
+          and reversible. It needs real investment or operational capability.
+        classification_questions:
+          Who uses it?: Customers, or other teams in production.
+          What happens if it is down for a day?: Users are affected; revenue or reputation takes a hit.
+          What data does it touch?: Personal or customer data.
+          How long will it live?: Years, with on-call.
+      T3:
+        name: Critical
+        means: Its failure is an incident for the business, and we can prove what we shipped and that it survives
+          failure.
+        profile:
+          Who uses it: Many customers, or other teams build on it.
+          Who maintains it: A team with on-call, backed by audits and measurement.
+          What failure costs: Revenue, safety, or compliance.
+          How change happens: Signed, attested, and gated by error budgets.
+          What "done" means: It has been proven under failure and its provenance is verifiable.
+        placement_criterion: It only pays off when failure is very costly or the threat is deliberate. It needs
+          specialists or significant ongoing cost, or it is assurance (proof, audit, measurement) that lower-tier
+          practices actually hold.
+        classification_questions:
+          Who uses it?: A large population, or other teams build on it.
+          What happens if it is down for a day?: Safety, contractual, or business-critical impact.
+          What data does it touch?: Regulated data (financial, health, and similar).
+          How long will it live?: Years, as a dependency of other systems.
+  severity:
+    label: Severity
+    asks: How serious is a violation?
+    shape: chain, most severe first
+    was: severity
+    values:
+      critical:
+        means: Security exposure, data loss, legal exposure, or no way to recover.
+        examples: Secrets in commits; no rollback path; restricted data sent to an unapproved service.
+      high:
+        means: Likely to cause a production incident, or blocks changing the system safely.
+        examples: No timeouts; no regression tests; main not protected.
+      medium:
+        means: Slows the team or erodes maintainability over time.
+        examples: Function too long; design doc missing alternatives; stale docs.
+      low:
+        means: Consistency and polish.
+        examples: Commit subject over 72 characters; naming conventions.
+  applicability:
+    label: Applicability
+    asks: To which class of application does it apply?
+    shape: tree
+    was: pack
+    tree:
+      base:
+        service: {}
+        ui:
+          web: {}
+        ai: {}
+      meta: {}
+    values:
+      base:
+        means: 'Assessed: Always.'
+      service:
+        means: Assessed when the app is deployed and serves requests or runs jobs in production.
+      ui:
+        means: Assessed when the app has a user interface of any kind.
+      web:
+        means: Assessed when the app delivers its user interface in a browser. Requires `ui`.
+      ai:
+        means: Assessed when the app has AI agents contributing code or operating in its workflow.
+      meta:
+        means: 'Assessed: Never. These are the `META` rules, applied to the rule set itself by `tools/validate.py`.'
+  conditions:
+    label: Conditions
+    asks: Under which conditions does it apply?
+    shape: flat; a rule may have several; none means always
+    was: applies_when
+    values:
+      has_ui:
+        means: True when the app has a user interface (web, mobile, desktop).
+      has_design_system:
+        means: True when the app uses or provides a design system package.
+      is_service:
+        means: True when the app is deployed and serves requests or runs jobs in production.
+      has_public_api:
+        means: True when the app exposes an API, event, or library surface that other teams or users consume.
+      has_idl:
+        means: True when the app defines interfaces in an IDL (Protobuf, OpenAPI, Thrift, AsyncAPI).
+      has_codegen:
+        means: True when the app generates code from IDL or another source.
+      makes_outbound_calls:
+        means: True when the app calls other services, databases, caches, or external APIs.
+      has_datastore:
+        means: True when the app owns persistent data or a schema.
+      uses_queues:
+        means: True when the app uses queues or asynchronous jobs.
+      uses_cache:
+        means: True when the app uses a cache.
+      uses_feature_flags:
+        means: True when the app uses feature flags.
+      has_releases:
+        means: True when the app publishes versioned releases (tags, packages, artifacts).
+      has_release_branches:
+        means: True when the app maintains release branches or more than one supported release line.
+      has_dependencies:
+        means: True when the app has third-party dependencies.
+      handles_sensitive_data:
+        means: True when the app handles PII, credentials, or other restricted data.
+      has_domain_model:
+        means: True when the app has a domain layer with business vocabulary.
+      uses_ai_agents:
+        means: True when the app has AI agents contributing code or operating in its workflow.
+      is_memory_unsafe:
+        means: True when the app contains code in a memory-unsafe language (C, C++, `unsafe` Rust).
+      is_concurrent:
+        means: True when the app has shared-state concurrency.
+      has_ffi:
+        means: True when the app crosses a language boundary through FFI or an ABI.
+      has_formal_proofs:
+        means: True when the app has formally verified components.
+      has_reference_implementation:
+        means: True when the app has an independent implementation or model to compare against.
+      implements_standard:
+        means: True when the app implements an external protocol or standard.
+      is_multi_platform:
+        means: True when the app supports more than one OS, architecture, compiler, or runtime.
+      is_performance_sensitive:
+        means: True when the app has stated latency, throughput, or resource requirements.
+    in_use:
+    - has_codegen
+    - has_datastore
+    - has_dependencies
+    - has_design_system
+    - has_domain_model
+    - has_ffi
+    - has_formal_proofs
+    - has_idl
+    - has_public_api
+    - has_reference_implementation
+    - has_release_branches
+    - has_releases
+    - has_ui
+    - implements_standard
+    - is_concurrent
+    - is_memory_unsafe
+    - is_multi_platform
+    - is_performance_sensitive
+    - is_service
+    - makes_outbound_calls
+    - uses_ai_agents
+    - uses_cache
+    - uses_feature_flags
+    - uses_queues
+  verification_method:
+    label: Verification Method
+    asks: How is compliance verified?
+    shape: flat
+    was: check.method
+    values:
+      test:
+        means: A deterministic tool produces pass or fail (linter, type checker, CI job, scanner). The agent runs
+          it or reads its output.
+        was: tool
+      inspection:
+        means: An agent reads the evidence and judges it against the statement.
+        was: agent
+      attestation:
+        means: Only a human can confirm it. The agent looks for a current attestation record (§9).
+        was: attestation
+  determinism:
+    label: Determinism
+    asks: How much judgement does verification require?
+    shape: chain
+    was: new
+    values:
+      deterministic:
+        means: null
+        assigned_when: the verification method is test
+      partially_judged:
+        means: null
+        assigned_when: the verification method is inspection, and the rule names tooling that helps
+      judged:
+        means: null
+        assigned_when: the verification method is inspection with no tooling named, or attestation
+    note: No meaning is written yet. The values were assigned by this script from the verification method and tooling,
+      as a first pass to correct by hand.
+  evidence_source:
+    label: Evidence Source
+    asks: Where is the objective evidence found?
+    shape: flat
+    was: check.evidence
+    values:
+      repo:
+        means: 'Everything needed is in the repository: code, config, docs, git history.'
+      platform:
+        means: 'Evidence lives outside the repo: branch protection, CI settings, dashboards, alerting, production
+          telemetry, issue tracker.'
+      human:
+        means: Evidence is a practice or behavior that leaves no reliable artifact.
+  verification_frequency:
+    label: Verification Frequency
+    asks: How often is it verified?
+    shape: chain, most frequent first
+    was: cadence
+    values:
+      commit:
+        means: The rule is checked on every commit, in seconds
+        typical_verifier: Hooks and deterministic tools on changed files
+      pr:
+        means: The rule is checked on every pull request, in minutes
+        typical_verifier: Deterministic tools, plus the PR reviewer agent on the diff
+      nightly:
+        means: The rule is checked once a day
+        typical_verifier: The nightly auditor agent, reading the whole repository
+      release:
+        means: The rule is checked when a release is cut or tagged
+        typical_verifier: The release gate agent
+      weekly:
+        means: The rule is checked once a week
+        typical_verifier: The platform auditor agent, for evidence outside the repository
+      quarterly:
+        means: The rule is checked once a quarter
+        typical_verifier: Humans renewing attestations; audits
+  status:
+    label: Status
+    asks: Is the requirement in force?
+    shape: flat
+    was: status
+    values:
+      proposed:
+        means: drafted and open for review, not evaluated
+      active:
+        means: null
+      deprecated:
+        means: still evaluated, scheduled for retirement
+      retired:
+        means: a tombstone, never evaluated
+  concerns:
+    label: Cross-Cutting Concerns
+    asks: What else does it bear on?
+    shape: flat; a rule may have several
+    was: tags
+    values:
+      verification:
+        means: null

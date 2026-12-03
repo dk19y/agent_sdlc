@@ -1,0 +1,708 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-a0f16a6a3e05",
+  "title": "Size and complexity · QUALITY",
+  "blocks": [
+    {
+      "id": "QUALITY_SIZE-intro",
+      "text": "Files and functions stay within size and complexity thresholds. Read with [[When does a code-quality threshold earn its place?]].",
+      "children": []
+    },
+    {
+      "id": "topic-a0f16a6a3e05-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-QUALITY_SIZE_001",
+          "text": "“((QUALITY_SIZE_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_SIZE_002",
+          "text": "“((QUALITY_SIZE_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_SIZE_003",
+          "text": "“((QUALITY_SIZE_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_SIZE_004",
+          "text": "“((QUALITY_SIZE_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_SIZE_005",
+          "text": "“((QUALITY_SIZE_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_SIZE_006",
+          "text": "“((QUALITY_SIZE_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_SIZE_007",
+          "text": "“((QUALITY_SIZE_007))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-a0f16a6a3e05-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "QUALITY_SIZE_001",
+          "text": "Module or file length is at most 1000 lines (generated code excluded).",
+          "children": [
+            {
+              "id": "QUALITY_SIZE_001-review",
+              "text": "[x] File length at most 1000 lines #rule [rule:: QUALITY_SIZE_001] [tier:: T1] [status:: active] [pillar:: QUALITY] [topic:: SIZE] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_SIZE_001-why",
+                  "text": "Very long files usually hold several responsibilities, which makes them hard to read, review, and change without merge conflicts.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_001-how",
+                      "text": "Count lines in every source file, excluding generated code. Pass if no file exceeds 1000 lines or every one that does is in the exceptions allowlist.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_001-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_001-tool",
+                      "text": "ESLint max-lines, pylint too-many-lines, or a line-count script in CI",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_001-remedy",
+                      "text": "Split the file along its responsibilities into smaller modules.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_001-source",
+                  "text": "[[Objective quality]] §4 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_001-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_001-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_001-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_001-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_001-review-fingerprint",
+                      "text": "Fingerprint — 382a799ed236",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_001-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_SIZE_002",
+          "text": "Function length is at most 80 lines.",
+          "children": [
+            {
+              "id": "QUALITY_SIZE_002-review",
+              "text": "[x] Function length at most 80 lines #rule [rule:: QUALITY_SIZE_002] [tier:: T1] [status:: active] [pillar:: QUALITY] [topic:: SIZE] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_SIZE_002-why",
+                  "text": "Long functions are hard to hold in mind and hard to test, and they tend to hide several separate steps.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_002-how",
+                      "text": "Run the linter's function-length rule with the threshold set to 80 over non-generated code. Pass if there are zero violations outside the exceptions allowlist.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_002-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_002-tool",
+                      "text": "ESLint max-lines-per-function, pylint too-many-statements, golangci-lint funlen",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_002-remedy",
+                      "text": "Extract the distinct steps of the function into named helper functions.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_002-source",
+                  "text": "[[Objective quality]] §4 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_002-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_002-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_002-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_002-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_002-review-fingerprint",
+                      "text": "Fingerprint — 5fc4b03099d0",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_002-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_SIZE_003",
+          "text": "Cyclomatic complexity is at most 10 per function.",
+          "children": [
+            {
+              "id": "QUALITY_SIZE_003-review",
+              "text": "[x] Cyclomatic complexity at most 10 #rule [rule:: QUALITY_SIZE_003] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: SIZE] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_SIZE_003-why",
+                  "text": "Each branch adds a path that needs a test, and functions with many paths are where untested behavior and defects collect.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_003-how",
+                      "text": "Run a cyclomatic complexity tool with the threshold set to 10 over non-generated code. Pass if no function exceeds it outside the exceptions allowlist.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_003-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_003-tool",
+                      "text": "ESLint complexity, radon or flake8 mccabe, golangci-lint gocyclo, lizard",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_003-remedy",
+                      "text": "Split the function, replace branching with a lookup table or polymorphism, or use early returns to remove paths.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_003-source",
+                  "text": "[[Objective quality]] §4 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_003-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_003-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_003-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_003-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_003-review-fingerprint",
+                      "text": "Fingerprint — b72b272d061f",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_003-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_SIZE_004",
+          "text": "Cognitive complexity is at most 15 per function.",
+          "children": [
+            {
+              "id": "QUALITY_SIZE_004-review",
+              "text": "[ ] Cognitive complexity at most 15 #rule #flagged [rule:: QUALITY_SIZE_004] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: SIZE] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_SIZE_004-why",
+                  "text": "Cognitive complexity measures how hard the control flow is for a person to follow, which predicts review mistakes better than branch count alone.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_004-how",
+                      "text": "Run a cognitive complexity tool with the threshold set to 15 over non-generated code. Pass if no function exceeds it outside the exceptions allowlist.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_004-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_004-tool",
+                      "text": "SonarQube or eslint-plugin-sonarjs cognitive-complexity, golangci-lint gocognit",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_004-remedy",
+                      "text": "Flatten nested conditionals and extract nested blocks into separate functions.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_004-source",
+                  "text": "[[Objective quality]] §4 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_004-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_004-history",
+                  "text": "Review record at import · never",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_004-review-flagged",
+                      "text": "Flagged — True",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_004-review-flagged_on",
+                      "text": "Flagged on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_004-review-flagged_by",
+                      "text": "Flagged by — dhana",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0025",
+              "author": "dhana",
+              "time": "2026-11-22T20:14:16Z",
+              "text": "What is cognitive complexity ? Did you make it up ?",
+              "resolved": false
+            }
+          ]
+        },
+        {
+          "id": "QUALITY_SIZE_005",
+          "text": "Functions take at most 5 parameters.",
+          "children": [
+            {
+              "id": "QUALITY_SIZE_005-review",
+              "text": "[x] At most 5 parameters per function #rule [rule:: QUALITY_SIZE_005] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: SIZE] [pack:: base] [severity:: low] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_SIZE_005-why",
+                  "text": "Long parameter lists are easy to call with arguments in the wrong order and usually mean a missing type that groups them.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_005-how",
+                      "text": "Run the linter's parameter-count rule with the threshold set to 5 over non-generated code. Pass if there are zero violations outside the exceptions allowlist.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_005-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_005-tool",
+                      "text": "ESLint max-params, pylint too-many-arguments, revive argument-limit",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_005-remedy",
+                      "text": "Group related parameters into a named options or request type.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_005-source",
+                  "text": "[[Objective quality]] §4 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_005-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_005-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_005-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_005-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_005-review-fingerprint",
+                      "text": "Fingerprint — 6a581bcfa0be",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_005-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_SIZE_006",
+          "text": "Nesting depth is at most 4.",
+          "children": [
+            {
+              "id": "QUALITY_SIZE_006-review",
+              "text": "[x] Nesting depth at most 4 #rule [rule:: QUALITY_SIZE_006] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: SIZE] [pack:: base] [severity:: low] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_SIZE_006-why",
+                  "text": "Deeply nested code forces the reader to track many conditions at once and hides the main path of the function.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_006-how",
+                      "text": "Run the linter's nesting-depth rule with the threshold set to 4 over non-generated code. Pass if there are zero violations outside the exceptions allowlist.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_006-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_006-tool",
+                      "text": "ESLint max-depth, pylint too-many-nested-blocks, golangci-lint nestif",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_006-remedy",
+                      "text": "Use guard clauses and early returns, or extract the inner block into its own function.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_006-source",
+                  "text": "[[Objective quality]] §4 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_006-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_006-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_006-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_006-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_006-review-fingerprint",
+                      "text": "Fingerprint — 72079cbc0ffa",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_006-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_SIZE_007",
+          "text": "Duplicated code is below 3%.",
+          "children": [
+            {
+              "id": "QUALITY_SIZE_007-review",
+              "text": "[x] Duplicated code below 3% #rule [rule:: QUALITY_SIZE_007] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: SIZE] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_SIZE_007-why",
+                  "text": "Duplicated logic must be fixed in every copy, and the copy that gets missed becomes a defect.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_007-how",
+                      "text": "Run a copy-paste detector over non-generated source and read the duplicated-lines percentage. Pass if it is below 3%.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_007-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_007-tool",
+                      "text": "jscpd, PMD CPD, or SonarQube duplication metric",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_007-remedy",
+                      "text": "Extract the duplicated blocks into a shared function or module, starting with the largest clones.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_SIZE_007-source",
+                  "text": "[[Objective quality]] §4 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_007-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_SIZE_007-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_SIZE_007-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_007-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_007-review-fingerprint",
+                      "text": "Fingerprint — 15012c3f0b65",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_SIZE_007-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "QUALITY_SIZE_007-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-2d936cad1c242c8da24e",
+                  "text": "A copy-paste detector run with a single 3% threshold is one tool and one setting, and it serves change safety for a second contributor ('the copy that gets missed becomes a defect'), yet the rule sits at T2 with no cost argument for the higher tier.",
+                  "children": [
+                    {
+                      "id": "finding-2d936cad1c242c8da24e-source",
+                      "text": "((META_TIERS_001)) [source:: review:meta-review] [decision:: open] [confidence:: low]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-2d936cad1c242c8da24e-suggest",
+                      "text": "Move to T1 as a PR-level duplication report that uses the existing exceptions allowlist for legacy clones. [suggested-tier:: T1]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_TIERS_001|QUALITY_SIZE_007|A copy-paste detector run with a single 3% threshold is one "
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0017",
+              "author": "dhana",
+              "time": "2026-11-22T20:08:13Z",
+              "text": "How do you find this ?",
+              "resolved": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

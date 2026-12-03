@@ -1,0 +1,816 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-3778f8da6e1c",
+  "title": "UI testing · UI",
+  "blocks": [
+    {
+      "id": "UI_TESTING-intro",
+      "text": "Component, visual, end-to-end, and cross-browser tests, plus mock fidelity. Read with [[What evidence would make us ship this interface?]].",
+      "children": []
+    },
+    {
+      "id": "topic-3778f8da6e1c-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-UI_TESTING_001",
+          "text": "“((UI_TESTING_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_TESTING_002",
+          "text": "“((UI_TESTING_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_TESTING_003",
+          "text": "“((UI_TESTING_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_TESTING_004",
+          "text": "“((UI_TESTING_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_TESTING_005",
+          "text": "“((UI_TESTING_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_TESTING_006",
+          "text": "“((UI_TESTING_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_TESTING_007",
+          "text": "“((UI_TESTING_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_TESTING_008",
+          "text": "“((UI_TESTING_008))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_TESTING_009",
+          "text": "“((UI_TESTING_009))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_TESTING_010",
+          "text": "“((UI_TESTING_010))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-3778f8da6e1c-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "UI_TESTING_001",
+          "text": "Component tests cover component behavior in isolation.",
+          "children": [
+            {
+              "id": "UI_TESTING_001-review",
+              "text": "[ ] Component tests in isolation #rule [rule:: UI_TESTING_001] [tier:: T1] [status:: active] [pillar:: UI] [topic:: TESTING] [pack:: ui] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_TESTING_001-why",
+                  "text": "Without component tests, UI behavior regressions are found only by hand or by slow end-to-end runs.",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_001-how",
+                      "text": "Map components with behavior (state, events, conditional rendering) to test files; pass if each such component has tests that render it alone and assert its behavior, and the tests run in CI.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_001-tool",
+                      "text": "Testing Library with a coverage report",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_001-remedy",
+                      "text": "Add component tests for the interactive components that have none.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_001-source",
+                  "text": "[[UI discipline]] §6 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_001-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_TESTING_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-2a7f8dd511f1c5e38260",
+                  "text": "left to agent judgment but names a tool: Testing Library with a coverage report",
+                  "children": [
+                    {
+                      "id": "finding-2a7f8dd511f1c5e38260-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|UI_TESTING_001|left to agent judgment but names a tool: Testing Library wit"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_TESTING_002",
+          "text": "Tests select elements by accessible role, label, or text, not class or DOM structure.",
+          "children": [
+            {
+              "id": "UI_TESTING_002-review",
+              "text": "[ ] Query by role, label, or text #rule [rule:: UI_TESTING_002] [tier:: T1] [status:: active] [pillar:: UI] [topic:: TESTING] [pack:: ui] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_TESTING_002-why",
+                  "text": "Selectors tied to classes and structure break on refactors and do not prove the element is accessible.",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_002-how",
+                      "text": "Search UI tests for class, id, tag-path, and XPath selectors (querySelector, CSS locators, nth-child chains); pass if tests locate elements by role, label, or text, with test ids only where no accessible handle exists.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_002-tool",
+                      "text": "eslint-plugin-testing-library (no-container, no-node-access)",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_002-remedy",
+                      "text": "Replace structural selectors with role, label, or text queries and enable the testing-library lint rules.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_002-source",
+                  "text": "[[UI discipline]] §6 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_002-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_TESTING_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-cd1877aa9525de975b51",
+                  "text": "left to agent judgment but names a tool: eslint-plugin-testing-library (no-container, no-node-access)",
+                  "children": [
+                    {
+                      "id": "finding-cd1877aa9525de975b51-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|UI_TESTING_002|left to agent judgment but names a tool: eslint-plugin-testi"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_TESTING_003",
+          "text": "Visual regression tests cover every story and state.",
+          "children": [
+            {
+              "id": "UI_TESTING_003-review",
+              "text": "[ ] Visual regression on every story #rule [rule:: UI_TESTING_003] [tier:: T2] [status:: active] [pillar:: UI] [topic:: TESTING] [pack:: ui] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_TESTING_003-why",
+                  "text": "Unintended visual changes are invisible to behavioral tests.",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_003-how",
+                      "text": "Read the visual regression config and CI workflow; pass if the tool snapshots all stories with none excluded without a recorded reason and the job runs on every PR.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_003-tool",
+                      "text": "Chromatic, Playwright screenshots, or Loki",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_003-remedy",
+                      "text": "Run a visual regression tool over the full story set on every PR.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_003-source",
+                  "text": "[[UI discipline]] §6 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_003-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_TESTING_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-e7e7f8f84360b671ec47",
+                  "text": "left to agent judgment but names a tool: Chromatic, Playwright screenshots, or Loki",
+                  "children": [
+                    {
+                      "id": "finding-e7e7f8f84360b671ec47-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|UI_TESTING_003|left to agent judgment but names a tool: Chromatic, Playwrig"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_TESTING_004",
+          "text": "Visual tests freeze time, fonts, animations, and data.",
+          "children": [
+            {
+              "id": "UI_TESTING_004-review",
+              "text": "[ ] Deterministic visual tests #rule [rule:: UI_TESTING_004] [tier:: T2] [status:: active] [pillar:: UI] [topic:: TESTING] [pack:: ui] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_TESTING_004-why",
+                  "text": "Non-deterministic screenshots produce false diffs, and teams then stop trusting or reading them.",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_004-how",
+                      "text": "Inspect the visual test setup; pass if it mocks the clock, loads fixed fonts before capture, disables animations and transitions, and uses fixed fixture data instead of live or random data.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_004-remedy",
+                      "text": "Add a shared visual-test setup that fixes the clock, preloads fonts, disables animations, and supplies fixture data.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_004-source",
+                  "text": "[[UI discipline]] §6 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_004-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_TESTING_005",
+          "text": "End-to-end tests cover critical user journeys in real browsers.",
+          "children": [
+            {
+              "id": "UI_TESTING_005-review",
+              "text": "[ ] End-to-end tests for critical journeys #rule [rule:: UI_TESTING_005] [tier:: T2] [status:: active] [pillar:: UI] [topic:: TESTING] [pack:: ui] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_TESTING_005-why",
+                  "text": "Only tests through a real browser show that the critical journeys work with the pieces integrated.",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_005-how",
+                      "text": "Find the declared list of critical journeys (PRD, test plan, or test tags) and the end-to-end suite; pass if each critical journey has an end-to-end test that runs in a real browser engine in CI.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_005-tool",
+                      "text": "Playwright or Cypress",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_005-remedy",
+                      "text": "Write end-to-end tests for each critical journey and run them in CI.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_005-source",
+                  "text": "[[UI discipline]] §6 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_005-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_TESTING_005-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-a393798e29c3c7985686",
+                  "text": "left to agent judgment but names a tool: Playwright or Cypress",
+                  "children": [
+                    {
+                      "id": "finding-a393798e29c3c7985686-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|UI_TESTING_005|left to agent judgment but names a tool: Playwright or Cypre"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_TESTING_006",
+          "text": "Supported browsers and versions are declared (e.g. `browserslist`).",
+          "children": [
+            {
+              "id": "UI_TESTING_006-review",
+              "text": "[ ] Supported browsers are declared #rule [rule:: UI_TESTING_006] [tier:: T2] [status:: active] [pillar:: UI] [topic:: TESTING] [pack:: web] [severity:: low] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_TESTING_006-why",
+                  "text": "Without a declared matrix, build targets and test coverage are guesses and support questions have no answer.",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_006-how",
+                      "text": "Look for a browserslist entry, a .browserslistrc file, or an equivalent documented support matrix; pass if supported browsers and versions are stated explicitly and not left to tool defaults.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_006-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_006-tool",
+                      "text": "npx browserslist",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_006-remedy",
+                      "text": "Add an explicit browserslist configuration that states the supported browsers and versions.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_006-source",
+                  "text": "[[UI discipline]] §6 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_006-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_TESTING_006-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-a2c570ab5f44f8b7e42b",
+                  "text": "left to agent judgment but names a tool: npx browserslist",
+                  "children": [
+                    {
+                      "id": "finding-a2c570ab5f44f8b7e42b-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|UI_TESTING_006|left to agent judgment but names a tool: npx browserslist"
+                },
+                {
+                  "id": "finding-0e066a38be012cf1222d",
+                  "text": "'Supported browsers and versions are declared (e.g. browserslist)' is a single config file that takes minutes and tells a second contributor what their CSS and code must support.",
+                  "children": [
+                    {
+                      "id": "finding-0e066a38be012cf1222d-source",
+                      "text": "((META_TIERS_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-0e066a38be012cf1222d-suggest",
+                      "text": "Move to T1. [suggested-tier:: T1]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_TIERS_001|UI_TESTING_006|'Supported browsers and versions are declared (e.g. browsers"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_TESTING_007",
+          "text": "The declared browser and viewport matrix is tested.",
+          "children": [
+            {
+              "id": "UI_TESTING_007-review",
+              "text": "[ ] Declared browser and viewport matrix tested #rule [rule:: UI_TESTING_007] [tier:: T2] [status:: active] [pillar:: UI] [topic:: TESTING] [pack:: web] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_TESTING_007-why",
+                  "text": "Browsers and viewports that are supported but never tested break without anyone noticing.",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_007-how",
+                      "text": "Compare the declared browser and viewport matrix with the projects in the end-to-end or cross-browser test config that run in CI; pass if every declared browser engine and viewport class has a test project.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_007-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_007-tool",
+                      "text": "Playwright projects or a device cloud such as BrowserStack",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_007-remedy",
+                      "text": "Add test projects for each declared browser engine and viewport and run them in CI.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_007-source",
+                  "text": "[[UI discipline]] §6 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_007-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_TESTING_007-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-3f325472e62ccceecaeb",
+                  "text": "left to agent judgment but names a tool: Playwright projects or a device cloud such as BrowserStack",
+                  "children": [
+                    {
+                      "id": "finding-3f325472e62ccceecaeb-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|UI_TESTING_007|left to agent judgment but names a tool: Playwright projects"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_TESTING_008",
+          "text": "The implementation is compared to the approved mock before merge, with screenshots in the PR.",
+          "children": [
+            {
+              "id": "UI_TESTING_008-review",
+              "text": "[ ] Mock fidelity review before merge #rule [rule:: UI_TESTING_008] [tier:: T2] [status:: active] [pillar:: UI] [topic:: TESTING] [pack:: ui] [severity:: medium] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_TESTING_008-why",
+                  "text": "Differences from the approved design are cheapest to fix before the change merges.",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_008-how",
+                      "text": "Sample recent merged PRs that changed UI; pass if each links the approved mock and includes screenshots of the implementation for comparison.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_008-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_008-remedy",
+                      "text": "Require screenshots and the mock link in UI PRs and have reviewers compare them before approving.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_008-source",
+                  "text": "[[UI discipline]] §6 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_008-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_TESTING_009",
+          "text": "The PR template requires a link to the approved mock, screenshots of all states, and a11y notes.",
+          "children": [
+            {
+              "id": "UI_TESTING_009-review",
+              "text": "[ ] PR template covers mock, screenshots, a11y #rule [rule:: UI_TESTING_009] [tier:: T2] [status:: active] [pillar:: UI] [topic:: TESTING] [pack:: ui] [severity:: low] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_TESTING_009-why",
+                  "text": "A template prompt makes the evidence reviewers need a default part of every UI PR.",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_009-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_009-how",
+                      "text": "Read the pull request template in the repo; pass if it has fields for the approved mock link, screenshots of all states, and accessibility notes.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_009-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_009-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_009-remedy",
+                      "text": "Add the mock link, screenshots, and accessibility notes fields to the pull request template.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_009-source",
+                  "text": "[[UI discipline]] §9 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_009-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_TESTING_010",
+          "text": "Release gate: no a11y violations, budgets met, critical flows verified with a screen reader.",
+          "children": [
+            {
+              "id": "UI_TESTING_010-review",
+              "text": "[ ] UI release gate #rule [rule:: UI_TESTING_010] [tier:: T2] [status:: active] [pillar:: UI] [topic:: TESTING] [pack:: ui] [severity:: high] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_TESTING_010-why",
+                  "text": "Checks that do not block a release get skipped under deadline pressure.",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_010-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_010-how",
+                      "text": "Inspect the release pipeline or release checklist and the record for the latest release; pass if the release was blocked on a passing accessibility audit and performance budgets and the record includes a screen reader verification sign-off.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_TESTING_010-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_010-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_TESTING_010-remedy",
+                      "text": "Make the accessibility audit and budget jobs required for release and add a screen reader sign-off item to the release checklist.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_TESTING_010-source",
+                  "text": "[[UI discipline]] §9 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_TESTING_010-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_TESTING_010-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-0efde3c7dfa3c6fe8399",
+                  "text": "'no a11y violations, budgets met, critical flows verified with a screen reader' is three gates, and the audit, the budgets, and the screen reader sign-off use different evidence and are fixed by different work.",
+                  "children": [
+                    {
+                      "id": "finding-0efde3c7dfa3c6fe8399-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: high]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-0efde3c7dfa3c6fe8399-suggest",
+                      "text": "Split into one release gate per condition: an accessibility audit gate, a performance budget gate, and a screen reader sign-off item.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|UI_TESTING_010|'no a11y violations, budgets met, critical flows verified wi"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

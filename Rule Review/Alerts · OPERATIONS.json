@@ -1,0 +1,383 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-2ac7199e6c40",
+  "title": "Alerts · OPERATIONS",
+  "blocks": [
+    {
+      "id": "OPERATIONS_ALERTS-intro",
+      "text": "Alerts fire on symptoms, are actionable, and link to runbooks. Read with [[What earns a page to the on-call engineer?]].",
+      "children": []
+    },
+    {
+      "id": "topic-2ac7199e6c40-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-OPERATIONS_ALERTS_001",
+          "text": "“((OPERATIONS_ALERTS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_ALERTS_002",
+          "text": "“((OPERATIONS_ALERTS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_ALERTS_003",
+          "text": "“((OPERATIONS_ALERTS_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_ALERTS_004",
+          "text": "“((OPERATIONS_ALERTS_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_ALERTS_005",
+          "text": "“((OPERATIONS_ALERTS_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-2ac7199e6c40-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "OPERATIONS_ALERTS_001",
+          "text": "Pages fire on SLO burn rate (user impact), not raw CPU or single errors.",
+          "children": [
+            {
+              "id": "OPERATIONS_ALERTS_001-review",
+              "text": "[ ] Pages fire on SLO burn rate [rule:: OPERATIONS_ALERTS_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_ALERTS_001-why",
+                  "text": "Paging on causes instead of user impact creates noise that trains on-call to ignore pages and still misses real impact.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_ALERTS_001-how",
+                      "text": "List the alert rules routed to paging; pass if each is based on SLO burn rate or another direct measure of user impact, and none page on raw CPU, memory, or a single error.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_ALERTS_001-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_ALERTS_001-remedy",
+                      "text": "Replace cause-based pages with multi-window burn-rate alerts on the SLOs and demote the rest to tickets or dashboards.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_001-source",
+                  "text": "OPERATIONAL_READINESS.md §7 · rules/OPERATIONS.yaml · OPERATIONS_ALERTS_001",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_001-scope",
+                  "text": "service pack · is_service · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_ALERTS_002",
+          "text": "Every alert has a clear action; alerts with no action are deleted.",
+          "children": [
+            {
+              "id": "OPERATIONS_ALERTS_002-review",
+              "text": "[ ] Every alert has a clear action [rule:: OPERATIONS_ALERTS_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_ALERTS_002-why",
+                  "text": "Alerts that require no action consume attention and bury the ones that do.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_ALERTS_002-how",
+                      "text": "For each alert rule, read its description and linked runbook; pass if each states what the responder should do, and no alert is informational only.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_ALERTS_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_ALERTS_002-remedy",
+                      "text": "Delete alerts that have no action or convert them to dashboard panels, and write the action into the remaining ones.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_002-source",
+                  "text": "OPERATIONAL_READINESS.md §7 · rules/OPERATIONS.yaml · OPERATIONS_ALERTS_002",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_002-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_ALERTS_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-d1caa3f290568c8b47d7",
+                  "text": "statement uses 'clear'",
+                  "children": [
+                    {
+                      "id": "finding-d1caa3f290568c8b47d7-source",
+                      "text": "validator · META_RULE_FORM_007 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_ALERTS_003",
+          "text": "Every alert links to a runbook.",
+          "children": [
+            {
+              "id": "OPERATIONS_ALERTS_003-review",
+              "text": "[ ] Every alert links to a runbook [rule:: OPERATIONS_ALERTS_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_ALERTS_003-why",
+                  "text": "A responder paged at night should not have to search for what the alert means or what to do.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_ALERTS_003-how",
+                      "text": "Check each alert rule for a runbook link annotation; pass if every alert has one and the link resolves to an existing runbook entry.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_ALERTS_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_ALERTS_003-remedy",
+                      "text": "Add a runbook link annotation to every alert rule and enforce it with an alert-rule lint.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_003-source",
+                  "text": "OPERATIONAL_READINESS.md §7 · rules/OPERATIONS.yaml · OPERATIONS_ALERTS_003",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_003-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_ALERTS_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-3c07f6647dc9b58a06d3",
+                  "text": "left to agent judgment but names a tool: Alert-rule lint requiring a runbook_url annotation (for example pint)",
+                  "children": [
+                    {
+                      "id": "finding-3c07f6647dc9b58a06d3-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_ALERTS_004",
+          "text": "Alert rules are versioned and reviewed in the repo.",
+          "children": [
+            {
+              "id": "OPERATIONS_ALERTS_004-review",
+              "text": "[ ] Alert rules versioned and reviewed [rule:: OPERATIONS_ALERTS_004] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_ALERTS_004-why",
+                  "text": "Alert rules changed in a UI without review can be silently loosened or broken.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_ALERTS_004-how",
+                      "text": "Look for alert rule definitions in the repository and check their git history; pass if the service's alerts are defined there and changed through reviewed pull requests.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_ALERTS_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_ALERTS_004-remedy",
+                      "text": "Move alert rules into files in the repository and deploy them from CI.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_004-source",
+                  "text": "OPERATIONAL_READINESS.md §7 · rules/OPERATIONS.yaml · OPERATIONS_ALERTS_004",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_004-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_ALERTS_005",
+          "text": "Alert rules are unit-tested against synthetic data where tooling allows.",
+          "children": [
+            {
+              "id": "OPERATIONS_ALERTS_005-review",
+              "text": "[ ] Alert rules unit-tested [rule:: OPERATIONS_ALERTS_005] [status:: active] [tier:: T3]",
+              "children": [
+                {
+                  "id": "OPERATIONS_ALERTS_005-why",
+                  "text": "An alert rule with a query mistake fails silently and is discovered only when it does not fire during an incident.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_ALERTS_005-how",
+                      "text": "Look for alert rule tests that feed synthetic series and assert firing and non-firing cases, and confirm they run in CI; pass if they exist for the paging alerts, or the alerting tool has no test support.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_ALERTS_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_ALERTS_005-remedy",
+                      "text": "Add rule tests with synthetic input series for each paging alert and run them in CI.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_005-source",
+                  "text": "OPERATIONAL_READINESS.md §7 · rules/OPERATIONS.yaml · OPERATIONS_ALERTS_005",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_ALERTS_005-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_ALERTS_005-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-b8df8e834cdea16cfcb3",
+                  "text": "left to agent judgment but names a tool: promtool test rules",
+                  "children": [
+                    {
+                      "id": "finding-b8df8e834cdea16cfcb3-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

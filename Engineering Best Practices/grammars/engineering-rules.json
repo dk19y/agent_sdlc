@@ -1,0 +1,52 @@
+{
+  "format": "apogee-grammar/1",
+  "title": "Engineering rules",
+  "sections": [
+    {
+      "key": "records",
+      "title": "Review each rule and its evidence",
+      "required": true
+    }
+  ],
+  "tags": {
+    "rule": {
+      "required": [
+        "rule",
+        "pillar",
+        "topic",
+        "status",
+        "tier",
+        "severity",
+        "pack"
+      ]
+    }
+  },
+  "values": {
+    "status": [
+      "active",
+      "deprecated",
+      "proposed",
+      "retired"
+    ],
+    "tier": [
+      "T0",
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "severity": [
+      "critical",
+      "high",
+      "low",
+      "medium"
+    ],
+    "pack": [
+      "ai",
+      "base",
+      "meta",
+      "service",
+      "ui",
+      "web"
+    ]
+  }
+}

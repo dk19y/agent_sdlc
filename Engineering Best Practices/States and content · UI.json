@@ -1,0 +1,641 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-e1cdab4a24a5",
+  "title": "States and content · UI",
+  "blocks": [
+    {
+      "id": "UI_STATES-intro",
+      "text": "Every state and content edge case is implemented, not just the happy path. Read with [[Can a person finish the screen when something goes wrong?]].",
+      "children": []
+    },
+    {
+      "id": "topic-e1cdab4a24a5-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-UI_STATES_001",
+          "text": "“((UI_STATES_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_STATES_002",
+          "text": "“((UI_STATES_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_STATES_003",
+          "text": "“((UI_STATES_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_STATES_004",
+          "text": "“((UI_STATES_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_STATES_005",
+          "text": "“((UI_STATES_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_STATES_006",
+          "text": "“((UI_STATES_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_STATES_007",
+          "text": "“((UI_STATES_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_STATES_008",
+          "text": "“((UI_STATES_008))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_STATES_009",
+          "text": "“((UI_STATES_009))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-e1cdab4a24a5-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "UI_STATES_001",
+          "text": "Loading state uses skeletons or progress indicators with no layout shift.",
+          "children": [
+            {
+              "id": "UI_STATES_001-review",
+              "text": "[ ] Loading state without layout shift #rule [rule:: UI_STATES_001] [tier:: T1] [status:: active] [pillar:: UI] [topic:: STATES] [pack:: ui] [severity:: low] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_STATES_001-why",
+                  "text": "Blank or jumping screens make the UI look broken and cause mis-clicks.",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_STATES_001-how",
+                      "text": "For each data-fetching view, find what renders while data is pending; pass if every such view renders a skeleton or progress indicator that reserves the space of the loaded content.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_STATES_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_STATES_001-remedy",
+                      "text": "Add skeletons or progress indicators sized to match the loaded content.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_001-source",
+                  "text": "[[UI discipline]] §2 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_001-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_STATES_002",
+          "text": "Empty state explains why it is empty and what to do next.",
+          "children": [
+            {
+              "id": "UI_STATES_002-review",
+              "text": "[ ] Empty state explains and guides #rule [rule:: UI_STATES_002] [tier:: T1] [status:: active] [pillar:: UI] [topic:: STATES] [pack:: ui] [severity:: low] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_STATES_002-why",
+                  "text": "A blank area leaves users unsure whether the screen failed or has no data.",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_STATES_002-how",
+                      "text": "For each list, table, and collection view, find the zero-items branch; pass if it renders text saying why it is empty and a next action or pointer.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_STATES_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_STATES_002-remedy",
+                      "text": "Add an empty-state component with an explanation and a next-step action to each collection view.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_002-source",
+                  "text": "[[UI discipline]] §2 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_002-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_STATES_003",
+          "text": "Error state shows a human-readable message and recovery action, never raw errors or stack traces.",
+          "children": [
+            {
+              "id": "UI_STATES_003-review",
+              "text": "[ ] Human-readable errors with recovery #rule [rule:: UI_STATES_003] [tier:: T1] [status:: active] [pillar:: UI] [topic:: STATES] [pack:: ui] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_STATES_003-why",
+                  "text": "Raw errors confuse users, give them no way forward, and can leak internal details.",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_STATES_003-how",
+                      "text": "Inspect error boundaries and request error handlers; pass if every failure path renders a written message with a recovery action (retry, go back, contact) and no path renders an exception message, response body, or stack trace.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_STATES_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_STATES_003-remedy",
+                      "text": "Map errors to user-facing messages with a recovery action in a shared error component and error boundary.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_003-source",
+                  "text": "[[UI discipline]] §2 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_003-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_STATES_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-075c6d5d1615d8aa2e9d",
+                  "text": "The statement bundles a recovery action ('shows a human-readable message and recovery action') with a leak ban ('never raw errors or stack traces'), two concerns fixed by different work that can pass or fail independently.",
+                  "children": [
+                    {
+                      "id": "finding-075c6d5d1615d8aa2e9d-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-075c6d5d1615d8aa2e9d-suggest",
+                      "text": "Split into a rule that every error state offers a recovery action and a rule that no error state renders raw error text or stack traces.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|UI_STATES_003|The statement bundles a recovery action ('shows a human-read"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_STATES_004",
+          "text": "Partial data or partial failure is handled gracefully.",
+          "children": [
+            {
+              "id": "UI_STATES_004-review",
+              "text": "[ ] Partial data handled gracefully #rule [rule:: UI_STATES_004] [tier:: T2] [status:: active] [pillar:: UI] [topic:: STATES] [pack:: ui] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_STATES_004-why",
+                  "text": "One failed section should not blank or crash a screen whose other data loaded.",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_STATES_004-how",
+                      "text": "For views that combine several requests or optional fields, check the code and tests for the case where one source fails or a field is missing; pass if the rest of the view still renders and the failed part shows its own error or placeholder.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_STATES_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_STATES_004-remedy",
+                      "text": "Isolate each section's loading and error handling so one failure degrades only that section.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_004-source",
+                  "text": "[[UI discipline]] §2 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_004-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_STATES_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-b9996435eb2177d9dba0",
+                  "text": "statement uses 'gracefully'",
+                  "children": [
+                    {
+                      "id": "finding-b9996435eb2177d9dba0-source",
+                      "text": "((META_RULE_FORM_007)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_RULE_FORM_007|UI_STATES_004|statement uses 'gracefully'"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_STATES_005",
+          "text": "User-initiated actions get a success confirmation.",
+          "children": [
+            {
+              "id": "UI_STATES_005-review",
+              "text": "[ ] Success confirmation for user actions #rule [rule:: UI_STATES_005] [tier:: T1] [status:: active] [pillar:: UI] [topic:: STATES] [pack:: ui] [severity:: low] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_STATES_005-why",
+                  "text": "Without feedback users cannot tell whether an action worked and repeat it.",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_STATES_005-how",
+                      "text": "Find the handlers for create, update, delete, and submit actions; pass if each success path produces a visible confirmation such as a toast, inline message, or clear state change.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_STATES_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_STATES_005-remedy",
+                      "text": "Show a confirmation message or visible state change on the success path of each mutation.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_005-source",
+                  "text": "[[UI discipline]] §2 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_005-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_STATES_006",
+          "text": "Permission-denied state is explained; no broken or hidden-but-reachable controls.",
+          "children": [
+            {
+              "id": "UI_STATES_006-review",
+              "text": "[ ] Permission-denied state is explained #rule [rule:: UI_STATES_006] [tier:: T2] [status:: active] [pillar:: UI] [topic:: STATES] [pack:: ui] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_STATES_006-why",
+                  "text": "Controls that fail silently or remain reachable without permission confuse users and can expose actions they should not trigger.",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_STATES_006-how",
+                      "text": "Inspect how 401 and 403 responses and role checks are rendered; pass if denied views explain the missing permission, and controls the user may not use are either removed from the DOM and routes or disabled with an explanation.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_STATES_006-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_STATES_006-remedy",
+                      "text": "Add a permission-denied view and gate controls and routes on the same permission check.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_006-source",
+                  "text": "[[UI discipline]] §2 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_006-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_STATES_006-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-1beabb0589cd8f083248",
+                  "text": "'Permission-denied state is explained; no broken or hidden-but-reachable controls' joins an explanation view with control gating, which can pass or fail independently.",
+                  "children": [
+                    {
+                      "id": "finding-1beabb0589cd8f083248-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: high]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-1beabb0589cd8f083248-suggest",
+                      "text": "Split into a rule for explaining permission-denied views and a rule for removing or disabling controls and routes the user may not use.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|UI_STATES_006|'Permission-denied state is explained; no broken or hidden-b"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_STATES_007",
+          "text": "Behavior on network loss and high latency is defined.",
+          "children": [
+            {
+              "id": "UI_STATES_007-review",
+              "text": "[ ] Offline and slow-network behavior defined #rule [rule:: UI_STATES_007] [tier:: T2] [status:: active] [pillar:: UI] [topic:: STATES] [pack:: ui] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_STATES_007-why",
+                  "text": "Undefined network behavior shows up as frozen screens, lost input, and duplicate submissions.",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_STATES_007-how",
+                      "text": "Look for request timeouts, retry or offline handling, and tests or mock states for offline and slow responses; pass if the mock or code defines what the user sees on network loss and on slow requests for the main flows.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_STATES_007-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_STATES_007-remedy",
+                      "text": "Define offline and slow-network states in the mock and implement them with request timeouts, retry, and an offline indicator.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_007-source",
+                  "text": "[[UI discipline]] §2 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_007-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_STATES_008",
+          "text": "Content edge cases are tested: long strings, missing fields, large numbers, pluralization, RTL.",
+          "children": [
+            {
+              "id": "UI_STATES_008-review",
+              "text": "[ ] Content edge cases are tested #rule [rule:: UI_STATES_008] [tier:: T2] [status:: active] [pillar:: UI] [topic:: STATES] [pack:: ui] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_STATES_008-why",
+                  "text": "Real content breaks layouts that were only tried with ideal sample data.",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_STATES_008-how",
+                      "text": "Search stories and tests for fixtures with long strings, missing optional fields, very large numbers, zero, one, and many counts, and RTL; pass if content-bearing components have cases for each category (RTL only where RTL locales are supported).",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_STATES_008-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_STATES_008-remedy",
+                      "text": "Add edge-case stories or test fixtures for each content category to content-bearing components.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_008-source",
+                  "text": "[[UI discipline]] §2 · rules/UI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_008-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_STATES_009",
+          "text": "Destructive actions are reversible (undo) rather than guarded by confirmation dialogs.",
+          "children": [
+            {
+              "id": "UI_STATES_009-review",
+              "text": "[ ] Undo instead of confirmation dialogs #rule [rule:: UI_STATES_009] [tier:: T3] [status:: active] [pillar:: UI] [topic:: STATES] [pack:: ui] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "UI_STATES_009-why",
+                  "text": "Users dismiss confirmation dialogs by habit, so only reversibility actually protects them from mistakes.",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_009-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_STATES_009-how",
+                      "text": "List the destructive actions (delete, archive, remove, overwrite) and how each is guarded; pass if each offers undo or restore (soft delete, trash, undo toast) and does not rely on a confirmation dialog alone.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_STATES_009-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_009-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_STATES_009-remedy",
+                      "text": "Implement soft delete or a delayed commit with an undo action in place of the confirmation dialog.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_STATES_009-source",
+                  "text": "[[Foundations]] §5 · rules/UI.yaml · discipline document gap",
+                  "children": []
+                },
+                {
+                  "id": "UI_STATES_009-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

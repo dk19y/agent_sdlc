@@ -1,0 +1,221 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-ea5c14fe4989",
+  "title": "Shape of the tree · META",
+  "blocks": [
+    {
+      "id": "META_TREE-intro",
+      "text": "How pillars and sub-dimensions are kept healthy. Read with [[When should a rule belong in this collection?]].",
+      "children": []
+    },
+    {
+      "id": "topic-ea5c14fe4989-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-META_TREE_001",
+          "text": "“((META_TREE_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_TREE_002",
+          "text": "“((META_TREE_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_TREE_003",
+          "text": "“((META_TREE_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-ea5c14fe4989-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "META_TREE_001",
+          "text": "Every rule belongs to exactly one sub-dimension that exists in DIMENSIONS.yaml, and its ID begins with that pillar and sub-dimension.",
+          "children": [
+            {
+              "id": "META_TREE_001-review",
+              "text": "[ ] Every rule sits in exactly one existing sub-dimension #rule [rule:: META_TREE_001] [tier:: T0] [status:: proposed] [pillar:: META] [topic:: TREE] [pack:: meta] [severity:: high] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "META_TREE_001-why",
+                  "text": "A rule with no clear home cannot be rolled up or found.",
+                  "children": []
+                },
+                {
+                  "id": "META_TREE_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_TREE_001-how",
+                      "text": "Run the validator; it checks tree membership and ID prefixes.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_TREE_001-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "META_TREE_001-tool",
+                      "text": "tools/validate.py",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_TREE_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_TREE_001-remedy",
+                      "text": "Move the rule or add the sub-dimension.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_TREE_001-source",
+                  "text": "PROPOSED - · rules/META.yaml",
+                  "children": []
+                },
+                {
+                  "id": "META_TREE_001-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_TREE_002",
+          "text": "Every sub-dimension holds at least 2 and at most 15 rules.",
+          "children": [
+            {
+              "id": "META_TREE_002-review",
+              "text": "[ ] A sub-dimension holds 2 to 15 rules #rule [rule:: META_TREE_002] [tier:: T0] [status:: proposed] [pillar:: META] [topic:: TREE] [pack:: meta] [severity:: low] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "META_TREE_002-why",
+                  "text": "A leaf with one rule is not a category, and one with thirty is hiding several.",
+                  "children": []
+                },
+                {
+                  "id": "META_TREE_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_TREE_002-how",
+                      "text": "Run the validator; it lists sub-dimensions outside the range.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_TREE_002-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "META_TREE_002-tool",
+                      "text": "tools/validate.py",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_TREE_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_TREE_002-remedy",
+                      "text": "Merge thin sub-dimensions and split crowded ones.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_TREE_002-source",
+                  "text": "PROPOSED - · rules/META.yaml",
+                  "children": []
+                },
+                {
+                  "id": "META_TREE_002-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_TREE_003",
+          "text": "A new pillar is added only when its rules cannot be expressed as a sub-dimension of an existing pillar, and the reason is recorded in the changelog.",
+          "children": [
+            {
+              "id": "META_TREE_003-review",
+              "text": "[ ] Pillars only where a sub-dimension will not do #rule [rule:: META_TREE_003] [tier:: T0] [status:: proposed] [pillar:: META] [topic:: TREE] [pack:: meta] [severity:: medium] [cadence:: pr] [method:: agent] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "META_TREE_003-why",
+                  "text": "Pillars are cheap to add and each one makes the report harder to read.",
+                  "children": []
+                },
+                {
+                  "id": "META_TREE_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_TREE_003-how",
+                      "text": "For each pillar added in a release, check the changelog for the reason it could not be a sub-dimension.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_TREE_003-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_TREE_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_TREE_003-remedy",
+                      "text": "Fold the pillar into an existing one or record the reason.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_TREE_003-source",
+                  "text": "PROPOSED - · rules/META.yaml",
+                  "children": []
+                },
+                {
+                  "id": "META_TREE_003-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

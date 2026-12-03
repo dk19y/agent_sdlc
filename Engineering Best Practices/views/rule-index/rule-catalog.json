@@ -1,0 +1,24 @@
+{
+  "format": "apogee-view/1",
+  "title": "Rule catalog",
+  "question": {
+    "scope": "vault",
+    "tags": [
+      "rule"
+    ],
+    "fields": [
+      "rule"
+    ]
+  },
+  "layout": {
+    "kind": "table",
+    "columns": [
+      "rule",
+      "pillar",
+      "tier",
+      "status",
+      "severity",
+      "pack"
+    ]
+  }
+}

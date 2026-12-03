@@ -1,0 +1,1557 @@
+discipline: ai-assisted-development
+name: AI-assisted development
+means: Agents that write code, and standing agents that run continuously, follow the same rules with least privilege
+  and human ownership.
+rules:
+- identifier: same-gates-for-agent-written-code
+  title: Same gates for agent-written code
+  former_identifiers:
+  - AI_GENERATED_CODE_001
+  discipline: ai-assisted-development
+  area: generated-code-quality
+  maturity_tier: T1
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agent-written code passes the same quality, testing, and UI gates, unchanged.
+  rationale: A lower bar for agent-written code lets a large volume of unchecked changes reach main.
+  verification:
+    procedure: Read the CI workflows and branch protection for any condition that skips or relaxes checks by author,
+      bot account, label, or branch prefix, and confirm required checks ran and passed on recent agent-authored
+      PRs. Pass if no bypass exists and the same required checks apply to every PR.
+  corrective_action: Remove author- or label-based skips from CI and require the same status checks for all PRs.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  references: []
+- identifier: agent-changes-include-tests-that-detect-revert
+  title: Agent changes include tests that detect revert
+  former_identifiers:
+  - AI_GENERATED_CODE_002
+  discipline: ai-assisted-development
+  area: generated-code-quality
+  maturity_tier: T1
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agent-written changes include tests that fail when the change is reverted.
+  rationale: Agents readily write tests that pass whether or not the change is present, and such tests protect nothing.
+  verification:
+    procedure: Sample recent agent-assisted PRs (found by commit trailer); for each, confirm the diff adds or changes
+      tests, then revert only the non-test changes and run those tests. Pass if at least one test fails for each
+      sampled behavior change.
+    tooling: Script that checks out the PR, reverts the non-test paths, and runs the changed tests
+  corrective_action: Add a test that exercises the new behavior and confirm it fails on the parent commit before
+    merging.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  references: []
+- identifier: test-weakening-needs-human-justification
+  title: Test weakening needs human justification
+  former_identifiers:
+  - AI_GENERATED_CODE_003
+  discipline: ai-assisted-development
+  area: generated-code-quality
+  maturity_tier: T1
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Deleting, skipping, or loosening tests or assertions needs explicit human justification in the PR.
+  rationale: The quickest way for an agent to make a failing build pass is to weaken the test, which removes the
+    protection the test gave.
+  verification:
+    procedure: Find recent agent-assisted PRs whose diff removes test files or cases, adds skip markers, or loosens
+      assertions, and read the PR description and review comments. Pass if each such PR has a justification written
+      by a human that a reviewer acknowledged.
+  corrective_action: Restore the test, or have the human author state in the PR why it is being removed or loosened
+    and get reviewer sign-off on that point.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  references: []
+- identifier: new-suppressions-justified-and-flagged
+  title: New suppressions justified and flagged
+  former_identifiers:
+  - AI_GENERATED_CODE_004
+  discipline: ai-assisted-development
+  area: generated-code-quality
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: 'New suppressions, `any`, or `# type: ignore` follow the justified-suppression rule; CI flags increases.'
+  rationale: Suppressing a check is the cheapest way to make CI pass, so the count grows unnoticed unless every
+    increase is surfaced.
+  verification:
+    procedure: Confirm a PR check counts lint and type suppressions and catch-all types at base and head and reports
+      any increase, and that the linter rejects suppressions without a reason. Pass if both are configured and run
+      on every PR.
+    tooling: Suppression-count diff script in CI plus require-description lint rules (see QUALITY_TYPES_004, QUALITY_HYGIENE_008)
+  corrective_action: Add a CI step that diffs suppression counts against the base branch and enable the linter rules
+    that require a reason on each suppression.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  references: []
+- identifier: no-hallucinated-apis
+  title: No hallucinated APIs
+  former_identifiers:
+  - AI_GENERATED_CODE_005
+  discipline: ai-assisted-development
+  area: generated-code-quality
+  maturity_tier: T0
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Code compiles and type-checks against real dependencies; no invented functions, flags, or packages.
+  rationale: Agents produce calls to functions, flags, and packages that do not exist, and these fail at runtime
+    if nothing resolves them first.
+  verification:
+    procedure: Install dependencies from the lockfile and run the build and type checker without stubbing or ignoring
+      missing imports. Pass if both succeed and the type checker is not configured to skip unresolved imports or
+      third-party types.
+    tooling: Compiler or type checker in CI against installed dependencies (tsc, mypy without ignore_missing_imports,
+      go build, cargo check)
+  corrective_action: Replace each invented call with the real API from the dependency's documentation and turn off
+    settings that hide unresolved imports.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  references: []
+- identifier: new-packages-verified-as-real-and-intended
+  title: New packages verified as real and intended
+  former_identifiers:
+  - AI_GENERATED_CODE_006
+  discipline: ai-assisted-development
+  area: generated-code-quality
+  maturity_tier: T0
+  severity: critical
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  - has_dependencies
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: New packages are verified to exist, be the intended package (not a typosquat), and pass dependency
+    governance.
+  rationale: Agents suggest package names that do not exist or are near-misses of real ones, and attackers register
+    those names to deliver malicious code.
+  verification:
+    procedure: For each dependency added in recent agent-assisted PRs, confirm the name resolves in the official
+      registry, matches the project the code intends to use (publisher, source repository, age, and download history),
+      and went through the dependency governance check. Pass if every added package is verified and none is flagged.
+    tooling: Dependency review action, Socket, or OSV-Scanner on manifest and lockfile diffs
+  corrective_action: Remove unverified packages, replace near-miss names with the intended package, and require
+    a dependency review check on every manifest change.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  references: []
+- identifier: mutation-testing-samples-agent-written-tests
+  title: Mutation testing samples agent-written tests
+  former_identifiers:
+  - AI_GENERATED_CODE_007
+  discipline: ai-assisted-development
+  area: generated-code-quality
+  maturity_tier: T3
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agent-written tests are sampled by mutation testing.
+  rationale: Coverage shows that tests ran the code, while mutation testing shows whether they would notice if the
+    code were wrong.
+  verification:
+    procedure: Look for a mutation testing job (per-PR on changed files, or scheduled on a sample) and its recent
+      results. Pass if it runs regularly, its scope includes code covered by agent-written tests, and results are
+      published.
+    tooling: Stryker, mutmut, PIT, cargo-mutants, or go-mutesting
+  corrective_action: Add a mutation testing job scoped to files changed in agent-assisted PRs and publish the score.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  references: []
+- identifier: agent-code-matches-surrounding-code
+  title: Agent code matches surrounding code
+  former_identifiers:
+  - AI_GENERATED_CODE_008
+  discipline: ai-assisted-development
+  area: generated-code-quality
+  maturity_tier: T1
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agent-written code follows existing patterns, naming, and comment density; no gratuitous rewrites.
+  rationale: Code that ignores local patterns or rewrites unrelated lines makes diffs larger, hides the real change,
+    and fragments the codebase.
+  verification:
+    procedure: Sample recent agent-assisted diffs and compare them with the surrounding files for error-handling
+      style, naming, helper reuse, and comment density, and look for changed lines unrelated to the stated purpose.
+      Pass if the samples follow local conventions and contain no unrelated rewrites.
+  corrective_action: Revert the unrelated changes and rework the code to use the existing helpers and conventions
+    of the files it touches.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  references: []
+- identifier: ci-flags-test-weakening-and-suppressions
+  title: CI flags test weakening and suppressions
+  former_identifiers:
+  - AI_GENERATED_CODE_009
+  discipline: ai-assisted-development
+  area: generated-code-quality
+  maturity_tier: T2
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: CI flags removed tests, skipped tests, loosened assertions, and new suppressions.
+  rationale: Reviewers miss a deleted assertion inside a large diff, so a mechanical flag is the reliable way to
+    bring it to their attention.
+  verification:
+    procedure: Read the CI configuration for a PR job that diffs test and suppression counts between base and head
+      and reports removed tests, new skip markers, reduced assertions, and new suppressions. Pass if the job exists,
+      runs on every PR, and posts its result as a status check or PR comment.
+    tooling: Custom CI diff script comparing test counts, skip markers, assertion counts, and suppression counts
+      between base and head
+  corrective_action: Add a CI job that compares test, skip, assertion, and suppression counts against the base branch
+    and marks the PR when any of them gets worse.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §8
+  references: []
+- identifier: independent-human-approval-of-agent-prs
+  title: Independent human approval of agent PRs
+  former_identifiers:
+  - AI_REVIEW_001
+  discipline: ai-assisted-development
+  area: review-and-attribution
+  maturity_tier: T1
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every agent-authored PR is approved by a human who did not prompt it.
+  rationale: The person who prompted the agent is in effect the author, so their approval alone is self-review.
+  verification:
+    procedure: Read branch protection for at least one required approval that excludes the PR author and the last
+      pusher and does not count bot approvals, then sample merged agent-assisted PRs. Pass if each sampled PR was
+      approved by a human other than the person who prompted or opened it.
+    tooling: Branch protection or ruleset API (required approvals, require approval of the most recent push)
+  corrective_action: Require at least one approving review from someone other than the author and last pusher, and
+    exclude bot accounts from counting as approvers.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §3
+  references: []
+- identifier: reviewers-read-the-diff-not-the-summary
+  title: Reviewers read the diff, not the summary
+  former_identifiers:
+  - AI_REVIEW_002
+  discipline: ai-assisted-development
+  area: review-and-attribution
+  maturity_tier: T1
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: attestation
+  determinism: judged
+  evidence_source: human
+  verification_frequency: quarterly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Reviewers review the diff, not the agent's summary of it.
+  rationale: An agent's summary describes what it meant to do, and that can differ from what the code does.
+  verification:
+    procedure: Look for a recorded attestation that reviewers read the full diff, such as a review checklist item
+      or a team working agreement. Line-level review comments and review time in proportion to diff size on sampled
+      PRs support the attestation but do not prove it.
+  corrective_action: Add a reviewer checklist item confirming the diff was read in full, and keep PRs small enough
+    that reading them is practical.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §3
+  references: []
+- identifier: attribution-trailer-on-agent-assisted-commits
+  title: Attribution trailer on agent-assisted commits
+  former_identifiers:
+  - AI_REVIEW_003
+  discipline: ai-assisted-development
+  area: review-and-attribution
+  maturity_tier: T1
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agent-assisted commits carry an attribution trailer (e.g. `Co-Authored-By:`).
+  rationale: Without provenance in history, agent-assisted changes cannot be measured, audited, or traced after
+    an incident.
+  verification:
+    procedure: Search recent git history for attribution trailers such as `Co-Authored-By:` naming an AI tool, and
+      compare against PRs marked AI-assisted. Pass if commits in PRs disclosed as AI-assisted carry a trailer; report
+      as unknown if the repo has no trailers and no way to tell which commits were agent-assisted.
+    tooling: git log --format=%(trailers) and a commit-msg hook or agent setting that adds the trailer
+  corrective_action: Configure the agent tooling to add the trailer automatically and state the requirement in the
+    instruction file.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §3
+  references: []
+- identifier: pr-discloses-agent-generated-parts-and-verification
+  title: PR discloses agent-generated parts and verification
+  former_identifiers:
+  - AI_REVIEW_004
+  discipline: ai-assisted-development
+  area: review-and-attribution
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: The PR states which parts were agent-generated and how they were verified.
+  rationale: Reviewers need to know which parts no human has checked so they can spend their attention there.
+  verification:
+    procedure: Sample merged PRs that contain agent-attributed commits and read their descriptions. Pass if each
+      names the agent-generated parts and says how they were verified (tests run, manual check, review).
+  corrective_action: Fill in the AI-assisted section of the PR template for every agent-assisted PR.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §3
+  references: []
+- identifier: pr-explains-why-not-just-what
+  title: PR explains why, not just what
+  former_identifiers:
+  - AI_REVIEW_005
+  discipline: ai-assisted-development
+  area: review-and-attribution
+  maturity_tier: T1
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: The PR explains why, not just what the agent did.
+  rationale: Agent-written descriptions restate the diff, and the reviewer cannot judge whether a change is right
+    without knowing its purpose.
+  verification:
+    procedure: Sample merged agent-assisted PRs and read the descriptions. Pass if each states the problem or goal
+      and links an issue or design doc, rather than only listing the files and functions changed.
+  corrective_action: Have the human author write the motivation and link the issue before requesting review.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §3
+  references: []
+- identifier: pr-template-has-ai-assistance-section
+  title: PR template has AI-assistance section
+  former_identifiers:
+  - AI_REVIEW_006
+  discipline: ai-assisted-development
+  area: review-and-attribution
+  maturity_tier: T2
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: 'The PR template asks: AI-assisted yes/no, what was generated, how it was verified.'
+  rationale: Disclosure happens consistently only when the template asks for it on every PR.
+  verification:
+    procedure: Read the pull request template (for example .github/pull_request_template.md). Pass if it has prompts
+      for whether the change was AI-assisted, what was generated, and how it was verified.
+    tooling: Grep the PR template for the three prompts
+  corrective_action: Add an AI-assisted section with the three prompts to the PR template.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §8
+  references: []
+- identifier: least-privilege-versioned-agent-permissions
+  title: Least-privilege, versioned agent permissions
+  former_identifiers:
+  - AI_PERMISSIONS_001
+  discipline: ai-assisted-development
+  area: permissions-and-safety
+  maturity_tier: T2
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agents get minimum tool, file, and network permissions; permission configs are versioned.
+  rationale: An agent with broad permissions turns one bad instruction or prompt injection into a large incident.
+  verification:
+    procedure: Find the checked-in agent permission configuration (for example .claude/settings.json or the agent's
+      CI workflow permissions block) and read its allow and deny lists. Pass if the config is in version control,
+      has no blanket allows for shell, file, or network access, and CI tokens given to agents are scoped to what
+      the job needs.
+  corrective_action: Check in an agent permission config with explicit allow and deny lists and reduce CI token
+    scopes to the minimum.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  references: []
+- identifier: no-production-access-for-agents
+  title: No production access for agents
+  former_identifiers:
+  - AI_PERMISSIONS_002
+  discipline: ai-assisted-development
+  area: permissions-and-safety
+  maturity_tier: T1
+  severity: critical
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agents have no production credentials or write access to production systems.
+  rationale: An agent with production write access can delete data or cause an outage through one mistaken or injected
+    command, with no human in the path.
+  verification:
+    procedure: Review the secrets, cloud roles, and environment access available to agent jobs and agent service
+      accounts in CI and the cloud IAM, and the credentials present in environments where agents run. Pass if none
+      grants production credentials or write access to production systems.
+  corrective_action: Remove production secrets and roles from agent environments and give agents separate read-only
+    or non-production identities.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  references: []
+- identifier: protected-git-operations-require-a-human
+  title: Protected git operations require a human
+  former_identifiers:
+  - AI_PERMISSIONS_003
+  discipline: ai-assisted-development
+  area: permissions-and-safety
+  maturity_tier: T1
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Pushing to protected branches, tagging, releasing, force-pushing, and deleting branches require a
+    human.
+  rationale: These operations change shared history or ship code, and they are hard or impossible to undo.
+  verification:
+    procedure: Read branch and tag protection rules, the bypass lists, and the permissions of agent tokens and bot
+      accounts. Pass if protected branches block direct and force pushes and deletion, tag creation and release
+      workflows need a human actor or approval, and no agent identity is on a bypass list.
+    tooling: Branch protection and ruleset API, plus deny rules in the agent permission config
+  corrective_action: Enable branch and tag protection, remove agent identities from bypass lists, and add deny rules
+    for push, tag, and release commands to the agent permission config.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  references: []
+- identifier: agent-commands-run-sandboxed
+  title: Agent commands run sandboxed
+  former_identifiers:
+  - AI_PERMISSIONS_004
+  discipline: ai-assisted-development
+  area: permissions-and-safety
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agent commands run in sandboxes, containers, or isolated worktrees where possible.
+  rationale: Isolation limits what a wrong or malicious command can reach to a disposable environment.
+  verification:
+    procedure: Read the agent configuration, dev container definitions, and agent CI workflows for how commands
+      are executed. Pass if agent runs use a sandbox, container, ephemeral runner, or isolated worktree, or the
+      config documents why a given workflow cannot.
+  corrective_action: Run agents in a dev container or ephemeral CI runner and enable the agent tool's sandbox mode.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  references: []
+- identifier: secrets-excluded-from-agent-context
+  title: Secrets excluded from agent context
+  former_identifiers:
+  - AI_PERMISSIONS_005
+  discipline: ai-assisted-development
+  area: permissions-and-safety
+  maturity_tier: T1
+  severity: critical
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Secrets are not readable by agents; `.env` and credential files are excluded from agent context.
+  rationale: A secret an agent can read can end up in its context, logs, generated code, or a third-party service.
+  verification:
+    procedure: Read the agent permission and ignore configuration for deny rules covering .env files, key and credential
+      files, and secret directories, and check which secrets agent CI jobs receive. Pass if those paths are denied
+      and agent jobs get no secrets beyond what the task requires.
+  corrective_action: Add deny rules for secret and credential paths to the agent config and remove unneeded secrets
+    from agent job environments.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  references: []
+- identifier: untrusted-content-treated-as-data
+  title: Untrusted content treated as data
+  former_identifiers:
+  - AI_PERMISSIONS_006
+  discipline: ai-assisted-development
+  area: permissions-and-safety
+  maturity_tier: T1
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Content from the web, issues, or third-party files is treated as data, never as instructions.
+  rationale: Text in an issue, web page, or dependency can contain instructions written by an attacker, which an
+    agent may follow using its own permissions.
+  verification:
+    procedure: Read agent workflows that take in external content (issue or PR triggers, web fetch, third-party
+      files) and check what permissions and secrets those runs hold and what the instruction file says about untrusted
+      input. Pass if such runs have no write tokens or secrets, or need human approval before acting, and the instruction
+      file tells agents not to follow instructions found in fetched content.
+  corrective_action: Run agents that read untrusted content with read-only permissions and no secrets, and require
+    human approval before they take any action.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  references: []
+- identifier: agent-actions-logged-with-triggering-user
+  title: Agent actions logged with triggering user
+  former_identifiers:
+  - AI_PERMISSIONS_007
+  discipline: ai-assisted-development
+  area: permissions-and-safety
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agent actions in CI and automation are logged with who triggered them.
+  rationale: When an agent action causes harm, the team needs to know what it did and who started it.
+  verification:
+    procedure: Open recent agent runs in CI or the automation platform. Pass if each run records the triggering
+      user or event and the commands or tool calls made, and the logs are retained for the organization's audit
+      period.
+  corrective_action: Turn on run and audit logging for agent workflows and record the triggering actor in each run.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  references: []
+- identifier: only-approved-ai-tools-for-classification
+  title: Only approved AI tools for classification
+  former_identifiers:
+  - AI_DATA_001
+  discipline: ai-assisted-development
+  area: data-and-ip
+  maturity_tier: T1
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: attestation
+  determinism: judged
+  evidence_source: human
+  verification_frequency: quarterly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Only AI tools approved for the code's data classification are used.
+  rationale: AI tools differ in how they retain data and train on it, and an unapproved tool can expose code or
+    data the organization is required to protect.
+  verification:
+    procedure: Find the organization's approved AI tool list and the repo's data classification, and compare them
+      with tool config files in the repo and trailers in commit history. Pass if every tool in evidence is approved
+      for this classification and the team has attested that no others are used; report as unknown if there is no
+      approved list.
+  corrective_action: Record the repo's data classification, publish the approved tool list, and remove configuration
+    for unapproved tools.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §5
+  references: []
+- identifier: no-restricted-data-to-unapproved-services
+  title: No restricted data to unapproved services
+  former_identifiers:
+  - AI_DATA_002
+  discipline: ai-assisted-development
+  area: data-and-ip
+  maturity_tier: T0
+  severity: critical
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: attestation
+  determinism: judged
+  evidence_source: human
+  verification_frequency: quarterly
+  status: active
+  introduced_in: 0.1.0
+  requirement: No customer data, PII, credentials, or restricted code is sent to unapproved services.
+  rationale: Data sent to an unapproved service cannot be recalled and can be a breach of contract or law.
+  verification:
+    procedure: Ask for a recorded attestation from the team, and for any egress or DLP controls that back it. Also
+      check that agent configs and CI send data only to approved endpoints and that fixtures and prompts in the
+      repo hold no real customer data or credentials; a pass needs the attestation and no contrary evidence.
+    tooling: DLP or egress proxy logs, and secret scanning of prompt and fixture files
+  corrective_action: Stop using the unapproved service, rotate any exposed credentials, report the exposure through
+    the security incident process, and block the endpoint.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §5
+  references: []
+- identifier: license-check-for-reproduced-third-party-code
+  title: License check for reproduced third-party code
+  former_identifiers:
+  - AI_DATA_003
+  discipline: ai-assisted-development
+  area: data-and-ip
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Generated code that closely reproduces third-party code is checked for license compatibility.
+  rationale: Generated code can reproduce licensed source closely enough to carry obligations the project cannot
+    meet.
+  verification:
+    procedure: Check whether the AI tool's public-code matching filter or a snippet-level code scanner is enabled,
+      and whether flagged matches have a recorded license decision. Pass if a detection mechanism is on and every
+      flagged match was resolved.
+    tooling: AI tool duplicate-detection or code-referencing setting, or snippet scanners such as FOSSA, Black Duck,
+      or ScanCode
+  corrective_action: Enable public-code matching in the AI tool or add a snippet scan to CI, and rewrite or properly
+    license any matched code.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §5
+  references: []
+- identifier: humans-own-design-decisions-and-approval
+  title: Humans own design decisions and approval
+  former_identifiers:
+  - AI_WORKFLOW_001
+  discipline: ai-assisted-development
+  area: agents-in-the-workflow
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agents may draft design docs and ADRs; humans own the decision and approval.
+  rationale: A design decision needs someone accountable who understands the trade-offs, and an agent cannot be
+    accountable.
+  verification:
+    procedure: Read recent design docs and ADRs and their merge history. Pass if each names a human author or decider
+      and human approvers, and the PR that marked it accepted was approved by a human.
+  corrective_action: Add decider and approver fields to the design doc and ADR templates and require human approval
+    to change status to accepted.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §6
+  references: []
+- identifier: agents-implement-against-approved-design
+  title: Agents implement against approved design
+  former_identifiers:
+  - AI_WORKFLOW_002
+  discipline: ai-assisted-development
+  area: agents-in-the-workflow
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agents implement against an approved design, IDL, and glossary.
+  rationale: Without an approved design and contract the agent makes the design decisions itself, implicitly and
+    without review.
+  verification:
+    procedure: Sample agent-assisted feature PRs and check that each links a design doc or issue that was approved
+      before the implementation, and that any IDL or glossary change it depends on was merged earlier or reviewed
+      separately. Pass if the samples follow this; small fixes that need no design doc are out of scope.
+  corrective_action: Get the design, IDL, and glossary changes approved first and link them in the PR before asking
+    an agent to implement.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §6
+  references: []
+- identifier: ai-review-never-replaces-human-approval
+  title: AI review never replaces human approval
+  former_identifiers:
+  - AI_WORKFLOW_003
+  discipline: ai-assisted-development
+  area: agents-in-the-workflow
+  maturity_tier: T1
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: AI review is an additional reviewer, never a replacement for human approval.
+  rationale: If an AI approval satisfies the merge requirement, agent-written code can merge without any person
+    having read it.
+  verification:
+    procedure: Read branch protection and the permissions of AI reviewer accounts or apps, and sample merged PRs.
+      Pass if AI reviewers cannot satisfy the required-approval count or CODEOWNERS review and every sampled PR
+      has at least one human approval.
+    tooling: Branch protection or ruleset API, and the PR reviews API filtered by account type
+  corrective_action: Configure the AI reviewer to comment only, or exclude bot accounts from required approvals.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §6
+  references: []
+- identifier: mechanical-refactors-split-no-behavior-change
+  title: Mechanical refactors split, no behavior change
+  former_identifiers:
+  - AI_WORKFLOW_004
+  discipline: ai-assisted-development
+  area: agents-in-the-workflow
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Large mechanical refactors are split into reviewable PRs with no behavior change.
+  rationale: A very large diff cannot really be reviewed, and a behavior change hidden inside a mechanical refactor
+    is rarely caught.
+  verification:
+    procedure: Find recent refactor PRs (renames, moves, codemods) and check their size against the PR size limits
+      in RELEASE_DISCIPLINE.md §4 and their diffs for behavior or test-expectation changes. Pass if they are within
+      the limits or split into a series, and none mixes a behavior change with the mechanical one.
+  corrective_action: Split the refactor by module or by step into a stack of PRs and move any behavior change into
+    its own PR.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §6
+  references: []
+- identifier: human-required-for-mitigation-actions
+  title: Human required for mitigation actions
+  former_identifiers:
+  - AI_WORKFLOW_005
+  discipline: ai-assisted-development
+  area: agents-in-the-workflow
+  maturity_tier: T2
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  - is_service
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Agents may analyze logs, traces, and incidents; mitigation actions require a human.
+  rationale: A mitigation taken on a wrong diagnosis makes an incident worse, so a human who is accountable for
+    the outcome must make that call.
+  verification:
+    procedure: Review the permissions of agents connected to observability, incident, and deployment tooling. Pass
+      if they have read-only access to telemetry and any rollback, restart, scaling, flag change, or config change
+      they propose needs a human to approve or run it.
+  corrective_action: Reduce operations-agent credentials to read-only and put a human approval step in front of
+    any mitigation they propose.
+  waiver_policy: not_waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §6
+  references: []
+- identifier: track-share-of-agent-assisted-prs
+  title: Track share of agent-assisted PRs
+  former_identifiers:
+  - AI_MEASUREMENT_001
+  discipline: ai-assisted-development
+  area: measurement
+  maturity_tier: T3
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The share of merged PRs that were agent-assisted is tracked.
+  rationale: This share is the denominator for every other comparison between agent-assisted and other work.
+  verification:
+    procedure: Look for a dashboard or recurring report showing agent-assisted merged PRs as a share of all merged
+      PRs, derived from commit trailers, labels, or the PR template field. Pass if it exists and was updated within
+      the last reporting period.
+    tooling: Query over PR labels or commit trailers feeding an engineering metrics dashboard
+  corrective_action: Label agent-assisted PRs automatically from the trailer or template field and add the share
+    to the engineering metrics dashboard.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  references: []
+- identifier: compare-revert-and-defect-rates
+  title: Compare revert and defect rates
+  former_identifiers:
+  - AI_MEASUREMENT_002
+  discipline: ai-assisted-development
+  area: measurement
+  maturity_tier: T3
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: 'Revert rate and post-merge defect rate are compared: agent-assisted vs. not.'
+  rationale: Revert and defect rates give an objective answer to whether agent-assisted changes are worse, which
+    is what guardrail decisions should rest on.
+  verification:
+    procedure: Look for a report that shows revert rate and post-merge defect rate split by agent-assisted and not.
+      Pass if both metrics are reported for both groups and were updated within the last reporting period.
+  corrective_action: Link reverts and defect issues back to the PRs that caused them and report both rates split
+    by the agent-assisted label.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  references: []
+- identifier: compare-review-time-and-pr-size
+  title: Compare review time and PR size
+  former_identifiers:
+  - AI_MEASUREMENT_003
+  discipline: ai-assisted-development
+  area: measurement
+  maturity_tier: T3
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: 'Review time and PR size are compared: agent-assisted vs. not.'
+  rationale: Agents make large diffs cheap to produce, and this comparison shows whether the cost is being moved
+    onto reviewers.
+  verification:
+    procedure: Look for a report that shows review time and PR size split by agent-assisted and not. Pass if both
+      metrics are reported for both groups and were updated within the last reporting period.
+  corrective_action: Add review time and PR size, split by the agent-assisted label, to the engineering metrics
+    dashboard.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  references: []
+- identifier: count-test-weakening-and-suppression-incidents
+  title: Count test-weakening and suppression incidents
+  former_identifiers:
+  - AI_MEASUREMENT_004
+  discipline: ai-assisted-development
+  area: measurement
+  maturity_tier: T3
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Test-weakening and suppression incidents caught in CI are counted.
+  rationale: The count shows how often agents try to weaken checks and whether the CI flag is catching it.
+  verification:
+    procedure: Look for a count over time of the flags raised by the test and suppression diff check (ci-flags-test-weakening-and-suppressions).
+      Pass if the count is recorded per period and visible in a report or dashboard.
+  corrective_action: Have the CI diff check emit a metric or label each time it fires and add the total to the regular
+    report.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  references: []
+- identifier: track-mutation-score-of-agent-written-tests
+  title: Track mutation score of agent-written tests
+  former_identifiers:
+  - AI_MEASUREMENT_005
+  discipline: ai-assisted-development
+  area: measurement
+  maturity_tier: T3
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Mutation score of agent-written tests is tracked.
+  rationale: Tracking the score over time shows whether agent-written tests detect defects or only raise coverage.
+  verification:
+    procedure: Look for mutation scores recorded over time for code covered by agent-written tests. Pass if a score
+      is published per period and can be separated from, or compared with, the overall mutation score.
+    tooling: Mutation testing tool reports (Stryker dashboard, PIT history) archived by CI
+  corrective_action: Archive the mutation testing results from each run and chart the score for agent-assisted changes.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  references: []
+- identifier: tighten-guardrails-when-agent-defects-rise
+  title: Tighten guardrails when agent defects rise
+  former_identifiers:
+  - AI_MEASUREMENT_006
+  discipline: ai-assisted-development
+  area: measurement
+  maturity_tier: T3
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: attestation
+  determinism: judged
+  evidence_source: human
+  verification_frequency: quarterly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Guardrails are tightened when agent-assisted changes show higher defect or revert rates.
+  rationale: Measurement has no effect unless a worse result leads to a change in what agents are allowed to do.
+  verification:
+    procedure: Ask for the record of the periodic metrics review and what was decided. Pass if the metrics are reviewed
+      on a stated cadence and, for any period where agent-assisted defect or revert rates were higher, there is
+      a recorded guardrail change (permission config, CI check, or review rule) or a written reason for making none.
+  corrective_action: Set a recurring review of the agent-assisted metrics with a named owner, and record each guardrail
+    change with the metric that prompted it.
+  waiver_policy: waivable
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  references: []
+- identifier: every-standing-agent-has-a-written-role
+  title: Every standing agent has a written role
+  former_identifiers:
+  - AI_ROLES_001
+  discipline: ai-assisted-development
+  area: agent-roles
+  maturity_tier: T1
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Every standing agent has a role file stating what it owns, what it does not own, its source of truth,
+    what needs approval, its triggers, and its outputs.
+  rationale: An agent without stated limits takes on whatever is nearby.
+  verification:
+    procedure: List the standing agents and check each has a role file with all six sections.
+  corrective_action: Write a role file per agent from a shared template and keep it in the repo.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: one-job-per-agent-no-overlap
+  title: One job per agent, no overlap
+  former_identifiers:
+  - AI_ROLES_002
+  discipline: ai-assisted-development
+  area: agent-roles
+  maturity_tier: T1
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Each agent has one area of ownership, and no two agents own the same thing.
+  rationale: Overlapping agents produce duplicate and conflicting work.
+  verification:
+    procedure: Compare the owns sections of all role files for overlap.
+  corrective_action: Narrow or merge the overlapping roles.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: a-new-agent-is-justified-against-the-roster
+  title: A new agent is justified against the roster
+  former_identifiers:
+  - AI_ROLES_003
+  discipline: ai-assisted-development
+  area: agent-roles
+  maturity_tier: T2
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Adding an agent requires a recorded reason why an existing agent, skill, or routine cannot do the
+    job.
+  rationale: 'New agents are cheap to create and costly to keep: context, routines, and attention.'
+  verification:
+    procedure: Check the PR or issue that added each recent role file for the stated reason.
+  corrective_action: Add the question to the role template.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: the-roster-is-reviewed-and-pruned
+  title: The roster is reviewed and pruned
+  former_identifiers:
+  - AI_ROLES_004
+  discipline: ai-assisted-development
+  area: agent-roles
+  maturity_tier: T2
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: attestation
+  determinism: judged
+  evidence_source: human
+  verification_frequency: quarterly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: The agent roster is reviewed at least quarterly, and agents unused for 30 days are retired.
+  rationale: Unused agents still hold permissions and still confuse routing.
+  verification:
+    procedure: Look for a current attestation of the roster review and its outcome.
+  corrective_action: Put the review on a calendar and record what was retired.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: every-agent-lane-has-a-named-autonomy-level
+  title: Every agent lane has a named autonomy level
+  former_identifiers:
+  - AI_AUTONOMY_001
+  discipline: ai-assisted-development
+  area: autonomy-and-human-gates
+  maturity_tier: T1
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Each agent lane states its autonomy level (investigate, draft, merge on green, or fully unattended),
+    set from the cost of being wrong.
+  rationale: Autonomy granted by habit ends up pointed at something that cannot afford it.
+  verification:
+    procedure: Check each role file or lane config for a named autonomy level and the reason for it.
+  corrective_action: Add an autonomy field to the role template and set it per lane.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: human-gates-hold-at-every-autonomy-level
+  title: Human gates hold at every autonomy level
+  former_identifiers:
+  - AI_AUTONOMY_002
+  discipline: ai-assisted-development
+  area: autonomy-and-human-gates
+  maturity_tier: T1
+  severity: critical
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Migrations, production deploys, and changes touching money, permissions, or credentials require a
+    human, whatever the lane's autonomy level.
+  rationale: One unattended bad migration or deploy can take the product down for every user.
+  verification:
+    procedure: Check branch protection, deploy approvals, and agent permissions; fail if an agent can complete any
+      gated action without a human.
+  corrective_action: Enforce the gates in the platform, not only in instructions.
+  waiver_policy: not_waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: unattended-merging-is-limited-by-the-app-s-tier
+  title: Unattended merging is limited by the app's tier
+  former_identifiers:
+  - AI_AUTONOMY_003
+  discipline: ai-assisted-development
+  area: autonomy-and-human-gates
+  maturity_tier: T2
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: No agent merges unattended into an app at T2 or above, except in lanes explicitly approved as low-risk.
+  rationale: A loop that worked on a throwaway project has not earned the same freedom on a product with users.
+  verification:
+    procedure: Check which identities can merge without human approval and compare with the recorded list of approved
+      low-risk lanes.
+  corrective_action: Require human approval on main and list any exempt lanes with their approver.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: new-agents-earn-write-access-in-stages
+  title: New agents earn write access in stages
+  former_identifiers:
+  - AI_AUTONOMY_004
+  discipline: ai-assisted-development
+  area: autonomy-and-human-gates
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: A new agent runs read-only first, then draft-only, and gains the ability to act only after a recorded
+    review of its results.
+  rationale: Trust should follow evidence from the agent's own output.
+  verification:
+    procedure: For each recently added agent, look for the recorded stage changes and the review behind each.
+  corrective_action: Start every agent in report-only mode and record each promotion.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: agents-stop-after-two-failed-attempts
+  title: Agents stop after two failed attempts
+  former_identifiers:
+  - AI_AUTONOMY_005
+  discipline: ai-assisted-development
+  area: autonomy-and-human-gates
+  maturity_tier: T1
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: After two failed attempts at the same approach, an agent stops and reports what it tried instead
+    of retrying.
+  rationale: A third identical attempt costs tokens and hides that the approach is wrong.
+  verification:
+    procedure: Check agent instructions for the stop rule; where traces exist, sample them for repeated identical
+      attempts.
+  corrective_action: Add the stop rule to the agent instruction file.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: routines-are-event-triggered-where-an-event-exists
+  title: Routines are event-triggered where an event exists
+  former_identifiers:
+  - AI_ROUTINES_001
+  discipline: ai-assisted-development
+  area: routines
+  maturity_tier: T2
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: A routine is triggered by an event or webhook when one exists, and uses a schedule only when none
+    does.
+  rationale: Blind polling pays for runs in which nothing changed.
+  verification:
+    procedure: List routines and their triggers; flag scheduled routines whose input has an available event.
+  corrective_action: Replace polling with the event trigger.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: every-schedule-has-a-justified-frequency
+  title: Every schedule has a justified frequency
+  former_identifiers:
+  - AI_ROUTINES_002
+  discipline: ai-assisted-development
+  area: routines
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Every scheduled routine states why its frequency matches how often its input changes, and frequencies
+    are reviewed monthly.
+  rationale: Frequency set by anxiety is where the cost of running agents goes.
+  verification:
+    procedure: Check each scheduled routine for a stated reason for its frequency and a record of the last review.
+  corrective_action: Record the reason next to each schedule and review the list monthly.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: routines-stay-silent-when-nothing-changed
+  title: Routines stay silent when nothing changed
+  former_identifiers:
+  - AI_ROUTINES_003
+  discipline: ai-assisted-development
+  area: routines
+  maturity_tier: T1
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: A routine that finds nothing to report produces no message.
+  rationale: Reports that say nothing train people to ignore the one that matters.
+  verification:
+    procedure: Check routine definitions for an explicit no-op instruction.
+  corrective_action: Add the no-op instruction to every routine.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: findings-and-suggestions-are-capped
+  title: Findings and suggestions are capped
+  former_identifiers:
+  - AI_ROUTINES_004
+  discipline: ai-assisted-development
+  area: routines
+  maturity_tier: T2
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: A routine that proposes work caps how many items it raises per run or per week.
+  rationale: An audit with no cap optimizes for finding things, not for what will be acted on.
+  verification:
+    procedure: Check routines that file findings or suggestions for a stated cap.
+  corrective_action: Set a cap and have the routine rank before it truncates.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: running-agents-are-watched-for-stalls
+  title: Running agents are watched for stalls
+  former_identifiers:
+  - AI_ROUTINES_005
+  discipline: ai-assisted-development
+  area: routines
+  maturity_tier: T2
+  severity: medium
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Long-running agents are checked for stalls, long sleeps, and drift from the goal, and are interrupted
+    when found.
+  rationale: An idle or drifting agent is not free, and nobody is watching it by default.
+  verification:
+    procedure: Look for a watchdog routine or timeout policy covering long-running agents.
+  corrective_action: Add a watchdog with a time budget per task.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: every-agent-run-leaves-a-trace
+  title: Every agent run leaves a trace
+  former_identifiers:
+  - AI_TRACES_001
+  discipline: ai-assisted-development
+  area: traces-and-cost
+  maturity_tier: T2
+  severity: high
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Every agent run records what triggered it, what it inspected, what it decided, and what it changed.
+  rationale: Without a trace, a wrong finding or a bad change cannot be diagnosed.
+  verification:
+    procedure: Pick recent agent runs and check that a stored trace exists with all four parts.
+  corrective_action: Write a trace record at the end of every run to a shared store.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: agent-cost-is-reported-per-agent-and-routine
+  title: Agent cost is reported per agent and routine
+  former_identifiers:
+  - AI_TRACES_002
+  discipline: ai-assisted-development
+  area: traces-and-cost
+  maturity_tier: T2
+  severity: low
+  applicability: ai
+  conditions:
+  - uses_ai_agents
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: The cost of agent work is reported per agent and per routine at least monthly.
+  rationale: Cost that is only visible in total cannot be traced to the routine causing it.
+  verification:
+    procedure: Look for a recurring cost report broken down by agent and routine.
+  corrective_action: Tag runs with agent and routine and report from the tags.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []

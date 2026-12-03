@@ -1,0 +1,2491 @@
+discipline: release
+name: Release
+means: How a change moves from a developer machine to production.
+rules:
+- identifier: atomic-commits-that-build-and-pass
+  title: Atomic commits that build and pass
+  former_identifiers:
+  - RELEASE_COMMITS_001
+  discipline: release
+  area: commits
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: One logical change per commit; build and tests pass at every commit.
+  rationale: Commits that mix changes or do not build cannot be reverted, bisected, or reviewed on their own.
+  verification:
+    procedure: Sample recent commits on main and confirm each diff covers a single logical change; where CI or a
+      local run can build and test individual commits, confirm none of the sampled commits fail.
+    tooling: git rebase --exec or git bisect run with the build and test command
+  corrective_action: Split mixed work into separate commits with interactive staging and run the build and tests
+    on each before pushing.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §1
+  references:
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Separate structure from behavior
+    basis: same section
+- identifier: conventional-commit-message-format
+  title: Conventional commit message format
+  former_identifiers:
+  - RELEASE_COMMITS_002
+  discipline: release
+  area: commits
+  maturity_tier: T1
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: 'Commit messages follow `type(scope): summary` with the conventional types.'
+  rationale: A uniform message format makes history searchable and lets tooling derive versions and changelogs.
+  verification:
+    procedure: Run a commit-message linter over the commits on main since the rule was adopted; pass when every
+      subject parses as type(scope) and summary with a type from feat, fix, refactor, perf, test, docs, build, ci,
+      chore.
+    tooling: commitlint with a conventional-commits config
+  corrective_action: Add a commit-msg hook and a CI commit lint that reject messages outside the conventional format.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §1
+  references:
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Separate structure from behavior
+    basis: same section
+- identifier: short-imperative-subject-line
+  title: Short imperative subject line
+  former_identifiers:
+  - RELEASE_COMMITS_003
+  discipline: release
+  area: commits
+  maturity_tier: T1
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Subject line is at most 72 characters, imperative mood, no trailing period.
+  rationale: Short, consistently phrased subjects stay readable in one-line logs and review tools.
+  verification:
+    procedure: Lint the subject lines of recent commits on main for length of 72 or less and no trailing period,
+      and have the agent spot-check imperative mood; pass when no sampled commit violates any of the three.
+    tooling: commitlint header-max-length and header-full-stop rules, or gitlint
+  corrective_action: Configure the commit-msg hook and CI lint to enforce subject length and punctuation, and reword
+    offending commits before merge.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §1
+  references:
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Separate structure from behavior
+    basis: same section
+- identifier: commit-body-explains-the-why
+  title: Commit body explains the why
+  former_identifiers:
+  - RELEASE_COMMITS_004
+  discipline: release
+  area: commits
+  maturity_tier: T1
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Non-trivial commits have a body explaining motivation and trade-offs.
+  rationale: The diff shows what changed but only the message can record why, which later maintainers need to change
+    it safely.
+  verification:
+    procedure: Sample recent commits on main that change behavior or touch several files and confirm each has a
+      body that states the motivation; trivial commits such as typo fixes or version bumps are exempt.
+  corrective_action: Write the reason for the change and the trade-offs considered in the commit or squash-merge
+    body.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §1
+  references:
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Separate structure from behavior
+    basis: same section
+- identifier: every-commit-references-an-issue
+  title: Every commit references an issue
+  former_identifiers:
+  - RELEASE_COMMITS_005
+  discipline: release
+  area: commits
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every commit references an issue or ticket.
+  rationale: Without an issue link a change cannot be traced back to the request, discussion, or incident that caused
+    it.
+  verification:
+    procedure: Scan commit messages on main since adoption for an issue reference such as a Refs or Fixes footer
+      or a tracker key; pass when every commit has one.
+    tooling: commitlint references-empty rule or a regex check in the commit-msg hook and CI
+  corrective_action: Require an issue reference in the commit-msg hook and in the CI commit lint.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §1
+  references:
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Separate structure from behavior
+    basis: same section
+- identifier: breaking-changes-declared-in-commit-message
+  title: Breaking changes declared in commit message
+  former_identifiers:
+  - RELEASE_COMMITS_006
+  discipline: release
+  area: commits
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_public_api
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Breaking changes are declared with a `BREAKING CHANGE:` footer or `!`.
+  rationale: An undeclared breaking change produces a wrong version bump and reaches consumers without warning.
+  verification:
+    procedure: Find commits since the last release that remove or incompatibly change a public API, IDL, data format,
+      or documented behavior and confirm each carries a BREAKING CHANGE footer or a ! after the type; pass when
+      none is undeclared.
+    tooling: Cross-check against an API or IDL breaking-change detector such as buf breaking or an API diff tool
+  corrective_action: Amend or follow up the commit with the breaking-change marker and make CI fail when breaking-change
+    detection fires without one.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §1
+  references:
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Separate structure from behavior
+    basis: same section
+- identifier: signed-and-verified-commits
+  title: Signed and verified commits
+  former_identifiers:
+  - RELEASE_COMMITS_007
+  discipline: release
+  area: commits
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Commits are signed and verified.
+  rationale: Unsigned commits can be attributed to anyone, so the history cannot prove who authored a change.
+  verification:
+    procedure: Confirm branch protection on main and release branches requires signed commits, and verify the signatures
+      of recent commits against the trusted key set; pass when the setting is on and no recent commit is unsigned
+      or unverified.
+    tooling: git log --format='%H %G?' or git verify-commit, plus the hosting platform's require-signed-commits
+      setting
+  corrective_action: Set up GPG, SSH, or Sigstore signing for all contributors and automation, then enable the require-signed-commits
+    branch protection.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §1
+  references:
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Separate structure from behavior
+    basis: same section
+- identifier: no-generated-artifacts-or-oversized-files
+  title: No generated artifacts or oversized files
+  former_identifiers:
+  - RELEASE_COMMITS_008
+  discipline: release
+  area: commits
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: No generated artifacts or files above the size limit (e.g. 1 MB) unless allowlisted.
+  rationale: Generated and large binary files bloat every clone permanently and produce diffs nobody can review.
+  verification:
+    procedure: List tracked files above the configured size limit and tracked build outputs or generated files,
+      then compare against the allowlist; pass when every hit is allowlisted.
+    tooling: pre-commit check-added-large-files, or git ls-files with a size filter
+  corrective_action: Remove the files from tracking, add them to .gitignore or an artifact store, and add a large-file
+    check to pre-commit and CI.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §1
+  references:
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Separate structure from behavior
+    basis: same section
+- identifier: separate-structural-from-behavioral-changes
+  title: Separate structural from behavioral changes
+  former_identifiers:
+  - RELEASE_COMMITS_009
+  discipline: release
+  area: commits
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  gap: true
+  requirement: Structural changes and behavioral changes go in separate commits and PRs.
+  rationale: A refactor mixed with a behavior change hides the behavior change from reviewers and cannot be reverted
+    separately.
+  verification:
+    procedure: Sample recent commits and merged PRs and classify each diff as structural (renames, moves, refactors
+      with no behavior change) or behavioral; pass when no sampled commit or PR combines substantial changes of
+      both kinds.
+  corrective_action: Land the refactor, rename, or move as its own commit and PR first, then make the behavior change
+    on top of it.
+  waiver_policy: waivable
+  source:
+    doc: FOUNDATIONS.md
+    section: §5
+  references: []
+- identifier: main-is-always-releasable
+  title: Main is always releasable
+  former_identifiers:
+  - RELEASE_BRANCHING_001
+  discipline: release
+  area: branching
+  maturity_tier: T1
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: '`main` is always releasable.'
+  rationale: A broken trunk blocks every contributor and makes an urgent release impossible until someone repairs
+    it.
+  verification:
+    procedure: Read the CI history for main over the recent period; pass when the head commit is green and red builds
+      on main are rare and were fixed or reverted promptly rather than left standing.
+  corrective_action: Gate merges on required CI checks and revert any change that turns main red instead of fixing
+    it in place.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §3
+  references:
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Trunk-based development & CI
+    basis: same section
+- identifier: main-protected-from-direct-pushes
+  title: Main protected from direct pushes
+  former_identifiers:
+  - RELEASE_BRANCHING_002
+  discipline: release
+  area: branching
+  maturity_tier: T1
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: '`main` is protected; no direct pushes.'
+  rationale: A direct push skips review and CI, so a single mistake reaches every contributor and the next release.
+  verification:
+    procedure: Read the branch protection or ruleset for main; pass when changes require a pull request, force pushes
+      and deletion are blocked, and the rule applies to administrators with no standing bypass list.
+    tooling: Hosting platform branch-protection API, e.g. gh api repos/OWNER/REPO/branches/main/protection
+  corrective_action: Enable branch protection on main that requires pull requests and blocks direct and force pushes
+    for everyone.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §3
+  references:
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Trunk-based development & CI
+    basis: same section
+- identifier: linear-history-on-main
+  title: Linear history on main
+  former_identifiers:
+  - RELEASE_BRANCHING_003
+  discipline: release
+  area: branching
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: '`main` has linear history: squash or rebase merges only.'
+  rationale: Linear history keeps bisect, revert, and cherry-pick simple because every commit on main is one reviewed
+    change.
+  verification:
+    procedure: Count merge commits on main since the rule was adopted and confirm the repository settings allow
+      only squash or rebase merges; pass when the count is zero.
+    tooling: git rev-list --merges --count main, plus the platform require-linear-history setting
+  corrective_action: Disable merge commits in the repository settings and turn on the require-linear-history protection
+    for main.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §3
+  references:
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Trunk-based development & CI
+    basis: same section
+- identifier: feature-branches-are-short-lived
+  title: Feature branches are short-lived
+  former_identifiers:
+  - RELEASE_BRANCHING_004
+  discipline: release
+  area: branching
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Feature branches live at most 2–3 days.
+  rationale: The longer a branch lives the further it drifts from main, which makes integration larger and riskier.
+  verification:
+    procedure: For recently merged pull requests and currently open branches, measure the time from first commit
+      to merge or to now; pass when the typical lifetime is 3 days or less and longer-lived branches are rare exceptions.
+  corrective_action: Break work into smaller increments that merge within a few days, hiding unfinished parts behind
+    a feature flag.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §3
+  references:
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Trunk-based development & CI
+    basis: same section
+- identifier: rebase-feature-branches-on-main
+  title: Rebase feature branches on main
+  former_identifiers:
+  - RELEASE_BRANCHING_005
+  discipline: release
+  area: branching
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Feature branches are rebased on main, not merged from it.
+  rationale: Merging main into a feature branch interleaves unrelated commits and makes the branch hard to review
+    and bisect.
+  verification:
+    procedure: Inspect the commit lists of open and recently merged pull requests for merge commits that bring main
+      into the branch; pass when none are found.
+    tooling: git log --merges main..BRANCH for each open branch
+  corrective_action: Update branches with git rebase onto main, and set pull.rebase in the documented git configuration.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §3
+  references:
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Trunk-based development & CI
+    basis: same section
+- identifier: release-branches-protected-fixes-only
+  title: Release branches protected, fixes only
+  former_identifiers:
+  - RELEASE_BRANCHING_006
+  discipline: release
+  area: branching
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_release_branches
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Release branches are protected and take only cherry-picked fixes, no new features.
+  rationale: New features on a release branch invalidate the stabilization already done and put untested code in
+    front of users.
+  verification:
+    procedure: Confirm a branch protection rule covers the release branch pattern, then read the commits added to
+      each active release branch after it was cut; pass when the branches are protected and every such commit is
+      a cherry-picked fix with no feat commits.
+  corrective_action: Protect the release branch pattern and reject release-branch pull requests that are not cherry-picks
+    of fixes from main.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §3
+  references:
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Trunk-based development & CI
+    basis: same section
+- identifier: hotfixes-land-on-main-first
+  title: Hotfixes land on main first
+  former_identifiers:
+  - RELEASE_BRANCHING_007
+  discipline: release
+  area: branching
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_release_branches
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Hotfixes land on main first, then are cherry-picked to affected release branches.
+  rationale: A fix applied only to a release branch is missing from main and the bug returns in the next release.
+  verification:
+    procedure: For each hotfix commit on a release branch, find its origin commit on main and compare dates; pass
+      when every hotfix has an earlier equivalent on main or a documented reason why it could not land there.
+    tooling: git cherry or git log --cherry-mark main...release/X.Y
+  corrective_action: Merge the fix to main first, then cherry-pick that commit to each affected release branch.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §3
+  references:
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Trunk-based development & CI
+    basis: same section
+- identifier: unfinished-work-ships-behind-flags
+  title: Unfinished work ships behind flags
+  former_identifiers:
+  - RELEASE_BRANCHING_008
+  discipline: release
+  area: branching
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Unfinished work ships dark behind feature flags, not on long-lived branches.
+  rationale: Work kept on a long-lived branch is not integrated or tested with the rest of the system until a large,
+    risky merge.
+  verification:
+    procedure: List remote branches other than main and release branches that are more than a couple of weeks old
+      and still receiving commits; pass when there are none and in-progress features on main are disabled by a flag
+      or equivalent switch.
+  corrective_action: Merge the in-progress work to main in small pieces with the new behavior disabled behind a
+    flag.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §3
+  references:
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Trunk-based development & CI
+    basis: same section
+- identifier: branch-names-include-the-issue-id
+  title: Branch names include the issue ID
+  former_identifiers:
+  - RELEASE_BRANCHING_009
+  discipline: release
+  area: branching
+  maturity_tier: T1
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Branch names include the issue ID.
+  rationale: An issue ID in the branch name links work in progress to its ticket without opening the pull request.
+  verification:
+    procedure: List remote branches other than main and release branches and match each name against the documented
+      pattern such as feature/<issue>-<slug> or hotfix/<issue>-<slug>; pass when every branch name contains an issue
+      ID.
+    tooling: git branch -r filtered by a regex, or a platform branch-naming rule
+  corrective_action: Rename nonconforming branches and add a branch-name check to the pre-push hook or the platform
+    ruleset.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §3
+  references:
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Trunk-based development & CI
+    basis: same section
+- identifier: stale-branches-flagged-and-deleted
+  title: Stale branches flagged and deleted
+  former_identifiers:
+  - RELEASE_BRANCHING_010
+  discipline: release
+  area: branching
+  maturity_tier: T1
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Branches with no activity for 30 days are flagged and deleted.
+  rationale: Abandoned branches clutter the repository and hide which work is still in progress.
+  verification:
+    procedure: List remote branches other than main and supported release branches by last commit date; pass when
+      none is older than 30 days, or the older ones are flagged by an automated stale-branch job and pending deletion.
+    tooling: git for-each-ref --sort=committerdate refs/remotes, or a scheduled stale-branch job
+  corrective_action: Enable delete-branch-on-merge and add a scheduled job that flags and then deletes branches
+    idle for more than 30 days.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §3
+  references:
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Trunk-based development & CI
+    basis: same section
+- identifier: prs-at-most-400-changed-lines
+  title: PRs at most 400 changed lines
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_001
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: PRs are at most 400 changed lines (excluding generated code and tests) or carry a justification.
+  rationale: Review quality drops sharply as a change grows, so large PRs let more defects through.
+  verification:
+    procedure: For recently merged pull requests, compute changed lines excluding generated code and tests; pass
+      when every PR is at or under 400 lines or its description or a label gives a justification for the size.
+    tooling: CI PR-size check or bot that excludes generated and test paths
+  corrective_action: Split the change into smaller PRs that each stand alone, or state in the description why it
+    cannot be split.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Code review for readability
+    basis: same section
+- identifier: at-least-one-approval-per-pr
+  title: At least one approval per PR
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_002
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T1
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every PR has at least 1 approval.
+  rationale: Unreviewed changes are the most common way defects and unintended changes reach main.
+  verification:
+    procedure: Read the branch protection for main and confirm it requires at least one approving review, then sample
+      recently merged pull requests; pass when the setting is on and no sampled PR merged without an approval.
+    tooling: Hosting platform branch-protection API (required approving review count)
+  corrective_action: Set the required approving review count to at least 1 in branch protection for main.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Code review for readability
+    basis: same section
+- identifier: two-approvals-for-sensitive-changes
+  title: Two approvals for sensitive changes
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_003
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Security-sensitive, IDL, and release-branch changes have at least 2 approvals.
+  rationale: Mistakes in security code, shared contracts, and release branches affect many consumers and are costly
+    to undo.
+  verification:
+    procedure: Confirm that rulesets, CODEOWNERS, or release-branch protection require two approvals for security-sensitive
+      paths, IDL files, and release branches, then sample recently merged PRs of those kinds; pass when each had
+      at least two approvals.
+  corrective_action: Add a ruleset or review-policy check that requires two approvals for the sensitive paths and
+    for the release branch pattern.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Code review for readability
+    basis: same section
+- identifier: pr-stage-ci-green-before-merge
+  title: PR-stage CI green before merge
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_004
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T1
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: All PR-stage CI checks pass before merge.
+  rationale: Merging with failing checks moves known defects onto the trunk that everyone builds on.
+  verification:
+    procedure: Read the branch protection for main and confirm every PR-stage test and quality job is listed as
+      a required status check, then sample recently merged pull requests; pass when none merged with a failing or
+      skipped required check.
+    tooling: Hosting platform branch-protection API (required status checks)
+  corrective_action: Mark every PR-stage CI job as a required status check on main and remove any bypass permissions.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Code review for readability
+    basis: same section
+- identifier: branch-rebased-on-main-before-merge
+  title: Branch rebased on main before merge
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_005
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: The branch is rebased on current main before merge.
+  rationale: Checks that ran against an old base do not show whether the change still works with what has merged
+    since.
+  verification:
+    procedure: Check that branch protection for main requires branches to be up to date before merging, or that
+      a merge queue re-tests each change on the current head; pass when either is enabled.
+    tooling: Hosting platform branch-protection API (strict status checks) or merge queue settings
+  corrective_action: Enable the require-up-to-date setting or a merge queue on main.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Code review for readability
+    basis: same section
+- identifier: pr-description-covers-the-required-points
+  title: PR description covers the required points
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_006
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: PR description states what, why, how tested, and rollback plan, and links the issue.
+  rationale: Reviewers and future maintainers need the intent, the evidence of testing, and the way back out to
+    judge and support the change.
+  verification:
+    procedure: Confirm the repo has a pull request template with sections for what, why, how tested, rollback plan,
+      and issue link, then sample recently merged PRs; pass when the sampled descriptions fill in all five with
+      real content.
+  corrective_action: Add a pull request template with the five sections and have reviewers or a CI check reject
+    PRs that leave them empty.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Code review for readability
+    basis: same section
+- identifier: no-self-approval-of-prs
+  title: No self-approval of PRs
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_007
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T1
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: The author cannot approve their own PR.
+  rationale: Self-approval removes the independent second look that review exists to provide.
+  verification:
+    procedure: Confirm the platform blocks authors from approving their own PRs, that approval of the most recent
+      push by someone other than the pusher is required, and that no admin bypass is in use; pass when sampled merged
+      PRs each have an approver who is not an author of the change.
+  corrective_action: Enable the require-approval-of-most-recent-push setting and remove admin bypass on main.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Code review for readability
+    basis: same section
+- identifier: review-threads-resolved-before-merge
+  title: Review threads resolved before merge
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_008
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: All review threads are resolved before merge.
+  rationale: An unresolved thread is review feedback that was neither addressed nor consciously declined.
+  verification:
+    procedure: Confirm branch protection for main requires conversation resolution before merging and sample recently
+      merged PRs; pass when the setting is on and no sampled PR merged with open threads.
+    tooling: Hosting platform branch-protection API (required conversation resolution)
+  corrective_action: Enable the require-conversation-resolution setting in branch protection for main.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Code review for readability
+    basis: same section
+- identifier: ci-lints-commit-messages-and-pr-size
+  title: CI lints commit messages and PR size
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_009
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T1
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: CI lints commit messages and PR size.
+  rationale: Message and size rules that only a hook or a reviewer enforces are applied inconsistently.
+  verification:
+    procedure: Read the CI configuration for pull requests; pass when it contains a job that lints commit messages
+      (or the PR title when squash-merging) and a job that checks changed-line count against the size limit.
+    tooling: commitlint in CI plus a PR-size action or script
+  corrective_action: Add commit-message lint and PR-size check jobs to the pull request CI workflow.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §11
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: bug-fixes-show-the-reproduction
+  title: Bug fixes show the reproduction
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_010
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T1
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: proposed
+  introduced_in: 0.4.0
+  concerns:
+  - verification
+  requirement: A bug-fix PR shows the reproduction of the bug and the same steps passing after the change.
+  rationale: A fix for a bug that was never reproduced fixes a guess.
+  verification:
+    procedure: Sample bug-fix PRs; each must show the failing reproduction and the same steps passing, as a test
+      or recorded steps.
+  corrective_action: Add reproduction and result sections to the PR template for fixes.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: prs-carry-proof-matched-to-the-change
+  title: PRs carry proof matched to the change
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_011
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: proposed
+  introduced_in: 0.4.0
+  concerns:
+  - verification
+  requirement: 'Every PR attaches proof matched to its change type: a screenshot or recording for UI, before-and-after
+    numbers for performance, a passing test or flow for behavior.'
+  rationale: Proof lets the reviewer judge the result without re-running the work.
+  verification:
+    procedure: Sample merged PRs, classify each by change type, and check that matching proof is attached.
+  corrective_action: Add a proof section to the PR template and have the reviewer agent return PRs without it.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: prs-state-omissions-and-uncertainty
+  title: PRs state omissions and uncertainty
+  former_identifiers:
+  - RELEASE_PULL_REQUESTS_012
+  discipline: release
+  area: pull-requests-and-merging
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: pr
+  status: proposed
+  introduced_in: 0.4.0
+  concerns:
+  - verification
+  requirement: The PR description states what was deliberately not changed and anything the author is unsure about.
+  rationale: Unstated gaps and doubts are the ones a reviewer cannot catch.
+  verification:
+    procedure: Sample PR descriptions for an explicit not-changed and uncertainty statement.
+  corrective_action: Add both prompts to the PR template.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: semantic-versioning-for-all-versions
+  title: Semantic Versioning for all versions
+  former_identifiers:
+  - RELEASE_VERSIONING_001
+  discipline: release
+  area: versioning
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Versions follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
+  rationale: Consumers rely on the version number to tell whether an upgrade is safe.
+  verification:
+    procedure: Parse every release tag and the version fields in package manifests against the SemVer 2.0 grammar;
+      pass when all of them parse and the manifests agree with the latest tag.
+    tooling: SemVer regex or parser over git tag --list and package manifests
+  corrective_action: Adopt MAJOR.MINOR.PATCH for all new releases and have the release tooling reject any other
+    version string.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: pre-releases-use-semver-suffixes
+  title: Pre-releases use SemVer suffixes
+  former_identifiers:
+  - RELEASE_VERSIONING_002
+  discipline: release
+  area: versioning
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Pre-releases use suffixes (`-rc.1`, `-beta.2`).
+  rationale: A pre-release without a suffix can be mistaken for, and installed as, a stable release.
+  verification:
+    procedure: List tags and published versions for release candidates and betas; pass when each carries a SemVer
+      pre-release suffix such as -rc.N or -beta.N and no suffix-free version was published before qualification
+      finished.
+    tooling: SemVer parser over git tag --list
+  corrective_action: Configure the release pipeline to add a pre-release suffix to every candidate or beta build.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: version-bumps-derived-from-commit-types
+  title: Version bumps derived from commit types
+  former_identifiers:
+  - RELEASE_VERSIONING_003
+  discipline: release
+  area: versioning
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Version bumps are derived from commit types, not chosen by hand.
+  rationale: Hand-picked versions drift from what actually changed and understate breaking changes.
+  verification:
+    procedure: Look for release tooling configuration that computes the next version from conventional commits,
+      and check that recent bumps match the commit types between tags (feat gives minor, fix gives patch, breaking
+      change gives major); pass when the tooling exists and recent bumps are consistent with it.
+    tooling: semantic-release, release-please, or git-cliff --bumped-version
+  corrective_action: Adopt a release tool that derives the version from commit history and remove manual version
+    edits from the process.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: idl-break-detection-matches-version-bump
+  title: IDL break detection matches version bump
+  former_identifiers:
+  - RELEASE_VERSIONING_004
+  discipline: release
+  area: versioning
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_releases
+  - has_idl
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: IDL breaking-change detection agrees with the version bump.
+  rationale: A breaking interface change released as a minor or patch version breaks consumers who upgrade trusting
+    the number.
+  verification:
+    procedure: Run the IDL breaking-change detector between the previous release tag and the release commit and
+      compare the result with the bump; pass when a detected break always comes with a MAJOR bump and the release
+      pipeline fails on disagreement.
+    tooling: buf breaking, oasdiff, or an equivalent IDL diff tool run against the previous tag
+  corrective_action: Add a release pipeline step that runs breaking-change detection against the last tag and fails
+    unless the bump is MAJOR when breaks are found.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: tags-use-the-vmajor-minor-patch-format
+  title: Tags use the vMAJOR.MINOR.PATCH format
+  former_identifiers:
+  - RELEASE_TAGGING_001
+  discipline: release
+  area: tagging
+  maturity_tier: T1
+  severity: low
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Tags use the format `vMAJOR.MINOR.PATCH[-pre]`.
+  rationale: A single tag format lets tooling and people find and order releases reliably.
+  verification:
+    procedure: Match every release tag against the pattern v<MAJOR>.<MINOR>.<PATCH> with an optional pre-release
+      suffix; pass when all release tags created since adoption match.
+    tooling: git tag --list checked against a regex
+  corrective_action: Have the release pipeline create tags in this format and add a tag ruleset that rejects other
+    release tag names.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §6
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: annotated-tags-only
+  title: Annotated tags only
+  former_identifiers:
+  - RELEASE_TAGGING_002
+  discipline: release
+  area: tagging
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Tags are annotated, never lightweight.
+  rationale: Annotated tags record who tagged, when, and why, and are the only kind that can be signed.
+  verification:
+    procedure: List the object type of every release tag; pass when each is a tag object rather than a direct reference
+      to a commit.
+    tooling: git for-each-ref --format='%(refname:short) %(objecttype)' refs/tags
+  corrective_action: Create release tags with git tag -a or -s from the release pipeline.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §6
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: signed-tags-verified-in-ci
+  title: Signed tags verified in CI
+  former_identifiers:
+  - RELEASE_TAGGING_003
+  discipline: release
+  area: tagging
+  maturity_tier: T3
+  severity: high
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Tags are cryptographically signed and verified in CI.
+  rationale: An unsigned tag gives no proof that the release points at the commit the maintainers intended.
+  verification:
+    procedure: Verify the signature of each release tag against the trusted key set and confirm the release workflow
+      has a step that fails when verification fails; pass when all tags verify and the step exists.
+    tooling: git tag -v or git verify-tag, or Sigstore gitsign verification
+  corrective_action: Sign tags in the release pipeline with a managed key or Sigstore identity and add a verification
+    step before build and publish.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §6
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: published-tags-never-moved-or-deleted
+  title: Published tags never moved or deleted
+  former_identifiers:
+  - RELEASE_TAGGING_004
+  discipline: release
+  area: tagging
+  maturity_tier: T1
+  severity: critical
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Published tags are never moved or deleted.
+  rationale: Consumers and caches pin to tags, so a moved tag silently changes what they build and breaks reproducibility
+    and trust.
+  verification:
+    procedure: Confirm a tag protection rule or ruleset blocks update and deletion of release tags for everyone,
+      and check the platform audit log or published artifact records for any release tag whose target changed or
+      that was removed; pass when protection is on and no such event exists.
+    tooling: Hosting platform tag rulesets and audit log
+  corrective_action: Enable tag protection for the release tag pattern and publish a new version instead of changing
+    an existing tag.
+  waiver_policy: not_waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §6
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: tags-point-to-qualified-commits
+  title: Tags point to qualified commits
+  former_identifiers:
+  - RELEASE_TAGGING_005
+  discipline: release
+  area: tagging
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Release tags point to commits that passed release qualification.
+  rationale: A tag on an unqualified commit publishes a release that nobody verified.
+  verification:
+    procedure: For each recent final release tag, find the tagged commit, confirm it is on a release branch or main,
+      and look up its release qualification run in CI; pass when every tagged commit has a passing qualification
+      run recorded before the tag was created.
+  corrective_action: Make the release pipeline create the final tag only after the qualification job for that exact
+    commit succeeds.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §6
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: tags-created-by-the-release-pipeline
+  title: Tags created by the release pipeline
+  former_identifiers:
+  - RELEASE_TAGGING_006
+  discipline: release
+  area: tagging
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Tags are created by the release pipeline, not by hand.
+  rationale: Hand-made tags skip the checks the pipeline applies and can carry the wrong name or point at the wrong
+    commit.
+  verification:
+    procedure: Check the tagger identity on recent release tags and the tag ruleset; pass when the tagger is the
+      pipeline's service identity for every recent tag and only that identity is allowed to create release tags.
+    tooling: git for-each-ref --format='%(refname:short) %(taggername)' refs/tags, plus platform tag rulesets
+  corrective_action: Restrict release tag creation to the release pipeline identity and trigger releases through
+    the pipeline.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §6
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: release-branches-cut-from-green-main
+  title: Release branches cut from green main
+  former_identifiers:
+  - RELEASE_PROCESS_001
+  discipline: release
+  area: release-process
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_release_branches
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Release branches are cut from a green main commit.
+  rationale: A release line started from a failing commit carries known breakage into stabilization.
+  verification:
+    procedure: For each recent release branch, find its branch point on main and look up the CI status of that commit;
+      pass when every branch point had all required checks passing.
+    tooling: git merge-base main release/X.Y, then the CI status API for that commit
+  corrective_action: Have the branch-cut step of the release pipeline refuse any commit whose required checks are
+    not all green.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: release-candidates-qualified-until-clean
+  title: Release candidates qualified until clean
+  former_identifiers:
+  - RELEASE_PROCESS_002
+  discipline: release
+  area: release-process
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Release candidates are tagged and qualified until qualification is clean.
+  rationale: Publishing a final release without a clean candidate means shipping something whose qualification failed
+    or never ran.
+  verification:
+    procedure: For each recent final release, list its release candidate tags and their qualification runs; pass
+      when at least one candidate exists, the last candidate's qualification passed with no open failures, and the
+      final tag points at that same commit.
+  corrective_action: Tag a new release candidate after each fix and promote to final only the candidate whose qualification
+    run is clean.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: release-fixes-cherry-picked-with-x
+  title: Release fixes cherry-picked with -x
+  former_identifiers:
+  - RELEASE_PROCESS_003
+  discipline: release
+  area: release-process
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_release_branches
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Release fixes land on main first and are cherry-picked with `-x`.
+  rationale: Using -x records where a fix came from, which is the only durable evidence that main also has it.
+  verification:
+    procedure: Read the commits added to each active release branch after its cut; pass when each fix commit message
+      contains a "cherry picked from commit" line whose hash is an ancestor of main.
+    tooling: git log on the release branch grepped for the cherry-pick trailer, then git merge-base --is-ancestor
+      for each hash
+  corrective_action: Merge the fix to main, then backport it with git cherry-pick -x so the origin hash is recorded.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: backports-reference-the-original-commit
+  title: Backports reference the original commit
+  former_identifiers:
+  - RELEASE_PROCESS_004
+  discipline: release
+  area: release-process
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_release_branches
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every backport references the original main commit.
+  rationale: Without the reference nobody can tell which fixes a release line contains or confirm that main has
+    them too.
+  verification:
+    procedure: For every backport commit on active release branches, look for a reference to the original commit
+      hash in the message; pass when all backports have one and the referenced commit exists on main.
+    tooling: CI check on release-branch PRs that requires the cherry-pick trailer
+  corrective_action: Add the original commit hash to the backport commit message, and require the trailer in CI
+    for release-branch PRs.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: release-only-fixes-documented-in-the-pr
+  title: Release-only fixes documented in the PR
+  former_identifiers:
+  - RELEASE_PROCESS_005
+  discipline: release
+  area: release-process
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_release_branches
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: A fix that cannot land on main first is documented in the PR.
+  rationale: An undocumented release-only fix looks like a missed forward-port and leaves doubt about whether main
+    is affected.
+  verification:
+    procedure: Find release-branch commits that have no origin commit on main and open their pull requests; pass
+      when each PR description explains why the fix could not land on main first, for example that the code no longer
+      exists there.
+  corrective_action: Add the explanation to the PR description, and add a release-branch PR template field for it.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: hotfix-releases-bump-patch-only
+  title: Hotfix releases bump PATCH only
+  former_identifiers:
+  - RELEASE_PROCESS_006
+  discipline: release
+  area: release-process
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Hotfix releases bump PATCH only.
+  rationale: A hotfix that changes MINOR or MAJOR signals new features or breakage and discourages users from taking
+    an urgent fix.
+  verification:
+    procedure: Identify recent releases made from hotfix branches or from cherry-picks to a release line and compare
+      each version with its predecessor on that line; pass when only the PATCH number increased and the diff contains
+      fixes only.
+  corrective_action: Release the hotfix as the next PATCH on the affected line and move any feature work to the
+    next MINOR.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: supported-release-lines-are-declared
+  title: Supported release lines are declared
+  former_identifiers:
+  - RELEASE_PROCESS_007
+  discipline: release
+  area: release-process
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Supported release lines are declared.
+  rationale: Users and maintainers need to know which versions still receive fixes in order to plan upgrades and
+    backports.
+  verification:
+    procedure: Look in the README, SECURITY.md, or release documentation for a support policy that names the supported
+      release lines or the rule that defines them, such as the latest two MINOR versions; pass when it exists and
+      matches the release branches currently receiving fixes.
+  corrective_action: Add a support policy section to the release documentation that lists the supported lines and
+    when each one ends.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: unsupported-branches-archived-no-new-tags
+  title: Unsupported branches archived, no new tags
+  former_identifiers:
+  - RELEASE_PROCESS_008
+  discipline: release
+  area: release-process
+  maturity_tier: T3
+  severity: low
+  applicability: base
+  conditions:
+  - has_release_branches
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Unsupported branches are archived and receive no further tags.
+  rationale: An active-looking branch for an unsupported line invites releases and backports that nobody will maintain.
+  verification:
+    procedure: Compare the release branches against the declared support policy; pass when every branch outside
+      the support window is locked, archived, or removed in favor of an archive tag, and no tag was created on it
+      after its end-of-support date.
+  corrective_action: Lock or archive each release branch when its line leaves support and block new tags for that
+    line in the tag ruleset.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: release-and-test-artifacts-retained
+  title: Release and test artifacts retained
+  former_identifiers:
+  - RELEASE_PROCESS_009
+  discipline: release
+  area: release-process
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Release artifacts, test results, and failure artifacts are retained.
+  rationale: Without the artifacts and results a past release cannot be redeployed, audited, or debugged.
+  verification:
+    procedure: Check the artifact store and CI retention settings and try to locate the artifacts, qualification
+      results, and failure artifacts for the oldest supported release; pass when a retention period is set that
+      covers the support window and the items are retrievable.
+  corrective_action: Publish release artifacts and qualification results to durable storage with a retention period
+    at least as long as the support window.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §8
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: release-pipeline-automates-all-release-steps
+  title: Release pipeline automates all release steps
+  former_identifiers:
+  - RELEASE_PROCESS_010
+  discipline: release
+  area: release-process
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: The release pipeline automates tagging, versioning, build, sign, publish, changelog, SBOM, and provenance.
+  rationale: Manual release steps get skipped or done differently each time, which makes releases unrepeatable.
+  verification:
+    procedure: Read the release pipeline definition and the log of the most recent release run; pass when each of
+      the eight steps (tag, version, build, sign, publish, changelog, SBOM, provenance) is performed by the pipeline
+      with no manual step documented in the release runbook.
+  corrective_action: Move each remaining manual release step into the release pipeline and delete it from the runbook.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §11
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: periodic-audit-of-release-hygiene
+  title: Periodic audit of release hygiene
+  former_identifiers:
+  - RELEASE_PROCESS_011
+  discipline: release
+  area: release-process
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Periodic audit covers stale branches, long-lived flags, unsupported release lines, and unsigned history.
+  rationale: These problems build up without failing any single change, so only a recurring audit finds them.
+  verification:
+    procedure: Look for a scheduled job or recurring tracker item that reports on all four areas and for the output
+      of its most recent run; pass when the audit exists, ran within its stated interval, and its findings were
+      filed or closed.
+  corrective_action: Add a scheduled job that reports stale branches, old flags, unsupported lines, and unsigned
+    commits, and files issues for what it finds.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §11
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: dora-metrics-are-tracked
+  title: DORA metrics are tracked
+  former_identifiers:
+  - RELEASE_PROCESS_012
+  discipline: release
+  area: release-process
+  maturity_tier: T2
+  severity: medium
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  gap: true
+  requirement: DORA metrics (deployment frequency, lead time, change failure rate, time to restore) are tracked.
+  rationale: Without objective delivery measurements a team cannot tell whether its release process is improving
+    or getting worse.
+  verification:
+    procedure: Look for a dashboard or recurring report that shows all four metrics for this app, computed from
+      deployment and incident records; pass when all four are present and updated within the last reporting period.
+  corrective_action: Emit deployment and incident events to a metrics store and build a dashboard that computes
+    the four metrics from them.
+  waiver_policy: waivable
+  source:
+    doc: FOUNDATIONS.md
+    section: §5
+  references: []
+- identifier: changelog-md-follows-keep-a-changelog
+  title: CHANGELOG.md follows Keep a Changelog
+  former_identifiers:
+  - RELEASE_CHANGELOG_001
+  discipline: release
+  area: changelog-and-release-notes
+  maturity_tier: T1
+  severity: low
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: '`CHANGELOG.md` follows Keep a Changelog format.'
+  rationale: A standard changelog layout lets users find what changed in a version without reading the commit log.
+  verification:
+    procedure: Open CHANGELOG.md at the repository root; pass when it exists, has an Unreleased section, lists versions
+      newest first with a version and ISO date heading each, and groups entries by change type.
+    tooling: A Keep a Changelog linter or parser, where one exists for the ecosystem
+  corrective_action: Create or restructure CHANGELOG.md to the Keep a Changelog layout.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §9
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: changelog-generated-from-commits-then-edited
+  title: Changelog generated from commits, then edited
+  former_identifiers:
+  - RELEASE_CHANGELOG_002
+  discipline: release
+  area: changelog-and-release-notes
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: The changelog is generated from conventional commits, then edited for readability.
+  rationale: Generating from commits keeps the changelog complete, and the edit makes it readable for users rather
+    than committers.
+  verification:
+    procedure: Look for changelog generation configuration or a release pipeline step that builds entries from conventional
+      commits, and compare the latest release's entries with the commits in that range; pass when generation is
+      configured, user-visible commits are covered, and entries read as user-facing notes rather than raw subjects.
+    tooling: git-cliff, release-please, or conventional-changelog
+  corrective_action: Add a changelog generator to the release pipeline and include a review-and-edit step before
+    the release is published.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §9
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: release-entries-use-the-six-categories
+  title: Release entries use the six categories
+  former_identifiers:
+  - RELEASE_CHANGELOG_003
+  discipline: release
+  area: changelog-and-release-notes
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every release lists Added, Changed, Deprecated, Removed, Fixed, Security.
+  rationale: Fixed categories let a reader find removals, deprecations, and security fixes without reading every
+    entry.
+  verification:
+    procedure: Read the entries for recent releases in CHANGELOG.md; pass when every entry sits under one of the
+      six headings (Added, Changed, Deprecated, Removed, Fixed, Security), no other headings are used, and a category
+      is left out only when it has no entries.
+  corrective_action: Map commit types to the six categories in the changelog generator configuration and regroup
+    existing entries.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §9
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: breaking-changes-include-migration-instructions
+  title: Breaking changes include migration instructions
+  former_identifiers:
+  - RELEASE_CHANGELOG_004
+  discipline: release
+  area: changelog-and-release-notes
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions:
+  - has_releases
+  - has_public_api
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Breaking changes include migration instructions.
+  rationale: Consumers hit by a breaking change with no migration path are blocked from upgrading or break in production.
+  verification:
+    procedure: For each release that contains a breaking change (a MAJOR bump or a breaking-change marker in its
+      commits), read its changelog and release notes; pass when every breaking change has concrete steps for moving
+      from the old behavior to the new, or a link to a migration guide.
+  corrective_action: Add a migration section to the release notes for each breaking change, stating what to change
+    and in what order.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §9
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: deprecate-one-minor-before-removal
+  title: Deprecate one MINOR before removal
+  former_identifiers:
+  - RELEASE_CHANGELOG_005
+  discipline: release
+  area: changelog-and-release-notes
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_releases
+  - has_public_api
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Deprecations are announced at least one MINOR release before removal.
+  rationale: Removing something without prior notice gives consumers no release in which to migrate.
+  verification:
+    procedure: For each item under Removed in recent changelog entries, find a matching Deprecated entry in an earlier
+      release; pass when every removal was announced at least one MINOR release before the release that removed
+      it.
+  corrective_action: Restore the removed item as deprecated, announce it under Deprecated in the next MINOR release,
+    and remove it in a later release.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §9
+  references:
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Automate everything
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: DORA metrics
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Speed and stability are not trade-offs
+    basis: same document
+- identifier: progressive-rollout-gated-by-health-checks
+  title: Progressive rollout gated by health checks
+  former_identifiers:
+  - RELEASE_DEPLOYMENT_001
+  discipline: release
+  area: deployment-and-rollback
+  maturity_tier: T2
+  severity: high
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Rollouts are progressive (canary, partial, full) with automated health checks gating each step.
+  rationale: Deploying to everyone at once turns any defect into a full outage, while a gated canary limits who
+    is affected.
+  verification:
+    procedure: Read the deployment pipeline or rollout configuration and the record of a recent production deploy;
+      pass when the rollout has at least canary, partial, and full stages and promotion between them is gated by
+      automated health or metric checks that halt or roll back on failure.
+    tooling: Rollout controller configuration such as Argo Rollouts, Flagger, or the deploy platform's canary analysis
+  corrective_action: Configure staged rollout in the deployment system with automated analysis on error rate and
+    latency between stages.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §10
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same section
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: Schema evolution
+    basis: same section
+- identifier: risky-features-off-flags-owned-dated
+  title: Risky features off; flags owned, dated
+  former_identifiers:
+  - RELEASE_DEPLOYMENT_002
+  discipline: release
+  area: deployment-and-rollback
+  maturity_tier: T2
+  severity: medium
+  applicability: service
+  conditions:
+  - is_service
+  - uses_feature_flags
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Risky or incomplete features ship disabled; flags have owners and removal dates.
+  rationale: Flags let a risky change be turned off without a deploy, but flags with no owner or end date pile up
+    as untested code paths.
+  verification:
+    procedure: List the flags in the flag system or flag definitions file; pass when new or incomplete features
+      default to off in production, every flag has an owner and a removal date, and no flag is past its removal
+      date.
+  corrective_action: Add owner and removal-date fields to every flag definition and fail CI or the periodic audit
+    when a flag lacks them or is past its date.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §10
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same section
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: Schema evolution
+    basis: same section
+- identifier: rollback-exercised-before-every-release
+  title: Rollback exercised before every release
+  former_identifiers:
+  - RELEASE_DEPLOYMENT_003
+  discipline: release
+  area: deployment-and-rollback
+  maturity_tier: T2
+  severity: critical
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Rollback to the previous release is exercised before every release.
+  rationale: A rollback path that has not been exercised often fails when it is needed, leaving no way to recover
+    from a bad release.
+  verification:
+    procedure: Look in the release pipeline or release records for a step that deploys the candidate, rolls back
+      to the previous release in a pre-production environment, and verifies health afterward; pass when that step
+      exists and succeeded for each recent release.
+  corrective_action: Add an automated rollback test to release qualification that upgrades, rolls back to the previous
+    release, and checks health.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §10
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same section
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: Schema evolution
+    basis: same section
+- identifier: expand-migrate-contract-schema-changes
+  title: Expand-migrate-contract schema changes
+  former_identifiers:
+  - RELEASE_DEPLOYMENT_004
+  discipline: release
+  area: deployment-and-rollback
+  maturity_tier: T2
+  severity: high
+  applicability: service
+  conditions:
+  - is_service
+  - has_datastore
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Schema and data changes use expand, migrate, contract; old and new versions run side by side.
+  rationale: A migration the previous version cannot run against breaks the service during rollout and makes rollback
+    impossible.
+  verification:
+    procedure: Read recent migration files and the releases they shipped in; pass when no single release both removes
+      or renames a column, table, or field and still has a prior version reading it, meaning destructive steps ship
+      in a later release than the code that stops using the old shape.
+    tooling: Migration linter such as squawk or atlas migrate lint, or a CI test that runs the previous release
+      against the new schema
+  corrective_action: Split the change into an additive migration, a backfill with dual read or write, and a separate
+    later release that drops the old schema.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §10
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same section
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: Schema evolution
+    basis: same section
+- identifier: production-runs-only-signed-tagged-artifacts
+  title: Production runs only signed tagged artifacts
+  former_identifiers:
+  - RELEASE_DEPLOYMENT_005
+  discipline: release
+  area: deployment-and-rollback
+  maturity_tier: T3
+  severity: high
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Production runs only signed artifacts built from a release tag.
+  rationale: An unsigned or untagged artifact in production cannot be traced to reviewed source and may not be what
+    was qualified.
+  verification:
+    procedure: Confirm the deployment system verifies artifact signatures before admitting them to production, and
+      compare the artifacts currently running there with the release tags; pass when verification is enforced and
+      every running artifact is signed and maps to a release tag.
+    tooling: Admission policy with signature verification, such as cosign verify with a policy controller
+  corrective_action: Enforce signature and provenance verification at deploy or admission time and restrict production
+    deploys to artifacts produced by the release pipeline from a tag.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §10
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same section
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: Schema evolution
+    basis: same section
+- identifier: deployments-record-who-what-when-where
+  title: Deployments record who, what, when, where
+  former_identifiers:
+  - RELEASE_DEPLOYMENT_006
+  discipline: release
+  area: deployment-and-rollback
+  maturity_tier: T2
+  severity: medium
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every deployment records who, what version, when, and where.
+  rationale: During an incident the first question is what changed, and without a deployment record it cannot be
+    answered.
+  verification:
+    procedure: Open the deployment history in the deploy system or audit log and inspect recent production deployments;
+      pass when each record has the initiating identity, the version or artifact digest, a timestamp, and the target
+      environment, and deploys cannot happen outside the recorded path.
+  corrective_action: Route every deployment through the pipeline and have it write an immutable deployment event
+    with those four fields.
+  waiver_policy: waivable
+  source:
+    doc: RELEASE_DISCIPLINE.md
+    section: §10
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same section
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: Schema evolution
+    basis: same section
+- identifier: launch-path-smoke-tested-on-the-deployed-build
+  title: Launch path smoke-tested on the deployed build
+  former_identifiers:
+  - RELEASE_DEPLOYMENT_007
+  discipline: release
+  area: deployment-and-rollback
+  maturity_tier: T2
+  severity: high
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: release
+  status: proposed
+  introduced_in: 0.4.0
+  concerns:
+  - verification
+  requirement: Before a launch or demo, the exact user path is run on the deployed build with real authentication
+    and more than one account.
+  rationale: The path tested on a developer machine with one account is not the path users take.
+  verification:
+    procedure: Look for a recorded smoke run against the deployed build, using real sign-in and at least two accounts,
+      before each launch.
+  corrective_action: Add a post-deploy smoke step to the release checklist that uses real accounts.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: nothing-announced-before-it-runs-end-to-end
+  title: Nothing announced before it runs end to end
+  former_identifiers:
+  - RELEASE_DEPLOYMENT_008
+  discipline: release
+  area: deployment-and-rollback
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: attestation
+  determinism: judged
+  evidence_source: human
+  verification_frequency: quarterly
+  status: proposed
+  introduced_in: 0.4.0
+  concerns:
+  - verification
+  requirement: A feature is announced or demoed only after it has been run end to end that day on the environment
+    being shown.
+  rationale: Features shown before anyone ran them that day are how launches break in public.
+  verification:
+    procedure: Look for a current attestation that announcements follow a same-day end-to-end run.
+  corrective_action: Make the same-day run a checklist item owned by the release owner.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: verification-covers-the-devices-users-have
+  title: Verification covers the devices users have
+  former_identifiers:
+  - RELEASE_DEPLOYMENT_009
+  discipline: release
+  area: deployment-and-rollback
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: release
+  status: proposed
+  introduced_in: 0.4.0
+  concerns:
+  - verification
+  requirement: Pre-release verification covers the device and viewport mix that real users have.
+  rationale: Teams build on laptops while half their users arrive on phones.
+  verification:
+    procedure: Compare the devices and viewports in pre-release tests with the usage analytics split.
+    tooling: Device emulation in end-to-end tests
+  corrective_action: Add the top device profiles from analytics to the end-to-end matrix.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []

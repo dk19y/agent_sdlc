@@ -1,0 +1,593 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-4e9e9080501c",
+  "title": "Tech debt · OWNERSHIP",
+  "blocks": [
+    {
+      "id": "OWNERSHIP_TECH_DEBT-intro",
+      "text": "Debt is tracked, described, prioritized, and budgeted. Read with [[When does a code-quality threshold earn its place?]].",
+      "children": []
+    },
+    {
+      "id": "topic-4e9e9080501c-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-OWNERSHIP_TECH_DEBT_001",
+          "text": "“((OWNERSHIP_TECH_DEBT_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_TECH_DEBT_002",
+          "text": "“((OWNERSHIP_TECH_DEBT_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_TECH_DEBT_003",
+          "text": "“((OWNERSHIP_TECH_DEBT_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_TECH_DEBT_004",
+          "text": "“((OWNERSHIP_TECH_DEBT_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_TECH_DEBT_005",
+          "text": "“((OWNERSHIP_TECH_DEBT_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_TECH_DEBT_006",
+          "text": "“((OWNERSHIP_TECH_DEBT_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_TECH_DEBT_007",
+          "text": "“((OWNERSHIP_TECH_DEBT_007))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-4e9e9080501c-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "OWNERSHIP_TECH_DEBT_001",
+          "text": "Debt is recorded as issues with a `tech-debt` label, not only as TODO comments.",
+          "children": [
+            {
+              "id": "OWNERSHIP_TECH_DEBT_001-review",
+              "text": "[ ] Debt tracked as labeled issues #rule [rule:: OWNERSHIP_TECH_DEBT_001] [tier:: T1] [status:: active] [pillar:: OWNERSHIP] [topic:: TECH_DEBT] [pack:: base] [severity:: medium] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_001-why",
+                  "text": "Debt that exists only in code comments cannot be counted, ranked, or scheduled.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_001-how",
+                      "text": "Query the issue tracker for the tech-debt label and search the code for TODO, FIXME, and HACK comments; pass if the label is in use and the comments reference an issue, in the form TODO(#123).",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_001-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_001-tool",
+                      "text": "Lint rule requiring an issue reference on TODO comments, plus an issue-tracker label query",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_001-remedy",
+                      "text": "File a tech-debt issue for each untracked TODO and reference the issue number in the comment.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_001-source",
+                  "text": "[[Ownership and docs]] §7 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_001-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_TECH_DEBT_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-20534abde5ab32f9ab9a",
+                  "text": "left to agent judgment but names a tool: Lint rule requiring an issue reference on TODO comments, plus an issue-tracker label query",
+                  "children": [
+                    {
+                      "id": "finding-20534abde5ab32f9ab9a-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|OWNERSHIP_TECH_DEBT_001|left to agent judgment but names a tool: Lint rule requiring"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_TECH_DEBT_002",
+          "text": "Each debt item states what, why it exists, cost of keeping it, and cost of fixing it.",
+          "children": [
+            {
+              "id": "OWNERSHIP_TECH_DEBT_002-review",
+              "text": "[ ] Debt items state what, why, and costs #rule [rule:: OWNERSHIP_TECH_DEBT_002] [tier:: T2] [status:: active] [pillar:: OWNERSHIP] [topic:: TECH_DEBT] [pack:: base] [severity:: low] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_002-why",
+                  "text": "Debt cannot be ranked against feature work without knowing what it costs to keep and what it costs to fix.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_002-how",
+                      "text": "Sample open issues labeled tech-debt; pass if each describes the debt, why it was incurred, the ongoing cost of leaving it, and an estimate of the fix.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_002-tool",
+                      "text": "Issue template with required fields for the tech-debt label",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_002-remedy",
+                      "text": "Add a tech-debt issue template with the four fields and complete them on existing items.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_002-source",
+                  "text": "[[Ownership and docs]] §7 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_002-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_TECH_DEBT_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-7efd2604c943ce4a7684",
+                  "text": "left to agent judgment but names a tool: Issue template with required fields for the tech-debt label",
+                  "children": [
+                    {
+                      "id": "finding-7efd2604c943ce4a7684-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|OWNERSHIP_TECH_DEBT_002|left to agent judgment but names a tool: Issue template with"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_TECH_DEBT_003",
+          "text": "Debt is reviewed and ranked regularly alongside feature work.",
+          "children": [
+            {
+              "id": "OWNERSHIP_TECH_DEBT_003-review",
+              "text": "[ ] Debt ranked regularly with feature work #rule [rule:: OWNERSHIP_TECH_DEBT_003] [tier:: T2] [status:: active] [pillar:: OWNERSHIP] [topic:: TECH_DEBT] [pack:: base] [severity:: medium] [cadence:: quarterly] [method:: attestation] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_003-why",
+                  "text": "Debt kept in a separate list that is never prioritized is never paid down.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_003-how",
+                      "text": "Look in the issue tracker for evidence that tech-debt issues carry priorities and appear in the same backlog or planning boards as features, with recent ranking activity; pass if so, otherwise ask the team to attest to its review cadence.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_003-method",
+                      "text": "attestation · platform · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_003-remedy",
+                      "text": "Include tech-debt issues in the regular planning session and rank them in the same backlog as features.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_003-source",
+                  "text": "[[Ownership and docs]] §7 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_003-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_TECH_DEBT_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-0009591b09509be956ee",
+                  "text": "The statement requires debt to be reviewed and ranked 'regularly', a word with no observable threshold, and the check relies on 'recent ranking activity' with no window.",
+                  "children": [
+                    {
+                      "id": "finding-0009591b09509be956ee-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: high]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-0009591b09509be956ee-suggest",
+                      "text": "Replace 'regularly' with a stated cadence, such as once per planning cycle and at least quarterly, and have the check test that cadence.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|OWNERSHIP_TECH_DEBT_003|The statement requires debt to be reviewed and ranked 'regul"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_TECH_DEBT_004",
+          "text": "A fixed share of capacity (e.g. 15–20%) goes to debt and maintenance.",
+          "children": [
+            {
+              "id": "OWNERSHIP_TECH_DEBT_004-review",
+              "text": "[ ] Fixed capacity share for debt and maintenance #rule [rule:: OWNERSHIP_TECH_DEBT_004] [tier:: T2] [status:: active] [pillar:: OWNERSHIP] [topic:: TECH_DEBT] [pack:: base] [severity:: medium] [cadence:: quarterly] [method:: attestation] [evidence:: human] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_004-why",
+                  "text": "Without a reserved share, debt work loses to feature work in every planning cycle.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_004-how",
+                      "text": "Ask the team for its stated capacity share for debt and maintenance and where it is written down; pass if a share is documented and recent iterations show closed tech-debt issues roughly in line with it.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_004-method",
+                      "text": "attestation · human · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_004-remedy",
+                      "text": "Agree a capacity share for debt and maintenance, write it into the team's planning doc, and plan each cycle against it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_004-source",
+                  "text": "[[Ownership and docs]] §7 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_004-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_TECH_DEBT_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-79c82e57cc8c7df43b08",
+                  "text": "The statement gives only an example ('e.g. 15-20%') rather than a threshold, and the check passes when closed debt issues are 'roughly in line' with the share, with no tolerance stated.",
+                  "children": [
+                    {
+                      "id": "finding-79c82e57cc8c7df43b08-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-79c82e57cc8c7df43b08-suggest",
+                      "text": "State the minimum required share and a numeric tolerance for the closed-issue comparison in the check.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|OWNERSHIP_TECH_DEBT_004|The statement gives only an example ('e.g. 15-20%') rather t"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_TECH_DEBT_005",
+          "text": "Entries in `quality-exceptions.yaml` are tracked as debt items.",
+          "children": [
+            {
+              "id": "OWNERSHIP_TECH_DEBT_005-review",
+              "text": "[ ] Quality exceptions are tracked as debt #rule [rule:: OWNERSHIP_TECH_DEBT_005] [tier:: T2] [status:: active] [pillar:: OWNERSHIP] [topic:: TECH_DEBT] [pack:: base] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_005-why",
+                  "text": "An exception with no debt item is a permanent waiver that nobody is asked to remove.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_005-how",
+                      "text": "Read quality-exceptions.yaml; pass if every entry references an issue, and spot-check that the referenced issues exist, are open, and carry the tech-debt label.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_005-tool",
+                      "text": "Schema check requiring an issue reference on every exception entry",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_005-remedy",
+                      "text": "File a tech-debt issue for each exception entry and record the issue reference in the entry.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_005-source",
+                  "text": "[[Ownership and docs]] §7 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_005-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_TECH_DEBT_005-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-881c6c17e570a2677d3c",
+                  "text": "left to agent judgment but names a tool: Schema check requiring an issue reference on every exception entry",
+                  "children": [
+                    {
+                      "id": "finding-881c6c17e570a2677d3c-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|OWNERSHIP_TECH_DEBT_005|left to agent judgment but names a tool: Schema check requir"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_TECH_DEBT_006",
+          "text": "Debt count, age, and exception-allowlist size are reported over time.",
+          "children": [
+            {
+              "id": "OWNERSHIP_TECH_DEBT_006-review",
+              "text": "[ ] Debt trend reported over time #rule [rule:: OWNERSHIP_TECH_DEBT_006] [tier:: T3] [status:: active] [pillar:: OWNERSHIP] [topic:: TECH_DEBT] [pack:: base] [severity:: low] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_006-why",
+                  "text": "A point-in-time count does not show whether debt is being paid down or accumulating.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_006-how",
+                      "text": "Look for a dashboard or recurring report that shows open tech-debt issue count, issue age, and the number of entries in quality-exceptions.yaml as a time series; pass if all three are tracked and the data is current.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_006-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_006-tool",
+                      "text": "Scheduled job exporting issue-tracker and allowlist counts to a dashboard",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_006-remedy",
+                      "text": "Add a scheduled job that records the three numbers and publishes them on a team dashboard.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_006-source",
+                  "text": "[[Ownership and docs]] §7 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_006-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_TECH_DEBT_006-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-74b6e9a9b67bf0608778",
+                  "text": "left to agent judgment but names a tool: Scheduled job exporting issue-tracker and allowlist counts to a dashboard",
+                  "children": [
+                    {
+                      "id": "finding-74b6e9a9b67bf0608778-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|OWNERSHIP_TECH_DEBT_006|left to agent judgment but names a tool: Scheduled job expor"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_TECH_DEBT_007",
+          "text": "A quarterly audit covers stale owners, stale docs, debt trend, and overdue deprecations.",
+          "children": [
+            {
+              "id": "OWNERSHIP_TECH_DEBT_007-review",
+              "text": "[ ] Quarterly ownership and debt audit #rule [rule:: OWNERSHIP_TECH_DEBT_007] [tier:: T3] [status:: active] [pillar:: OWNERSHIP] [topic:: TECH_DEBT] [pack:: base] [severity:: low] [cadence:: quarterly] [method:: attestation] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_007-why",
+                  "text": "Ownership, docs, debt, and deprecations all decay slowly, and only a scheduled review catches what per-PR checks cannot.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_007-how",
+                      "text": "Look for a dated audit record, such as a recurring issue or a document, from within the last quarter; pass if it covers all four topics and its findings have follow-up items.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_007-method",
+                      "text": "attestation · platform · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_TECH_DEBT_007-remedy",
+                      "text": "Create a recurring quarterly audit issue with a checklist for the four topics and an assigned owner.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_007-source",
+                  "text": "[[Ownership and docs]] §9 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_TECH_DEBT_007-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

@@ -1,0 +1,1214 @@
+rules:
+- id: AI_GENERATED_CODE_001
+  title: Same gates for agent-written code
+  dimension: AI
+  sub_dimension: GENERATED_CODE
+  maturity_level: 1
+  severity: high
+  statement: Agent-written code passes the same quality, testing, and UI gates, unchanged.
+  rationale: A lower bar for agent-written code lets a large volume of unchecked changes reach main.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Read the CI workflows and branch protection for any condition that skips or relaxes checks by author, bot account, label, or branch prefix, and confirm required checks ran and passed on recent agent-authored PRs. Pass if no bypass exists and the same required checks apply to every PR.
+  cadence: pr
+  remediation: Remove author- or label-based skips from CI and require the same status checks for all PRs.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_GENERATED_CODE_002
+  title: Agent changes include tests that detect revert
+  dimension: AI
+  sub_dimension: GENERATED_CODE
+  maturity_level: 1
+  severity: high
+  statement: Agent-written changes include tests that fail when the change is reverted.
+  rationale: Agents readily write tests that pass whether or not the change is present, and such tests protect nothing.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Sample recent agent-assisted PRs (found by commit trailer); for each, confirm the diff adds or changes tests, then revert only the non-test changes and run those tests. Pass if at least one test fails for each sampled behavior change.
+    tool_hint: Script that checks out the PR, reverts the non-test paths, and runs the changed tests
+  cadence: pr
+  remediation: Add a test that exercises the new behavior and confirm it fails on the parent commit before merging.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_GENERATED_CODE_003
+  title: Test weakening needs human justification
+  dimension: AI
+  sub_dimension: GENERATED_CODE
+  maturity_level: 1
+  severity: high
+  statement: Deleting, skipping, or loosening tests or assertions needs explicit human justification in the PR.
+  rationale: The quickest way for an agent to make a failing build pass is to weaken the test, which removes the protection the test gave.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Find recent agent-assisted PRs whose diff removes test files or cases, adds skip markers, or loosens assertions, and read the PR description and review comments. Pass if each such PR has a justification written by a human that a reviewer acknowledged.
+  cadence: pr
+  remediation: Restore the test, or have the human author state in the PR why it is being removed or loosened and get reviewer sign-off on that point.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_GENERATED_CODE_004
+  title: New suppressions justified and flagged
+  dimension: AI
+  sub_dimension: GENERATED_CODE
+  maturity_level: 2
+  severity: medium
+  statement: 'New suppressions, `any`, or `# type: ignore` follow the justified-suppression rule; CI flags increases.'
+  rationale: Suppressing a check is the cheapest way to make CI pass, so the count grows unnoticed unless every increase is surfaced.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: tool
+    evidence: repo
+    how: Confirm a PR check counts lint and type suppressions and catch-all types at base and head and reports any increase, and that the linter rejects suppressions without a reason. Pass if both are configured and run on every PR.
+    tool_hint: Suppression-count diff script in CI plus require-description lint rules (see QUALITY_TYPES_004, QUALITY_HYGIENE_008)
+  cadence: pr
+  remediation: Add a CI step that diffs suppression counts against the base branch and enable the linter rules that require a reason on each suppression.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_GENERATED_CODE_005
+  title: No hallucinated APIs
+  dimension: AI
+  sub_dimension: GENERATED_CODE
+  maturity_level: 0
+  severity: high
+  statement: Code compiles and type-checks against real dependencies; no invented functions, flags, or packages.
+  rationale: Agents produce calls to functions, flags, and packages that do not exist, and these fail at runtime if nothing resolves them first.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: tool
+    evidence: repo
+    how: Install dependencies from the lockfile and run the build and type checker without stubbing or ignoring missing imports. Pass if both succeed and the type checker is not configured to skip unresolved imports or third-party types.
+    tool_hint: Compiler or type checker in CI against installed dependencies (tsc, mypy without ignore_missing_imports, go build, cargo check)
+  cadence: pr
+  remediation: Replace each invented call with the real API from the dependency's documentation and turn off settings that hide unresolved imports.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_GENERATED_CODE_006
+  title: New packages verified as real and intended
+  dimension: AI
+  sub_dimension: GENERATED_CODE
+  maturity_level: 0
+  severity: critical
+  statement: New packages are verified to exist, be the intended package (not a typosquat), and pass dependency governance.
+  rationale: Agents suggest package names that do not exist or are near-misses of real ones, and attackers register those names to deliver malicious code.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  applies_when:
+  - uses_ai_agents
+  - has_dependencies
+  check:
+    method: agent
+    evidence: repo
+    how: For each dependency added in recent agent-assisted PRs, confirm the name resolves in the official registry, matches the project the code intends to use (publisher, source repository, age, and download history), and went through the dependency governance check. Pass if every added package is verified and none is flagged.
+    tool_hint: Dependency review action, Socket, or OSV-Scanner on manifest and lockfile diffs
+  cadence: pr
+  remediation: Remove unverified packages, replace near-miss names with the intended package, and require a dependency review check on every manifest change.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_GENERATED_CODE_007
+  title: Mutation testing samples agent-written tests
+  dimension: AI
+  sub_dimension: GENERATED_CODE
+  maturity_level: 3
+  severity: medium
+  statement: Agent-written tests are sampled by mutation testing.
+  rationale: Coverage shows that tests ran the code, while mutation testing shows whether they would notice if the code were wrong.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Look for a mutation testing job (per-PR on changed files, or scheduled on a sample) and its recent results. Pass if it runs regularly, its scope includes code covered by agent-written tests, and results are published.
+    tool_hint: Stryker, mutmut, PIT, cargo-mutants, or go-mutesting
+  cadence: pr
+  remediation: Add a mutation testing job scoped to files changed in agent-assisted PRs and publish the score.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_GENERATED_CODE_008
+  title: Agent code matches surrounding code
+  dimension: AI
+  sub_dimension: GENERATED_CODE
+  maturity_level: 1
+  severity: medium
+  statement: Agent-written code follows existing patterns, naming, and comment density; no gratuitous rewrites.
+  rationale: Code that ignores local patterns or rewrites unrelated lines makes diffs larger, hides the real change, and fragments the codebase.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §2
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Sample recent agent-assisted diffs and compare them with the surrounding files for error-handling style, naming, helper reuse, and comment density, and look for changed lines unrelated to the stated purpose. Pass if the samples follow local conventions and contain no unrelated rewrites.
+  cadence: pr
+  remediation: Revert the unrelated changes and rework the code to use the existing helpers and conventions of the files it touches.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_GENERATED_CODE_009
+  title: CI flags test weakening and suppressions
+  dimension: AI
+  sub_dimension: GENERATED_CODE
+  maturity_level: 2
+  severity: high
+  statement: CI flags removed tests, skipped tests, loosened assertions, and new suppressions.
+  rationale: Reviewers miss a deleted assertion inside a large diff, so a mechanical flag is the reliable way to bring it to their attention.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §8
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: tool
+    evidence: repo
+    how: Read the CI configuration for a PR job that diffs test and suppression counts between base and head and reports removed tests, new skip markers, reduced assertions, and new suppressions. Pass if the job exists, runs on every PR, and posts its result as a status check or PR comment.
+    tool_hint: Custom CI diff script comparing test counts, skip markers, assertion counts, and suppression counts between base and head
+  cadence: pr
+  remediation: Add a CI job that compares test, skip, assertion, and suppression counts against the base branch and marks the PR when any of them gets worse.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_REVIEW_001
+  title: Independent human approval of agent PRs
+  dimension: AI
+  sub_dimension: REVIEW
+  maturity_level: 1
+  severity: high
+  statement: Every agent-authored PR is approved by a human who did not prompt it.
+  rationale: The person who prompted the agent is in effect the author, so their approval alone is self-review.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §3
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Read branch protection for at least one required approval that excludes the PR author and the last pusher and does not count bot approvals, then sample merged agent-assisted PRs. Pass if each sampled PR was approved by a human other than the person who prompted or opened it.
+    tool_hint: Branch protection or ruleset API (required approvals, require approval of the most recent push)
+  cadence: pr
+  remediation: Require at least one approving review from someone other than the author and last pusher, and exclude bot accounts from counting as approvers.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_REVIEW_002
+  title: Reviewers read the diff, not the summary
+  dimension: AI
+  sub_dimension: REVIEW
+  maturity_level: 1
+  severity: high
+  statement: Reviewers review the diff, not the agent's summary of it.
+  rationale: An agent's summary describes what it meant to do, and that can differ from what the code does.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §3
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: attestation
+    evidence: human
+    how: Look for a recorded attestation that reviewers read the full diff, such as a review checklist item or a team working agreement. Line-level review comments and review time in proportion to diff size on sampled PRs support the attestation but do not prove it.
+  cadence: quarterly
+  remediation: Add a reviewer checklist item confirming the diff was read in full, and keep PRs small enough that reading them is practical.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_REVIEW_003
+  title: Attribution trailer on agent-assisted commits
+  dimension: AI
+  sub_dimension: REVIEW
+  maturity_level: 1
+  severity: low
+  statement: Agent-assisted commits carry an attribution trailer (e.g. `Co-Authored-By:`).
+  rationale: Without provenance in history, agent-assisted changes cannot be measured, audited, or traced after an incident.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §3
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Search recent git history for attribution trailers such as `Co-Authored-By:` naming an AI tool, and compare against PRs marked AI-assisted. Pass if commits in PRs disclosed as AI-assisted carry a trailer; report as unknown if the repo has no trailers and no way to tell which commits were agent-assisted.
+    tool_hint: git log --format=%(trailers) and a commit-msg hook or agent setting that adds the trailer
+  cadence: pr
+  remediation: Configure the agent tooling to add the trailer automatically and state the requirement in the instruction file.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_REVIEW_004
+  title: PR discloses agent-generated parts and verification
+  dimension: AI
+  sub_dimension: REVIEW
+  maturity_level: 2
+  severity: medium
+  statement: The PR states which parts were agent-generated and how they were verified.
+  rationale: Reviewers need to know which parts no human has checked so they can spend their attention there.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §3
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Sample merged PRs that contain agent-attributed commits and read their descriptions. Pass if each names the agent-generated parts and says how they were verified (tests run, manual check, review).
+  cadence: pr
+  remediation: Fill in the AI-assisted section of the PR template for every agent-assisted PR.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_REVIEW_005
+  title: PR explains why, not just what
+  dimension: AI
+  sub_dimension: REVIEW
+  maturity_level: 1
+  severity: medium
+  statement: The PR explains why, not just what the agent did.
+  rationale: Agent-written descriptions restate the diff, and the reviewer cannot judge whether a change is right without knowing its purpose.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §3
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Sample merged agent-assisted PRs and read the descriptions. Pass if each states the problem or goal and links an issue or design doc, rather than only listing the files and functions changed.
+  cadence: pr
+  remediation: Have the human author write the motivation and link the issue before requesting review.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_REVIEW_006
+  title: PR template has AI-assistance section
+  dimension: AI
+  sub_dimension: REVIEW
+  maturity_level: 2
+  severity: low
+  statement: 'The PR template asks: AI-assisted yes/no, what was generated, how it was verified.'
+  rationale: Disclosure happens consistently only when the template asks for it on every PR.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §8
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Read the pull request template (for example .github/pull_request_template.md). Pass if it has prompts for whether the change was AI-assisted, what was generated, and how it was verified.
+    tool_hint: Grep the PR template for the three prompts
+  cadence: pr
+  remediation: Add an AI-assisted section with the three prompts to the PR template.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_PERMISSIONS_001
+  title: Least-privilege, versioned agent permissions
+  dimension: AI
+  sub_dimension: PERMISSIONS
+  maturity_level: 2
+  severity: high
+  statement: Agents get minimum tool, file, and network permissions; permission configs are versioned.
+  rationale: An agent with broad permissions turns one bad instruction or prompt injection into a large incident.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Find the checked-in agent permission configuration (for example .claude/settings.json or the agent's CI workflow permissions block) and read its allow and deny lists. Pass if the config is in version control, has no blanket allows for shell, file, or network access, and CI tokens given to agents are scoped to what the job needs.
+  cadence: nightly
+  remediation: Check in an agent permission config with explicit allow and deny lists and reduce CI token scopes to the minimum.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_PERMISSIONS_002
+  title: No production access for agents
+  dimension: AI
+  sub_dimension: PERMISSIONS
+  maturity_level: 1
+  severity: critical
+  statement: Agents have no production credentials or write access to production systems.
+  rationale: An agent with production write access can delete data or cause an outage through one mistaken or injected command, with no human in the path.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Review the secrets, cloud roles, and environment access available to agent jobs and agent service accounts in CI and the cloud IAM, and the credentials present in environments where agents run. Pass if none grants production credentials or write access to production systems.
+  cadence: weekly
+  remediation: Remove production secrets and roles from agent environments and give agents separate read-only or non-production identities.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_PERMISSIONS_003
+  title: Protected git operations require a human
+  dimension: AI
+  sub_dimension: PERMISSIONS
+  maturity_level: 1
+  severity: high
+  statement: Pushing to protected branches, tagging, releasing, force-pushing, and deleting branches require a human.
+  rationale: These operations change shared history or ship code, and they are hard or impossible to undo.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Read branch and tag protection rules, the bypass lists, and the permissions of agent tokens and bot accounts. Pass if protected branches block direct and force pushes and deletion, tag creation and release workflows need a human actor or approval, and no agent identity is on a bypass list.
+    tool_hint: Branch protection and ruleset API, plus deny rules in the agent permission config
+  cadence: weekly
+  remediation: Enable branch and tag protection, remove agent identities from bypass lists, and add deny rules for push, tag, and release commands to the agent permission config.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_PERMISSIONS_004
+  title: Agent commands run sandboxed
+  dimension: AI
+  sub_dimension: PERMISSIONS
+  maturity_level: 2
+  severity: medium
+  statement: Agent commands run in sandboxes, containers, or isolated worktrees where possible.
+  rationale: Isolation limits what a wrong or malicious command can reach to a disposable environment.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Read the agent configuration, dev container definitions, and agent CI workflows for how commands are executed. Pass if agent runs use a sandbox, container, ephemeral runner, or isolated worktree, or the config documents why a given workflow cannot.
+  cadence: nightly
+  remediation: Run agents in a dev container or ephemeral CI runner and enable the agent tool's sandbox mode.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_PERMISSIONS_005
+  title: Secrets excluded from agent context
+  dimension: AI
+  sub_dimension: PERMISSIONS
+  maturity_level: 1
+  severity: critical
+  statement: Secrets are not readable by agents; `.env` and credential files are excluded from agent context.
+  rationale: A secret an agent can read can end up in its context, logs, generated code, or a third-party service.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Read the agent permission and ignore configuration for deny rules covering .env files, key and credential files, and secret directories, and check which secrets agent CI jobs receive. Pass if those paths are denied and agent jobs get no secrets beyond what the task requires.
+  cadence: nightly
+  remediation: Add deny rules for secret and credential paths to the agent config and remove unneeded secrets from agent job environments.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_PERMISSIONS_006
+  title: Untrusted content treated as data
+  dimension: AI
+  sub_dimension: PERMISSIONS
+  maturity_level: 1
+  severity: high
+  statement: Content from the web, issues, or third-party files is treated as data, never as instructions.
+  rationale: Text in an issue, web page, or dependency can contain instructions written by an attacker, which an agent may follow using its own permissions.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Read agent workflows that take in external content (issue or PR triggers, web fetch, third-party files) and check what permissions and secrets those runs hold and what the instruction file says about untrusted input. Pass if such runs have no write tokens or secrets, or need human approval before acting, and the instruction file tells agents not to follow instructions found in fetched content.
+  cadence: nightly
+  remediation: Run agents that read untrusted content with read-only permissions and no secrets, and require human approval before they take any action.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_PERMISSIONS_007
+  title: Agent actions logged with triggering user
+  dimension: AI
+  sub_dimension: PERMISSIONS
+  maturity_level: 2
+  severity: medium
+  statement: Agent actions in CI and automation are logged with who triggered them.
+  rationale: When an agent action causes harm, the team needs to know what it did and who started it.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §4
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Open recent agent runs in CI or the automation platform. Pass if each run records the triggering user or event and the commands or tool calls made, and the logs are retained for the organization's audit period.
+  cadence: weekly
+  remediation: Turn on run and audit logging for agent workflows and record the triggering actor in each run.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_DATA_001
+  title: Only approved AI tools for classification
+  dimension: AI
+  sub_dimension: DATA
+  maturity_level: 1
+  severity: high
+  statement: Only AI tools approved for the code's data classification are used.
+  rationale: AI tools differ in how they retain data and train on it, and an unapproved tool can expose code or data the organization is required to protect.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §5
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: attestation
+    evidence: human
+    how: Find the organization's approved AI tool list and the repo's data classification, and compare them with tool config files in the repo and trailers in commit history. Pass if every tool in evidence is approved for this classification and the team has attested that no others are used; report as unknown if there is no approved list.
+  cadence: quarterly
+  remediation: Record the repo's data classification, publish the approved tool list, and remove configuration for unapproved tools.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_DATA_002
+  title: No restricted data to unapproved services
+  dimension: AI
+  sub_dimension: DATA
+  maturity_level: 0
+  severity: critical
+  statement: No customer data, PII, credentials, or restricted code is sent to unapproved services.
+  rationale: Data sent to an unapproved service cannot be recalled and can be a breach of contract or law.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §5
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: attestation
+    evidence: human
+    how: Ask for a recorded attestation from the team, and for any egress or DLP controls that back it. Also check that agent configs and CI send data only to approved endpoints and that fixtures and prompts in the repo hold no real customer data or credentials; a pass needs the attestation and no contrary evidence.
+    tool_hint: DLP or egress proxy logs, and secret scanning of prompt and fixture files
+  cadence: quarterly
+  remediation: Stop using the unapproved service, rotate any exposed credentials, report the exposure through the security incident process, and block the endpoint.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_DATA_003
+  title: License check for reproduced third-party code
+  dimension: AI
+  sub_dimension: DATA
+  maturity_level: 2
+  severity: medium
+  statement: Generated code that closely reproduces third-party code is checked for license compatibility.
+  rationale: Generated code can reproduce licensed source closely enough to carry obligations the project cannot meet.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §5
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Check whether the AI tool's public-code matching filter or a snippet-level code scanner is enabled, and whether flagged matches have a recorded license decision. Pass if a detection mechanism is on and every flagged match was resolved.
+    tool_hint: AI tool duplicate-detection or code-referencing setting, or snippet scanners such as FOSSA, Black Duck, or ScanCode
+  cadence: weekly
+  remediation: Enable public-code matching in the AI tool or add a snippet scan to CI, and rewrite or properly license any matched code.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_WORKFLOW_001
+  title: Humans own design decisions and approval
+  dimension: AI
+  sub_dimension: WORKFLOW
+  maturity_level: 2
+  severity: medium
+  statement: Agents may draft design docs and ADRs; humans own the decision and approval.
+  rationale: A design decision needs someone accountable who understands the trade-offs, and an agent cannot be accountable.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §6
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Read recent design docs and ADRs and their merge history. Pass if each names a human author or decider and human approvers, and the PR that marked it accepted was approved by a human.
+  cadence: nightly
+  remediation: Add decider and approver fields to the design doc and ADR templates and require human approval to change status to accepted.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_WORKFLOW_002
+  title: Agents implement against approved design
+  dimension: AI
+  sub_dimension: WORKFLOW
+  maturity_level: 2
+  severity: medium
+  statement: Agents implement against an approved design, IDL, and glossary.
+  rationale: Without an approved design and contract the agent makes the design decisions itself, implicitly and without review.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §6
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Sample agent-assisted feature PRs and check that each links a design doc or issue that was approved before the implementation, and that any IDL or glossary change it depends on was merged earlier or reviewed separately. Pass if the samples follow this; small fixes that need no design doc are out of scope.
+  cadence: weekly
+  remediation: Get the design, IDL, and glossary changes approved first and link them in the PR before asking an agent to implement.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_WORKFLOW_003
+  title: AI review never replaces human approval
+  dimension: AI
+  sub_dimension: WORKFLOW
+  maturity_level: 1
+  severity: high
+  statement: AI review is an additional reviewer, never a replacement for human approval.
+  rationale: If an AI approval satisfies the merge requirement, agent-written code can merge without any person having read it.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §6
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Read branch protection and the permissions of AI reviewer accounts or apps, and sample merged PRs. Pass if AI reviewers cannot satisfy the required-approval count or CODEOWNERS review and every sampled PR has at least one human approval.
+    tool_hint: Branch protection or ruleset API, and the PR reviews API filtered by account type
+  cadence: weekly
+  remediation: Configure the AI reviewer to comment only, or exclude bot accounts from required approvals.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_WORKFLOW_004
+  title: Mechanical refactors split, no behavior change
+  dimension: AI
+  sub_dimension: WORKFLOW
+  maturity_level: 2
+  severity: medium
+  statement: Large mechanical refactors are split into reviewable PRs with no behavior change.
+  rationale: A very large diff cannot really be reviewed, and a behavior change hidden inside a mechanical refactor is rarely caught.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §6
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Find recent refactor PRs (renames, moves, codemods) and check their size against the PR size limits in RELEASE_DISCIPLINE.md §4 and their diffs for behavior or test-expectation changes. Pass if they are within the limits or split into a series, and none mixes a behavior change with the mechanical one.
+  cadence: weekly
+  remediation: Split the refactor by module or by step into a stack of PRs and move any behavior change into its own PR.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_WORKFLOW_005
+  title: Human required for mitigation actions
+  dimension: AI
+  sub_dimension: WORKFLOW
+  maturity_level: 2
+  severity: high
+  statement: Agents may analyze logs, traces, and incidents; mitigation actions require a human.
+  rationale: A mitigation taken on a wrong diagnosis makes an incident worse, so a human who is accountable for the outcome must make that call.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §6
+  applies_when:
+  - uses_ai_agents
+  - is_service
+  check:
+    method: agent
+    evidence: platform
+    how: Review the permissions of agents connected to observability, incident, and deployment tooling. Pass if they have read-only access to telemetry and any rollback, restart, scaling, flag change, or config change they propose needs a human to approve or run it.
+  cadence: weekly
+  remediation: Reduce operations-agent credentials to read-only and put a human approval step in front of any mitigation they propose.
+  exception_policy: none
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_MEASUREMENT_001
+  title: Track share of agent-assisted PRs
+  dimension: AI
+  sub_dimension: MEASUREMENT
+  maturity_level: 3
+  severity: low
+  statement: The share of merged PRs that were agent-assisted is tracked.
+  rationale: This share is the denominator for every other comparison between agent-assisted and other work.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Look for a dashboard or recurring report showing agent-assisted merged PRs as a share of all merged PRs, derived from commit trailers, labels, or the PR template field. Pass if it exists and was updated within the last reporting period.
+    tool_hint: Query over PR labels or commit trailers feeding an engineering metrics dashboard
+  cadence: weekly
+  remediation: Label agent-assisted PRs automatically from the trailer or template field and add the share to the engineering metrics dashboard.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_MEASUREMENT_002
+  title: Compare revert and defect rates
+  dimension: AI
+  sub_dimension: MEASUREMENT
+  maturity_level: 3
+  severity: medium
+  statement: 'Revert rate and post-merge defect rate are compared: agent-assisted vs. not.'
+  rationale: Revert and defect rates give an objective answer to whether agent-assisted changes are worse, which is what guardrail decisions should rest on.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Look for a report that shows revert rate and post-merge defect rate split by agent-assisted and not. Pass if both metrics are reported for both groups and were updated within the last reporting period.
+  cadence: weekly
+  remediation: Link reverts and defect issues back to the PRs that caused them and report both rates split by the agent-assisted label.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_MEASUREMENT_003
+  title: Compare review time and PR size
+  dimension: AI
+  sub_dimension: MEASUREMENT
+  maturity_level: 3
+  severity: low
+  statement: 'Review time and PR size are compared: agent-assisted vs. not.'
+  rationale: Agents make large diffs cheap to produce, and this comparison shows whether the cost is being moved onto reviewers.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Look for a report that shows review time and PR size split by agent-assisted and not. Pass if both metrics are reported for both groups and were updated within the last reporting period.
+  cadence: weekly
+  remediation: Add review time and PR size, split by the agent-assisted label, to the engineering metrics dashboard.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_MEASUREMENT_004
+  title: Count test-weakening and suppression incidents
+  dimension: AI
+  sub_dimension: MEASUREMENT
+  maturity_level: 3
+  severity: low
+  statement: Test-weakening and suppression incidents caught in CI are counted.
+  rationale: The count shows how often agents try to weaken checks and whether the CI flag is catching it.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Look for a count over time of the flags raised by the test and suppression diff check (AI_GENERATED_CODE_009). Pass if the count is recorded per period and visible in a report or dashboard.
+  cadence: weekly
+  remediation: Have the CI diff check emit a metric or label each time it fires and add the total to the regular report.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_MEASUREMENT_005
+  title: Track mutation score of agent-written tests
+  dimension: AI
+  sub_dimension: MEASUREMENT
+  maturity_level: 3
+  severity: low
+  statement: Mutation score of agent-written tests is tracked.
+  rationale: Tracking the score over time shows whether agent-written tests detect defects or only raise coverage.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Look for mutation scores recorded over time for code covered by agent-written tests. Pass if a score is published per period and can be separated from, or compared with, the overall mutation score.
+    tool_hint: Mutation testing tool reports (Stryker dashboard, PIT history) archived by CI
+  cadence: weekly
+  remediation: Archive the mutation testing results from each run and chart the score for agent-assisted changes.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_MEASUREMENT_006
+  title: Tighten guardrails when agent defects rise
+  dimension: AI
+  sub_dimension: MEASUREMENT
+  maturity_level: 3
+  severity: medium
+  statement: Guardrails are tightened when agent-assisted changes show higher defect or revert rates.
+  rationale: Measurement has no effect unless a worse result leads to a change in what agents are allowed to do.
+  source:
+    doc: AI_ASSISTED_DEVELOPMENT.md
+    section: §7
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: attestation
+    evidence: human
+    how: Ask for the record of the periodic metrics review and what was decided. Pass if the metrics are reviewed on a stated cadence and, for any period where agent-assisted defect or revert rates were higher, there is a recorded guardrail change (permission config, CI check, or review rule) or a written reason for making none.
+  cadence: quarterly
+  remediation: Set a recurring review of the agent-assisted metrics with a named owner, and record each guardrail change with the metric that prompted it.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+- id: AI_ROLES_001
+  title: Every standing agent has a written role
+  dimension: AI
+  sub_dimension: ROLES
+  maturity_level: 1
+  severity: medium
+  statement: Every standing agent has a role file stating what it owns, what it does not own, its source of truth, what needs approval, its triggers, and its outputs.
+  rationale: An agent without stated limits takes on whatever is nearby.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: List the standing agents and check each has a role file with all six sections.
+  cadence: nightly
+  remediation: Write a role file per agent from a shared template and keep it in the repo.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_ROLES_002
+  title: One job per agent, no overlap
+  dimension: AI
+  sub_dimension: ROLES
+  maturity_level: 1
+  severity: low
+  statement: Each agent has one area of ownership, and no two agents own the same thing.
+  rationale: Overlapping agents produce duplicate and conflicting work.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Compare the owns sections of all role files for overlap.
+  cadence: nightly
+  remediation: Narrow or merge the overlapping roles.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_ROLES_003
+  title: A new agent is justified against the roster
+  dimension: AI
+  sub_dimension: ROLES
+  maturity_level: 2
+  severity: low
+  statement: Adding an agent requires a recorded reason why an existing agent, skill, or routine cannot do the job.
+  rationale: 'New agents are cheap to create and costly to keep: context, routines, and attention.'
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Check the PR or issue that added each recent role file for the stated reason.
+  cadence: weekly
+  remediation: Add the question to the role template.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_ROLES_004
+  title: The roster is reviewed and pruned
+  dimension: AI
+  sub_dimension: ROLES
+  maturity_level: 2
+  severity: low
+  statement: The agent roster is reviewed at least quarterly, and agents unused for 30 days are retired.
+  rationale: Unused agents still hold permissions and still confuse routing.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: attestation
+    evidence: human
+    how: Look for a current attestation of the roster review and its outcome.
+  cadence: quarterly
+  remediation: Put the review on a calendar and record what was retired.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_AUTONOMY_001
+  title: Every agent lane has a named autonomy level
+  dimension: AI
+  sub_dimension: AUTONOMY
+  maturity_level: 1
+  severity: high
+  statement: Each agent lane states its autonomy level (investigate, draft, merge on green, or fully unattended), set from the cost of being wrong.
+  rationale: Autonomy granted by habit ends up pointed at something that cannot afford it.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Check each role file or lane config for a named autonomy level and the reason for it.
+  cadence: nightly
+  remediation: Add an autonomy field to the role template and set it per lane.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_AUTONOMY_002
+  title: Human gates hold at every autonomy level
+  dimension: AI
+  sub_dimension: AUTONOMY
+  maturity_level: 1
+  severity: critical
+  statement: Migrations, production deploys, and changes touching money, permissions, or credentials require a human, whatever the lane's autonomy level.
+  rationale: One unattended bad migration or deploy can take the product down for every user.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Check branch protection, deploy approvals, and agent permissions; fail if an agent can complete any gated action without a human.
+  cadence: weekly
+  remediation: Enforce the gates in the platform, not only in instructions.
+  exception_policy: none
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_AUTONOMY_003
+  title: Unattended merging is limited by the app's tier
+  dimension: AI
+  sub_dimension: AUTONOMY
+  maturity_level: 2
+  severity: high
+  statement: No agent merges unattended into an app at T2 or above, except in lanes explicitly approved as low-risk.
+  rationale: A loop that worked on a throwaway project has not earned the same freedom on a product with users.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Check which identities can merge without human approval and compare with the recorded list of approved low-risk lanes.
+  cadence: weekly
+  remediation: Require human approval on main and list any exempt lanes with their approver.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_AUTONOMY_004
+  title: New agents earn write access in stages
+  dimension: AI
+  sub_dimension: AUTONOMY
+  maturity_level: 2
+  severity: medium
+  statement: A new agent runs read-only first, then draft-only, and gains the ability to act only after a recorded review of its results.
+  rationale: Trust should follow evidence from the agent's own output.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: For each recently added agent, look for the recorded stage changes and the review behind each.
+  cadence: weekly
+  remediation: Start every agent in report-only mode and record each promotion.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_AUTONOMY_005
+  title: Agents stop after two failed attempts
+  dimension: AI
+  sub_dimension: AUTONOMY
+  maturity_level: 1
+  severity: medium
+  statement: After two failed attempts at the same approach, an agent stops and reports what it tried instead of retrying.
+  rationale: A third identical attempt costs tokens and hides that the approach is wrong.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Check agent instructions for the stop rule; where traces exist, sample them for repeated identical attempts.
+  cadence: nightly
+  remediation: Add the stop rule to the agent instruction file.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_ROUTINES_001
+  title: Routines are event-triggered where an event exists
+  dimension: AI
+  sub_dimension: ROUTINES
+  maturity_level: 2
+  severity: low
+  statement: A routine is triggered by an event or webhook when one exists, and uses a schedule only when none does.
+  rationale: Blind polling pays for runs in which nothing changed.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: List routines and their triggers; flag scheduled routines whose input has an available event.
+  cadence: nightly
+  remediation: Replace polling with the event trigger.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_ROUTINES_002
+  title: Every schedule has a justified frequency
+  dimension: AI
+  sub_dimension: ROUTINES
+  maturity_level: 2
+  severity: medium
+  statement: Every scheduled routine states why its frequency matches how often its input changes, and frequencies are reviewed monthly.
+  rationale: Frequency set by anxiety is where the cost of running agents goes.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Check each scheduled routine for a stated reason for its frequency and a record of the last review.
+  cadence: nightly
+  remediation: Record the reason next to each schedule and review the list monthly.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_ROUTINES_003
+  title: Routines stay silent when nothing changed
+  dimension: AI
+  sub_dimension: ROUTINES
+  maturity_level: 1
+  severity: low
+  statement: A routine that finds nothing to report produces no message.
+  rationale: Reports that say nothing train people to ignore the one that matters.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Check routine definitions for an explicit no-op instruction.
+  cadence: nightly
+  remediation: Add the no-op instruction to every routine.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_ROUTINES_004
+  title: Findings and suggestions are capped
+  dimension: AI
+  sub_dimension: ROUTINES
+  maturity_level: 2
+  severity: low
+  statement: A routine that proposes work caps how many items it raises per run or per week.
+  rationale: An audit with no cap optimizes for finding things, not for what will be acted on.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Check routines that file findings or suggestions for a stated cap.
+  cadence: nightly
+  remediation: Set a cap and have the routine rank before it truncates.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_ROUTINES_005
+  title: Running agents are watched for stalls
+  dimension: AI
+  sub_dimension: ROUTINES
+  maturity_level: 2
+  severity: medium
+  statement: Long-running agents are checked for stalls, long sleeps, and drift from the goal, and are interrupted when found.
+  rationale: An idle or drifting agent is not free, and nobody is watching it by default.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Look for a watchdog routine or timeout policy covering long-running agents.
+  cadence: nightly
+  remediation: Add a watchdog with a time budget per task.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_TRACES_001
+  title: Every agent run leaves a trace
+  dimension: AI
+  sub_dimension: TRACES
+  maturity_level: 2
+  severity: high
+  statement: Every agent run records what triggered it, what it inspected, what it decided, and what it changed.
+  rationale: Without a trace, a wrong finding or a bad change cannot be diagnosed.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Pick recent agent runs and check that a stored trace exists with all four parts.
+  cadence: weekly
+  remediation: Write a trace record at the end of every run to a shared store.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0
+- id: AI_TRACES_002
+  title: Agent cost is reported per agent and routine
+  dimension: AI
+  sub_dimension: TRACES
+  maturity_level: 2
+  severity: low
+  statement: The cost of agent work is reported per agent and per routine at least monthly.
+  rationale: Cost that is only visible in total cannot be traced to the routine causing it.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Look for a recurring cost report broken down by agent and routine.
+  cadence: weekly
+  remediation: Tag runs with agent and routine and report from the tags.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.4.0

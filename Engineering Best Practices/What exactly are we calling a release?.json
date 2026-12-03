@@ -1,0 +1,85 @@
+{
+  "format": "apogee-outline/1",
+  "id": "reading-11",
+  "title": "What exactly are we calling a release?",
+  "blocks": [
+    {
+      "id": "reading-11-lead",
+      "text": "A patch for the previous release line is ready while a breaking API change waits on main. If the version, tag, release notes, and built artifact point at different changes, a customer cannot determine what they installed.",
+      "children": []
+    },
+    {
+      "id": "reading-11-p1",
+      "text": "Start with the compatibility promise. The version tells a caller what kind of change to expect. The changelog gives them a migration path when an expectation actually breaks.",
+      "children": [
+        {
+          "id": "reading-11-quote-RELEASE_VERSIONING_004",
+          "text": "“((RELEASE_VERSIONING_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-11-quote-RELEASE_CHANGELOG_004",
+          "text": "“((RELEASE_CHANGELOG_004))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-11-p2",
+      "text": "Follow the candidate from a qualified commit to a published tag. If there are two supported lines, somebody also needs to know where the fix landed and which line still needs it.",
+      "children": [
+        {
+          "id": "reading-11-quote-RELEASE_TAGGING_005",
+          "text": "“((RELEASE_TAGGING_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-11-quote-COLLABORATION_RELEASE_COORDINATION_006",
+          "text": "“((COLLABORATION_RELEASE_COORDINATION_006))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-11-question",
+      "text": "Given a version reported by a customer, could you recover the exact commit, its qualification evidence, and the migration advice?",
+      "children": [],
+      "type": "question"
+    },
+    {
+      "id": "reading-11-library",
+      "text": "Read the complete rules for this decision",
+      "children": [
+        {
+          "id": "reading-11-link-RELEASE_VERSIONING",
+          "text": "[[Versioning · RELEASE]] · 4 rules",
+          "children": []
+        },
+        {
+          "id": "reading-11-link-RELEASE_TAGGING",
+          "text": "[[Tagging · RELEASE]] · 6 rules",
+          "children": []
+        },
+        {
+          "id": "reading-11-link-RELEASE_PROCESS",
+          "text": "[[Release process · RELEASE]] · 12 rules",
+          "children": []
+        },
+        {
+          "id": "reading-11-link-RELEASE_CHANGELOG",
+          "text": "[[Changelog and release notes · RELEASE]] · 5 rules",
+          "children": []
+        },
+        {
+          "id": "reading-11-link-COLLABORATION_RELEASE_COORDINATION",
+          "text": "[[Release coordination · COLLABORATION]] · 6 rules",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

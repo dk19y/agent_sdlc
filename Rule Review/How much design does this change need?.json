@@ -1,0 +1,85 @@
+{
+  "format": "apogee-outline/1",
+  "id": "reading-5",
+  "title": "How much design does this change need?",
+  "blocks": [
+    {
+      "id": "reading-5-lead",
+      "text": "Consider an irreversible schema migration and a reversible label change. Both have a reason. The cost of discovering a mistaken assumption is very different once the old data has been removed.",
+      "children": []
+    },
+    {
+      "id": "reading-5-p1",
+      "text": "The product requirement records who needs the change and how success will be measured. The design review is where alternatives, recovery, and unresolved questions become visible while the choice can still change.",
+      "children": [
+        {
+          "id": "reading-5-quote-DESIGN_REQUIRED_ARTIFACTS_007",
+          "text": "“((DESIGN_REQUIRED_ARTIFACTS_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-5-quote-DESIGN_RFC_003",
+          "text": "“((DESIGN_RFC_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-5-p2",
+      "text": "After the decision, a maintainer discovering a surprising storage choice should be able to follow the implementation back to its reason. A later reversal can point to the original decision and explain what changed.",
+      "children": [
+        {
+          "id": "reading-5-quote-DESIGN_ADR_004",
+          "text": "“((DESIGN_ADR_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-5-quote-DOCS_TRACEABILITY_005",
+          "text": "“((DOCS_TRACEABILITY_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-5-question",
+      "text": "What is the smallest durable record that would let a future maintainer explain this decision and safely reverse it?",
+      "children": [],
+      "type": "question"
+    },
+    {
+      "id": "reading-5-library",
+      "text": "Read the complete rules for this decision",
+      "children": [
+        {
+          "id": "reading-5-link-DESIGN_REQUIRED_ARTIFACTS",
+          "text": "[[Required artifacts · DESIGN]] · 7 rules",
+          "children": []
+        },
+        {
+          "id": "reading-5-link-DESIGN_PRD",
+          "text": "[[Product requirements · DESIGN]] · 10 rules",
+          "children": []
+        },
+        {
+          "id": "reading-5-link-DESIGN_RFC",
+          "text": "[[Design docs and RFCs · DESIGN]] · 14 rules",
+          "children": []
+        },
+        {
+          "id": "reading-5-link-DESIGN_ADR",
+          "text": "[[Architecture decision records · DESIGN]] · 7 rules",
+          "children": []
+        },
+        {
+          "id": "reading-5-link-DOCS_TRACEABILITY",
+          "text": "[[Traceability · DOCS]] · 7 rules",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

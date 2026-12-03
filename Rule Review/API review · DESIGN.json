@@ -1,0 +1,644 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-1b4a1dc0c1ef",
+  "title": "API review · DESIGN",
+  "blocks": [
+    {
+      "id": "DESIGN_API_REVIEW-intro",
+      "text": "Public APIs are reviewed for style, errors, pagination, idempotency, and compatibility. Read with [[Where does a domain word become a contract?]].",
+      "children": []
+    },
+    {
+      "id": "topic-1b4a1dc0c1ef-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-DESIGN_API_REVIEW_001",
+          "text": "“((DESIGN_API_REVIEW_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_API_REVIEW_002",
+          "text": "“((DESIGN_API_REVIEW_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_API_REVIEW_003",
+          "text": "“((DESIGN_API_REVIEW_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_API_REVIEW_004",
+          "text": "“((DESIGN_API_REVIEW_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_API_REVIEW_005",
+          "text": "“((DESIGN_API_REVIEW_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_API_REVIEW_006",
+          "text": "“((DESIGN_API_REVIEW_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_API_REVIEW_007",
+          "text": "“((DESIGN_API_REVIEW_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_API_REVIEW_008",
+          "text": "“((DESIGN_API_REVIEW_008))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-1b4a1dc0c1ef-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "DESIGN_API_REVIEW_001",
+          "text": "Every change to an IDL or public API is reviewed by an API owner.",
+          "children": [
+            {
+              "id": "DESIGN_API_REVIEW_001-review",
+              "text": "[ ] API owner reviews every API change [rule:: DESIGN_API_REVIEW_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_API_REVIEW_001-why",
+                  "text": "Interface mistakes are costly to fix once consumers depend on them, so someone accountable for the whole surface must see each change.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_001-how",
+                      "text": "Confirm CODEOWNERS assigns IDL and public API paths to an API owner group and branch protection requires code-owner approval; then sample recent API-changing PRs and pass if each has an approval from that group.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_API_REVIEW_001-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_001-remedy",
+                      "text": "Add an API owner group to CODEOWNERS for IDL and public API paths and require code-owner approval on the default branch.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_001-source",
+                  "text": "DESIGN_DISCIPLINE.md §7 · rules/DESIGN.yaml · DESIGN_API_REVIEW_001",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_001-scope",
+                  "text": "base pack · has_public_api · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DESIGN_API_REVIEW_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-a1e280732777fdacf6d2",
+                  "text": "left to agent judgment but names a tool: CODEOWNERS entry for IDL paths plus required code-owner review",
+                  "children": [
+                    {
+                      "id": "finding-a1e280732777fdacf6d2-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_API_REVIEW_002",
+          "text": "Changes follow the project's API style guide.",
+          "children": [
+            {
+              "id": "DESIGN_API_REVIEW_002-review",
+              "text": "[ ] API changes follow the style guide [rule:: DESIGN_API_REVIEW_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_API_REVIEW_002-why",
+                  "text": "An inconsistent API is harder to learn and easier to misuse.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_002-how",
+                      "text": "Locate the project's API style guide and its lint configuration; pass if a style guide exists, the API linter runs clean, and sampled recent API changes follow the guide's naming, resource modeling, and versioning rules.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_API_REVIEW_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_002-remedy",
+                      "text": "Adopt or write an API style guide, encode it in an API linter, and fix the reported violations.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_002-source",
+                  "text": "DESIGN_DISCIPLINE.md §7 · rules/DESIGN.yaml · DESIGN_API_REVIEW_002",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_002-scope",
+                  "text": "base pack · has_public_api · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DESIGN_API_REVIEW_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-e5f631e35479cee2689b",
+                  "text": "left to agent judgment but names a tool: API linter (buf lint, Spectral, api-linter) configured from the style guide",
+                  "children": [
+                    {
+                      "id": "finding-e5f631e35479cee2689b-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_API_REVIEW_003",
+          "text": "APIs use the standard error model: stable code, human message, machine-readable details.",
+          "children": [
+            {
+              "id": "DESIGN_API_REVIEW_003-review",
+              "text": "[ ] APIs use the standard error model [rule:: DESIGN_API_REVIEW_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_API_REVIEW_003-why",
+                  "text": "Clients can only handle failures programmatically when every endpoint reports errors in the same shape with codes that do not change.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_003-how",
+                      "text": "Read the IDL or API schema and the error-construction code; pass if every operation's error responses use one shared error type with a stable code, a human-readable message, and a structured details field.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_API_REVIEW_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_003-remedy",
+                      "text": "Define one shared error type and route every error response through it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_003-source",
+                  "text": "DESIGN_DISCIPLINE.md §7 · rules/DESIGN.yaml · DESIGN_API_REVIEW_003",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_003-scope",
+                  "text": "base pack · has_public_api · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DESIGN_API_REVIEW_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-6323735280e2a3705f61",
+                  "text": "left to agent judgment but names a tool: API linter rule requiring the shared error schema on error responses",
+                  "children": [
+                    {
+                      "id": "finding-6323735280e2a3705f61-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_API_REVIEW_004",
+          "text": "List endpoints are paginated with opaque cursors.",
+          "children": [
+            {
+              "id": "DESIGN_API_REVIEW_004-review",
+              "text": "[ ] List endpoints paginate with opaque cursors [rule:: DESIGN_API_REVIEW_004] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_API_REVIEW_004-why",
+                  "text": "Unbounded result sets eventually time out or exhaust memory, and transparent offsets tie clients to the storage layout.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_004-how",
+                      "text": "Enumerate operations that return collections in the IDL or API schema; pass if each takes a page size and a cursor or page token, returns a next cursor, and the cursor is an opaque string rather than an offset or raw key.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_API_REVIEW_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_004-remedy",
+                      "text": "Add page-size and opaque page-token parameters to each list operation and enforce a maximum page size on the server.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_004-source",
+                  "text": "DESIGN_DISCIPLINE.md §7 · rules/DESIGN.yaml · DESIGN_API_REVIEW_004",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_004-scope",
+                  "text": "base pack · has_public_api · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DESIGN_API_REVIEW_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-dd75c4e5d09b34a7ef3a",
+                  "text": "left to agent judgment but names a tool: API linter pagination rules (e.g. AIP-158 rules in api-linter, custom Spectral rule)",
+                  "children": [
+                    {
+                      "id": "finding-dd75c4e5d09b34a7ef3a-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_API_REVIEW_005",
+          "text": "Mutating operations accept idempotency keys or are naturally idempotent.",
+          "children": [
+            {
+              "id": "DESIGN_API_REVIEW_005-review",
+              "text": "[ ] Mutating operations are idempotent [rule:: DESIGN_API_REVIEW_005] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_API_REVIEW_005-why",
+                  "text": "Clients retry on timeouts, and a non-idempotent mutation that is retried duplicates orders, payments, or other side effects.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_005-how",
+                      "text": "List every create, update, delete, and action operation in the API; pass if each either accepts an idempotency key that the handler deduplicates on, or is idempotent by construction such as a full replace or a delete by ID.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_API_REVIEW_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_005-remedy",
+                      "text": "Add an idempotency-key parameter to non-idempotent mutations and deduplicate on it in the handler.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_005-source",
+                  "text": "DESIGN_DISCIPLINE.md §7 · rules/DESIGN.yaml · DESIGN_API_REVIEW_005",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_005-scope",
+                  "text": "base pack · has_public_api · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_API_REVIEW_006",
+          "text": "Breaking API changes follow the versioning rules.",
+          "children": [
+            {
+              "id": "DESIGN_API_REVIEW_006-review",
+              "text": "[ ] Breaking API changes follow versioning rules [rule:: DESIGN_API_REVIEW_006] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_API_REVIEW_006-why",
+                  "text": "An unversioned breaking change breaks consumers at deploy time with no warning and no migration path.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_006-how",
+                      "text": "Run the breaking-change detector against the previous release; pass if it reports no breaking changes, or every reported one ships under a new major version or API version as the project's versioning rules require.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_API_REVIEW_006-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_006-remedy",
+                      "text": "Revert the breaking change or reintroduce it under a new API version with the old one kept through its deprecation period.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_006-source",
+                  "text": "DESIGN_DISCIPLINE.md §7 · rules/DESIGN.yaml · DESIGN_API_REVIEW_006",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_006-scope",
+                  "text": "base pack · has_public_api · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DESIGN_API_REVIEW_006-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-8445f10f37c190d84db8",
+                  "text": "The check is a single CI step (run the breaking-change detector, such as buf breaking, on each PR) that needs no specialist and would let a second contributor catch breaking API changes before merge, which meets the T1 membership test rather than T2.",
+                  "children": [
+                    {
+                      "id": "finding-8445f10f37c190d84db8-source",
+                      "text": "review:meta-review · META_TIERS_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-8445f10f37c190d84db8-suggest",
+                      "text": "Move to T1 as a PR-level check. (T1)",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_API_REVIEW_007",
+          "text": "API names come from `GLOSSARY.yaml`.",
+          "children": [
+            {
+              "id": "DESIGN_API_REVIEW_007-review",
+              "text": "[ ] API names come from the glossary [rule:: DESIGN_API_REVIEW_007] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_API_REVIEW_007-why",
+                  "text": "API names are the vocabulary consumers adopt, so a name outside the glossary spreads a second vocabulary beyond the team.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_007-how",
+                      "text": "Extract resource, message, field, and method names from the IDL or API schema and compare their domain nouns with GLOSSARY.yaml; pass if every domain noun is a glossary term and no banned synonym appears.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_API_REVIEW_007-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_007-remedy",
+                      "text": "Rename the offending API elements to glossary terms before release, or add the missing term to GLOSSARY.yaml.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_007-source",
+                  "text": "DESIGN_DISCIPLINE.md §7 · rules/DESIGN.yaml · DESIGN_API_REVIEW_007",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_007-scope",
+                  "text": "base pack · has_public_api, has_domain_model · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DESIGN_API_REVIEW_007-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-309318a39f40de0ae417",
+                  "text": "left to agent judgment but names a tool: Glossary banned-synonym check run over IDL files",
+                  "children": [
+                    {
+                      "id": "finding-309318a39f40de0ae417-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_API_REVIEW_008",
+          "text": "All observable API behavior is treated as contract (Hyrum's Law).",
+          "children": [
+            {
+              "id": "DESIGN_API_REVIEW_008-review",
+              "text": "[ ] Observable API behavior treated as contract [rule:: DESIGN_API_REVIEW_008] [status:: active] [tier:: T3]",
+              "children": [
+                {
+                  "id": "DESIGN_API_REVIEW_008-why",
+                  "text": "With enough consumers, every observable behavior is depended on by someone whether or not it is documented.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_008-how",
+                      "text": "Sample recent PRs that changed observable but undocumented behavior of a public API, such as ordering, default values, error text, or timing; pass if each was reviewed as a potential breaking change with consumer impact assessed, and the API review checklist names undocumented behavior explicitly.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_API_REVIEW_008-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_API_REVIEW_008-remedy",
+                      "text": "Add observable-behavior changes to the API review checklist and pin behaviors consumers rely on with contract tests.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_008-source",
+                  "text": "FOUNDATIONS.md §5 · discipline document gap · rules/DESIGN.yaml · DESIGN_API_REVIEW_008",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_API_REVIEW_008-scope",
+                  "text": "base pack · has_public_api · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DESIGN_API_REVIEW_008-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-09337c09a3a7fb36b2b5",
+                  "text": "The statement 'All observable API behavior is treated as contract' has no observable pass condition for 'treated as contract', and the check samples a subset of PRs while the statement says 'All'.",
+                  "children": [
+                    {
+                      "id": "finding-09337c09a3a7fb36b2b5-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-09337c09a3a7fb36b2b5-suggest",
+                      "text": "Rewrite the statement as a checkable condition, such as 'each PR that changes undocumented observable behavior of a public API has a recorded breaking-change review', and keep the Hyrum's Law framing in the rationale.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

@@ -1,0 +1,916 @@
+{
+  "format": "apogee-outline/1",
+  "id": "guide-ownership-and-docs",
+  "title": "Ownership and docs",
+  "blocks": [
+    {
+      "id": "doc-cea412d47ff155c68b26",
+      "text": "Philosophy",
+      "children": [
+        {
+          "id": "doc-b6ff1b05261278f1bd1d",
+          "text": "Every line of code, every service, every dependency, and every piece of debt has an owner and a written explanation. Unowned code rots; undocumented code is rewritten.",
+          "children": []
+        },
+        {
+          "id": "doc-2abf01c17ebe03a34d57",
+          "text": "Companion to [[Design discipline]], [[Objective quality]], and [[Release discipline]].",
+          "children": []
+        },
+        {
+          "id": "doc-ae61641fcef634796f6f",
+          "text": "Inspired by Google's code ownership and g3doc, Kubernetes OWNERS files, Backstage service catalogs, the C4 model, Diátaxis, and the OpenSSF Scorecard.",
+          "children": []
+        },
+        {
+          "id": "doc-74aa516e0974a94a69d3",
+          "text": "Core principles",
+          "children": [
+            {
+              "id": "doc-0af80807fff0609bc5b6",
+              "text": "Everything has an owner. Teams own things; individuals are contacts.",
+              "children": []
+            },
+            {
+              "id": "doc-d0183b40ee1d10bf2b3b",
+              "text": "Documentation lives next to the code and is reviewed like code.",
+              "children": []
+            },
+            {
+              "id": "doc-a03ef16e9ddbe7d2ea09",
+              "text": "A new engineer can build, test, and run the project with one command.",
+              "children": []
+            },
+            {
+              "id": "doc-76195d43997fb317a4b2",
+              "text": "Every dependency is a liability that must justify itself.",
+              "children": []
+            },
+            {
+              "id": "doc-d6f694d0ad78ea41b1c5",
+              "text": "Tech debt is tracked, prioritized, and paid down deliberately.",
+              "children": []
+            },
+            {
+              "id": "doc-9a4580b5d8e81623f5cf",
+              "text": "Docs that are not maintained are deleted, not left to mislead.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-6b6012835a188e8a9e80",
+      "text": "1. Code ownership",
+      "children": [
+        {
+          "id": "doc-a3d62a26c2529fe85d22",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-8174936f7b97804a4712",
+              "text": "CODEOWNERS complete",
+              "children": [
+                {
+                  "id": "doc-b62af3c0b8024f9ba049",
+                  "text": "Pass condition — Every path in the repo matches a CODEOWNERS rule; CI fails on unowned paths.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-57f5be1ebc5cb64d0170",
+              "text": "Teams, not individuals",
+              "children": [
+                {
+                  "id": "doc-eb082fc753298979fcf9",
+                  "text": "Pass condition — Owners are teams/groups; individuals only as secondary contacts.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-140250df788473e8a3b3",
+              "text": "At least two reviewers",
+              "children": [
+                {
+                  "id": "doc-e77819cfc54231110b43",
+                  "text": "Pass condition — Every owning group has ≥ 2 active members (no bus factor of one).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1e9f4d2e24ef16f98129",
+              "text": "Owner approval required",
+              "children": [
+                {
+                  "id": "doc-6d21b12d060922906114",
+                  "text": "Pass condition — Branch protection requires CODEOWNERS approval.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d25738e1ed5a13cf8613",
+              "text": "Stale owners detected",
+              "children": [
+                {
+                  "id": "doc-ccf2a06853fef4eaa105",
+                  "text": "Pass condition — Owners who have left or have no activity in 90 days are flagged.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0d80cc46dfa3e908cafc",
+              "text": "Sensitive paths",
+              "children": [
+                {
+                  "id": "doc-eae257fcbf3cdceb2124",
+                  "text": "Pass condition — IDL, docs/adr/, security code, CI config, and release pipeline have dedicated owners.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-b738f30bc3266bff25c7",
+      "text": "2. Service catalog",
+      "children": [
+        {
+          "id": "doc-77dd599fa429d4020ed6",
+          "text": "Every deployable service has a catalog-info.yaml (or equivalent) at its root:",
+          "children": []
+        },
+        {
+          "id": "doc-93be8af2c32b8f1be75a",
+          "text": "Field · Contents",
+          "children": [
+            {
+              "id": "doc-558a025140ec0b233c23",
+              "text": "Name & description",
+              "children": [
+                {
+                  "id": "doc-69e9cfe53eab37ca6421",
+                  "text": "Contents — Glossary-aligned name; one-line purpose.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0db439f64077cd7aeb88",
+              "text": "Owner team",
+              "children": [
+                {
+                  "id": "doc-bd4e31a796f5f7816f7d",
+                  "text": "Contents — Team responsible; on-call rotation.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-63be5ef35aa6cff39a85",
+              "text": "Lifecycle",
+              "children": [
+                {
+                  "id": "doc-011603d28d0886523ff6",
+                  "text": "Contents — Experimental / Production / Deprecated.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-231e3d04a9158b26bf1d",
+              "text": "Tier",
+              "children": [
+                {
+                  "id": "doc-7ec4ba283fa9dec57d00",
+                  "text": "Contents — Criticality tier driving SLO and review requirements.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-434387a26e0a530c3d72",
+              "text": "Dependencies",
+              "children": [
+                {
+                  "id": "doc-ec8429e92216fbd27d48",
+                  "text": "Contents — Upstream and downstream services, datastores, external APIs.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e4f82f5f0475af6f6e26",
+              "text": "APIs",
+              "children": [
+                {
+                  "id": "doc-0d47b84ecde789c4f7c9",
+                  "text": "Contents — Links to IDL files provided and consumed.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0e3bc5a72e6995600bfc",
+              "text": "Links",
+              "children": [
+                {
+                  "id": "doc-83a8782523fdcd963d79",
+                  "text": "Contents — Repo, dashboards, runbooks, SLOs, design docs, ADRs.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-fdf0213790178d9124cb",
+          "text": "CI validates the schema; the catalog is the single place to answer \"who owns this and how do I reach them?\"",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-ffb4fb78262997d9b55b",
+      "text": "3. Docs as code",
+      "children": [
+        {
+          "id": "doc-e553cf7019b7fdd76d6c",
+          "text": "All engineering documentation lives in the repository, is written in Markdown, and goes through PR review.",
+          "children": []
+        },
+        {
+          "id": "doc-f19243f2068ab34ec8ef",
+          "text": "Repository layout",
+          "children": [
+            {
+              "id": "doc-a6d17daf17e3fda9ef5c",
+              "text": "```\nREADME.md                 # what, why, quickstart\nCONTRIBUTING.md           # how to contribute, dev loop, standards\nCODEOWNERS\nGLOSSARY.yaml             # domain vocabulary (OBJECTIVE_QUALITY §1)\nCHANGELOG.md              # RELEASE_DISCIPLINE §9\nAGENTS.md / CLAUDE.md     # AI agent instructions (AI_ASSISTED_DEVELOPMENT.md)\ndocs/\n  architecture/           # C4 diagrams, system overview\n  design/                 # design docs (DESIGN_DISCIPLINE §5)\n  adr/                    # ADRs (DESIGN_DISCIPLINE §6)\n  runbooks/               # OPERATIONAL_READINESS §8\n  postmortems/\n  guides/                 # how-to guides\n  reference/              # generated API and config reference\n```",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "doc-f1601b37731480434dc2",
+          "text": "Documentation types (Diátaxis)",
+          "children": [
+            {
+              "id": "doc-12ea74a4663cf9c631a1",
+              "text": "Type · Purpose · Example",
+              "children": [
+                {
+                  "id": "doc-5cbad1fb2a099d5c9d1a",
+                  "text": "Tutorial",
+                  "children": [
+                    {
+                      "id": "doc-632028101f94eaa6a6bb",
+                      "text": "Purpose — Learning by doing.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-5079f08325d7b9805e14",
+                      "text": "Example — \"Build your first Order integration.\"",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-ab02a690383857fba65d",
+                  "text": "How-to guide",
+                  "children": [
+                    {
+                      "id": "doc-23e8da0e29ee170dbf0a",
+                      "text": "Purpose — Solve a specific task.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-b5ff60a78f28b7944fd5",
+                      "text": "Example — \"How to add a new payment provider.\"",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-cf05bef37576a5d54844",
+                  "text": "Reference",
+                  "children": [
+                    {
+                      "id": "doc-93e934e270c3082d2246",
+                      "text": "Purpose — Exact facts; generated where possible.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-35b86c61cd2ccca61efa",
+                      "text": "Example — API reference from IDL, config reference.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-e423d7b8990e6cea4336",
+                  "text": "Explanation",
+                  "children": [
+                    {
+                      "id": "doc-92e563da124a1b86679e",
+                      "text": "Purpose — Background and reasoning.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-d65534e02e7740a682c6",
+                      "text": "Example — Architecture overview, design docs, ADRs.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-3389bbf0fad51b03c39f",
+          "text": "Rules",
+          "children": [
+            {
+              "id": "doc-ed6e1d23e65b91ee0902",
+              "text": "Rule · Pass condition",
+              "children": [
+                {
+                  "id": "doc-704de79fdbebee69e47b",
+                  "text": "README contract",
+                  "children": [
+                    {
+                      "id": "doc-a1b74e5434416ecde6bb",
+                      "text": "Pass condition — Every repo and top-level module README has: purpose, owner, quickstart, how to test, links to architecture and runbooks.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-444f00cb832cc0fee502",
+                  "text": "Generated reference",
+                  "children": [
+                    {
+                      "id": "doc-856eee8ef0137f6d738a",
+                      "text": "Pass condition — API and config reference generated from IDL/code; never hand-maintained.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-0791ec9f1cdc7044406c",
+                  "text": "Docs change with code",
+                  "children": [
+                    {
+                      "id": "doc-357357ab4ee73854dc45",
+                      "text": "Pass condition — PRs that change public behavior, config, or APIs include doc updates (CI flags missing updates).",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-54701d3609f6559a7d68",
+                  "text": "Links checked",
+                  "children": [
+                    {
+                      "id": "doc-90121333241399682722",
+                      "text": "Pass condition — CI checks for broken internal and external links.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-1b61b60c04e782ed44a9",
+                  "text": "Docs linted",
+                  "children": [
+                    {
+                      "id": "doc-156b1e3a834a819f8ba1",
+                      "text": "Pass condition — Markdown lint, spell check, and glossary banned-synonym check run on docs.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-4a19944a30419e0fd327",
+                  "text": "Freshness",
+                  "children": [
+                    {
+                      "id": "doc-d3c7489e0c474285c916",
+                      "text": "Pass condition — Docs carry an owner; docs untouched > 12 months are reviewed or deleted.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-9cf653bb9697756c2eb8",
+      "text": "4. Architecture diagrams",
+      "children": [
+        {
+          "id": "doc-b6f088b543fdc92e5c4e",
+          "text": "Use the C4 model, as code (Structurizr, Mermaid, PlantUML, D2), versioned in docs/architecture/.",
+          "children": []
+        },
+        {
+          "id": "doc-6ba88534b9650699c91f",
+          "text": "Level · Required · Shows",
+          "children": [
+            {
+              "id": "doc-b798722646773a65f21b",
+              "text": "Context",
+              "children": [
+                {
+                  "id": "doc-ba860bab3ea8fa58c6e9",
+                  "text": "Required — Every system",
+                  "children": []
+                },
+                {
+                  "id": "doc-c5ab6b87eca80595a27b",
+                  "text": "Shows — The system, its users, and external systems.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-df134a16dbc5ff34d35e",
+              "text": "Container",
+              "children": [
+                {
+                  "id": "doc-c2e309342f1d8f83488c",
+                  "text": "Required — Every system",
+                  "children": []
+                },
+                {
+                  "id": "doc-814df0dd1e1aa5eda131",
+                  "text": "Shows — Deployable units, datastores, and how they communicate.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6fec0f498e520eafe926",
+              "text": "Component",
+              "children": [
+                {
+                  "id": "doc-6ba9f0387539b5beaecd",
+                  "text": "Required — Complex containers",
+                  "children": []
+                },
+                {
+                  "id": "doc-dddb6d5b6a5b99875cc2",
+                  "text": "Shows — Major components inside a container.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7e2b653a8363186a5a94",
+              "text": "Code",
+              "children": [
+                {
+                  "id": "doc-ba23b94c2f7e6ef039a9",
+                  "text": "Required — Rarely",
+                  "children": []
+                },
+                {
+                  "id": "doc-7b57f2a53c39d239f317",
+                  "text": "Shows — Generated from code if needed.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-946e486e483dfb3fb0f4",
+          "text": "Diagrams use glossary vocabulary and are updated in the same PR as the architectural change.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-32990b6bc078344c3092",
+      "text": "5. Developer onboarding and environment",
+      "children": [
+        {
+          "id": "doc-c9ef609b93ed3410b9ef",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-8dd7798d395849e213a6",
+              "text": "One-command setup",
+              "children": [
+                {
+                  "id": "doc-d421afe8b7f029a6b05d",
+                  "text": "Pass condition — make setup (or equivalent) installs toolchain, dependencies, hooks, and codegen.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-20494f05b0554fdeaaa0",
+              "text": "One-command dev loop",
+              "children": [
+                {
+                  "id": "doc-8d5728235c48c5fb49a6",
+                  "text": "Pass condition — make dev, make test, make lint work identically for everyone.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-494c4418e10c98d5296f",
+              "text": "Reproducible environment",
+              "children": [
+                {
+                  "id": "doc-8fcfa32897b1c5d33b6f",
+                  "text": "Pass condition — Toolchain versions pinned (devcontainer, Nix, mise, asdf, or .tool-versions).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-69f677aef3b300d1e7ad",
+              "text": "Time to first PR",
+              "children": [
+                {
+                  "id": "doc-9b8d1be544f8e0b9b06e",
+                  "text": "Pass condition — A new engineer can make, test, and open a PR on day one. Measured and tracked.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1cf258e2ee7da857061c",
+              "text": "Local = CI",
+              "children": [
+                {
+                  "id": "doc-78ac8738ebcd2f68db27",
+                  "text": "Pass condition — The same commands run locally and in CI; no CI-only magic.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d9627ddaa5c5c07b0153",
+              "text": "CONTRIBUTING.md",
+              "children": [
+                {
+                  "id": "doc-982934c8044cb0b5a3a2",
+                  "text": "Pass condition — Explains branching, commit format, review process, and links to all discipline docs.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-3274fc8ee0db56a2ce86",
+      "text": "6. Dependency governance",
+      "children": [
+        {
+          "id": "doc-385bad0968be4ab2a3ad",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-ab703a2c037a646b5f6d",
+              "text": "Justified additions",
+              "children": [
+                {
+                  "id": "doc-df38efb9d0567fb56279",
+                  "text": "Pass condition — New direct dependencies require PR justification; major ones (framework, datastore, runtime) require an ADR.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3a492b6963842d52717c",
+              "text": "License allowlist",
+              "children": [
+                {
+                  "id": "doc-c9754a9a31c391f79b86",
+                  "text": "Pass condition — Only approved licenses (e.g. MIT, Apache-2.0, BSD); CI blocks others.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-ae279281bcd81d825fab",
+              "text": "Health check",
+              "children": [
+                {
+                  "id": "doc-0eaa0b9e10de87253e1a",
+                  "text": "Pass condition — New dependencies evaluated for maintenance activity, maintainer count, security history (e.g. OpenSSF Scorecard).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-f4a16f7a75e5456a5f7f",
+              "text": "Pinned and locked",
+              "children": [
+                {
+                  "id": "doc-8dc12a3937ba919c74cf",
+                  "text": "Pass condition — Lockfiles committed; versions pinned (RELEASE_DISCIPLINE §8).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d510d59d3b0a78579677",
+              "text": "Automated updates",
+              "children": [
+                {
+                  "id": "doc-86d2244b312016fae040",
+                  "text": "Pass condition — Dependabot/Renovate opens update PRs; security updates merged within SLA (e.g. critical ≤ 7 days).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6fab7d38f38b4228cb34",
+              "text": "Unused removed",
+              "children": [
+                {
+                  "id": "doc-e100d06fe4b08ae1db88",
+                  "text": "Pass condition — CI detects and flags unused dependencies.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6aa83d92ae339feb451b",
+              "text": "Minimal surface",
+              "children": [
+                {
+                  "id": "doc-b08ddfd57f18988242f4",
+                  "text": "Pass condition — Prefer the standard library; avoid dependencies for trivial functionality.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2eab896c287808862bc3",
+              "text": "Vendored code owned",
+              "children": [
+                {
+                  "id": "doc-07f900f2d73a766332d4",
+                  "text": "Pass condition — Vendored or forked code has an owner and an upstream-tracking plan.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-78da16a5bf25d32899ea",
+      "text": "7. Tech debt register",
+      "children": [
+        {
+          "id": "doc-1b08b1f673715df0dff4",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-0014b29e9433d967f379",
+              "text": "Tracked",
+              "children": [
+                {
+                  "id": "doc-a06ddceaa07eb169be96",
+                  "text": "Pass condition — Debt is recorded as issues with a tech-debt label, not just TODO comments.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-8b296134ac3cb2fa37da",
+              "text": "Described",
+              "children": [
+                {
+                  "id": "doc-a9530538a31001e1f277",
+                  "text": "Pass condition — Each item states: what, why it exists, cost of keeping it, cost of fixing it.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-53b9142aa1edb09191be",
+              "text": "Linked from code",
+              "children": [
+                {
+                  "id": "doc-324ed64f83c7632eea8d",
+                  "text": "Pass condition — TODO(#123) references the debt issue (OBJECTIVE_QUALITY §6).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-5ddd082765ed511f7458",
+              "text": "Prioritized",
+              "children": [
+                {
+                  "id": "doc-e289c6d9c5c692022ccd",
+                  "text": "Pass condition — Debt reviewed and ranked regularly alongside feature work.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-128242fc5a758b3371d1",
+              "text": "Budgeted",
+              "children": [
+                {
+                  "id": "doc-8aedc91528157cd6c8e3",
+                  "text": "Pass condition — A fixed share of capacity (e.g. 15–20%) goes to debt and maintenance.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2efd19b2fa336142b013",
+              "text": "Exceptions are debt",
+              "children": [
+                {
+                  "id": "doc-7b3e2ce200ac248108d7",
+                  "text": "Pass condition — Entries in quality-exceptions.yaml are tracked as debt items.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-fceac2420310d7b9362a",
+              "text": "Trend visible",
+              "children": [
+                {
+                  "id": "doc-81ce8bbf5afdcc72f0ac",
+                  "text": "Pass condition — Debt count, age, and exception-allowlist size are reported over time.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-277006e51564d5612ece",
+      "text": "8. Deprecation and removal",
+      "children": [
+        {
+          "id": "doc-5ef4f9ffc58a239bc830",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-79affb18798e0c24e05b",
+              "text": "Announced",
+              "children": [
+                {
+                  "id": "doc-d84ab2a1f282cd593164",
+                  "text": "Pass condition — Deprecations announced in CHANGELOG with replacement and removal date.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-f26fee9922b2108c76d4",
+              "text": "Marked in code",
+              "children": [
+                {
+                  "id": "doc-51b1b95228706f4d5496",
+                  "text": "Pass condition — Deprecated APIs annotated (@deprecated, #[deprecated]) with replacement.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a263db979a095b98755c",
+              "text": "Usage measured",
+              "children": [
+                {
+                  "id": "doc-1c78c378eb67fd21df01",
+                  "text": "Pass condition — Deprecated paths emit metrics so removal is data-driven.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e7da6f5730583da2aaed",
+              "text": "Actually removed",
+              "children": [
+                {
+                  "id": "doc-8faca3d2aace98cd7d80",
+                  "text": "Pass condition — Deprecated code is removed on schedule; lingering deprecations are debt.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-a6a444bb98ab74c1a17a",
+      "text": "9. Enforcement",
+      "children": [
+        {
+          "id": "doc-18eb6b3c0dcad01c68ca",
+          "text": "Mechanism · Enforces",
+          "children": [
+            {
+              "id": "doc-80bd45fdd1f5140005a3",
+              "text": "CI: CODEOWNERS coverage",
+              "children": [
+                {
+                  "id": "doc-b780a461c95c3eb62601",
+                  "text": "Enforces — No unowned paths.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9d8d4e20e0f72effefd4",
+              "text": "CI: catalog schema",
+              "children": [
+                {
+                  "id": "doc-540338d14ee3f0697119",
+                  "text": "Enforces — Every service has a valid catalog entry.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d0faad8698b9faa0aefe",
+              "text": "CI: docs checks",
+              "children": [
+                {
+                  "id": "doc-963fc8996107aba17444",
+                  "text": "Enforces — Markdown lint, links, spelling, glossary, required README sections.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0a16459b05127f86305b",
+              "text": "CI: license & dependency scan",
+              "children": [
+                {
+                  "id": "doc-d8aadff84622eb1f41b4",
+                  "text": "Enforces — Allowed licenses; unused and vulnerable dependencies.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9ec946771763fb812770",
+              "text": "PR template",
+              "children": [
+                {
+                  "id": "doc-08c55f0f17e215a8f981",
+                  "text": "Enforces — \"Docs updated / ADR linked / dependency justified, or N/A: <reason>\".",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e978fa8ee19b29716b9f",
+              "text": "Quarterly audit",
+              "children": [
+                {
+                  "id": "doc-7354be3a0ab52766dbcc",
+                  "text": "Enforces — Stale owners, stale docs, debt trend, deprecations past due.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-3cbb5b6cf79754fe0494",
+          "text": "Guiding principle:",
+          "children": []
+        },
+        {
+          "id": "doc-cb6ab6e2496c338264ba",
+          "text": "Own everything. Write it down next to the code. Make day one productive. Treat every dependency as a liability. Track debt like features. Delete what nobody maintains.",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "source": "OWNERSHIP_AND_DOCS.md",
+  "revision": "0.7.0"
+}

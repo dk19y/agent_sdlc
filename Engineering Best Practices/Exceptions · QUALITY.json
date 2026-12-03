@@ -1,0 +1,351 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-d0e103fe131c",
+  "title": "Exceptions · QUALITY",
+  "blocks": [
+    {
+      "id": "QUALITY_EXCEPTIONS-intro",
+      "text": "Every deviation from a quality rule is listed, justified, and owned. Read with [[When does a code-quality threshold earn its place?]].",
+      "children": []
+    },
+    {
+      "id": "topic-d0e103fe131c-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-QUALITY_EXCEPTIONS_001",
+          "text": "“((QUALITY_EXCEPTIONS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_EXCEPTIONS_002",
+          "text": "“((QUALITY_EXCEPTIONS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_EXCEPTIONS_003",
+          "text": "“((QUALITY_EXCEPTIONS_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-d0e103fe131c-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "QUALITY_EXCEPTIONS_001",
+          "text": "All exceptions are listed in a single allowlist file (`quality-exceptions.yaml`).",
+          "children": [
+            {
+              "id": "QUALITY_EXCEPTIONS_001-review",
+              "text": "[ ] Single allowlist file for all exceptions #rule #flagged [rule:: QUALITY_EXCEPTIONS_001] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: EXCEPTIONS] [pack:: base] [severity:: medium] [cadence:: pr] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_EXCEPTIONS_001-why",
+                  "text": "Exceptions spread across tool configs and inline comments cannot be counted, audited, or reduced.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_EXCEPTIONS_001-how",
+                      "text": "Confirm quality-exceptions.yaml exists, then look through linter, type checker, complexity, and CI configs for excluded paths, disabled rules, and raised thresholds. Pass if every such deviation has a matching entry in the allowlist file, or the tool configs are generated from it.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_001-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_EXCEPTIONS_001-remedy",
+                      "text": "Move every per-tool exclusion and threshold override into quality-exceptions.yaml and have the tool configs read from it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_001-source",
+                  "text": "[[Objective quality]] §7 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_001-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_001-history",
+                  "text": "Review record at import · never",
+                  "children": [
+                    {
+                      "id": "QUALITY_EXCEPTIONS_001-review-flagged",
+                      "text": "Flagged — True",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_001-review-flagged_on",
+                      "text": "Flagged on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_001-review-flagged_by",
+                      "text": "Flagged by — dhana",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0019",
+              "author": "dhana",
+              "time": "2026-11-22T20:09:58Z",
+              "text": "Lets speak about exception hierarchy, error codes, translation, user erreor , logging, metrics all of that ?",
+              "resolved": false
+            }
+          ]
+        },
+        {
+          "id": "QUALITY_EXCEPTIONS_002",
+          "text": "Every exception has a written reason and an owner.",
+          "children": [
+            {
+              "id": "QUALITY_EXCEPTIONS_002-review",
+              "text": "[ ] Every exception has reason and owner #rule #flagged [rule:: QUALITY_EXCEPTIONS_002] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: EXCEPTIONS] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_EXCEPTIONS_002-why",
+                  "text": "An exception with no reason cannot be re-evaluated, and one with no owner is never removed.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_EXCEPTIONS_002-how",
+                      "text": "Validate each entry in quality-exceptions.yaml against a schema that requires a non-empty reason and an owner (a person or team). Pass if every entry has both and the owner resolves to a current team or CODEOWNERS entry.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_002-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_002-tool",
+                      "text": "YAML schema validation of quality-exceptions.yaml in CI",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_EXCEPTIONS_002-remedy",
+                      "text": "Add the missing reason and owner to each entry, or delete the entry and fix the violation.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_002-source",
+                  "text": "[[Objective quality]] §7 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_002-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_002-history",
+                  "text": "Review record at import · never",
+                  "children": [
+                    {
+                      "id": "QUALITY_EXCEPTIONS_002-review-flagged",
+                      "text": "Flagged — True",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_002-review-flagged_on",
+                      "text": "Flagged on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_002-review-flagged_by",
+                      "text": "Flagged by — dhana",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0020",
+              "author": "dhana",
+              "time": "2026-11-22T20:10:24Z",
+              "text": "Dont getr this ?",
+              "resolved": false
+            }
+          ]
+        },
+        {
+          "id": "QUALITY_EXCEPTIONS_003",
+          "text": "The allowlist is reviewed periodically and shrinks over time.",
+          "children": [
+            {
+              "id": "QUALITY_EXCEPTIONS_003-review",
+              "text": "[x] Allowlist reviewed periodically and shrinking #rule [rule:: QUALITY_EXCEPTIONS_003] [tier:: T3] [status:: active] [pillar:: QUALITY] [topic:: EXCEPTIONS] [pack:: base] [severity:: low] [cadence:: pr] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_EXCEPTIONS_003-why",
+                  "text": "Without a regular review, the allowlist becomes a permanent record of accepted debt and the thresholds stop meaning anything.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_EXCEPTIONS_003-how",
+                      "text": "Read the git history of quality-exceptions.yaml and count entries at intervals over the last two to four quarters; look for a recorded review (review date field, review PR, or meeting note). Pass if a review happened within the team's stated cadence and the entry count is not trending up.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_003-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_003-tool",
+                      "text": "Script that plots the allowlist entry count from git history",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_EXCEPTIONS_003-remedy",
+                      "text": "Schedule a recurring allowlist review, give each entry a review-by date, and retire entries each cycle.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_003-source",
+                  "text": "[[Objective quality]] §7 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_003-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_EXCEPTIONS_003-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_EXCEPTIONS_003-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_003-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_003-review-fingerprint",
+                      "text": "Fingerprint — 4eb882ea3842",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_EXCEPTIONS_003-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "QUALITY_EXCEPTIONS_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-eb5184246f7bfd9e3018",
+                  "text": "left to agent judgment but names a tool: Script that plots the allowlist entry count from git history",
+                  "children": [
+                    {
+                      "id": "finding-eb5184246f7bfd9e3018-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|QUALITY_EXCEPTIONS_003|left to agent judgment but names a tool: Script that plots t"
+                },
+                {
+                  "id": "finding-d9d12917098b5d186f34",
+                  "text": "The statement 'reviewed periodically and shrinks over time' bundles a review cadence with a trend, and check.how passes on 'the entry count is not trending up', which is a weaker condition than 'shrinks', so a reviewer could not tell which one failed.",
+                  "children": [
+                    {
+                      "id": "finding-d9d12917098b5d186f34-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-d9d12917098b5d186f34-suggest",
+                      "text": "Split into a review-cadence rule and a trend rule, and state the trend as a threshold, for example the entry count must not rise between review cycles.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|QUALITY_EXCEPTIONS_003|The statement 'reviewed periodically and shrinks over time' "
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0005",
+              "author": "dhana",
+              "time": "2026-11-22T19:35:56Z",
+              "text": "This is over engineering. Remove this",
+              "resolved": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

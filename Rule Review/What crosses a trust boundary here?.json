@@ -1,0 +1,85 @@
+{
+  "format": "apogee-outline/1",
+  "id": "reading-15",
+  "title": "What crosses a trust boundary here?",
+  "blocks": [
+    {
+      "id": "reading-15-lead",
+      "text": "A feedback form accepts free text, sends it to a service, and emits an analytics event. The same input has several destinations, each with a different reader and retention policy.",
+      "children": []
+    },
+    {
+      "id": "reading-15-p1",
+      "text": "Draw the path from entry through storage and telemetry. Mark who authorizes the action and which information the system needs at each stop. A field that belongs in the application record may be inappropriate in a searchable log.",
+      "children": [
+        {
+          "id": "reading-15-quote-SECURITY_THREAT_MODEL_002",
+          "text": "“((SECURITY_THREAT_MODEL_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-15-quote-SECURITY_DATA_PROTECTION_001",
+          "text": "“((SECURITY_DATA_PROTECTION_001))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-15-p2",
+      "text": "Consider what happens when the same allowed action is repeated. The claim to review is about who can change durable state and which limits the service enforces, including for requests that bypass the UI.",
+      "children": [
+        {
+          "id": "reading-15-quote-SECURITY_ABUSE_001",
+          "text": "“((SECURITY_ABUSE_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-15-quote-SECURITY_ABUSE_003",
+          "text": "“((SECURITY_ABUSE_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-15-question",
+      "text": "At which boundary is each permission enforced, and which data should never reach the next destination?",
+      "children": [],
+      "type": "question"
+    },
+    {
+      "id": "reading-15-library",
+      "text": "Read the complete rules for this decision",
+      "children": [
+        {
+          "id": "reading-15-link-SECURITY_SECRETS",
+          "text": "[[Secrets · SECURITY]] · 2 rules",
+          "children": []
+        },
+        {
+          "id": "reading-15-link-SECURITY_THREAT_MODEL",
+          "text": "[[Threat model · SECURITY]] · 5 rules",
+          "children": []
+        },
+        {
+          "id": "reading-15-link-SECURITY_DATA_PROTECTION",
+          "text": "[[Data protection and privacy · SECURITY]] · 3 rules",
+          "children": []
+        },
+        {
+          "id": "reading-15-link-SECURITY_WEB",
+          "text": "[[Web security · SECURITY]] · 2 rules",
+          "children": []
+        },
+        {
+          "id": "reading-15-link-SECURITY_ABUSE",
+          "text": "[[Abuse resistance · SECURITY]] · 5 rules",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

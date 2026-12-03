@@ -1,0 +1,210 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-521aaeeac7c1",
+  "title": "Dashboards · OPERATIONS",
+  "blocks": [
+    {
+      "id": "OPERATIONS_DASHBOARDS-intro",
+      "text": "Standard service dashboards, kept as code. Read with [[What earns a page to the on-call engineer?]].",
+      "children": []
+    },
+    {
+      "id": "topic-521aaeeac7c1-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-OPERATIONS_DASHBOARDS_001",
+          "text": "“((OPERATIONS_DASHBOARDS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_DASHBOARDS_002",
+          "text": "“((OPERATIONS_DASHBOARDS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_DASHBOARDS_003",
+          "text": "“((OPERATIONS_DASHBOARDS_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-521aaeeac7c1-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "OPERATIONS_DASHBOARDS_001",
+          "text": "Dashboards are versioned in the repo and reviewed like code.",
+          "children": [
+            {
+              "id": "OPERATIONS_DASHBOARDS_001-review",
+              "text": "[ ] Dashboards versioned and reviewed as code [rule:: OPERATIONS_DASHBOARDS_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_DASHBOARDS_001-why",
+                  "text": "Dashboards edited by hand in a UI change without review and cannot be restored or reproduced.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_DASHBOARDS_001-how",
+                      "text": "Look for dashboard definitions (JSON, Jsonnet, Terraform, or similar) in the repository and check their git history; pass if the service's dashboards are defined there and changed through reviewed pull requests.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_DASHBOARDS_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_DASHBOARDS_001-remedy",
+                      "text": "Export the dashboards to definition files in the repository and deploy them from CI.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_001-source",
+                  "text": "OPERATIONAL_READINESS.md §7 · rules/OPERATIONS.yaml · OPERATIONS_DASHBOARDS_001",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_001-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_DASHBOARDS_002",
+          "text": "Every service has the standard dashboard: SLO status, RED per endpoint, dependency health, saturation, deployed version.",
+          "children": [
+            {
+              "id": "OPERATIONS_DASHBOARDS_002-review",
+              "text": "[ ] Standard service dashboard exists [rule:: OPERATIONS_DASHBOARDS_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_DASHBOARDS_002-why",
+                  "text": "A standard layout lets any responder read an unfamiliar service's health without first learning a custom dashboard.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_DASHBOARDS_002-how",
+                      "text": "Open the service's dashboard, or its definition if kept as code; pass if it shows SLO status, RED per endpoint, dependency health, saturation, and the deployed version.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_DASHBOARDS_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_DASHBOARDS_002-remedy",
+                      "text": "Create the dashboard from the standard template and add any missing panels.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_002-source",
+                  "text": "OPERATIONAL_READINESS.md §7 · rules/OPERATIONS.yaml · OPERATIONS_DASHBOARDS_002",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_002-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_DASHBOARDS_003",
+          "text": "Deployments and flag changes are annotated on dashboards.",
+          "children": [
+            {
+              "id": "OPERATIONS_DASHBOARDS_003-review",
+              "text": "[ ] Deploys and flag changes annotated [rule:: OPERATIONS_DASHBOARDS_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_DASHBOARDS_003-why",
+                  "text": "Most incidents follow a change, and markers on the graphs make that correlation immediate.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_DASHBOARDS_003-how",
+                      "text": "Check the dashboard for annotations fed by the deploy pipeline and the flag system, or check the pipeline for an annotation step; pass if recent deployments and flag changes appear as markers.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_DASHBOARDS_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_DASHBOARDS_003-remedy",
+                      "text": "Add a pipeline step and a flag-system webhook that post annotations to the dashboard tool.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_003-source",
+                  "text": "OPERATIONAL_READINESS.md §7 · rules/OPERATIONS.yaml · OPERATIONS_DASHBOARDS_003",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_DASHBOARDS_003-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

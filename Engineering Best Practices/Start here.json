@@ -1,0 +1,268 @@
+{
+  "format": "apogee-outline/1",
+  "id": "rule-review-home",
+  "title": "Start here",
+  "blocks": [
+    {
+      "id": "home-library",
+      "text": "Engineering best practices · [[Rule index]] · [[Meta-review reports]]",
+      "children": [
+        {
+          "id": "home-guide-AI_ASSISTED_DEVELOPMENT",
+          "text": "[[AI-assisted development]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-CHANGELOG",
+          "text": "[[Changelog]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-CONSTITUTION",
+          "text": "[[Constitution]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-DESIGN_DISCIPLINE",
+          "text": "[[Design discipline]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-FOUNDATIONS",
+          "text": "[[Foundations]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-INTAKE",
+          "text": "[[Intake]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-MATURITY_MATRIX",
+          "text": "[[Maturity matrix]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-OBJECTIVE_QUALITY",
+          "text": "[[Objective quality]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-OPERATIONAL_READINESS",
+          "text": "[[Operational readiness]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-OWNERSHIP_AND_DOCS",
+          "text": "[[Ownership and docs]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-RELEASE_DISCIPLINE",
+          "text": "[[Release discipline]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-RULE_SCHEMA",
+          "text": "[[Rule schema]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-TESTING_PHILOSOPHY",
+          "text": "[[Testing philosophy]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-UI_DISCIPLINE",
+          "text": "[[UI discipline]]",
+          "children": []
+        },
+        {
+          "id": "home-guide-rule-steward",
+          "text": "[[Rule steward]]",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "home-first",
+      "text": "Start with [[What belongs on every commit?]] if every commit feels expensive. Start with [[Where does a domain word become a contract?]] for the question about shared and local glossaries.",
+      "children": []
+    },
+    {
+      "id": "home-how",
+      "text": "How to read and decide",
+      "children": [
+        {
+          "id": "home-read",
+          "text": "Each chapter follows one change through the decisions a reviewer faces. Quoted sentences embed the actual rule blocks. In Outline, click a quote to go to its source. The links at the end include every rule on that subject.",
+          "children": []
+        },
+        {
+          "id": "home-act",
+          "text": "On the source page, check the box beneath a statement to bless its wording. Add the flagged tag to the checkbox line to come back to it. Leave the box unchecked if the rule still needs a blessing.",
+          "children": []
+        },
+        {
+          "id": "home-note",
+          "text": "Select the statement and press ⌘⇧M to leave a note for people, or ⌘J to discuss it with an agent. Use ⌘Z to undo an edit.",
+          "children": []
+        },
+        {
+          "id": "home-score",
+          "text": "Open this page’s Review progress view to see how many rules remain. Use the Flagged rules view to return to marked rules.",
+          "children": []
+        },
+        {
+          "id": "home-scope",
+          "text": "Tier requirements are cumulative from T0 Prototype through T1 Team, T2 Production, and T3 Critical. Each rule lists its pack and applicability. Proposed rules are drafts. A blessing records your review of the wording.",
+          "children": []
+        },
+        {
+          "id": "home-snapshot",
+          "text": "Imported from SDE_BEST_PRACTICES, revision 0.7.0. Each topic uses the Engineering rules structure. Each rule has one checkbox with the rule tag on its topic page. The Rule catalog reads its rule ID, pillar, tier, status, severity and pack. Keep the statement’s block ID when editing. Vault edits and YAML edits are saved independently. The source-files folder contains the original documents, registry, rule browser and supporting programs.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "home-group-0",
+      "text": "Language, code, and evidence",
+      "children": [
+        {
+          "id": "home-chapter-1",
+          "text": "[[Where does a domain word become a contract?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-2",
+          "text": "[[What belongs on every commit?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-3",
+          "text": "[[What would make a failing test convincing?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-4",
+          "text": "[[When does a code-quality threshold earn its place?]]",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "home-group-1",
+      "text": "Design and verification",
+      "children": [
+        {
+          "id": "home-chapter-5",
+          "text": "[[How much design does this change need?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-6",
+          "text": "[[Can a person finish the screen when something goes wrong?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-7",
+          "text": "[[What evidence would make us ship this interface?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-8",
+          "text": "[[Which failures deserve stronger evidence?]]",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "home-group-2",
+      "text": "Integration and release",
+      "children": [
+        {
+          "id": "home-chapter-9",
+          "text": "[[What does a reviewer need before merge?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-10",
+          "text": "[[Can two people change this repo at the same time?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-11",
+          "text": "[[What exactly are we calling a release?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-12",
+          "text": "[[Can this deployment be stopped and reversed?]]",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "home-group-3",
+      "text": "Operating and protecting a service",
+      "children": [
+        {
+          "id": "home-chapter-13",
+          "text": "[[Can one failed request explain itself?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-14",
+          "text": "[[What earns a page to the on-call engineer?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-15",
+          "text": "[[What crosses a trust boundary here?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-16",
+          "text": "[[Can we account for what entered the build?]]",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "home-group-4",
+      "text": "Agents, maintainers, and the rule set",
+      "children": [
+        {
+          "id": "home-chapter-17",
+          "text": "[[Who takes responsibility for an AI-assisted change?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-18",
+          "text": "[[When has an agent earned more autonomy?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-19",
+          "text": "[[Can the next maintainer find their way?]]",
+          "children": []
+        },
+        {
+          "id": "home-chapter-20",
+          "text": "[[When should a rule belong in this collection?]]",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "home-other",
+      "text": "[[Findings about the collection]]",
+      "children": []
+    }
+  ],
+  "views": [
+    "review-progress",
+    "flagged-rules"
+  ]
+}

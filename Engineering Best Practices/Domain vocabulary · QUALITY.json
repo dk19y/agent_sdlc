@@ -1,0 +1,798 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-4bdcceeaf7d3",
+  "title": "Domain vocabulary · QUALITY",
+  "blocks": [
+    {
+      "id": "QUALITY_VOCABULARY-intro",
+      "text": "Names in docs, IDL, and code come from the shared glossary. Read with [[Where does a domain word become a contract?]].",
+      "children": []
+    },
+    {
+      "id": "topic-4bdcceeaf7d3-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-QUALITY_VOCABULARY_001",
+          "text": "“((QUALITY_VOCABULARY_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_VOCABULARY_002",
+          "text": "“((QUALITY_VOCABULARY_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_VOCABULARY_003",
+          "text": "“((QUALITY_VOCABULARY_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_VOCABULARY_004",
+          "text": "“((QUALITY_VOCABULARY_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_VOCABULARY_005",
+          "text": "“((QUALITY_VOCABULARY_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_VOCABULARY_006",
+          "text": "“((QUALITY_VOCABULARY_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_VOCABULARY_007",
+          "text": "“((QUALITY_VOCABULARY_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_VOCABULARY_008",
+          "text": "“((QUALITY_VOCABULARY_008))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-4bdcceeaf7d3-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "QUALITY_VOCABULARY_001",
+          "text": "`GLOSSARY.yaml` exists with terms, banned synonyms, qualifiers, and technical suffixes.",
+          "children": [
+            {
+              "id": "QUALITY_VOCABULARY_001-review",
+              "text": "[x] Glossary file exists with required sections #rule [rule:: QUALITY_VOCABULARY_001] [tier:: T1] [status:: active] [pillar:: QUALITY] [topic:: VOCABULARY] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_VOCABULARY_001-why",
+                  "text": "Without a single written vocabulary, each developer names the same concept differently and no naming check can be automated.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_001-how",
+                      "text": "Confirm GLOSSARY.yaml is checked in and parses, and that it has a non-empty `terms` map (each term with a definition and a `synonyms_banned` list, which may be empty), a `qualifiers` list, and a `technical_suffixes` list. Pass if all four parts are present.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_001-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_001-tool",
+                      "text": "YAML schema validation of GLOSSARY.yaml in CI",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_001-remedy",
+                      "text": "Create GLOSSARY.yaml from the template in OBJECTIVE_QUALITY.md §1 and have product, design, and engineering review the terms.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_001-source",
+                  "text": "[[Objective quality]] §1 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_001-scope",
+                  "text": "has_domain_model · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_001-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_001-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_001-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_001-review-fingerprint",
+                      "text": "Fingerprint — 6c17a3d5f43b",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_001-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_VOCABULARY_002",
+          "text": "No banned synonym appears in PRD, design docs, IDL, or code.",
+          "children": [
+            {
+              "id": "QUALITY_VOCABULARY_002-review",
+              "text": "[x] No banned synonyms anywhere #rule [rule:: QUALITY_VOCABULARY_002] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: VOCABULARY] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_VOCABULARY_002-why",
+                  "text": "Two words for one concept make readers wonder whether two concepts exist, and make search and refactoring unreliable.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_002-how",
+                      "text": "Collect every `synonyms_banned` entry from GLOSSARY.yaml and search PRDs, design docs, IDL files, and code identifiers for them as whole words or identifier tokens. Pass if there are no matches outside the glossary itself and allowlisted locations.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_002-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_002-tool",
+                      "text": "Glossary linter or word-list grep generated from GLOSSARY.yaml",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_002-remedy",
+                      "text": "Rename each occurrence to the glossary term, or change the glossary through glossary review if the banned word is in fact a distinct concept.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_002-source",
+                  "text": "[[Objective quality]] §1 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_002-scope",
+                  "text": "has_domain_model · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_002-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_002-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_002-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_002-review-fingerprint",
+                      "text": "Fingerprint — 08b2ee06e3cc",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_002-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_VOCABULARY_003",
+          "text": "Every domain noun used in PRD and design docs is defined in the glossary.",
+          "children": [
+            {
+              "id": "QUALITY_VOCABULARY_003-review",
+              "text": "[x] Domain nouns in docs are glossary-defined #rule [rule:: QUALITY_VOCABULARY_003] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: VOCABULARY] [pack:: base] [severity:: medium] [cadence:: pr] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_VOCABULARY_003-why",
+                  "text": "An undefined domain noun in a requirement or design means the people reading it may each assume a different meaning.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_003-how",
+                      "text": "Read the PRDs and design docs, list the nouns that name business concepts, and look each one up in GLOSSARY.yaml terms. Pass if every such noun is a defined term; report the undefined ones.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_003-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_003-remedy",
+                      "text": "Add the missing nouns to GLOSSARY.yaml with definitions, or reword the document to use existing terms.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_003-source",
+                  "text": "[[Objective quality]] §1 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_003-scope",
+                  "text": "has_domain_model · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_003-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_003-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_003-review-flagged_on",
+                      "text": "Flagged on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_003-review-flagged_by",
+                      "text": "Flagged by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_003-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_003-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_003-review-fingerprint",
+                      "text": "Fingerprint — 7ff21d3ab161",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0002",
+              "author": "dhana",
+              "time": "2026-11-22T19:30:38Z",
+              "text": "There has to be a clear Domain Language defined. \n\nPRD Glossary all the way to Variable name to make sure eveyrone speaks abound the same thing.",
+              "resolved": false
+            }
+          ]
+        },
+        {
+          "id": "QUALITY_VOCABULARY_004",
+          "text": "Every IDL entity, message, and enum name is a glossary term.",
+          "children": [
+            {
+              "id": "QUALITY_VOCABULARY_004-review",
+              "text": "[x] IDL names are glossary terms #rule [rule:: QUALITY_VOCABULARY_004] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: VOCABULARY] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_VOCABULARY_004-why",
+                  "text": "IDL names become generated code and wire contracts, so a wrong word there spreads to every consumer and is expensive to rename.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_004-how",
+                      "text": "Extract entity, message, and enum names from the IDL files and tokenize them; check each against GLOSSARY.yaml terms, qualifiers, and technical suffixes. Pass if every name resolves to a glossary term with only allowed qualifiers and suffixes around it.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_004-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_004-tool",
+                      "text": "Custom IDL lint plugin (e.g. buf or Spectral rule) fed from GLOSSARY.yaml",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_004-remedy",
+                      "text": "Rename the IDL element to the glossary term before it ships, or add the term to the glossary through review.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_004-source",
+                  "text": "[[Objective quality]] §1 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_004-scope",
+                  "text": "has_domain_model, has_idl · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_004-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_004-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_004-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_004-review-fingerprint",
+                      "text": "Fingerprint — 3cd0d467356b",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_004-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0003",
+              "author": "dhana",
+              "time": "2026-11-22T19:31:13Z",
+              "text": "This should be smithy / types / haskell lebvel depending on contexxt",
+              "resolved": false
+            }
+          ]
+        },
+        {
+          "id": "QUALITY_VOCABULARY_005",
+          "text": "Domain-layer identifiers decompose into `qualifier* + term + suffix?`.",
+          "children": [
+            {
+              "id": "QUALITY_VOCABULARY_005-review",
+              "text": "[x] Domain identifiers decompose into glossary parts #rule [rule:: QUALITY_VOCABULARY_005] [tier:: T3] [status:: active] [pillar:: QUALITY] [topic:: VOCABULARY] [pack:: base] [severity:: low] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_VOCABULARY_005-why",
+                  "text": "Identifiers built only from glossary parts can be read and checked mechanically, while ad hoc names such as procData2 carry no shared meaning.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_005-how",
+                      "text": "Tokenize every identifier declared in the domain layer by case boundaries and match the token sequence against zero or more qualifiers, one glossary term, and an optional technical suffix. Pass if every identifier matches or is allowlisted.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_005-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_005-tool",
+                      "text": "Custom identifier linter driven by GLOSSARY.yaml",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_005-remedy",
+                      "text": "Rename the identifier to the pattern (for example pendingOrderCount), adding a qualifier or suffix to the glossary if a legitimate one is missing.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_005-source",
+                  "text": "[[Objective quality]] §1 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_005-scope",
+                  "text": "has_domain_model · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_005-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_005-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_005-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_005-review-fingerprint",
+                      "text": "Fingerprint — b31f45339c06",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_005-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_VOCABULARY_006",
+          "text": "At least 95% of domain-layer identifier tokens are glossary terms, qualifiers, or technical suffixes.",
+          "children": [
+            {
+              "id": "QUALITY_VOCABULARY_006-review",
+              "text": "[x] Vocabulary coverage at least 95% #rule [rule:: QUALITY_VOCABULARY_006] [tier:: T3] [status:: active] [pillar:: QUALITY] [topic:: VOCABULARY] [pack:: base] [severity:: low] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_VOCABULARY_006-why",
+                  "text": "A coverage number shows whether the code as a whole speaks the product's language and catches gradual drift that single-identifier checks miss.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_006-how",
+                      "text": "Run the vocabulary coverage report over the domain layer and read the share of identifier tokens found in GLOSSARY.yaml terms, qualifiers, or technical suffixes. Pass if it is 95% or higher.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_006-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_006-tool",
+                      "text": "Vocabulary coverage script over domain-layer identifiers",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_006-remedy",
+                      "text": "Rename the most frequent non-glossary tokens to glossary words, or add them to the glossary if they are real domain concepts.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_006-source",
+                  "text": "[[Objective quality]] §1 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_006-scope",
+                  "text": "has_domain_model · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_006-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_006-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_006-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_006-review-fingerprint",
+                      "text": "Fingerprint — af0d1a39297c",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_006-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_VOCABULARY_007",
+          "text": "A new domain noun in code comes with a glossary diff in the same PR.",
+          "children": [
+            {
+              "id": "QUALITY_VOCABULARY_007-review",
+              "text": "[x] New domain noun ships with glossary diff #rule [rule:: QUALITY_VOCABULARY_007] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: VOCABULARY] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_VOCABULARY_007-why",
+                  "text": "Requiring the glossary change in the same PR forces the word to be reviewed once, before it spreads through the code.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_007-how",
+                      "text": "Confirm a PR check compares identifier tokens added by the diff against GLOSSARY.yaml at the PR head and fails on unknown domain nouns. Pass if that check exists and is required, and recent merged PRs that introduced new terms also changed GLOSSARY.yaml.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_007-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_007-tool",
+                      "text": "PR-diff glossary check in CI",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_007-remedy",
+                      "text": "Add the term and its definition to GLOSSARY.yaml in the same PR and request glossary review.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_007-source",
+                  "text": "[[Objective quality]] §1 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_007-scope",
+                  "text": "has_domain_model · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_007-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_007-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_007-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_007-review-fingerprint",
+                      "text": "Fingerprint — 00bcd1dba01f",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_007-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_VOCABULARY_008",
+          "text": "Each bounded context has its own glossary, not one global glossary.",
+          "children": [
+            {
+              "id": "QUALITY_VOCABULARY_008-review",
+              "text": "[x] One glossary per bounded context #rule [rule:: QUALITY_VOCABULARY_008] [tier:: T3] [status:: active] [pillar:: QUALITY] [topic:: VOCABULARY] [pack:: base] [severity:: medium] [cadence:: pr] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_VOCABULARY_008-why",
+                  "text": "A term has one precise meaning only within a context, so a single global glossary forces different models to share one definition.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_008-how",
+                      "text": "Identify the bounded contexts from the architecture docs or top-level module structure and check that each has its own glossary file or its own clearly separated glossary section. Pass if every context has one and no term is given one shared definition across contexts where its meaning differs; a system with a single context passes with one glossary.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_008-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_008-remedy",
+                      "text": "Split the glossary by bounded context and point the vocabulary checks for each context at its own glossary.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_008-source",
+                  "text": "[[Foundations]] §5 · rules/QUALITY.yaml · discipline document gap",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_008-scope",
+                  "text": "has_domain_model · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_VOCABULARY_008-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_VOCABULARY_008-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_008-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_008-review-fingerprint",
+                      "text": "Fingerprint — c8d58e489981",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_VOCABULARY_008-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0004",
+              "author": "dhana",
+              "time": "2026-11-22T19:31:53Z",
+              "text": "You need both - Local & Global",
+              "resolved": false
+            },
+            {
+              "id": "c0014",
+              "author": "dhana",
+              "time": "2026-11-22T20:07:36Z",
+              "text": "Mark this high",
+              "resolved": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

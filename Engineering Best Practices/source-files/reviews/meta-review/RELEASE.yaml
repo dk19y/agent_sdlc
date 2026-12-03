@@ -1,0 +1,74 @@
+pillar: RELEASE
+rules_reviewed: 67
+findings:
+  - rule_id: RELEASE_COMMITS_001
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement bundles \"One logical change per commit\" with \"build and tests pass at every commit\", two separate conditions that different work fixes (splitting commits versus fixing the build)."
+    suggestion: "Split into one rule for atomic commits and one rule for build and test pass at every commit."
+    confidence: high
+  - rule_id: RELEASE_COMMITS_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement requires a body explaining \"motivation and trade-offs\", but check.how only tests that the body \"states the motivation\", so the two halves of the statement can be judged differently."
+    suggestion: "Either drop trade-offs from the statement or add a check.how step that tests for trade-offs."
+    confidence: medium
+  - rule_id: RELEASE_BRANCHING_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement sets \"at most 2–3 days\", an ambiguous threshold, while check.how passes on a \"typical lifetime\" of 3 days or less with \"longer-lived branches are rare exceptions\", so reviewers would judge the same branch differently."
+    suggestion: "Pick one maximum lifetime, such as 3 days, and make check.how test that maximum instead of a typical lifetime."
+    confidence: medium
+  - rule_id: RELEASE_BRANCHING_006
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement bundles \"Release branches are protected\" with \"take only cherry-picked fixes, no new features\", which are separate conditions fixed by different work (branch protection settings versus commit content)."
+    suggestion: "Split into a branch-protection rule for release branches and a rule that release branches take only cherry-picked fixes."
+    confidence: high
+  - rule_id: RELEASE_BRANCHING_008
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement bundles \"Unfinished work ships dark behind feature flags\" with \"not on long-lived branches\", and check.how tests stale branches and feature flags as separate passes that can fail independently."
+    suggestion: "Split into a feature-flag rule and a rule against long-lived branches."
+    confidence: high
+  - rule_id: RELEASE_PULL_REQUESTS_009
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement \"CI lints commit messages and PR size\" joins two unrelated checks (a commit-message lint and a changed-line check) that a repository can satisfy independently."
+    suggestion: "Split into one rule for CI commit-message linting and one rule for CI PR-size checking."
+    confidence: high
+  - rule_id: RELEASE_PROCESS_003
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement bundles \"Release fixes land on main first\" with \"cherry-picked with -x\", while check.how only tests the -x trailer, so the land-on-main-first condition is unchecked and the two can fail independently."
+    suggestion: "Split the -x cherry-pick trailer requirement from the land-on-main-first requirement, which BRANCHING_007 already covers."
+    confidence: medium
+  - rule_id: RELEASE_PROCESS_010
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement lists eight pipeline steps (\"tagging, versioning, build, sign, publish, changelog, SBOM, and provenance\") as one pass condition, so a pipeline that automates build and publish but not SBOM or provenance cannot be reported as meeting part of it."
+    suggestion: "Split into one rule for automated tagging, versioning, build, publish, and changelog, and a separate rule for signing, SBOM, and provenance."
+    confidence: high
+  - rule_id: RELEASE_CHANGELOG_002
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement bundles generating the changelog from commits with \"then edited for readability\", and \"readability\" has no observable threshold in the statement or in check.how."
+    suggestion: "Keep the generation requirement and replace \"edited for readability\" with an observable check, such as a recorded review-and-edit step in each release PR."
+    confidence: high
+  - rule_id: RELEASE_CHANGELOG_003
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement says \"Every release lists Added, Changed, Deprecated, Removed, Fixed, Security\", which requires all six in every release, while check.how passes when \"a category is left out only when it has no entries\", so the statement and check disagree on the pass condition."
+    suggestion: "Rewrite the statement so it says each release lists every category that has entries and uses no other headings, matching check.how."
+    confidence: medium
+  - rule_id: RELEASE_DEPLOYMENT_002
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement bundles \"Risky or incomplete features ship disabled\" with \"flags have owners and removal dates\", two separate conditions (default state versus flag metadata) that different work fixes."
+    suggestion: "Split into a rule that new or incomplete features default to off in production and a rule that every flag has an owner and a removal date."
+    confidence: high
+  - rule_id: RELEASE_DEPLOYMENT_005
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement combines \"signed artifacts\" with \"built from a release tag\", two provenance conditions that a deployment can satisfy independently (signature verified versus source tagged)."
+    suggestion: "Split into a rule that production admits only signed artifacts and a rule that production artifacts are built from a release tag."
+    confidence: medium
+  - rule_id: RELEASE_DEPLOYMENT_009
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement requires pre-release verification to cover \"the device and viewport mix that real users have\", but gives no threshold for what counts as covering it, so \"covers\" is a judgment call."
+    suggestion: "Set an observable threshold, such as the top N device profiles from analytics that together account for a stated share of sessions."
+    confidence: medium
+  - rule_id: RELEASE_PULL_REQUESTS_005
+    meta_rule: META_TIERS_001
+    explanation: "Requiring the branch to be \"rebased on current main before merge\" is met by one branch-protection setting (require branches to be up to date), which is cheap, needs no specialist, and helps a second contributor, yet the rule sits at T2."
+    suggestion: "Move to T1, since enabling the up-to-date-before-merge setting is a single configuration change."
+    suggested_tier: 1
+    confidence: medium

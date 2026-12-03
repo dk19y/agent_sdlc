@@ -1,0 +1,816 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-5c74dbdaece0",
+  "title": "Structure and hygiene · QUALITY",
+  "blocks": [
+    {
+      "id": "QUALITY_HYGIENE-intro",
+      "text": "Lint, format, layering, dead code, and tracked TODOs. Read with [[When does a code-quality threshold earn its place?]].",
+      "children": []
+    },
+    {
+      "id": "topic-5c74dbdaece0-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-QUALITY_HYGIENE_001",
+          "text": "“((QUALITY_HYGIENE_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_HYGIENE_002",
+          "text": "“((QUALITY_HYGIENE_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_HYGIENE_003",
+          "text": "“((QUALITY_HYGIENE_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_HYGIENE_004",
+          "text": "“((QUALITY_HYGIENE_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_HYGIENE_005",
+          "text": "“((QUALITY_HYGIENE_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_HYGIENE_006",
+          "text": "“((QUALITY_HYGIENE_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_HYGIENE_007",
+          "text": "“((QUALITY_HYGIENE_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-QUALITY_HYGIENE_008",
+          "text": "“((QUALITY_HYGIENE_008))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-5c74dbdaece0-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "QUALITY_HYGIENE_001",
+          "text": "Zero linter warnings.",
+          "children": [
+            {
+              "id": "QUALITY_HYGIENE_001-review",
+              "text": "[x] Zero linter warnings #rule [rule:: QUALITY_HYGIENE_001] [tier:: T0] [status:: active] [pillar:: QUALITY] [topic:: HYGIENE] [pack:: base] [severity:: medium] [cadence:: commit] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_HYGIENE_001-why",
+                  "text": "Once some warnings are tolerated, new ones are not noticed, including the ones that point at real defects.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_001-how",
+                      "text": "Confirm a linter is configured for each language in the repo and run it, or read the CI output. Pass if it reports zero warnings and zero errors.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_001-method",
+                      "text": "tool · repo · commit",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_001-tool",
+                      "text": "ESLint --max-warnings 0, ruff, golangci-lint, clippy -D warnings",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_001-remedy",
+                      "text": "Fix or justify each warning and set the linter to fail on warnings in CI.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_001-source",
+                  "text": "[[Objective quality]] §6 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_001-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_001-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_001-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_001-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_001-review-fingerprint",
+                      "text": "Fingerprint — 70ce39f47bf7",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_001-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_HYGIENE_002",
+          "text": "Formatter produces no diff.",
+          "children": [
+            {
+              "id": "QUALITY_HYGIENE_002-review",
+              "text": "[x] Formatter produces no diff #rule [rule:: QUALITY_HYGIENE_002] [tier:: T0] [status:: active] [pillar:: QUALITY] [topic:: HYGIENE] [pack:: base] [severity:: low] [cadence:: commit] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_HYGIENE_002-why",
+                  "text": "Automatic formatting removes style arguments from review and keeps diffs limited to real changes.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_002-how",
+                      "text": "Confirm a formatter is configured and run it in check mode over the repo. Pass if it reports no files that would change.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_002-method",
+                      "text": "tool · repo · commit",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_002-tool",
+                      "text": "prettier --check, black --check or ruff format --check, gofmt -l, cargo fmt --check",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_002-remedy",
+                      "text": "Run the formatter over the repo, commit the result, and add the check to the pre-commit hook and CI.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_002-source",
+                  "text": "[[Objective quality]] §6 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_002-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_002-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_002-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_002-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_002-review-fingerprint",
+                      "text": "Fingerprint — 763f3ed2ab74",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_002-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_HYGIENE_003",
+          "text": "Module dependency graph has no import cycles.",
+          "children": [
+            {
+              "id": "QUALITY_HYGIENE_003-review",
+              "text": "[x] No import cycles #rule [rule:: QUALITY_HYGIENE_003] [tier:: T1] [status:: active] [pillar:: QUALITY] [topic:: HYGIENE] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_HYGIENE_003-why",
+                  "text": "Modules in a cycle cannot be understood, tested, built, or extracted separately, so a cycle turns them into one large module.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_003-how",
+                      "text": "Run a dependency-graph tool over the modules and read its cycle report. Pass if it finds zero cycles.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_003-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_003-tool",
+                      "text": "madge --circular, dependency-cruiser, import-linter, pylint cyclic-import (the Go compiler rejects cycles itself)",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_003-remedy",
+                      "text": "Break each cycle by moving the shared code into a lower module or by inverting one dependency behind an interface.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_003-source",
+                  "text": "[[Objective quality]] §6 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_003-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_003-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_003-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_003-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_003-review-fingerprint",
+                      "text": "Fingerprint — 8a0b059c1d18",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_003-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_HYGIENE_004",
+          "text": "Declared layer rules hold (e.g. domain does not import infrastructure).",
+          "children": [
+            {
+              "id": "QUALITY_HYGIENE_004-review",
+              "text": "[x] Declared layer rules hold #rule [rule:: QUALITY_HYGIENE_004] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: HYGIENE] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_HYGIENE_004-why",
+                  "text": "Layering that is not enforced erodes one import at a time until the domain logic cannot be tested or changed without the infrastructure.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_004-how",
+                      "text": "Confirm the layer rules are declared in a machine-readable config and run the architecture checker against it. Pass if rules are declared and the checker reports zero violations; fail if no layer rules are declared at all.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_004-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_004-tool",
+                      "text": "import-linter contracts, dependency-cruiser rules, ArchUnit, eslint-plugin-boundaries, go-arch-lint",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_004-remedy",
+                      "text": "Declare the allowed dependencies between layers in the checker's config and move or invert the imports that violate them.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_004-source",
+                  "text": "[[Objective quality]] §6 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_004-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_004-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_004-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_004-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_004-review-fingerprint",
+                      "text": "Fingerprint — 2c31a586992d",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_004-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0024",
+              "author": "dhana",
+              "time": "2026-11-22T20:13:21Z",
+              "text": "Needs better tirtle",
+              "resolved": false
+            }
+          ]
+        },
+        {
+          "id": "QUALITY_HYGIENE_005",
+          "text": "100% of exported symbols have doc comments.",
+          "children": [
+            {
+              "id": "QUALITY_HYGIENE_005-review",
+              "text": "[x] All exported symbols have doc comments #rule [rule:: QUALITY_HYGIENE_005] [tier:: T2] [status:: active] [pillar:: QUALITY] [topic:: HYGIENE] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_HYGIENE_005-why",
+                  "text": "Exported symbols are what other people call, and without a doc comment they have to read the implementation to learn the contract.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_005-how",
+                      "text": "Run the documentation lint rule over exported functions, types, classes, and constants. Pass if it reports zero undocumented exported symbols outside the exceptions allowlist.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_005-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_005-tool",
+                      "text": "ruff pydocstyle (D) or interrogate, eslint-plugin-jsdoc require-jsdoc with publicOnly, revive exported, rustdoc missing_docs",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_005-remedy",
+                      "text": "Add a doc comment to each exported symbol stating what it does and any constraints on its inputs and outputs.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_005-source",
+                  "text": "[[Objective quality]] §6 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_005-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_005-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_005-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_005-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_005-review-fingerprint",
+                      "text": "Fingerprint — 130955422df6",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_005-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_HYGIENE_006",
+          "text": "No unused functions, types, imports, or variables.",
+          "children": [
+            {
+              "id": "QUALITY_HYGIENE_006-review",
+              "text": "[ ] No dead code #rule #flagged [rule:: QUALITY_HYGIENE_006] [tier:: T1] [status:: active] [pillar:: QUALITY] [topic:: HYGIENE] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_HYGIENE_006-why",
+                  "text": "Unused code still has to be read, compiled, and kept working through refactors, and it misleads readers about what the system does.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_006-how",
+                      "text": "Run the unused-code checks of the compiler, linter, or a dead-code tool over the repo. Pass if they report zero unused functions, types, imports, and variables outside the exceptions allowlist.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_006-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_006-tool",
+                      "text": "knip or ts-prune, vulture or ruff F401/F841, golangci-lint unused, compiler unused warnings as errors",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_006-remedy",
+                      "text": "Delete the unused code, since version control keeps it if it is ever needed again.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_006-source",
+                  "text": "[[Objective quality]] §6 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_006-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_006-history",
+                  "text": "Review record at import · never",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_006-review-flagged",
+                      "text": "Flagged — True",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_006-review-flagged_on",
+                      "text": "Flagged on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_006-review-flagged_by",
+                      "text": "Flagged by — dhana",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0022",
+              "author": "dhana",
+              "time": "2026-11-22T20:12:15Z",
+              "text": "How do yo know this ? Reachbility analysis ?",
+              "resolved": false
+            }
+          ]
+        },
+        {
+          "id": "QUALITY_HYGIENE_007",
+          "text": "Every `TODO` / `FIXME` references an issue.",
+          "children": [
+            {
+              "id": "QUALITY_HYGIENE_007-review",
+              "text": "[x] Every TODO references an issue #rule [rule:: QUALITY_HYGIENE_007] [tier:: T1] [status:: active] [pillar:: QUALITY] [topic:: HYGIENE] [pack:: base] [severity:: low] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_HYGIENE_007-why",
+                  "text": "A TODO with no issue has no owner and no priority, so it is never scheduled and stays in the code indefinitely.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_007-how",
+                      "text": "Search source files for TODO and FIXME comments and check that each one contains an issue key or issue URL on the same line. Pass if every one does.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_007-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_007-tool",
+                      "text": "Regex check in CI or pre-commit, ruff TD003, golangci-lint godox",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_007-remedy",
+                      "text": "File an issue for each untracked TODO and add its reference to the comment, or do the work and delete the comment.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_007-source",
+                  "text": "[[Objective quality]] §6 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_007-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_007-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_007-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_007-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_007-review-fingerprint",
+                      "text": "Fingerprint — 1b8a1bb878f5",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_007-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "QUALITY_HYGIENE_008",
+          "text": "Every lint suppression carries a written reason; unexplained ones fail the build.",
+          "children": [
+            {
+              "id": "QUALITY_HYGIENE_008-review",
+              "text": "[x] Lint suppressions carry a written reason #rule [rule:: QUALITY_HYGIENE_008] [tier:: T1] [status:: active] [pillar:: QUALITY] [topic:: HYGIENE] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "QUALITY_HYGIENE_008-why",
+                  "text": "An unexplained suppression silently turns a rule off, and nobody can later tell whether it is still needed.",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_008-how",
+                      "text": "Search for inline lint suppressions (eslint-disable, noqa, nolint, allow attributes, and similar) and check that each names the rule and gives a reason, and that CI has a check that fails on ones without a reason. Pass if both hold.",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_008-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_008-tool",
+                      "text": "eslint-plugin-eslint-comments require-description, golangci-lint nolintlint, ruff PGH004 plus a regex check, clippy allow_attributes_without_reason",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_008-remedy",
+                      "text": "Add a reason to each suppression or remove it, and enable the linter rule that rejects unexplained suppressions.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "QUALITY_HYGIENE_008-source",
+                  "text": "[[Objective quality]] §6 · rules/QUALITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_008-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                },
+                {
+                  "id": "QUALITY_HYGIENE_008-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "QUALITY_HYGIENE_008-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_008-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_008-review-fingerprint",
+                      "text": "Fingerprint — 360fbd0430f6",
+                      "children": []
+                    },
+                    {
+                      "id": "QUALITY_HYGIENE_008-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "QUALITY_HYGIENE_008-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-5346e22a6b63fe75d10b",
+                  "text": "The statement requires that every suppression carries a written reason and that 'unexplained ones fail the build', and check.how passes only if both hold, although the reasons and the CI enforcement are fixed by different work.",
+                  "children": [
+                    {
+                      "id": "finding-5346e22a6b63fe75d10b-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: accepted] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-5346e22a6b63fe75d10b-suggest",
+                      "text": "Split into a reason rule (every suppression names the rule and gives a reason) and a CI enforcement rule (the build fails on any suppression without a reason).",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-5346e22a6b63fe75d10b-decision",
+                      "text": "Accepted by dhana · 2026-11-22T19:35:22Z",
+                      "children": [],
+                      "type": "decision",
+                      "upstreamKey": "review:meta-review|META_RULE_FORM_001|QUALITY_HYGIENE_008|The statement requires that every suppression carries a writ"
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|QUALITY_HYGIENE_008|The statement requires that every suppression carries a writ"
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0016",
+              "author": "dhana",
+              "time": "2026-11-22T20:08:01Z",
+              "text": "And an ETA to clear ?",
+              "resolved": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

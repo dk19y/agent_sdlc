@@ -1,0 +1,838 @@
+rules:
+- id: COLLABORATION_WORK_CLAIMS_001
+  title: One issue and one assignee per change
+  dimension: COLLABORATION
+  sub_dimension: WORK_CLAIMS
+  maturity_level: 1
+  severity: medium
+  statement: Every change traces to one issue that has exactly one assignee, human or agent, before work starts.
+  rationale: Unassigned or doubly assigned work is how two actors end up solving the same problem.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Sample recent merged PRs; each must link an issue that had a single assignee before the first commit on the branch.
+  cadence: weekly
+  remediation: Require an issue link in the PR template and assign the issue when work starts.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_WORK_CLAIMS_002
+  title: One task, one branch, one PR
+  dimension: COLLABORATION
+  sub_dimension: WORK_CLAIMS
+  maturity_level: 1
+  severity: medium
+  statement: One task maps to one branch and one PR; a branch never carries unrelated tasks.
+  rationale: Mixed branches cannot be reviewed, reverted, or handed over independently.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Sample recent PRs; each must reference a single issue and its commits must serve that issue.
+  cadence: weekly
+  remediation: Split unrelated work into separate branches before opening the PR.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_WORK_CLAIMS_003
+  title: Agents claim work before starting
+  dimension: COLLABORATION
+  sub_dimension: WORK_CLAIMS
+  maturity_level: 1
+  severity: medium
+  statement: An agent claims an issue (assignee or claim label) before it starts and releases the claim when it stops.
+  rationale: Without a visible claim, parallel agents pick up the same issue and produce competing PRs.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Check agent instructions for a claim step and sample agent-authored PRs for an issue that was claimed before the first commit.
+  cadence: weekly
+  remediation: Add claim and release steps to the agent instruction file and automate them in the agent launcher.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_WORK_CLAIMS_004
+  title: Stale claims are released
+  dimension: COLLABORATION
+  sub_dimension: WORK_CLAIMS
+  maturity_level: 2
+  severity: low
+  statement: Claims with no activity for 3 working days are flagged and released.
+  rationale: A stale claim blocks work that nobody is doing.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: platform
+    how: Look for automation that flags or unassigns inactive claimed issues, and for claimed issues idle beyond the limit.
+    tool_hint: Scheduled issue-tracker automation
+  cadence: weekly
+  remediation: Add a scheduled job that comments on, then unassigns, idle claimed issues.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_WORK_CLAIMS_005
+  title: Owners told before their code changes
+  dimension: COLLABORATION
+  sub_dimension: WORK_CLAIMS
+  maturity_level: 2
+  severity: medium
+  statement: Work that changes paths owned by another team is announced to that owner before the PR is opened.
+  rationale: Surprise changes to someone else's code collide with work the owner already has in flight.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Sample PRs that touch paths owned by a team other than the author's; the linked issue must mention or involve that owner before the PR was opened.
+  cadence: weekly
+  remediation: Mention the owning team on the issue when the plan first touches their paths.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_WORKSPACES_001
+  title: One worktree per concurrent task
+  dimension: COLLABORATION
+  sub_dimension: WORKSPACES
+  maturity_level: 1
+  severity: high
+  statement: Each concurrent task runs in its own worktree or clone; no two tasks share a working directory.
+  rationale: Two actors editing one working directory overwrite each other's uncommitted changes.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check contributor and agent instructions and any agent launcher config for worktree-per-task or clone-per-task isolation.
+  cadence: nightly
+  remediation: Launch every task, human or agent, in a fresh git worktree.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_WORKSPACES_002
+  title: Nobody modifies work they do not own
+  dimension: COLLABORATION
+  sub_dimension: WORKSPACES
+  maturity_level: 1
+  severity: high
+  statement: No actor commits to, rebases, force-pushes, or deletes a branch or worktree it does not own.
+  rationale: Rewriting someone else's branch destroys work and invalidates reviews in progress.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Check push history on open branches for pushes or force-pushes by anyone other than the branch owner, and check instructions for an explicit prohibition.
+  cadence: weekly
+  remediation: State the rule in CONTRIBUTING.md and AGENTS.md and restrict force-push on shared branch namespaces.
+  exception_policy: none
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_WORKSPACES_003
+  title: Finished worktrees and branches are removed
+  dimension: COLLABORATION
+  sub_dimension: WORKSPACES
+  maturity_level: 2
+  severity: low
+  statement: Worktrees and branches are removed when their PR merges or is abandoned; worktrees idle for 7 days are flagged.
+  rationale: Leftover worktrees hold stale state, disk, ports, and branch names that confuse the next actor.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: platform
+    how: Check that merged branches are deleted automatically and that a cleanup command or job exists for idle worktrees.
+    tool_hint: Auto-delete head branches; git worktree prune
+  cadence: weekly
+  remediation: Enable automatic branch deletion on merge and add a worktree cleanup command.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_WORKSPACES_004
+  title: Parallel worktrees do not collide at runtime
+  dimension: COLLABORATION
+  sub_dimension: WORKSPACES
+  maturity_level: 2
+  severity: medium
+  statement: Local services started from a worktree use ports, database names, cache prefixes, and build directories derived from that worktree.
+  rationale: Hard-coded local resources make two worktrees corrupt each other's data or fail to start.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect dev scripts, compose files, and local config for fixed ports, database names, and shared output paths; pass if they are derived or overridable per worktree.
+  cadence: nightly
+  remediation: Derive local resource names from the worktree path or a per-worktree env file.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_WORKSPACES_005
+  title: Tests run safely in parallel worktrees
+  dimension: COLLABORATION
+  sub_dimension: WORKSPACES
+  maturity_level: 1
+  severity: medium
+  statement: Tests do not depend on fixed ports, shared temp paths, or machine-global state.
+  rationale: Suites that share global state fail randomly when several actors run them at once.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Search tests and fixtures for fixed ports, fixed temp paths, and writes outside the worktree; pass if none are found.
+  cadence: nightly
+  remediation: Use ephemeral ports and per-test temp directories.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_INTEGRATION_001
+  title: Merges go through a merge queue
+  dimension: COLLABORATION
+  sub_dimension: INTEGRATION
+  maturity_level: 2
+  severity: high
+  statement: Merges to main go through a merge queue, or equivalent, that tests each change against the current tip before it lands.
+  rationale: Two changes that pass separately can break main together; the queue catches that before it lands.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Check repository settings for a merge queue or required up-to-date checks on main.
+    tool_hint: Merge queue or merge-train feature
+  cadence: weekly
+  remediation: Enable the merge queue on main with the PR checks as its required checks.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_INTEGRATION_002
+  title: Open PRs stay close to main
+  dimension: COLLABORATION
+  sub_dimension: INTEGRATION
+  maturity_level: 2
+  severity: low
+  statement: Open PRs are rebased on main at least daily; a PR more than 2 days behind is flagged.
+  rationale: The longer a branch drifts, the larger and riskier its eventual conflict.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: platform
+    how: List open PRs and how far each is behind main; pass if none exceed the limit or automation flags those that do.
+  cadence: weekly
+  remediation: Add automation that rebases or flags PRs that fall behind.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_INTEGRATION_003
+  title: A red main stops merges
+  dimension: COLLABORATION
+  sub_dimension: INTEGRATION
+  maturity_level: 1
+  severity: high
+  statement: When main is failing, no other change merges until it is fixed or the breaking change is reverted; an unfixed break is reverted within 30 minutes.
+  rationale: Every merge onto a broken main hides new failures behind the old one.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Check CI history on main for failing periods and whether other merges landed during them, and how long each break lasted.
+  cadence: weekly
+  remediation: Make main's status a required check and adopt revert-first as the written policy.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_INTEGRATION_004
+  title: Reviews get a first response within a day
+  dimension: COLLABORATION
+  sub_dimension: INTEGRATION
+  maturity_level: 2
+  severity: medium
+  statement: A PR waiting for review gets a first response within one business day.
+  rationale: Slow reviews are why branches live long and work piles up in parallel.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: platform
+    how: Compute time to first review on recent PRs; pass if the 90th percentile is within one business day.
+    tool_hint: PR analytics
+  cadence: weekly
+  remediation: Set a review rotation and alert on PRs waiting longer than a day.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_INTEGRATION_005
+  title: Open work per author is capped
+  dimension: COLLABORATION
+  sub_dimension: INTEGRATION
+  maturity_level: 2
+  severity: low
+  statement: The number of open PRs per author, human or agent, has a stated cap.
+  rationale: Agents can open PRs faster than anyone can review them; a cap keeps the queue reviewable.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Check for a documented cap and count open PRs per author against it.
+  cadence: weekly
+  remediation: State the cap in CONTRIBUTING.md and AGENTS.md and have the agent launcher enforce it.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_INTEGRATION_006
+  title: Repo-wide changes land in an announced window
+  dimension: COLLABORATION
+  sub_dimension: INTEGRATION
+  maturity_level: 2
+  severity: medium
+  statement: Cross-cutting changes such as mass renames, refactors, and formatter upgrades are announced in advance and landed in a scheduled window.
+  rationale: A repo-wide change conflicts with every open branch at once.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: attestation
+    evidence: human
+    how: Look for a recorded attestation that recent cross-cutting changes were announced and scheduled.
+  cadence: quarterly
+  remediation: Announce the change, ask authors to merge or pause open work, then land it in one window.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_INTEGRATION_007
+  title: Dependent PRs declare their order
+  dimension: COLLABORATION
+  sub_dimension: INTEGRATION
+  maturity_level: 2
+  severity: low
+  statement: A PR that depends on another states the dependency, and dependent PRs merge in order.
+  rationale: Undeclared dependencies get merged out of order and break main.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Sample PRs whose base is not main or that reference another open PR; each must state the dependency.
+  cadence: weekly
+  remediation: Add a depends-on line to the PR template and block merge until the dependency lands.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_CONFLICT_HOTSPOTS_001
+  title: Lockfile conflicts are resolved by regenerating
+  dimension: COLLABORATION
+  sub_dimension: CONFLICT_HOTSPOTS
+  maturity_level: 1
+  severity: medium
+  statement: Lockfile conflicts are resolved by regenerating the lockfile, never by editing it by hand.
+  rationale: A hand-merged lockfile can pin a combination of versions nobody tested.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_dependencies
+  check:
+    method: agent
+    evidence: repo
+    how: Check contributor and agent instructions for the regenerate-on-conflict procedure.
+  cadence: nightly
+  remediation: Document the regeneration command and add a merge driver or CI check that verifies the lockfile.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_CONFLICT_HOTSPOTS_002
+  title: Generated-code conflicts are resolved by regenerating
+  dimension: COLLABORATION
+  sub_dimension: CONFLICT_HOTSPOTS
+  maturity_level: 1
+  severity: medium
+  statement: Conflicts in generated code are resolved by regenerating from the source, never by editing the output.
+  rationale: Hand-merged generated code drifts from its source and is silently overwritten later.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_codegen
+  check:
+    method: agent
+    evidence: repo
+    how: Check instructions for the regenerate-on-conflict procedure and that CI verifies generated code is in sync.
+  cadence: nightly
+  remediation: Document the codegen command and mark generated paths so conflicts regenerate.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_CONFLICT_HOTSPOTS_003
+  title: Migrations cannot collide
+  dimension: COLLABORATION
+  sub_dimension: CONFLICT_HOTSPOTS
+  maturity_level: 2
+  severity: high
+  statement: Database migrations use collision-free identifiers, and CI rejects duplicate or out-of-order migrations.
+  rationale: Two branches that each add migration number N both pass alone and corrupt the schema together.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_datastore
+  check:
+    method: tool
+    evidence: repo
+    how: Check the migration naming scheme and for a CI check on duplicate or misordered migrations.
+    tool_hint: Migration linter
+  cadence: pr
+  remediation: Name migrations by timestamp and add a CI check for duplicates and ordering.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_CONFLICT_HOTSPOTS_004
+  title: Changelog entries do not conflict
+  dimension: COLLABORATION
+  sub_dimension: CONFLICT_HOTSPOTS
+  maturity_level: 2
+  severity: low
+  statement: Changelog entries are generated from commits or added as one fragment file per change.
+  rationale: A single hand-edited changelog conflicts on every concurrent PR.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_releases
+  check:
+    method: agent
+    evidence: repo
+    how: Check how changelog entries are produced; pass if generated or stored as per-change fragments.
+    tool_hint: Changelog fragment tool
+  cadence: nightly
+  remediation: Generate the changelog from commits or adopt a fragment directory.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_CONFLICT_HOTSPOTS_005
+  title: Shared registries are structured to merge cleanly
+  dimension: COLLABORATION
+  sub_dimension: CONFLICT_HOTSPOTS
+  maturity_level: 2
+  severity: low
+  statement: Shared registries (routes, flag lists, enum tables, wiring, index files) hold one entry per line or file and are sorted or generated.
+  rationale: Registries that everyone appends to at the end conflict on every PR.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Identify registry-style files and check they are one-entry-per-line and sorted, split per entry, or generated.
+  cadence: nightly
+  remediation: Sort the registry with a lint rule, or generate it from per-entry files.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_CONFLICT_HOTSPOTS_006
+  title: Frequent conflict files are found and restructured
+  dimension: COLLABORATION
+  sub_dimension: CONFLICT_HOTSPOTS
+  maturity_level: 3
+  severity: low
+  statement: Files with frequent merge conflicts are identified from history and restructured.
+  rationale: A handful of files usually cause most conflicts; fixing them removes the cost for everyone.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Look for a periodic report of the most-conflicted or most-co-edited files and follow-up issues for the top ones.
+    tool_hint: Git history analysis
+  cadence: pr
+  remediation: Run a quarterly churn report and open issues for the top offenders.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_RELEASE_COORDINATION_001
+  title: Only release owners can create release tags
+  dimension: COLLABORATION
+  sub_dimension: RELEASE_COORDINATION
+  maturity_level: 2
+  severity: high
+  statement: Only the release pipeline or named release owners can create release tags, enforced by tag protection.
+  rationale: With many actors holding push rights, an accidental or unauthorized tag ships an unqualified release.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_releases
+  check:
+    method: agent
+    evidence: platform
+    how: Check tag protection rules for the release tag pattern and who is allowed to create matching tags.
+    tool_hint: Tag protection rules
+  cadence: release
+  remediation: Protect the release tag pattern and allow only the pipeline identity and release owners.
+  exception_policy: none
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_RELEASE_COORDINATION_002
+  title: Release freezes are enforced automatically
+  dimension: COLLABORATION
+  sub_dimension: RELEASE_COORDINATION
+  maturity_level: 2
+  severity: medium
+  statement: A release freeze is declared in one visible place and blocks non-fix merges automatically.
+  rationale: A freeze announced only in chat is missed by agents and by anyone who was not online.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_releases
+  check:
+    method: agent
+    evidence: platform
+    how: Check for a freeze mechanism, such as a required status check or branch rule, that blocks merges while a freeze is active.
+  cadence: release
+  remediation: Add a required status check that fails for non-fix changes while a freeze flag is set.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_RELEASE_COORDINATION_003
+  title: Every release has a named owner
+  dimension: COLLABORATION
+  sub_dimension: RELEASE_COORDINATION
+  maturity_level: 2
+  severity: low
+  statement: Every release has a named owner recorded with the release.
+  rationale: When something goes wrong mid-release, everyone must know who decides.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_releases
+  check:
+    method: agent
+    evidence: platform
+    how: Check recent releases for a recorded release owner in the release notes, issue, or pipeline run.
+  cadence: release
+  remediation: Add a release-owner field to the release checklist or pipeline input.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_RELEASE_COORDINATION_004
+  title: Late changes wait for the next release
+  dimension: COLLABORATION
+  sub_dimension: RELEASE_COORDINATION
+  maturity_level: 2
+  severity: medium
+  statement: A change that misses a release cut waits for the next release; exceptions are approved by the release owner and recorded.
+  rationale: Late additions bypass the qualification the rest of the release went through.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_releases
+  check:
+    method: agent
+    evidence: platform
+    how: Compare changes merged to the release line after the cut against recorded release-owner approvals.
+  cadence: release
+  remediation: Label post-cut requests and require release-owner approval to merge them.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_RELEASE_COORDINATION_005
+  title: One deployment at a time per environment
+  dimension: COLLABORATION
+  sub_dimension: RELEASE_COORDINATION
+  maturity_level: 2
+  severity: high
+  statement: Deployments are serialized per environment, with a visible lock showing what is deploying and who started it.
+  rationale: Overlapping deployments leave an environment in a state nobody intended and make rollback ambiguous.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Check the deploy pipeline for per-environment concurrency control and a visible in-progress indicator.
+    tool_hint: Pipeline concurrency groups
+  cadence: release
+  remediation: Put each environment's deploy job in a concurrency group of one.
+  exception_policy: allowlist
+  pack: service
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_RELEASE_COORDINATION_006
+  title: Fixes are tracked across release lines
+  dimension: COLLABORATION
+  sub_dimension: RELEASE_COORDINATION
+  maturity_level: 3
+  severity: medium
+  statement: Every fix lists the release lines it must reach and is tracked until all backports land.
+  rationale: A fix that reaches main but not a supported line leaves customers on that line exposed.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_release_branches
+  check:
+    method: agent
+    evidence: platform
+    how: Sample recent fixes; each must list target release lines and show a merged backport, or a recorded reason, for each.
+  cadence: release
+  remediation: Add backport labels per release line and a report of fixes with missing backports.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_IDENTITY_001
+  title: Every commit has a real, individual author
+  dimension: COLLABORATION
+  sub_dimension: IDENTITY
+  maturity_level: 1
+  severity: high
+  statement: Every commit author is a named human or a named agent account; no shared or generic accounts.
+  rationale: Shared identities make it impossible to ask, audit, or revoke the actor behind a change.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Scan recent commit authors and committers for generic or shared identities.
+    tool_hint: Git log scan
+  cadence: pr
+  remediation: Give each agent and automation its own account and reject commits from generic identities in CI.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_IDENTITY_002
+  title: Agent work names the human it acted for
+  dimension: COLLABORATION
+  sub_dimension: IDENTITY
+  maturity_level: 1
+  severity: medium
+  statement: Agent commits and PRs name the human who started the task.
+  rationale: The human who launched the agent is accountable for the change and must be findable.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: platform
+    how: Sample agent-authored commits and PRs for a trailer or field naming the initiating human.
+  cadence: weekly
+  remediation: Have the agent launcher add an on-behalf-of trailer to every commit and PR.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_IDENTITY_003
+  title: Each agent works in its own branch namespace
+  dimension: COLLABORATION
+  sub_dimension: IDENTITY
+  maturity_level: 2
+  severity: low
+  statement: Each agent instance works under its own branch namespace, such as `agent/<name>/<issue>`.
+  rationale: A namespace makes one agent's work easy to identify, protect, and clean up.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: tool
+    evidence: platform
+    how: List branches created by agents and check they match the documented namespace pattern.
+  cadence: weekly
+  remediation: Set the branch prefix in the agent launcher and document it in AGENTS.md.
+  exception_policy: allowlist
+  pack: ai
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_IDENTITY_004
+  title: Automation credentials are per actor
+  dimension: COLLABORATION
+  sub_dimension: IDENTITY
+  maturity_level: 2
+  severity: high
+  statement: Automation credentials are issued per actor, never shared, so every platform action attributes to one actor.
+  rationale: A shared token hides which agent or job did something and cannot be revoked for just one of them.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: attestation
+    evidence: platform
+    how: Look for a recorded attestation, backed by the platform's token inventory, that no credential is shared between actors.
+  cadence: quarterly
+  remediation: Issue one scoped credential per agent or job and rotate out shared ones.
+  exception_policy: none
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_HANDOFFS_001
+  title: Handoffs are written in the issue or PR
+  dimension: COLLABORATION
+  sub_dimension: HANDOFFS
+  maturity_level: 1
+  severity: medium
+  statement: 'A handoff between actors is written in the issue or PR: current state, what is done, what is next, and known problems.'
+  rationale: An agent or person picking up work has only what is written; unwritten context is lost.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Sample issues and PRs that changed assignee or author; each must carry a handoff note at the change.
+  cadence: weekly
+  remediation: Add a handoff template and have agents post one whenever they stop before finishing.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_HANDOFFS_002
+  title: Decisions made elsewhere are recorded
+  dimension: COLLABORATION
+  sub_dimension: HANDOFFS
+  maturity_level: 2
+  severity: medium
+  statement: Decisions made in chat or calls that affect the code are recorded in the issue, PR, or an ADR.
+  rationale: Actors who were not in the conversation, including every agent, cannot follow a decision they cannot read.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: attestation
+    evidence: human
+    how: Look for a recorded attestation that off-platform decisions are written back to the issue, PR, or an ADR.
+  cadence: quarterly
+  remediation: End each decision conversation by posting its outcome to the issue or PR.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_HANDOFFS_003
+  title: Abandoned PRs are closed or handed over
+  dimension: COLLABORATION
+  sub_dimension: HANDOFFS
+  maturity_level: 1
+  severity: low
+  statement: A PR its author has stopped working on is closed or explicitly handed to a new owner.
+  rationale: Ownerless open PRs block claims and mislead others about what is in progress.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: platform
+    how: List open PRs with no activity beyond the stale limit and no handoff note.
+    tool_hint: Stale PR automation
+  cadence: weekly
+  remediation: Add stale-PR automation that asks the author to close or hand over.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+- id: COLLABORATION_HANDOFFS_004
+  title: Human and agent instructions agree
+  dimension: COLLABORATION
+  sub_dimension: HANDOFFS
+  maturity_level: 1
+  severity: medium
+  statement: Repo-wide conventions live in CONTRIBUTING.md and the agent instruction file, and the two do not contradict each other.
+  rationale: When humans and agents follow different rules, their changes fight each other.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Compare CONTRIBUTING.md with AGENTS.md or CLAUDE.md on branching, commits, review, and conflict procedures; pass if there are no contradictions.
+  cadence: nightly
+  remediation: Make the agent instruction file link to CONTRIBUTING.md for shared rules instead of restating them.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0

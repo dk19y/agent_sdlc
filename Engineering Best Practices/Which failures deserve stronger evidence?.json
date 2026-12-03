@@ -1,0 +1,75 @@
+{
+  "format": "apogee-outline/1",
+  "id": "reading-8",
+  "title": "Which failures deserve stronger evidence?",
+  "blocks": [
+    {
+      "id": "reading-8-lead",
+      "text": "Imagine a crash after a journal entry is written and before the caller receives success. The caller retries. A normal completion test says little about the resulting state.",
+      "children": []
+    },
+    {
+      "id": "reading-8-p1",
+      "text": "A recovery test can interrupt the operation at that boundary and inspect the restarted system. A consistency check then has something precise to assert, such as one committed debit for one accepted transfer.",
+      "children": [
+        {
+          "id": "reading-8-quote-TESTING_RELIABILITY_002",
+          "text": "“((TESTING_RELIABILITY_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-8-quote-TESTING_RELIABILITY_004",
+          "text": "“((TESTING_RELIABILITY_004))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-8-p2",
+      "text": "A proof has assumptions about the system it models. A generator or foreign-function boundary can introduce behavior outside them. The release decision therefore needs to identify both the invariant and which executable artifact the evidence covers.",
+      "children": [
+        {
+          "id": "reading-8-quote-TESTING_FORMAL_VERIFICATION_007",
+          "text": "“((TESTING_FORMAL_VERIFICATION_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-8-quote-TESTING_RELEASE_CRITERIA_002",
+          "text": "“((TESTING_RELEASE_CRITERIA_002))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-8-question",
+      "text": "For the highest-cost failure here, what invariant must survive, and which pieces of the shipped system does our evidence actually cover?",
+      "children": [],
+      "type": "question"
+    },
+    {
+      "id": "reading-8-library",
+      "text": "Read the complete rules for this decision",
+      "children": [
+        {
+          "id": "reading-8-link-TESTING_RELIABILITY",
+          "text": "[[Reliability and systems testing · TESTING]] · 8 rules",
+          "children": []
+        },
+        {
+          "id": "reading-8-link-TESTING_FORMAL_VERIFICATION",
+          "text": "[[Formal verification · TESTING]] · 7 rules",
+          "children": []
+        },
+        {
+          "id": "reading-8-link-TESTING_RELEASE_CRITERIA",
+          "text": "[[Release criteria · TESTING]] · 7 rules",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

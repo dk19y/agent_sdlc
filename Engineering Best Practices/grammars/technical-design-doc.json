@@ -1,0 +1,205 @@
+{
+  "format": "apogee-grammar/2",
+  "title": "Technical Design Doc",
+  "sections": [
+    {
+      "key": "problem",
+      "title": "Problem and constraints",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "design",
+      "title": "Proposed design and data flow",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "contracts",
+      "title": "Interfaces and compatibility",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "options",
+      "title": "Alternatives and trade-offs",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "failure",
+      "title": "Failure modes",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "rollout",
+      "title": "Rollout and rollback",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "questions",
+      "title": "Open questions"
+    }
+  ],
+  "rules": [
+    {
+      "where": {
+        "section": "problem"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Problem and constraints"
+    },
+    {
+      "where": {
+        "section": "design"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Proposed design and data flow"
+    },
+    {
+      "where": {
+        "section": "contracts"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Interfaces and compatibility"
+    },
+    {
+      "where": {
+        "section": "options"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Alternatives and trade-offs"
+    },
+    {
+      "where": {
+        "section": "failure"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Failure modes"
+    },
+    {
+      "where": {
+        "section": "rollout"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Rollout and rollback"
+    },
+    {
+      "where": {
+        "tag": "task"
+      },
+      "require": {
+        "fields": [
+          "owner"
+        ],
+        "not": {
+          "values": {
+            "owner": [
+              ""
+            ]
+          }
+        }
+      },
+      "say": "Give this task an [owner:: name]"
+    },
+    {
+      "where": {
+        "tag": "task"
+      },
+      "require": {
+        "fields": [
+          "finish"
+        ],
+        "not": {
+          "values": {
+            "finish": [
+              ""
+            ]
+          }
+        }
+      },
+      "say": "Describe completion in [finish:: observable result]"
+    },
+    {
+      "where": {
+        "tag": "task"
+      },
+      "require": {
+        "fields": [
+          "status"
+        ],
+        "values": {
+          "status": [
+            "open",
+            "in progress",
+            "blocked",
+            "done"
+          ]
+        }
+      },
+      "say": "Set [status:: open], in progress, blocked, or done"
+    },
+    {
+      "where": {
+        "tag": "task",
+        "field": "status",
+        "is": "blocked"
+      },
+      "require": {
+        "fields": [
+          "unblock"
+        ],
+        "not": {
+          "values": {
+            "unblock": [
+              ""
+            ]
+          }
+        }
+      },
+      "say": "Name what would unblock this task in [unblock:: …]"
+    }
+  ],
+  "checks": [
+    "Trace one request through the proposed components. Who owns the data when a dependency fails or a request is retried?",
+    "Can the operator recognize a failed rollout and recover while older clients are still in use?"
+  ]
+}

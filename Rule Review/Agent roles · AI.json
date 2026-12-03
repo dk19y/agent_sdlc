@@ -1,0 +1,315 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-7ebe60eedb4e",
+  "title": "Agent roles · AI",
+  "blocks": [
+    {
+      "id": "AI_ROLES-intro",
+      "text": "Each standing agent has one written job, with stated limits. Read with [[When has an agent earned more autonomy?]].",
+      "children": []
+    },
+    {
+      "id": "topic-7ebe60eedb4e-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-AI_ROLES_001",
+          "text": "“((AI_ROLES_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_ROLES_002",
+          "text": "“((AI_ROLES_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_ROLES_003",
+          "text": "“((AI_ROLES_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_ROLES_004",
+          "text": "“((AI_ROLES_004))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-7ebe60eedb4e-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "AI_ROLES_001",
+          "text": "Every standing agent has a role file stating what it owns, what it does not own, its source of truth, what needs approval, its triggers, and its outputs.",
+          "children": [
+            {
+              "id": "AI_ROLES_001-review",
+              "text": "[ ] Every standing agent has a written role [rule:: AI_ROLES_001] [status:: proposed] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_ROLES_001-why",
+                  "text": "An agent without stated limits takes on whatever is nearby.",
+                  "children": []
+                },
+                {
+                  "id": "AI_ROLES_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_ROLES_001-how",
+                      "text": "List the standing agents and check each has a role file with all six sections.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_ROLES_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_ROLES_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_ROLES_001-remedy",
+                      "text": "Write a role file per agent from a shared template and keep it in the repo.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_ROLES_001-source",
+                  "text": "Proposed in the rule registry · rules/AI.yaml · AI_ROLES_001",
+                  "children": []
+                },
+                {
+                  "id": "AI_ROLES_001-scope",
+                  "text": "ai pack · uses_ai_agents · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_ROLES_002",
+          "text": "Each agent has one area of ownership, and no two agents own the same thing.",
+          "children": [
+            {
+              "id": "AI_ROLES_002-review",
+              "text": "[ ] One job per agent, no overlap [rule:: AI_ROLES_002] [status:: proposed] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_ROLES_002-why",
+                  "text": "Overlapping agents produce duplicate and conflicting work.",
+                  "children": []
+                },
+                {
+                  "id": "AI_ROLES_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_ROLES_002-how",
+                      "text": "Compare the owns sections of all role files for overlap.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_ROLES_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_ROLES_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_ROLES_002-remedy",
+                      "text": "Narrow or merge the overlapping roles.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_ROLES_002-source",
+                  "text": "Proposed in the rule registry · rules/AI.yaml · AI_ROLES_002",
+                  "children": []
+                },
+                {
+                  "id": "AI_ROLES_002-scope",
+                  "text": "ai pack · uses_ai_agents · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_ROLES_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-a2b2fe3541a21c74c0aa",
+                  "text": "The statement requires 'one area of ownership' per agent and 'no two agents own the same thing', but the check only compares owns sections for overlap and never counts areas per agent.",
+                  "children": [
+                    {
+                      "id": "finding-a2b2fe3541a21c74c0aa-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-a2b2fe3541a21c74c0aa-suggest",
+                      "text": "Either drop 'one area of ownership' from the statement or add a check that counts owns entries per role file, and keep the overlap check as its own rule.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_ROLES_003",
+          "text": "Adding an agent requires a recorded reason why an existing agent, skill, or routine cannot do the job.",
+          "children": [
+            {
+              "id": "AI_ROLES_003-review",
+              "text": "[ ] A new agent is justified against the roster [rule:: AI_ROLES_003] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_ROLES_003-why",
+                  "text": "New agents are cheap to create and costly to keep: context, routines, and attention.",
+                  "children": []
+                },
+                {
+                  "id": "AI_ROLES_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_ROLES_003-how",
+                      "text": "Check the PR or issue that added each recent role file for the stated reason.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_ROLES_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_ROLES_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_ROLES_003-remedy",
+                      "text": "Add the question to the role template.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_ROLES_003-source",
+                  "text": "Proposed in the rule registry · rules/AI.yaml · AI_ROLES_003",
+                  "children": []
+                },
+                {
+                  "id": "AI_ROLES_003-scope",
+                  "text": "ai pack · uses_ai_agents · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_ROLES_004",
+          "text": "The agent roster is reviewed at least quarterly, and agents unused for 30 days are retired.",
+          "children": [
+            {
+              "id": "AI_ROLES_004-review",
+              "text": "[ ] The roster is reviewed and pruned [rule:: AI_ROLES_004] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_ROLES_004-why",
+                  "text": "Unused agents still hold permissions and still confuse routing.",
+                  "children": []
+                },
+                {
+                  "id": "AI_ROLES_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_ROLES_004-how",
+                      "text": "Look for a current attestation of the roster review and its outcome.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_ROLES_004-method",
+                      "text": "attestation · human · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_ROLES_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_ROLES_004-remedy",
+                      "text": "Put the review on a calendar and record what was retired.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_ROLES_004-source",
+                  "text": "Proposed in the rule registry · rules/AI.yaml · AI_ROLES_004",
+                  "children": []
+                },
+                {
+                  "id": "AI_ROLES_004-scope",
+                  "text": "ai pack · uses_ai_agents · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_ROLES_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-71eff027e6f0745a2b0d",
+                  "text": "The statement requires both a quarterly roster review and retirement of 'agents unused for 30 days', but the check only looks for a review attestation and never checks for unused agents.",
+                  "children": [
+                    {
+                      "id": "finding-71eff027e6f0745a2b0d-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · high confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-71eff027e6f0745a2b0d-suggest",
+                      "text": "Split retirement of agents unused for 30 days into a tool-checked rule based on last-run timestamps, and keep the quarterly review as the attestation rule.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

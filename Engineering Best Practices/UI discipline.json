@@ -1,0 +1,922 @@
+{
+  "format": "apogee-outline/1",
+  "id": "guide-ui-discipline",
+  "title": "UI discipline",
+  "blocks": [
+    {
+      "id": "doc-31336a6ea277e802bddc",
+      "text": "Philosophy",
+      "children": [
+        {
+          "id": "doc-407358687613fc9f7e74",
+          "text": "The UI is the product as users experience it. It must be consistent, accessible, fast, and faithful to the approved design — and those properties are measured, not eyeballed.",
+          "children": []
+        },
+        {
+          "id": "doc-a9a8d2b14ad85ba5877d",
+          "text": "Companion to [[Design discipline]] (mocks and approval), [[Objective quality]], and [[Testing philosophy]].",
+          "children": []
+        },
+        {
+          "id": "doc-f8b522ca0a0b0fa0382e",
+          "text": "Inspired by GOV.UK Design System, Material Design, Shopify Polaris, Storybook, WCAG, and Google's Core Web Vitals.",
+          "children": []
+        },
+        {
+          "id": "doc-0d26c52e40a0aa665330",
+          "text": "Core principles",
+          "children": [
+            {
+              "id": "doc-7785915cdbfd6c76b267",
+              "text": "No UI without an approved mock.",
+              "children": []
+            },
+            {
+              "id": "doc-8c2cc7ea8c2846ccde2c",
+              "text": "Build from the design system; new components are a design decision, not an implementation detail.",
+              "children": []
+            },
+            {
+              "id": "doc-7debeedd7fe83db981a3",
+              "text": "Accessibility is a requirement, not an enhancement.",
+              "children": []
+            },
+            {
+              "id": "doc-3eec1b516f32186d0c31",
+              "text": "Every state is designed and implemented — not just the happy path.",
+              "children": []
+            },
+            {
+              "id": "doc-648c7c36d235480e3d6a",
+              "text": "Performance budgets are enforced in CI.",
+              "children": []
+            },
+            {
+              "id": "doc-a952cb23fbbd087d0f03",
+              "text": "UI copy speaks the product's vocabulary.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-f0f38f0639766f63aea6",
+      "text": "1. Design system",
+      "children": [
+        {
+          "id": "doc-5ffacc1783d6514cec29",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-2346a441aba9a49f5b9d",
+              "text": "Single source",
+              "children": [
+                {
+                  "id": "doc-936e17af6c45bbffad7a",
+                  "text": "Pass condition — One design system package provides tokens and components.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2c6560bb88f2ccb97974",
+              "text": "Design tokens only",
+              "children": [
+                {
+                  "id": "doc-d7c24c3b11fc7d571fd2",
+                  "text": "Pass condition — No hard-coded colors, spacing, font sizes, radii, shadows, or z-indexes; lint-enforced.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-213473c98d442c72c454",
+              "text": "Components before custom",
+              "children": [
+                {
+                  "id": "doc-2ffe3d93e4e54e69c225",
+                  "text": "Pass condition — Use existing components; new components require design approval and are added to the design system, not to a feature.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-cb7a23a2bd3121f5fc0d",
+              "text": "Storybook (or equivalent)",
+              "children": [
+                {
+                  "id": "doc-6f03b8ddc1a566d159b8",
+                  "text": "Pass condition — Every component has stories for all variants and states.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6df59f91eaef52e7a909",
+              "text": "Documented",
+              "children": [
+                {
+                  "id": "doc-9ba6dc9dda178a08f97b",
+                  "text": "Pass condition — Every component documents props, usage guidance, do/don't examples, and accessibility behavior.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-70c5f5aef1c11a392e86",
+              "text": "Versioned",
+              "children": [
+                {
+                  "id": "doc-cffcd04302f767eb5e5d",
+                  "text": "Pass condition — Design system follows SemVer (RELEASE_DISCIPLINE §5).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-24bf73f7d08984fbc5e4",
+              "text": "Design ↔ code parity",
+              "children": [
+                {
+                  "id": "doc-3d6ec755b208685a2e2c",
+                  "text": "Pass condition — Design-tool components and code components share names and tokens.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-e5e6688d9691c15e0003",
+      "text": "2. States and content",
+      "children": [
+        {
+          "id": "doc-b473572a7c74315b5205",
+          "text": "Every screen and component implements the states defined in the mock (DESIGN_DISCIPLINE §4):",
+          "children": []
+        },
+        {
+          "id": "doc-7cf041bef1896f852220",
+          "text": "State · Required",
+          "children": [
+            {
+              "id": "doc-86720dbfd20eb5517940",
+              "text": "Loading",
+              "children": [
+                {
+                  "id": "doc-8cae624eab82bc6ccdec",
+                  "text": "Required — Skeletons or progress indicators; no layout shift when content arrives.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-435ac173a8159d59718b",
+              "text": "Empty",
+              "children": [
+                {
+                  "id": "doc-e05d3483fce27a95a3cd",
+                  "text": "Required — Explains why it's empty and what to do next.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2a183755fce1066de574",
+              "text": "Error",
+              "children": [
+                {
+                  "id": "doc-5df604f22e18f3210671",
+                  "text": "Required — Human-readable message, recovery action, no raw error text or stack traces.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9ea264b5765e550da195",
+              "text": "Partial",
+              "children": [
+                {
+                  "id": "doc-2b30435cf68f9766ccb7",
+                  "text": "Required — Partial data or partial failure handled gracefully.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-5a8663a87c4299a2b824",
+              "text": "Success",
+              "children": [
+                {
+                  "id": "doc-8b316fbe08957cf6966a",
+                  "text": "Required — Confirmation for user-initiated actions.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-b0f9e4d7108a28aac9f0",
+              "text": "Permission denied",
+              "children": [
+                {
+                  "id": "doc-09922883ec089171cac7",
+                  "text": "Required — Clear explanation; no broken or hidden-but-reachable controls.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-69431d557cae63922525",
+              "text": "Offline / slow network",
+              "children": [
+                {
+                  "id": "doc-7e55356371a66055fabd",
+                  "text": "Required — Defined behavior on network loss and high latency.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-868ae3e3115932c251ba",
+          "text": "Content edge cases are tested: long strings, missing optional fields, very large numbers, zero/one/many pluralization, and RTL layouts.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-ce8c3df215f172e9e5e8",
+      "text": "3. Accessibility",
+      "children": [
+        {
+          "id": "doc-d66cf37aa9c46e0cd97a",
+          "text": "Target: WCAG 2.2 AA minimum.",
+          "children": []
+        },
+        {
+          "id": "doc-9b3c4a2830a1cea1f986",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-60b93293f89020c8e41b",
+              "text": "Automated audit",
+              "children": [
+                {
+                  "id": "doc-22f6cf8107fe276498df",
+                  "text": "Pass condition — Zero axe-core (or equivalent) violations in CI on every page and component story.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1356ee5ec9238b671ef7",
+              "text": "Keyboard",
+              "children": [
+                {
+                  "id": "doc-a30c1b945d553563acf9",
+                  "text": "Pass condition — Every interactive element is reachable and operable by keyboard; visible focus indicator; no keyboard traps.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-da24f5ac19ea962db60d",
+              "text": "Semantics",
+              "children": [
+                {
+                  "id": "doc-f0b9d54a21394327926e",
+                  "text": "Pass condition — Native semantic elements preferred; ARIA only where semantics are insufficient.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2a1e6a2f5cd522c86754",
+              "text": "Labels",
+              "children": [
+                {
+                  "id": "doc-fefe153040d667043a48",
+                  "text": "Pass condition — Every input, button, and icon-only control has an accessible name.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7d6fa725af99ce8d6651",
+              "text": "Contrast",
+              "children": [
+                {
+                  "id": "doc-34c84f63e2783bb1a5d0",
+                  "text": "Pass condition — Text and UI components meet AA contrast ratios in all themes.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9354034006515a7f6575",
+              "text": "Motion",
+              "children": [
+                {
+                  "id": "doc-1ecba0b573ec332a22d6",
+                  "text": "Pass condition — Animations respect prefers-reduced-motion.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-c816a72d10bec46db083",
+              "text": "Zoom & reflow",
+              "children": [
+                {
+                  "id": "doc-9573a737c617145bdfda",
+                  "text": "Pass condition — Usable at 200% zoom and 320px width without horizontal scrolling.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d802780b975be939209e",
+              "text": "Screen reader tested",
+              "children": [
+                {
+                  "id": "doc-8d30124dcf15d36dfafc",
+                  "text": "Pass condition — Critical flows manually verified with at least one screen reader per release.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-6b52edfc7dfe2dbcc492",
+          "text": "Automated checks catch roughly a third of issues; manual verification of critical flows is required.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-38667372a2e62030af1a",
+      "text": "4. Internationalization and copy",
+      "children": [
+        {
+          "id": "doc-17d6def2e19410c3778a",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-dcda5e7fb9284dcc8401",
+              "text": "No hard-coded strings",
+              "children": [
+                {
+                  "id": "doc-48ddf9198c84c6107b12",
+                  "text": "Pass condition — All user-facing text comes from message catalogs; lint-enforced.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9cbf4395c2be6876f330",
+              "text": "ICU message format",
+              "children": [
+                {
+                  "id": "doc-f464d98199d6fb99f336",
+                  "text": "Pass condition — Plurals, gender, and interpolation via ICU, never string concatenation.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3eb421706e01617f860d",
+              "text": "Locale-aware formatting",
+              "children": [
+                {
+                  "id": "doc-f00cb4dda49ee30dd0b7",
+                  "text": "Pass condition — Dates, times, numbers, and currency formatted via locale APIs.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0d7850f2052434b31792",
+              "text": "Expansion tolerant",
+              "children": [
+                {
+                  "id": "doc-be7d1da820b62ac17f3e",
+                  "text": "Pass condition — Layouts tolerate ~40% text expansion (pseudo-localization tested in CI).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-068465617d93a0348df1",
+              "text": "RTL",
+              "children": [
+                {
+                  "id": "doc-dcc0ca7b2db547214dde",
+                  "text": "Pass condition — Logical CSS properties (margin-inline-start) used; RTL snapshots tested where supported.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a56d1bf31f08da431580",
+              "text": "Glossary vocabulary",
+              "children": [
+                {
+                  "id": "doc-b228a8e9782de90dc0a3",
+                  "text": "Pass condition — UI copy uses GLOSSARY.yaml terms; banned synonyms fail the build.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1afe487305232256aa55",
+              "text": "Copy reviewed",
+              "children": [
+                {
+                  "id": "doc-6b1cbff4ac6444b59fac",
+                  "text": "Pass condition — User-facing copy changes are reviewed by product/content owner.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-5e92fe8d203e4d380622",
+      "text": "5. Performance budgets",
+      "children": [
+        {
+          "id": "doc-3d4e2a279cf657d4f6dd",
+          "text": "Metric · Budget (p75, real users)",
+          "children": [
+            {
+              "id": "doc-64d153eb6dd29b5414db",
+              "text": "Largest Contentful Paint (LCP)",
+              "children": [
+                {
+                  "id": "doc-361cb2b418b08e6800cc",
+                  "text": "Budget (p75, real users) — ≤ 2.5 s",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-881382d0a06e8b7d0e43",
+              "text": "Interaction to Next Paint (INP)",
+              "children": [
+                {
+                  "id": "doc-fd70e7b50a3488c957c2",
+                  "text": "Budget (p75, real users) — ≤ 200 ms",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a17f9fedd367e186e636",
+              "text": "Cumulative Layout Shift (CLS)",
+              "children": [
+                {
+                  "id": "doc-eac273d2b05a1d5ee942",
+                  "text": "Budget (p75, real users) — ≤ 0.1",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-c8c109add3a155dc7dc9",
+              "text": "Initial JS bundle (compressed)",
+              "children": [
+                {
+                  "id": "doc-c82177c335817f3eb1f7",
+                  "text": "Budget (p75, real users) — ≤ project budget (e.g. 170 KB)",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-bde46461ab76dbec9e92",
+              "text": "Per-route JS (compressed)",
+              "children": [
+                {
+                  "id": "doc-0b6ba39e08fa04cf277d",
+                  "text": "Budget (p75, real users) — ≤ project budget",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-cfd4f17bc0481cf36c7d",
+              "text": "Image weight",
+              "children": [
+                {
+                  "id": "doc-bd541c1eabe03869f529",
+                  "text": "Budget (p75, real users) — Responsive, modern formats, lazy-loaded below the fold",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-51525961fbaad1ec94d8",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-0540c755b5766b2dbcd1",
+              "text": "Bundle budgets in CI",
+              "children": [
+                {
+                  "id": "doc-4f3aaa9c2271b877ae38",
+                  "text": "Pass condition — Builds fail when bundle budgets are exceeded (size-limit, bundlesize).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-78f4e694ec5cbeaf2a95",
+              "text": "Lab checks in CI",
+              "children": [
+                {
+                  "id": "doc-6fa9c2c27ddc53f89f28",
+                  "text": "Pass condition — Lighthouse CI on key pages with thresholds.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-cccc484dd43d992754a9",
+              "text": "Field data monitored",
+              "children": [
+                {
+                  "id": "doc-5250191454b3aaeb15db",
+                  "text": "Pass condition — Real-user Core Web Vitals reported to observability (OPERATIONAL_READINESS §2).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-13daf49df0d8330a0ec5",
+              "text": "Code splitting",
+              "children": [
+                {
+                  "id": "doc-bfccafc49a55678eebb7",
+                  "text": "Pass condition — Routes and heavy components loaded lazily.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-fb1180b81b0c4f1a83d2",
+      "text": "6. UI testing",
+      "children": [
+        {
+          "id": "doc-3b5d42671e336ec3041b",
+          "text": "Extends TESTING_PHILOSOPHY for UI:",
+          "children": []
+        },
+        {
+          "id": "doc-7371d2fd0c264124f796",
+          "text": "Test type · Purpose · Tooling examples",
+          "children": [
+            {
+              "id": "doc-eb387fa7957f0ec390b0",
+              "text": "Component tests",
+              "children": [
+                {
+                  "id": "doc-59b370b04ac101ce354d",
+                  "text": "Purpose — Behavior of components in isolation, tested by role/label, not CSS selectors.",
+                  "children": []
+                },
+                {
+                  "id": "doc-6b800f2ec66a7b20b5da",
+                  "text": "Tooling examples — Testing Library",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1a1c12529d4884626061",
+              "text": "Visual regression",
+              "children": [
+                {
+                  "id": "doc-5a39f1309eea28adebea",
+                  "text": "Purpose — Detect unintended visual changes per story and state.",
+                  "children": []
+                },
+                {
+                  "id": "doc-2b0ed0348ac6638f2db1",
+                  "text": "Tooling examples — Chromatic, Playwright screenshots",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-c9dd3ad0b2c6d902cf4e",
+              "text": "Accessibility tests",
+              "children": [
+                {
+                  "id": "doc-c333c2f8868787baf871",
+                  "text": "Purpose — Automated a11y checks per story and page.",
+                  "children": []
+                },
+                {
+                  "id": "doc-482a51f5354a96497cbf",
+                  "text": "Tooling examples — axe-core",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-20b1cdc9768f1b2a3809",
+              "text": "End-to-end",
+              "children": [
+                {
+                  "id": "doc-abf07274669e122af920",
+                  "text": "Purpose — Critical user journeys across real browsers.",
+                  "children": []
+                },
+                {
+                  "id": "doc-ac6219e240bc1d21d90c",
+                  "text": "Tooling examples — Playwright, Cypress",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-129ca4feec079a053615",
+              "text": "Cross-browser / device",
+              "children": [
+                {
+                  "id": "doc-e62e96cff682c6e67cd2",
+                  "text": "Purpose — Supported browser and viewport matrix.",
+                  "children": []
+                },
+                {
+                  "id": "doc-0ddf0125be3d2920d217",
+                  "text": "Tooling examples — Playwright projects, BrowserStack",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-62ff1c444a332d96a7fd",
+              "text": "Mock fidelity review",
+              "children": [
+                {
+                  "id": "doc-1bd03b7a928b24ff4a84",
+                  "text": "Purpose — Implementation compared to the approved mock before merge.",
+                  "children": []
+                },
+                {
+                  "id": "doc-a6e12036179e01558f46",
+                  "text": "Tooling examples — Screenshot attached in PR",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-fc44e5aaa0a504020058",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-40f8718450b30b854ca4",
+              "text": "Query by role",
+              "children": [
+                {
+                  "id": "doc-e8bef4923fece02e3b0d",
+                  "text": "Pass condition — Tests select elements by accessible role/label/text, not by class or DOM structure.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-b1768774cafcf7278e3d",
+              "text": "Deterministic visuals",
+              "children": [
+                {
+                  "id": "doc-c6c0d062f4a9a9046e30",
+                  "text": "Pass condition — Visual tests freeze time, fonts, animations, and data.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-c7bae1285e58cbeb7713",
+              "text": "Supported matrix declared",
+              "children": [
+                {
+                  "id": "doc-fc030ce925b600be9d09",
+                  "text": "Pass condition — Supported browsers and versions declared (e.g. browserslist) and tested.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-28befabe081fc6383305",
+      "text": "7. Frontend observability",
+      "children": [
+        {
+          "id": "doc-08464a32b51a16461d01",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-0ac9de6b56c61ec68c8a",
+              "text": "Error tracking",
+              "children": [
+                {
+                  "id": "doc-04a79ca32e425b8b0478",
+                  "text": "Pass condition — Uncaught errors and failed requests reported with release version and source maps.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0320e095243e86967962",
+              "text": "Trace propagation",
+              "children": [
+                {
+                  "id": "doc-2cea884b2b20129f3c07",
+                  "text": "Pass condition — Frontend requests carry trace context to backends (OPERATIONAL_READINESS §4).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2d71fd40c3c9c62260ae",
+              "text": "Real-user metrics",
+              "children": [
+                {
+                  "id": "doc-4473048d9f11bcf66bc9",
+                  "text": "Pass condition — Core Web Vitals and key interaction timings collected per route.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-5e770923d8393fdafcbb",
+              "text": "Product analytics",
+              "children": [
+                {
+                  "id": "doc-3080cbbdcd6731ae10bc",
+                  "text": "Pass condition — Key user actions emitted as named events using glossary vocabulary; no PII.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-223f0af6c3074dc03647",
+      "text": "8. Security and privacy in the UI",
+      "children": [
+        {
+          "id": "doc-0c20ea10db47d71e8784",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-885d3af12930504bd9ef",
+              "text": "No unsafe HTML",
+              "children": [
+                {
+                  "id": "doc-d22c55565ec0042832e0",
+                  "text": "Pass condition — No innerHTML / dangerouslySetInnerHTML without sanitization; lint-enforced.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3e84ce690383e09bd774",
+              "text": "Content Security Policy",
+              "children": [
+                {
+                  "id": "doc-bb04f5aa7c6ec66ec25f",
+                  "text": "Pass condition — Strict CSP deployed; no inline scripts without nonces.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1563f76d32bab4c5b32f",
+              "text": "No secrets in bundles",
+              "children": [
+                {
+                  "id": "doc-62b1be5c8fe12072bbf6",
+                  "text": "Pass condition — CI scans bundles for keys and tokens.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-8e8cfa0fddb20d715662",
+              "text": "Consent respected",
+              "children": [
+                {
+                  "id": "doc-6414cbcbad1a19048521",
+                  "text": "Pass condition — Analytics and tracking respect user consent settings.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-3e602c0a285d303da53d",
+      "text": "9. Enforcement",
+      "children": [
+        {
+          "id": "doc-ceee8d897e6704f3b0f7",
+          "text": "Mechanism · Enforces",
+          "children": [
+            {
+              "id": "doc-5744fa8aa935a19992d5",
+              "text": "Lint",
+              "children": [
+                {
+                  "id": "doc-761fc19c26eb5a4e59ec",
+                  "text": "Enforces — Design tokens only, no hard-coded strings, no unsafe HTML, a11y lint (jsx-a11y or equivalent).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-23ee8cbb2dafcc300c82",
+              "text": "CI",
+              "children": [
+                {
+                  "id": "doc-a0433315bb87a85a20ef",
+                  "text": "Enforces — axe checks, visual regression, bundle budgets, Lighthouse CI, pseudo-localization, cross-browser E2E.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-21b2ee701935354d58ff",
+              "text": "PR template",
+              "children": [
+                {
+                  "id": "doc-4df353778dd736f3b905",
+                  "text": "Enforces — Link to approved mock, screenshots of all states, a11y notes.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0bd974642ff675eb27de",
+              "text": "CODEOWNERS",
+              "children": [
+                {
+                  "id": "doc-e0075bd0e096bcb41991",
+                  "text": "Enforces — Design-system package requires design-system owner approval.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-78110c566ee550f27416",
+              "text": "Release gate",
+              "children": [
+                {
+                  "id": "doc-41dc9e816c9359b80ed2",
+                  "text": "Enforces — No a11y violations, budgets met, critical flows verified with a screen reader.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-34e0157a879736a72ddc",
+          "text": "Guiding principle:",
+          "children": []
+        },
+        {
+          "id": "doc-fa4608d1979879c1cf03",
+          "text": "Build what was designed, from the design system. Implement every state. Make it usable by everyone, in every language, on every device. Measure speed in CI and in the field.",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "source": "UI_DISCIPLINE.md",
+  "revision": "0.7.0"
+}

@@ -1,0 +1,77 @@
+pillar: UI
+rules_reviewed: 55
+findings:
+  - rule_id: UI_DESIGN_SYSTEM_003
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins a reuse practice ('Existing components are used') with an approval gate and a placement rule ('new ones need design approval and go into the design system'), which can pass or fail independently."
+    suggestion: "Split into one rule for reusing existing components and one rule for design approval and placement of new components."
+    confidence: medium
+
+  - rule_id: UI_DESIGN_SYSTEM_008
+    meta_rule: META_TIERS_001
+    explanation: "The check is a single CODEOWNERS entry for the design-system package, the same path-ownership control that the OWNERSHIP T1 cell already expects for every path, and it needs no specialist."
+    suggestion: "Move to T1 as part of path ownership."
+    suggested_tier: 1
+    confidence: high
+
+  - rule_id: UI_STATES_003
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement bundles a recovery action ('shows a human-readable message and recovery action') with a leak ban ('never raw errors or stack traces'), two concerns fixed by different work that can pass or fail independently."
+    suggestion: "Split into a rule that every error state offers a recovery action and a rule that no error state renders raw error text or stack traces."
+    confidence: medium
+
+  - rule_id: UI_STATES_006
+    meta_rule: META_RULE_FORM_001
+    explanation: "'Permission-denied state is explained; no broken or hidden-but-reachable controls' joins an explanation view with control gating, which can pass or fail independently."
+    suggestion: "Split into a rule for explaining permission-denied views and a rule for removing or disabling controls and routes the user may not use."
+    confidence: high
+
+  - rule_id: UI_ACCESSIBILITY_002
+    meta_rule: META_RULE_FORM_001
+    explanation: "'reachable and operable, with visible focus and no traps' combines three separate defects, and the check ends with 'custom widgets handle keyboard input', which has no observable threshold."
+    suggestion: "Split into keyboard reachability and operability, visible focus, and no focus traps, and replace 'custom widgets handle keyboard input' with a checkable test."
+    confidence: medium
+
+  - rule_id: UI_ACCESSIBILITY_007
+    meta_rule: META_RULE_FORM_001
+    explanation: "'usable at 200% zoom and 320px width without horizontal scrolling' bundles two conditions and 'usable' has no threshold, while the check only tests a 320px viewport and only confirms zoom is not blocked."
+    suggestion: "Split into a 320px no-horizontal-overflow rule and a 200% zoom rule, each with an observable threshold."
+    confidence: high
+
+  - rule_id: UI_I18N_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "'Layouts tolerate about 40% text expansion; pseudo-localization is tested in CI' combines a layout property with a CI job, which can pass or fail independently."
+    suggestion: "Split into a layout text-expansion tolerance rule and a rule that a pseudo-locale job runs in CI."
+    confidence: high
+
+  - rule_id: UI_I18N_005
+    meta_rule: META_RULE_FORM_001
+    explanation: "'Logical CSS properties are used; RTL snapshots are tested where supported' combines a style rule checked by stylelint with a snapshot-test requirement, which can pass or fail independently."
+    suggestion: "Split into a logical-properties style rule and a separate RTL snapshot test rule."
+    confidence: medium
+
+  - rule_id: UI_I18N_007
+    meta_rule: META_TIERS_001
+    explanation: "The check is a CODEOWNERS entry for the message catalog paths, the same path-ownership control that the OWNERSHIP T1 cell already expects for every path, and it needs no specialist."
+    suggestion: "Move to T1 as part of path ownership."
+    suggested_tier: 1
+    confidence: medium
+
+  - rule_id: UI_TESTING_006
+    meta_rule: META_TIERS_001
+    explanation: "'Supported browsers and versions are declared (e.g. browserslist)' is a single config file that takes minutes and tells a second contributor what their CSS and code must support."
+    suggestion: "Move to T1."
+    suggested_tier: 1
+    confidence: medium
+
+  - rule_id: UI_TESTING_010
+    meta_rule: META_RULE_FORM_001
+    explanation: "'no a11y violations, budgets met, critical flows verified with a screen reader' is three gates, and the audit, the budgets, and the screen reader sign-off use different evidence and are fixed by different work."
+    suggestion: "Split into one release gate per condition: an accessibility audit gate, a performance budget gate, and a screen reader sign-off item."
+    confidence: high
+
+  - rule_id: UI_OBSERVABILITY_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "'named using glossary vocabulary, with no PII' joins event naming with a personal-data ban, two concerns that can pass or fail independently, and 'Key user actions' is never defined."
+    suggestion: "Split into an event naming rule and a rule that event payloads contain no personal data, and define which user actions count as key."
+    confidence: high

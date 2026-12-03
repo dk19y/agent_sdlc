@@ -1,0 +1,410 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-e273eea46cf5",
+  "title": "Incidents and postmortems · OPERATIONS",
+  "blocks": [
+    {
+      "id": "OPERATIONS_INCIDENTS-intro",
+      "text": "Every incident ends with a blameless review and a permanent fix. Read with [[What earns a page to the on-call engineer?]].",
+      "children": []
+    },
+    {
+      "id": "topic-e273eea46cf5-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-OPERATIONS_INCIDENTS_001",
+          "text": "“((OPERATIONS_INCIDENTS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_INCIDENTS_002",
+          "text": "“((OPERATIONS_INCIDENTS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_INCIDENTS_003",
+          "text": "“((OPERATIONS_INCIDENTS_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_INCIDENTS_004",
+          "text": "“((OPERATIONS_INCIDENTS_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_INCIDENTS_005",
+          "text": "“((OPERATIONS_INCIDENTS_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_INCIDENTS_006",
+          "text": "“((OPERATIONS_INCIDENTS_006))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-e273eea46cf5-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "OPERATIONS_INCIDENTS_001",
+          "text": "Postmortems are blameless: systems and processes, not individuals.",
+          "children": [
+            {
+              "id": "OPERATIONS_INCIDENTS_001-review",
+              "text": "[ ] Postmortems are blameless [rule:: OPERATIONS_INCIDENTS_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_INCIDENTS_001-why",
+                  "text": "People who expect blame withhold the details needed to find and fix the real causes.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_001-how",
+                      "text": "Ask the team lead for a recorded attestation that postmortems are run blamelessly, and where postmortems are readable, sample recent ones; pass if causes are stated as system and process failures and no individual is named as a cause.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_INCIDENTS_001-method",
+                      "text": "attestation · human · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_001-remedy",
+                      "text": "Adopt a blameless postmortem template and have a facilitator revise any wording that attributes the cause to an individual.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_001-source",
+                  "text": "OPERATIONAL_READINESS.md §10 · rules/OPERATIONS.yaml · OPERATIONS_INCIDENTS_001",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_001-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_INCIDENTS_002",
+          "text": "Postmortems follow the template: summary, impact, timeline, root causes, contributing factors, what went well, action items.",
+          "children": [
+            {
+              "id": "OPERATIONS_INCIDENTS_002-review",
+              "text": "[ ] Postmortems follow the template [rule:: OPERATIONS_INCIDENTS_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_INCIDENTS_002-why",
+                  "text": "A consistent structure keeps the timeline, causes, and follow-ups from being omitted and makes postmortems comparable.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_002-how",
+                      "text": "Sample recent postmortems from the repo or archive; pass if each has summary, impact, timeline, root causes, contributing factors, what went well, and action items.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_INCIDENTS_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_002-remedy",
+                      "text": "Add a postmortem template with the required sections and use it for every incident.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_002-source",
+                  "text": "OPERATIONAL_READINESS.md §10 · rules/OPERATIONS.yaml · OPERATIONS_INCIDENTS_002",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_002-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_INCIDENTS_003",
+          "text": "The postmortem records how the incident was detected and how it should have been; missing signals become tasks.",
+          "children": [
+            {
+              "id": "OPERATIONS_INCIDENTS_003-review",
+              "text": "[ ] Postmortems include detection review [rule:: OPERATIONS_INCIDENTS_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_INCIDENTS_003-why",
+                  "text": "Incidents found by users or by chance expose monitoring gaps that persist unless they are turned into work.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_003-how",
+                      "text": "Sample recent postmortems; pass if each states how the incident was detected and how it should have been, and each missing signal has a linked instrumentation task.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_INCIDENTS_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_003-remedy",
+                      "text": "Add a detection section to the postmortem template and file a task for each missing metric, log, or alert.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_003-source",
+                  "text": "OPERATIONAL_READINESS.md §10 · rules/OPERATIONS.yaml · OPERATIONS_INCIDENTS_003",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_003-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_INCIDENTS_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-f86984905c46d76109f3",
+                  "text": "statement uses 'should'",
+                  "children": [
+                    {
+                      "id": "finding-f86984905c46d76109f3-source",
+                      "text": "validator · META_RULE_FORM_007 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_INCIDENTS_004",
+          "text": "Every action item has an owner, issue, and due date.",
+          "children": [
+            {
+              "id": "OPERATIONS_INCIDENTS_004-review",
+              "text": "[ ] Action items have owner, issue, date [rule:: OPERATIONS_INCIDENTS_004] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_INCIDENTS_004-why",
+                  "text": "Action items without an owner and a date are not done, and the incident recurs.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_004-how",
+                      "text": "For recent postmortems, check each action item; pass if every one names an owner, links to an issue in the tracker, and has a due date.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_INCIDENTS_004-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_004-remedy",
+                      "text": "File an issue for each action item with an assignee and due date, and link it from the postmortem.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_004-source",
+                  "text": "OPERATIONAL_READINESS.md §10 · rules/OPERATIONS.yaml · OPERATIONS_INCIDENTS_004",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_004-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_INCIDENTS_005",
+          "text": "Every incident root cause becomes a permanent regression test.",
+          "children": [
+            {
+              "id": "OPERATIONS_INCIDENTS_005-review",
+              "text": "[ ] Root causes become regression tests [rule:: OPERATIONS_INCIDENTS_005] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_INCIDENTS_005-why",
+                  "text": "A root cause with no test guarding it can be reintroduced by a later change.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_005-how",
+                      "text": "For each recent postmortem, find the regression test tied to each root cause (linked from the postmortem or its action item); pass if every root cause has a test in the repository that runs in CI.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_INCIDENTS_005-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_005-remedy",
+                      "text": "Write a test that reproduces each root cause, link it from the postmortem, and keep it in the permanent suite.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_005-source",
+                  "text": "OPERATIONAL_READINESS.md §10 · rules/OPERATIONS.yaml · OPERATIONS_INCIDENTS_005",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_005-scope",
+                  "text": "service pack · is_service · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_INCIDENTS_006",
+          "text": "Postmortems are stored in the repo or a shared archive and are searchable.",
+          "children": [
+            {
+              "id": "OPERATIONS_INCIDENTS_006-review",
+              "text": "[ ] Postmortems archived and searchable [rule:: OPERATIONS_INCIDENTS_006] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_INCIDENTS_006-why",
+                  "text": "Postmortems that cannot be found do not inform later designs or help with a similar incident.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_006-how",
+                      "text": "Locate where postmortems are stored; pass if all of them are in the repo or one shared archive that team members can search.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_INCIDENTS_006-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_INCIDENTS_006-remedy",
+                      "text": "Store postmortems in a single indexed location, such as a docs/postmortems/ directory or a shared archive.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_006-source",
+                  "text": "OPERATIONAL_READINESS.md §10 · rules/OPERATIONS.yaml · OPERATIONS_INCIDENTS_006",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_INCIDENTS_006-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

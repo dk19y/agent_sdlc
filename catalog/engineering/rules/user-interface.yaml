@@ -1,0 +1,2405 @@
+discipline: user-interface
+name: User interface
+means: The UI is consistent, accessible, fast, and faithful to the approved design.
+rules:
+- identifier: single-design-system-package
+  title: Single design system package
+  former_identifiers:
+  - UI_DESIGN_SYSTEM_001
+  discipline: user-interface
+  area: design-system
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  - has_design_system
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: One design system package provides tokens and components.
+  rationale: Multiple sources of tokens and components drift apart and make the UI inconsistent.
+  verification:
+    procedure: Inspect package manifests and UI imports; pass if tokens and shared components come from exactly
+      one design system package and no second token set or parallel component library exists.
+  corrective_action: Consolidate tokens and shared components into one design system package and migrate imports
+    to it.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §1
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: design-tokens-only-lint-enforced
+  title: Design tokens only, lint-enforced
+  former_identifiers:
+  - UI_DESIGN_SYSTEM_002
+  discipline: user-interface
+  area: design-system
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  - has_design_system
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: No hard-coded colors, spacing, font sizes, radii, shadows, or z-indexes; lint-enforced.
+  rationale: Hard-coded style values bypass the design system and break theming and consistency.
+  verification:
+    procedure: Confirm a style lint rule that rejects raw color, spacing, font-size, radius, shadow, and z-index
+      values is configured and runs in CI; pass if it reports zero violations outside the token definitions.
+    tooling: Stylelint (declaration-strict-value) or an ESLint rule for styled code
+  corrective_action: Replace literal style values with design tokens and enable the lint rule in CI.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §1
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: reuse-components-new-ones-need-approval
+  title: Reuse components; new ones need approval
+  former_identifiers:
+  - UI_DESIGN_SYSTEM_003
+  discipline: user-interface
+  area: design-system
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  - has_design_system
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Existing components are used; new ones need design approval and go into the design system.
+  rationale: Feature-local components duplicate existing ones and fragment the UI.
+  verification:
+    procedure: Look for reusable components defined in feature code that duplicate design system components, and
+      sample recent PRs that added components; pass if new components live in the design system package and their
+      PRs show design approval.
+  corrective_action: Replace duplicates with design system components and move approved new components into the
+    design system package.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §1
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: stories-for-all-variants-and-states
+  title: Stories for all variants and states
+  former_identifiers:
+  - UI_DESIGN_SYSTEM_004
+  discipline: user-interface
+  area: design-system
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  - has_design_system
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every component has stories for all variants and states.
+  rationale: Stories are the surface that visual and accessibility tests run against, so a missing story is an untested
+    state.
+  verification:
+    procedure: List the design system components and their story files; pass if every component has a story file
+      and its stories cover each variant prop value and each state (default, hover or focus, disabled, loading,
+      error where applicable).
+    tooling: Storybook story coverage script
+  corrective_action: Add stories for the missing components, variants, and states.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §1
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: component-documentation-is-complete
+  title: Component documentation is complete
+  former_identifiers:
+  - UI_DESIGN_SYSTEM_005
+  discipline: user-interface
+  area: design-system
+  maturity_tier: T2
+  severity: low
+  applicability: ui
+  conditions:
+  - has_ui
+  - has_design_system
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every component documents props, usage guidance, do/don't examples, and accessibility behavior.
+  rationale: Undocumented components are misused or rebuilt.
+  verification:
+    procedure: Read the docs page or docs story of each design system component; pass if each one covers props,
+      usage guidance, do and don't examples, and accessibility behavior.
+  corrective_action: Add the missing documentation sections to each component's docs page.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §1
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: design-system-follows-semver
+  title: Design system follows SemVer
+  former_identifiers:
+  - UI_DESIGN_SYSTEM_006
+  discipline: user-interface
+  area: design-system
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  - has_design_system
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The design system follows SemVer.
+  rationale: Consumers cannot upgrade safely when breaking changes are not signalled by the version.
+  verification:
+    procedure: Check the design system package version, tags, and changelog; pass if versions are valid SemVer and
+      removed or changed props, components, and tokens appear only in major releases.
+  corrective_action: Adopt SemVer for the design system package and automate version bumps from commit types.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §1
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: design-tool-and-code-parity
+  title: Design tool and code parity
+  former_identifiers:
+  - UI_DESIGN_SYSTEM_007
+  discipline: user-interface
+  area: design-system
+  maturity_tier: T3
+  severity: low
+  applicability: ui
+  conditions:
+  - has_ui
+  - has_design_system
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Design-tool components and code components share names and tokens.
+  rationale: Mismatched names and tokens between design and code cause translation errors in every handoff.
+  verification:
+    procedure: Compare the component and token names in the design-tool library (or its exported token file) with
+      those in the code package; pass if they match with no unmapped entries on either side.
+    tooling: Token export and sync pipeline (e.g. Style Dictionary, Tokens Studio)
+  corrective_action: Generate code tokens from the design-tool export and rename components so both sides match.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §1
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: design-system-changes-need-owner-approval
+  title: Design system changes need owner approval
+  former_identifiers:
+  - UI_DESIGN_SYSTEM_008
+  discipline: user-interface
+  area: design-system
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  - has_design_system
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The design-system package requires design-system owner approval.
+  rationale: Unreviewed changes to shared components affect every screen that uses them.
+  verification:
+    procedure: Read CODEOWNERS; pass if the design system package path is assigned to the design system owner team,
+      and note that enforcement also depends on branch protection requiring code owner approval.
+  corrective_action: Add a CODEOWNERS entry mapping the design system package path to the design system owner team.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §9
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: loading-state-without-layout-shift
+  title: Loading state without layout shift
+  former_identifiers:
+  - UI_STATES_001
+  discipline: user-interface
+  area: states-and-content
+  maturity_tier: T1
+  severity: low
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Loading state uses skeletons or progress indicators with no layout shift.
+  rationale: Blank or jumping screens make the UI look broken and cause mis-clicks.
+  verification:
+    procedure: For each data-fetching view, find what renders while data is pending; pass if every such view renders
+      a skeleton or progress indicator that reserves the space of the loaded content.
+  corrective_action: Add skeletons or progress indicators sized to match the loaded content.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §2
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Feedback
+    basis: same section
+- identifier: empty-state-explains-and-guides
+  title: Empty state explains and guides
+  former_identifiers:
+  - UI_STATES_002
+  discipline: user-interface
+  area: states-and-content
+  maturity_tier: T1
+  severity: low
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Empty state explains why it is empty and what to do next.
+  rationale: A blank area leaves users unsure whether the screen failed or has no data.
+  verification:
+    procedure: For each list, table, and collection view, find the zero-items branch; pass if it renders text saying
+      why it is empty and a next action or pointer.
+  corrective_action: Add an empty-state component with an explanation and a next-step action to each collection
+    view.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §2
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Feedback
+    basis: same section
+- identifier: human-readable-errors-with-recovery
+  title: Human-readable errors with recovery
+  former_identifiers:
+  - UI_STATES_003
+  discipline: user-interface
+  area: states-and-content
+  maturity_tier: T1
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Error state shows a human-readable message and recovery action, never raw errors or stack traces.
+  rationale: Raw errors confuse users, give them no way forward, and can leak internal details.
+  verification:
+    procedure: Inspect error boundaries and request error handlers; pass if every failure path renders a written
+      message with a recovery action (retry, go back, contact) and no path renders an exception message, response
+      body, or stack trace.
+  corrective_action: Map errors to user-facing messages with a recovery action in a shared error component and error
+    boundary.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §2
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Feedback
+    basis: same section
+- identifier: partial-data-handled-gracefully
+  title: Partial data handled gracefully
+  former_identifiers:
+  - UI_STATES_004
+  discipline: user-interface
+  area: states-and-content
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Partial data or partial failure is handled gracefully.
+  rationale: One failed section should not blank or crash a screen whose other data loaded.
+  verification:
+    procedure: For views that combine several requests or optional fields, check the code and tests for the case
+      where one source fails or a field is missing; pass if the rest of the view still renders and the failed part
+      shows its own error or placeholder.
+  corrective_action: Isolate each section's loading and error handling so one failure degrades only that section.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §2
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Feedback
+    basis: same section
+- identifier: success-confirmation-for-user-actions
+  title: Success confirmation for user actions
+  former_identifiers:
+  - UI_STATES_005
+  discipline: user-interface
+  area: states-and-content
+  maturity_tier: T1
+  severity: low
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: User-initiated actions get a success confirmation.
+  rationale: Without feedback users cannot tell whether an action worked and repeat it.
+  verification:
+    procedure: Find the handlers for create, update, delete, and submit actions; pass if each success path produces
+      a visible confirmation such as a toast, inline message, or clear state change.
+  corrective_action: Show a confirmation message or visible state change on the success path of each mutation.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §2
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Feedback
+    basis: same section
+- identifier: permission-denied-state-is-explained
+  title: Permission-denied state is explained
+  former_identifiers:
+  - UI_STATES_006
+  discipline: user-interface
+  area: states-and-content
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Permission-denied state is explained; no broken or hidden-but-reachable controls.
+  rationale: Controls that fail silently or remain reachable without permission confuse users and can expose actions
+    they should not trigger.
+  verification:
+    procedure: Inspect how 401 and 403 responses and role checks are rendered; pass if denied views explain the
+      missing permission, and controls the user may not use are either removed from the DOM and routes or disabled
+      with an explanation.
+  corrective_action: Add a permission-denied view and gate controls and routes on the same permission check.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §2
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Feedback
+    basis: same section
+- identifier: offline-and-slow-network-behavior-defined
+  title: Offline and slow-network behavior defined
+  former_identifiers:
+  - UI_STATES_007
+  discipline: user-interface
+  area: states-and-content
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Behavior on network loss and high latency is defined.
+  rationale: Undefined network behavior shows up as frozen screens, lost input, and duplicate submissions.
+  verification:
+    procedure: Look for request timeouts, retry or offline handling, and tests or mock states for offline and slow
+      responses; pass if the mock or code defines what the user sees on network loss and on slow requests for the
+      main flows.
+  corrective_action: Define offline and slow-network states in the mock and implement them with request timeouts,
+    retry, and an offline indicator.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §2
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Feedback
+    basis: same section
+- identifier: content-edge-cases-are-tested
+  title: Content edge cases are tested
+  former_identifiers:
+  - UI_STATES_008
+  discipline: user-interface
+  area: states-and-content
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: 'Content edge cases are tested: long strings, missing fields, large numbers, pluralization, RTL.'
+  rationale: Real content breaks layouts that were only tried with ideal sample data.
+  verification:
+    procedure: Search stories and tests for fixtures with long strings, missing optional fields, very large numbers,
+      zero, one, and many counts, and RTL; pass if content-bearing components have cases for each category (RTL
+      only where RTL locales are supported).
+  corrective_action: Add edge-case stories or test fixtures for each content category to content-bearing components.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §2
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Feedback
+    basis: same section
+- identifier: undo-instead-of-confirmation-dialogs
+  title: Undo instead of confirmation dialogs
+  former_identifiers:
+  - UI_STATES_009
+  discipline: user-interface
+  area: states-and-content
+  maturity_tier: T3
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  gap: true
+  requirement: Destructive actions are reversible (undo) rather than guarded by confirmation dialogs.
+  rationale: Users dismiss confirmation dialogs by habit, so only reversibility actually protects them from mistakes.
+  verification:
+    procedure: List the destructive actions (delete, archive, remove, overwrite) and how each is guarded; pass if
+      each offers undo or restore (soft delete, trash, undo toast) and does not rely on a confirmation dialog alone.
+  corrective_action: Implement soft delete or a delayed commit with an undo action in place of the confirmation
+    dialog.
+  waiver_policy: waivable
+  source:
+    doc: FOUNDATIONS.md
+    section: §5
+  references: []
+- identifier: zero-automated-accessibility-violations-in-ci
+  title: Zero automated accessibility violations in CI
+  former_identifiers:
+  - UI_ACCESSIBILITY_001
+  discipline: user-interface
+  area: accessibility
+  maturity_tier: T2
+  severity: high
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Zero axe-core (or equivalent) violations in CI on every page and component story.
+  rationale: Automated audits catch common accessibility defects before they reach users and stop regressions.
+  verification:
+    procedure: Confirm a CI job runs axe-core or an equivalent engine against every page and component story and
+      fails on any violation; pass if the job exists, covers all pages and stories, and its latest run reports zero
+      violations.
+    tooling: axe-core via Storybook test runner, Playwright, or pa11y-ci
+  corrective_action: Add an axe-core job over all stories and pages to CI and fix or allowlist each reported violation.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §3
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Keyboard-first & monotony
+    basis: same section
+- identifier: full-keyboard-operability-with-visible-focus
+  title: Full keyboard operability with visible focus
+  former_identifiers:
+  - UI_ACCESSIBILITY_002
+  discipline: user-interface
+  area: accessibility
+  maturity_tier: T2
+  severity: high
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every interactive element is keyboard reachable and operable, with visible focus and no traps.
+  rationale: Users who cannot use a pointer are locked out of anything that is not keyboard operable.
+  verification:
+    procedure: Search for click handlers on non-interactive elements, positive or removed tabindex, focus outlines
+      removed without replacement, and modals without focus management, and look for keyboard-driven tests of main
+      flows; pass if none of these defects are found and custom widgets handle keyboard input.
+    tooling: eslint-plugin-jsx-a11y plus keyboard-only end-to-end tests
+  corrective_action: Use native interactive elements, restore visible focus styles, and manage focus entry and exit
+    in overlays.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §3
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Keyboard-first & monotony
+    basis: same section
+- identifier: native-semantics-before-aria
+  title: Native semantics before ARIA
+  former_identifiers:
+  - UI_ACCESSIBILITY_003
+  discipline: user-interface
+  area: accessibility
+  maturity_tier: T1
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Native semantic elements are preferred; ARIA only where semantics are insufficient.
+  rationale: Native elements bring keyboard and assistive-technology behavior for free, while hand-rolled ARIA is
+    often wrong.
+  verification:
+    procedure: Search markup for generic elements given roles that a native element provides (for example a div
+      with role button or link) and for redundant ARIA; pass if ARIA roles appear only on widgets with no native
+      equivalent.
+    tooling: eslint-plugin-jsx-a11y (prefer-tag-over-role, no-redundant-roles)
+  corrective_action: Replace role-annotated generic elements with the matching native element.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §3
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Keyboard-first & monotony
+    basis: same section
+- identifier: accessible-name-on-every-control
+  title: Accessible name on every control
+  former_identifiers:
+  - UI_ACCESSIBILITY_004
+  discipline: user-interface
+  area: accessibility
+  maturity_tier: T1
+  severity: high
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every input, button, and icon-only control has an accessible name.
+  rationale: A control without a name is announced as an unlabeled button or field and cannot be used with a screen
+    reader.
+  verification:
+    procedure: Run the accessibility lint and axe name rules (label, button-name, link-name) over the UI code and
+      stories; pass if they report no unnamed inputs, buttons, or icon-only controls.
+    tooling: eslint-plugin-jsx-a11y and axe-core name rules
+  corrective_action: Add a visible label, an associated label element, or an aria-label to each unnamed control.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §3
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Keyboard-first & monotony
+    basis: same section
+- identifier: aa-contrast-in-all-themes
+  title: AA contrast in all themes
+  former_identifiers:
+  - UI_ACCESSIBILITY_005
+  discipline: user-interface
+  area: accessibility
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Text and UI components meet WCAG AA contrast in all themes.
+  rationale: Low contrast makes content unreadable for users with low vision and in poor lighting.
+  verification:
+    procedure: Confirm the automated accessibility run includes the color-contrast rule and executes once per theme
+      (light, dark, high contrast as offered); pass if every theme reports zero contrast violations.
+    tooling: axe-core color-contrast rule run per theme, or a token contrast checker
+  corrective_action: Adjust the failing color token pairs to meet AA ratios and run the contrast check for every
+    theme in CI.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §3
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Keyboard-first & monotony
+    basis: same section
+- identifier: animations-respect-reduced-motion-preference
+  title: Animations respect reduced-motion preference
+  former_identifiers:
+  - UI_ACCESSIBILITY_006
+  discipline: user-interface
+  area: accessibility
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Animations respect `prefers-reduced-motion`.
+  rationale: Motion can cause nausea or seizures for some users, who signal this through the system setting.
+  verification:
+    procedure: Find CSS animations, transitions, and JavaScript animation calls; pass if a global or per-animation
+      prefers-reduced-motion rule disables or reduces every non-essential animation.
+  corrective_action: Add a prefers-reduced-motion media query or motion token that disables non-essential animations
+    globally.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §3
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Keyboard-first & monotony
+    basis: same section
+- identifier: usable-at-200-zoom-and-320px
+  title: Usable at 200% zoom and 320px
+  former_identifiers:
+  - UI_ACCESSIBILITY_007
+  discipline: user-interface
+  area: accessibility
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The UI is usable at 200% zoom and 320px width without horizontal scrolling.
+  rationale: Users who zoom or use small screens lose content when layouts do not reflow.
+  verification:
+    procedure: Look for visual or end-to-end tests at a 320px viewport and for fixed-width layouts or disabled zoom
+      in the viewport meta tag; pass if key pages are tested at 320px with no horizontal overflow and zoom is not
+      blocked.
+    tooling: Playwright viewport test asserting no horizontal overflow
+  corrective_action: Replace fixed widths with responsive layouts and add a 320px viewport test for key pages.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §3
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Keyboard-first & monotony
+    basis: same section
+- identifier: manual-screen-reader-check-per-release
+  title: Manual screen reader check per release
+  former_identifiers:
+  - UI_ACCESSIBILITY_008
+  discipline: user-interface
+  area: accessibility
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: attestation
+  determinism: judged
+  evidence_source: human
+  verification_frequency: quarterly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Critical flows are manually verified with at least one screen reader per release.
+  rationale: Automated checks catch only about a third of accessibility issues, so critical flows need a person
+    using a screen reader.
+  verification:
+    procedure: Look for a recorded attestation for the latest release (release checklist entry or test log) naming
+      the screen reader, the flows covered, the tester, and the date; pass if one exists for the latest release
+      and covers the declared critical flows.
+  corrective_action: Add a screen reader pass over the critical flows to the release checklist and record who ran
+    it and with which screen reader.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §3
+  references:
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Keyboard-first & monotony
+    basis: same section
+- identifier: user-facing-text-from-message-catalogs
+  title: User-facing text from message catalogs
+  former_identifiers:
+  - UI_I18N_001
+  discipline: user-interface
+  area: internationalization-and-copy
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: All user-facing text comes from message catalogs; lint-enforced.
+  rationale: Hard-coded strings cannot be translated or reviewed as copy.
+  verification:
+    procedure: Confirm a lint rule that rejects string literals in rendered UI is configured and runs in CI; pass
+      if it reports zero violations.
+    tooling: eslint-plugin-i18next (no-literal-string) or eslint-plugin-formatjs
+  corrective_action: Move literal strings into message catalogs and enable the no-literal-string lint rule in CI.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: icu-message-format-no-concatenation
+  title: ICU message format, no concatenation
+  former_identifiers:
+  - UI_I18N_002
+  discipline: user-interface
+  area: internationalization-and-copy
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Plurals, gender, and interpolation use ICU message format, never string concatenation.
+  rationale: Concatenated sentences cannot be reordered or pluralized correctly in other languages.
+  verification:
+    procedure: Search UI code for translated strings joined with concatenation or template literals and for count-based
+      ternaries choosing between strings; pass if none exist and catalogs use ICU plural, select, and placeholder
+      syntax.
+    tooling: eslint-plugin-formatjs
+  corrective_action: Rewrite concatenated and hand-pluralized strings as single ICU messages with placeholders.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: locale-aware-formatting-apis
+  title: Locale-aware formatting APIs
+  former_identifiers:
+  - UI_I18N_003
+  discipline: user-interface
+  area: internationalization-and-copy
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Dates, times, numbers, and currency are formatted via locale APIs.
+  rationale: Hand-formatted values are wrong or ambiguous for users in other locales.
+  verification:
+    procedure: Search UI code for manual date, number, and currency formatting (hard-coded format patterns, toFixed,
+      manual separators or currency symbols); pass if displayed values go through Intl or the i18n library's formatters
+      with the active locale.
+  corrective_action: Replace manual formatting with Intl or i18n library formatters that take the active locale.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: text-expansion-tolerance-and-pseudo-localization
+  title: Text expansion tolerance and pseudo-localization
+  former_identifiers:
+  - UI_I18N_004
+  discipline: user-interface
+  area: internationalization-and-copy
+  maturity_tier: T3
+  severity: low
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Layouts tolerate about 40% text expansion; pseudo-localization is tested in CI.
+  rationale: Translated text is often much longer than the source and truncates or overflows fixed layouts.
+  verification:
+    procedure: Check the CI config for a job that renders the UI with a pseudo-locale that expands text by about
+      40% and compares snapshots or asserts no overflow; pass if the job exists and passes.
+    tooling: Pseudo-locale build plus visual regression run
+  corrective_action: Add a pseudo-locale with text expansion and run visual tests against it in CI.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: logical-css-properties-and-rtl-snapshots
+  title: Logical CSS properties and RTL snapshots
+  former_identifiers:
+  - UI_I18N_005
+  discipline: user-interface
+  area: internationalization-and-copy
+  maturity_tier: T3
+  severity: low
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Logical CSS properties are used; RTL snapshots are tested where supported.
+  rationale: Physical left and right properties render mirrored layouts incorrectly in right-to-left languages.
+  verification:
+    procedure: Search styles for physical direction properties (margin-left, padding-right, left, right, text-align
+      left or right) and check for RTL visual snapshots if an RTL locale is supported; pass if styles use logical
+      properties and RTL snapshots exist where RTL is supported.
+    tooling: stylelint-use-logical
+  corrective_action: Convert physical direction properties to logical ones and add RTL visual snapshots for supported
+    RTL locales.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: ui-copy-uses-glossary-terms
+  title: UI copy uses glossary terms
+  former_identifiers:
+  - UI_I18N_006
+  discipline: user-interface
+  area: internationalization-and-copy
+  maturity_tier: T2
+  severity: low
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: UI copy uses glossary terms; banned synonyms fail the build.
+  rationale: Different words for the same concept make users think they are different things.
+  verification:
+    procedure: Confirm a CI check scans the message catalogs against the banned synonyms in GLOSSARY.yaml and fails
+      the build on a match; pass if the check exists and reports zero matches.
+    tooling: Glossary banned-term scanner over message catalogs (e.g. Vale or a custom script)
+  corrective_action: Add a banned-synonym check over the message catalogs to CI and replace the flagged terms with
+    glossary terms.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: copy-changes-reviewed-by-content-owner
+  title: Copy changes reviewed by content owner
+  former_identifiers:
+  - UI_I18N_007
+  discipline: user-interface
+  area: internationalization-and-copy
+  maturity_tier: T2
+  severity: low
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: User-facing copy changes are reviewed by the product or content owner.
+  rationale: Copy is part of the product and unreviewed wording drifts in tone, accuracy, and vocabulary.
+  verification:
+    procedure: Check whether CODEOWNERS assigns the message catalog paths to a product or content owner and sample
+      recent merged PRs that changed catalogs; pass if those PRs carry an approval from that owner.
+  corrective_action: Assign the message catalog paths to the product or content owner in CODEOWNERS and require
+    code owner review.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §4
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: lcp-within-2-5-s-at-p75
+  title: LCP within 2.5 s at p75
+  former_identifiers:
+  - UI_PERFORMANCE_001
+  discipline: user-interface
+  area: performance-budgets
+  maturity_tier: T2
+  severity: medium
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Largest Contentful Paint is at most 2.5 s at p75 for real users.
+  rationale: Slow main-content rendering makes users abandon the page.
+  verification:
+    procedure: Read the real-user monitoring dashboard or field-data report for the last 28 days; pass if p75 LCP
+      is at most 2.5 s overall and on each key route, and report unknown if no field data is accessible.
+    tooling: Real-user monitoring (web-vitals library, CrUX)
+  corrective_action: Optimize the largest above-the-fold element by preloading it, reducing server response time,
+    and removing render-blocking resources.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: inp-within-200-ms-at-p75
+  title: INP within 200 ms at p75
+  former_identifiers:
+  - UI_PERFORMANCE_002
+  discipline: user-interface
+  area: performance-budgets
+  maturity_tier: T2
+  severity: medium
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Interaction to Next Paint is at most 200 ms at p75.
+  rationale: Slow responses to input make the UI feel broken and lead to repeated clicks.
+  verification:
+    procedure: Read the real-user monitoring dashboard or field-data report for the last 28 days; pass if p75 INP
+      is at most 200 ms overall and on each key route, and report unknown if no field data is accessible.
+    tooling: Real-user monitoring (web-vitals library, CrUX)
+  corrective_action: Break up long main-thread tasks and defer non-urgent work in the slowest interaction handlers.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: cls-within-0-1-at-p75
+  title: CLS within 0.1 at p75
+  former_identifiers:
+  - UI_PERFORMANCE_003
+  discipline: user-interface
+  area: performance-budgets
+  maturity_tier: T2
+  severity: medium
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Cumulative Layout Shift is at most 0.1 at p75.
+  rationale: Content that moves while loading causes mis-clicks and lost reading position.
+  verification:
+    procedure: Read the real-user monitoring dashboard or field-data report for the last 28 days; pass if p75 CLS
+      is at most 0.1 overall and on each key route, and report unknown if no field data is accessible.
+    tooling: Real-user monitoring (web-vitals library, CrUX)
+  corrective_action: Reserve space for images, embeds, and late-loading content with explicit dimensions or skeletons.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: initial-js-bundle-within-budget
+  title: Initial JS bundle within budget
+  former_identifiers:
+  - UI_PERFORMANCE_004
+  discipline: user-interface
+  area: performance-budgets
+  maturity_tier: T2
+  severity: medium
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Initial compressed JS bundle is within the project budget (e.g. 170 KB).
+  rationale: Every extra kilobyte of initial script delays first render and interactivity, most on slow devices.
+  verification:
+    procedure: Find the declared initial-bundle budget in the bundle-size tool config and run the tool or read its
+      latest CI output; pass if a budget is declared and the compressed initial bundle is at or below it.
+    tooling: size-limit, bundlesize, or bundler performance budgets
+  corrective_action: Declare an initial-bundle budget and reduce the bundle by code splitting and removing or replacing
+    heavy dependencies.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: per-route-js-within-budget
+  title: Per-route JS within budget
+  former_identifiers:
+  - UI_PERFORMANCE_005
+  discipline: user-interface
+  area: performance-budgets
+  maturity_tier: T2
+  severity: medium
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Per-route compressed JS is within the project budget.
+  rationale: A single heavy route slows every visit to it even when the initial bundle is small.
+  verification:
+    procedure: Find the declared per-route budgets in the bundle-size tool config and run the tool or read its latest
+      CI output; pass if every route chunk has a budget and is at or below it.
+    tooling: size-limit, bundlesize, or bundler performance budgets
+  corrective_action: Declare per-route budgets and split or lazy-load the code in routes that exceed them.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: responsive-modern-lazy-loaded-images
+  title: Responsive, modern, lazy-loaded images
+  former_identifiers:
+  - UI_PERFORMANCE_006
+  discipline: user-interface
+  area: performance-budgets
+  maturity_tier: T2
+  severity: low
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Images are responsive, in modern formats, and lazy-loaded below the fold.
+  rationale: Oversized and eagerly loaded images are the most common cause of slow pages and wasted bandwidth.
+  verification:
+    procedure: Inspect image usage and the image pipeline; pass if content images provide srcset or sizes (or use
+      a framework image component), are served as WebP or AVIF, and below-the-fold images use lazy loading.
+    tooling: Lighthouse image audits
+  corrective_action: Route images through a shared image component or pipeline that emits responsive modern formats
+    with lazy loading.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: builds-fail-on-bundle-budget-breach
+  title: Builds fail on bundle budget breach
+  former_identifiers:
+  - UI_PERFORMANCE_007
+  discipline: user-interface
+  area: performance-budgets
+  maturity_tier: T2
+  severity: medium
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Builds fail when bundle budgets are exceeded.
+  rationale: A budget that does not block the build is ignored and bundles grow without anyone deciding to let them.
+  verification:
+    procedure: Read the CI workflow and bundle-size tool config; pass if a bundle-size step runs on every PR and
+      exits non-zero when a budget is exceeded, without being marked optional or continue-on-error.
+    tooling: size-limit or bundlesize CI step
+  corrective_action: Add a blocking bundle-size step to the PR pipeline.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: lighthouse-ci-on-key-pages
+  title: Lighthouse CI on key pages
+  former_identifiers:
+  - UI_PERFORMANCE_008
+  discipline: user-interface
+  area: performance-budgets
+  maturity_tier: T2
+  severity: medium
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Lighthouse CI runs on key pages with thresholds.
+  rationale: Lab checks catch performance regressions before real users experience them.
+  verification:
+    procedure: Read the Lighthouse CI config and CI workflow; pass if the job runs in CI, lists the key pages, and
+      has assertions with numeric thresholds that fail the job.
+    tooling: Lighthouse CI (lhci assert)
+  corrective_action: Add a Lighthouse CI job covering the key pages with assertion thresholds.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: lazy-loaded-routes-and-heavy-components
+  title: Lazy-loaded routes and heavy components
+  former_identifiers:
+  - UI_PERFORMANCE_009
+  discipline: user-interface
+  area: performance-budgets
+  maturity_tier: T2
+  severity: low
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Routes and heavy components are loaded lazily.
+  rationale: Loading code for screens the user has not opened slows the first screen.
+  verification:
+    procedure: Inspect the router configuration and imports of heavy components (editors, charts, maps); pass if
+      routes use dynamic imports or framework route splitting and heavy components are loaded on demand.
+    tooling: Bundle analyzer output
+  corrective_action: Convert route and heavy-component imports to dynamic imports.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §5
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: component-tests-in-isolation
+  title: Component tests in isolation
+  former_identifiers:
+  - UI_TESTING_001
+  discipline: user-interface
+  area: ui-testing
+  maturity_tier: T1
+  severity: high
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Component tests cover component behavior in isolation.
+  rationale: Without component tests, UI behavior regressions are found only by hand or by slow end-to-end runs.
+  verification:
+    procedure: Map components with behavior (state, events, conditional rendering) to test files; pass if each such
+      component has tests that render it alone and assert its behavior, and the tests run in CI.
+    tooling: Testing Library with a coverage report
+  corrective_action: Add component tests for the interactive components that have none.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §6
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Usability testing is cheap
+    basis: same section
+- identifier: query-by-role-label-or-text
+  title: Query by role, label, or text
+  former_identifiers:
+  - UI_TESTING_002
+  discipline: user-interface
+  area: ui-testing
+  maturity_tier: T1
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Tests select elements by accessible role, label, or text, not class or DOM structure.
+  rationale: Selectors tied to classes and structure break on refactors and do not prove the element is accessible.
+  verification:
+    procedure: Search UI tests for class, id, tag-path, and XPath selectors (querySelector, CSS locators, nth-child
+      chains); pass if tests locate elements by role, label, or text, with test ids only where no accessible handle
+      exists.
+    tooling: eslint-plugin-testing-library (no-container, no-node-access)
+  corrective_action: Replace structural selectors with role, label, or text queries and enable the testing-library
+    lint rules.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §6
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Usability testing is cheap
+    basis: same section
+- identifier: visual-regression-on-every-story
+  title: Visual regression on every story
+  former_identifiers:
+  - UI_TESTING_003
+  discipline: user-interface
+  area: ui-testing
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Visual regression tests cover every story and state.
+  rationale: Unintended visual changes are invisible to behavioral tests.
+  verification:
+    procedure: Read the visual regression config and CI workflow; pass if the tool snapshots all stories with none
+      excluded without a recorded reason and the job runs on every PR.
+    tooling: Chromatic, Playwright screenshots, or Loki
+  corrective_action: Run a visual regression tool over the full story set on every PR.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §6
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Usability testing is cheap
+    basis: same section
+- identifier: deterministic-visual-tests
+  title: Deterministic visual tests
+  former_identifiers:
+  - UI_TESTING_004
+  discipline: user-interface
+  area: ui-testing
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Visual tests freeze time, fonts, animations, and data.
+  rationale: Non-deterministic screenshots produce false diffs, and teams then stop trusting or reading them.
+  verification:
+    procedure: Inspect the visual test setup; pass if it mocks the clock, loads fixed fonts before capture, disables
+      animations and transitions, and uses fixed fixture data instead of live or random data.
+  corrective_action: Add a shared visual-test setup that fixes the clock, preloads fonts, disables animations, and
+    supplies fixture data.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §6
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Usability testing is cheap
+    basis: same section
+- identifier: end-to-end-tests-for-critical-journeys
+  title: End-to-end tests for critical journeys
+  former_identifiers:
+  - UI_TESTING_005
+  discipline: user-interface
+  area: ui-testing
+  maturity_tier: T2
+  severity: high
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: End-to-end tests cover critical user journeys in real browsers.
+  rationale: Only tests through a real browser show that the critical journeys work with the pieces integrated.
+  verification:
+    procedure: Find the declared list of critical journeys (PRD, test plan, or test tags) and the end-to-end suite;
+      pass if each critical journey has an end-to-end test that runs in a real browser engine in CI.
+    tooling: Playwright or Cypress
+  corrective_action: Write end-to-end tests for each critical journey and run them in CI.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §6
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Usability testing is cheap
+    basis: same section
+- identifier: supported-browsers-are-declared
+  title: Supported browsers are declared
+  former_identifiers:
+  - UI_TESTING_006
+  discipline: user-interface
+  area: ui-testing
+  maturity_tier: T2
+  severity: low
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Supported browsers and versions are declared (e.g. `browserslist`).
+  rationale: Without a declared matrix, build targets and test coverage are guesses and support questions have no
+    answer.
+  verification:
+    procedure: Look for a browserslist entry, a .browserslistrc file, or an equivalent documented support matrix;
+      pass if supported browsers and versions are stated explicitly and not left to tool defaults.
+    tooling: npx browserslist
+  corrective_action: Add an explicit browserslist configuration that states the supported browsers and versions.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §6
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Usability testing is cheap
+    basis: same section
+- identifier: declared-browser-and-viewport-matrix-tested
+  title: Declared browser and viewport matrix tested
+  former_identifiers:
+  - UI_TESTING_007
+  discipline: user-interface
+  area: ui-testing
+  maturity_tier: T2
+  severity: medium
+  applicability: web
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The declared browser and viewport matrix is tested.
+  rationale: Browsers and viewports that are supported but never tested break without anyone noticing.
+  verification:
+    procedure: Compare the declared browser and viewport matrix with the projects in the end-to-end or cross-browser
+      test config that run in CI; pass if every declared browser engine and viewport class has a test project.
+    tooling: Playwright projects or a device cloud such as BrowserStack
+  corrective_action: Add test projects for each declared browser engine and viewport and run them in CI.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §6
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Usability testing is cheap
+    basis: same section
+- identifier: mock-fidelity-review-before-merge
+  title: Mock fidelity review before merge
+  former_identifiers:
+  - UI_TESTING_008
+  discipline: user-interface
+  area: ui-testing
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The implementation is compared to the approved mock before merge, with screenshots in the PR.
+  rationale: Differences from the approved design are cheapest to fix before the change merges.
+  verification:
+    procedure: Sample recent merged PRs that changed UI; pass if each links the approved mock and includes screenshots
+      of the implementation for comparison.
+  corrective_action: Require screenshots and the mock link in UI PRs and have reviewers compare them before approving.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §6
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Usability testing is cheap
+    basis: same section
+- identifier: pr-template-covers-mock-screenshots-a11y
+  title: PR template covers mock, screenshots, a11y
+  former_identifiers:
+  - UI_TESTING_009
+  discipline: user-interface
+  area: ui-testing
+  maturity_tier: T2
+  severity: low
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The PR template requires a link to the approved mock, screenshots of all states, and a11y notes.
+  rationale: A template prompt makes the evidence reviewers need a default part of every UI PR.
+  verification:
+    procedure: Read the pull request template in the repo; pass if it has fields for the approved mock link, screenshots
+      of all states, and accessibility notes.
+  corrective_action: Add the mock link, screenshots, and accessibility notes fields to the pull request template.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §9
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: ui-release-gate
+  title: UI release gate
+  former_identifiers:
+  - UI_TESTING_010
+  discipline: user-interface
+  area: ui-testing
+  maturity_tier: T2
+  severity: high
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: 'Release gate: no a11y violations, budgets met, critical flows verified with a screen reader.'
+  rationale: Checks that do not block a release get skipped under deadline pressure.
+  verification:
+    procedure: Inspect the release pipeline or release checklist and the record for the latest release; pass if
+      the release was blocked on a passing accessibility audit and performance budgets and the record includes a
+      screen reader verification sign-off.
+  corrective_action: Make the accessibility audit and budget jobs required for release and add a screen reader sign-off
+    item to the release checklist.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §9
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: client-error-tracking-with-source-maps
+  title: Client error tracking with source maps
+  former_identifiers:
+  - UI_OBSERVABILITY_001
+  discipline: user-interface
+  area: frontend-observability
+  maturity_tier: T2
+  severity: high
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Uncaught errors and failed requests are reported with release version and source maps.
+  rationale: Client-side failures happen on users' devices and are invisible and undiagnosable unless reported with
+    a version and readable stack traces.
+  verification:
+    procedure: Find the error-tracking initialization and the build or release pipeline; pass if global error and
+      unhandled-rejection handlers and failed requests report to an error tracker, the release version is set, and
+      source maps are uploaded for each release.
+    tooling: Error tracking SDK (e.g. Sentry) with a source map upload step
+  corrective_action: Initialize an error tracker with the release version, capture failed requests, and upload source
+    maps in the release pipeline.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: trace-context-on-frontend-requests
+  title: Trace context on frontend requests
+  former_identifiers:
+  - UI_OBSERVABILITY_002
+  discipline: user-interface
+  area: frontend-observability
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  - makes_outbound_calls
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Frontend requests carry trace context to backends.
+  rationale: Without trace context a user-visible failure cannot be connected to the backend request that caused
+    it.
+  verification:
+    procedure: Inspect the shared HTTP client or tracing setup in the frontend; pass if requests to the app's backends
+      carry a traceparent header or the tracing system's equivalent.
+    tooling: OpenTelemetry web fetch and XHR instrumentation
+  corrective_action: Add trace header propagation to the shared frontend HTTP client.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: real-user-metrics-collected-per-route
+  title: Real-user metrics collected per route
+  former_identifiers:
+  - UI_OBSERVABILITY_003
+  discipline: user-interface
+  area: frontend-observability
+  maturity_tier: T2
+  severity: medium
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Core Web Vitals and key interaction timings are collected per route from real users.
+  rationale: Lab measurements do not show what real users experience on their own devices and networks.
+  verification:
+    procedure: Find the real-user monitoring instrumentation; pass if LCP, INP, CLS, and timings for key interactions
+      are captured in production and sent to observability tagged with the route, and note that confirming data
+      actually arrives requires the dashboard.
+    tooling: web-vitals library or a RUM SDK
+  corrective_action: Add real-user monitoring that reports Core Web Vitals and key interaction timings tagged by
+    route.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+- identifier: named-analytics-events-without-pii
+  title: Named analytics events without PII
+  former_identifiers:
+  - UI_OBSERVABILITY_004
+  discipline: user-interface
+  area: frontend-observability
+  maturity_tier: T2
+  severity: high
+  applicability: ui
+  conditions:
+  - has_ui
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Key user actions are emitted as named events using glossary vocabulary, with no PII.
+  rationale: Analytics events are widely shared and long-lived, so personal data in them is a privacy exposure and
+    inconsistent names make them unusable.
+  verification:
+    procedure: List the analytics event calls and their payloads; pass if key user actions emit events, event names
+      use glossary terms, and no payload contains personal data such as names, emails, free-text input, or raw identifiers.
+    tooling: Typed event schema or tracking plan validated in CI
+  corrective_action: Define events in a typed tracking plan that uses glossary names and remove personal data from
+    the payloads.
+  waiver_policy: waivable
+  source:
+    doc: UI_DISCIPLINE.md
+    section: §7
+  references:
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Affordances & signifiers
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Mapping
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Gulfs of execution & evaluation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Modes cause errors
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Habituation
+    basis: same document
+  - work: The Humane Interface
+    author: Jef Raskin
+    idea: Undo over confirmation
+    basis: same document
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document

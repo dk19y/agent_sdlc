@@ -1,0 +1,376 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-24c2a5a60ea8",
+  "title": "Workspaces and worktrees · COLLABORATION",
+  "blocks": [
+    {
+      "id": "COLLABORATION_WORKSPACES-intro",
+      "text": "Concurrent work is isolated on disk and at runtime. Read with [[Can two people change this repo at the same time?]].",
+      "children": []
+    },
+    {
+      "id": "topic-24c2a5a60ea8-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-COLLABORATION_WORKSPACES_001",
+          "text": "“((COLLABORATION_WORKSPACES_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-COLLABORATION_WORKSPACES_002",
+          "text": "“((COLLABORATION_WORKSPACES_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-COLLABORATION_WORKSPACES_003",
+          "text": "“((COLLABORATION_WORKSPACES_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-COLLABORATION_WORKSPACES_004",
+          "text": "“((COLLABORATION_WORKSPACES_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-COLLABORATION_WORKSPACES_005",
+          "text": "“((COLLABORATION_WORKSPACES_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-24c2a5a60ea8-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "COLLABORATION_WORKSPACES_001",
+          "text": "Each concurrent task runs in its own worktree or clone; no two tasks share a working directory.",
+          "children": [
+            {
+              "id": "COLLABORATION_WORKSPACES_001-review",
+              "text": "[ ] One worktree per concurrent task [rule:: COLLABORATION_WORKSPACES_001] [status:: proposed] [tier:: T1]",
+              "children": [
+                {
+                  "id": "COLLABORATION_WORKSPACES_001-why",
+                  "text": "Two actors editing one working directory overwrite each other's uncommitted changes.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_WORKSPACES_001-how",
+                      "text": "Check contributor and agent instructions and any agent launcher config for worktree-per-task or clone-per-task isolation.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_WORKSPACES_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_WORKSPACES_001-remedy",
+                      "text": "Launch every task, human or agent, in a fresh git worktree.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_001-source",
+                  "text": "Proposed in the rule registry · rules/COLLABORATION.yaml · COLLABORATION_WORKSPACES_001",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_001-scope",
+                  "text": "base pack · Always within this pack · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "COLLABORATION_WORKSPACES_002",
+          "text": "No actor commits to, rebases, force-pushes, or deletes a branch or worktree it does not own.",
+          "children": [
+            {
+              "id": "COLLABORATION_WORKSPACES_002-review",
+              "text": "[ ] Nobody modifies work they do not own [rule:: COLLABORATION_WORKSPACES_002] [status:: proposed] [tier:: T1]",
+              "children": [
+                {
+                  "id": "COLLABORATION_WORKSPACES_002-why",
+                  "text": "Rewriting someone else's branch destroys work and invalidates reviews in progress.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_WORKSPACES_002-how",
+                      "text": "Check push history on open branches for pushes or force-pushes by anyone other than the branch owner, and check instructions for an explicit prohibition.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_WORKSPACES_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_WORKSPACES_002-remedy",
+                      "text": "State the rule in CONTRIBUTING.md and AGENTS.md and restrict force-push on shared branch namespaces.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_002-source",
+                  "text": "Proposed in the rule registry · rules/COLLABORATION.yaml · COLLABORATION_WORKSPACES_002",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_002-scope",
+                  "text": "base pack · Always within this pack · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "COLLABORATION_WORKSPACES_003",
+          "text": "Worktrees and branches are removed when their PR merges or is abandoned; worktrees idle for 7 days are flagged.",
+          "children": [
+            {
+              "id": "COLLABORATION_WORKSPACES_003-review",
+              "text": "[ ] Finished worktrees and branches are removed [rule:: COLLABORATION_WORKSPACES_003] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "COLLABORATION_WORKSPACES_003-why",
+                  "text": "Leftover worktrees hold stale state, disk, ports, and branch names that confuse the next actor.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_WORKSPACES_003-how",
+                      "text": "Check that merged branches are deleted automatically and that a cleanup command or job exists for idle worktrees.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_WORKSPACES_003-method",
+                      "text": "tool · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_WORKSPACES_003-remedy",
+                      "text": "Enable automatic branch deletion on merge and add a worktree cleanup command.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_003-source",
+                  "text": "Proposed in the rule registry · rules/COLLABORATION.yaml · COLLABORATION_WORKSPACES_003",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_003-scope",
+                  "text": "base pack · Always within this pack · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "COLLABORATION_WORKSPACES_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-50c156fb16c0c63e7de0",
+                  "text": "The statement bundles remote branch deletion with local worktree removal: 'Worktrees and branches are removed when their PR merges or is abandoned'. The check uses evidence 'platform' and only confirms that merged branches auto-delete and that a cleanup job exists, which cannot show that local worktrees were removed.",
+                  "children": [
+                    {
+                      "id": "finding-50c156fb16c0c63e7de0-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-50c156fb16c0c63e7de0-suggest",
+                      "text": "Split into 'merged or abandoned branches are deleted' (platform check) and 'worktrees are removed or flagged after their PR closes' (with an observable check, such as a cleanup job's run log).",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "COLLABORATION_WORKSPACES_004",
+          "text": "Local services started from a worktree use ports, database names, cache prefixes, and build directories derived from that worktree.",
+          "children": [
+            {
+              "id": "COLLABORATION_WORKSPACES_004-review",
+              "text": "[ ] Parallel worktrees do not collide at runtime [rule:: COLLABORATION_WORKSPACES_004] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "COLLABORATION_WORKSPACES_004-why",
+                  "text": "Hard-coded local resources make two worktrees corrupt each other's data or fail to start.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_WORKSPACES_004-how",
+                      "text": "Inspect dev scripts, compose files, and local config for fixed ports, database names, and shared output paths; pass if they are derived or overridable per worktree.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_WORKSPACES_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_WORKSPACES_004-remedy",
+                      "text": "Derive local resource names from the worktree path or a per-worktree env file.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_004-source",
+                  "text": "Proposed in the rule registry · rules/COLLABORATION.yaml · COLLABORATION_WORKSPACES_004",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_004-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "COLLABORATION_WORKSPACES_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-f0ba52bb64647dd7020e",
+                  "text": "The statement requires resources to be 'derived from that worktree', but the check passes them if they are 'derived or overridable', so a fixed default that can be overridden fails the statement and passes the check.",
+                  "children": [
+                    {
+                      "id": "finding-f0ba52bb64647dd7020e-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-f0ba52bb64647dd7020e-suggest",
+                      "text": "Align the check with the statement by passing only values derived from the worktree, or change the statement to 'derived or overridable per worktree'.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "COLLABORATION_WORKSPACES_005",
+          "text": "Tests do not depend on fixed ports, shared temp paths, or machine-global state.",
+          "children": [
+            {
+              "id": "COLLABORATION_WORKSPACES_005-review",
+              "text": "[ ] Tests run safely in parallel worktrees [rule:: COLLABORATION_WORKSPACES_005] [status:: proposed] [tier:: T1]",
+              "children": [
+                {
+                  "id": "COLLABORATION_WORKSPACES_005-why",
+                  "text": "Suites that share global state fail randomly when several actors run them at once.",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_WORKSPACES_005-how",
+                      "text": "Search tests and fixtures for fixed ports, fixed temp paths, and writes outside the worktree; pass if none are found.",
+                      "children": []
+                    },
+                    {
+                      "id": "COLLABORATION_WORKSPACES_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "COLLABORATION_WORKSPACES_005-remedy",
+                      "text": "Use ephemeral ports and per-test temp directories.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_005-source",
+                  "text": "Proposed in the rule registry · rules/COLLABORATION.yaml · COLLABORATION_WORKSPACES_005",
+                  "children": []
+                },
+                {
+                  "id": "COLLABORATION_WORKSPACES_005-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-fe4c7cc991cd",
+  "title": "Release criteria · TESTING",
+  "blocks": [
+    {
+      "id": "TESTING_RELEASE_CRITERIA-intro",
+      "text": "Test results that must hold before a release proceeds. Read with [[Which failures deserve stronger evidence?]].",
+      "children": []
+    },
+    {
+      "id": "topic-fe4c7cc991cd-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-TESTING_RELEASE_CRITERIA_001",
+          "text": "“((TESTING_RELEASE_CRITERIA_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_RELEASE_CRITERIA_002",
+          "text": "“((TESTING_RELEASE_CRITERIA_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_RELEASE_CRITERIA_003",
+          "text": "“((TESTING_RELEASE_CRITERIA_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_RELEASE_CRITERIA_004",
+          "text": "“((TESTING_RELEASE_CRITERIA_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_RELEASE_CRITERIA_005",
+          "text": "“((TESTING_RELEASE_CRITERIA_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_RELEASE_CRITERIA_006",
+          "text": "“((TESTING_RELEASE_CRITERIA_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_RELEASE_CRITERIA_007",
+          "text": "“((TESTING_RELEASE_CRITERIA_007))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-fe4c7cc991cd-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "TESTING_RELEASE_CRITERIA_001",
+          "text": "No release unless all required correctness and regression tests pass.",
+          "children": [
+            {
+              "id": "TESTING_RELEASE_CRITERIA_001-review",
+              "text": "[x] Release requires passing correctness and regression tests #rule [rule:: TESTING_RELEASE_CRITERIA_001] [tier:: T1] [status:: active] [pillar:: TESTING] [topic:: RELEASE_CRITERIA] [pack:: base] [severity:: high] [cadence:: release] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_001-why",
+                  "text": "Releasing with failing tests ships known defects to users.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_001-how",
+                      "text": "Check the release pipeline and the last few releases; pass if publishing is gated on the required correctness and regression suites and each released commit shows them passing.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_001-method",
+                      "text": "agent · platform · release",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_001-tool",
+                      "text": "Release pipeline gate on required checks",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_001-remedy",
+                      "text": "Make the release job depend on the required test jobs so it cannot run when they fail.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_001-source",
+                  "text": "[[Testing philosophy]] §7 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_001-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_001-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_001-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_001-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_001-review-fingerprint",
+                      "text": "Fingerprint — 063ad4f54e1e",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_001-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "TESTING_RELEASE_CRITERIA_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-109e8888750c6eac3dd6",
+                  "text": "left to agent judgment but names a tool: Release pipeline gate on required checks",
+                  "children": [
+                    {
+                      "id": "finding-109e8888750c6eac3dd6-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|TESTING_RELEASE_CRITERIA_001|left to agent judgment but names a tool: Release pipeline ga"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_RELEASE_CRITERIA_002",
+          "text": "No release unless formal proof checks pass, where applicable.",
+          "children": [
+            {
+              "id": "TESTING_RELEASE_CRITERIA_002-review",
+              "text": "[ ] Release requires passing proof checks #rule [rule:: TESTING_RELEASE_CRITERIA_002] [tier:: T3] [status:: active] [pillar:: TESTING] [topic:: RELEASE_CRITERIA] [pack:: base] [severity:: high] [cadence:: release] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_002-why",
+                  "text": "A release whose proofs do not check carries verification claims that are false.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_002-how",
+                      "text": "Check the release pipeline and the last few releases; pass if the proof checker ran on the released commit and passed with no unaudited incomplete proofs.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_002-method",
+                      "text": "agent · platform · release",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_002-tool",
+                      "text": "Proof build as a required release check",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_002-remedy",
+                      "text": "Add the proof build as a required step of the release pipeline.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_002-source",
+                  "text": "[[Testing philosophy]] §7 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_002-scope",
+                  "text": "has_formal_proofs · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "TESTING_RELEASE_CRITERIA_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-297ebde73c726e0680dc",
+                  "text": "left to agent judgment but names a tool: Proof build as a required release check",
+                  "children": [
+                    {
+                      "id": "finding-297ebde73c726e0680dc-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|TESTING_RELEASE_CRITERIA_002|left to agent judgment but names a tool: Proof build as a re"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_RELEASE_CRITERIA_003",
+          "text": "No release with unresolved critical memory-safety or security failures.",
+          "children": [
+            {
+              "id": "TESTING_RELEASE_CRITERIA_003-review",
+              "text": "[ ] No release with critical safety or security failures #rule [rule:: TESTING_RELEASE_CRITERIA_003] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: RELEASE_CRITERIA] [pack:: base] [severity:: critical] [cadence:: release] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_003-why",
+                  "text": "Shipping a known critical memory-safety or security failure exposes users to exploitation.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_003-how",
+                      "text": "At release time, check sanitizer, fuzzing, and security test results and the issue tracker for open critical memory-safety or security findings affecting the release; pass if none are open.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_003-method",
+                      "text": "agent · platform · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_003-remedy",
+                      "text": "Fix the open critical findings, or remove the affected functionality, before the release proceeds.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_003-source",
+                  "text": "[[Testing philosophy]] §7 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_003-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "TESTING_RELEASE_CRITERIA_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-398add184df5f6850759",
+                  "text": "critical severity but required only from T2",
+                  "children": [
+                    {
+                      "id": "finding-398add184df5f6850759-source",
+                      "text": "((META_TIERS_002)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_TIERS_002|TESTING_RELEASE_CRITERIA_003|critical severity but required only from T2"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_RELEASE_CRITERIA_004",
+          "text": "No release unless recovery and fault-injection requirements are satisfied.",
+          "children": [
+            {
+              "id": "TESTING_RELEASE_CRITERIA_004-review",
+              "text": "[ ] Release requires recovery and fault-injection results #rule [rule:: TESTING_RELEASE_CRITERIA_004] [tier:: T3] [status:: active] [pillar:: TESTING] [topic:: RELEASE_CRITERIA] [pack:: base] [severity:: high] [cadence:: release] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_004-why",
+                  "text": "A release that has not passed recovery testing may lose data or fail to restart after a fault in production.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_004-how",
+                      "text": "Find the documented recovery and fault-injection requirements and the results of those suites for the release candidate; pass if the requirements are written down and the latest results satisfy them.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_004-method",
+                      "text": "agent · platform · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_004-remedy",
+                      "text": "Define the recovery and fault-injection requirements and gate the release on the suites that check them.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_004-source",
+                  "text": "[[Testing philosophy]] §7 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_004-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_RELEASE_CRITERIA_005",
+          "text": "No release unless compatibility requirements are met.",
+          "children": [
+            {
+              "id": "TESTING_RELEASE_CRITERIA_005-review",
+              "text": "[ ] Release requires meeting compatibility requirements #rule [rule:: TESTING_RELEASE_CRITERIA_005] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: RELEASE_CRITERIA] [pack:: base] [severity:: high] [cadence:: release] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_005-why",
+                  "text": "A release that fails on a supported platform breaks the users on that platform.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_005-how",
+                      "text": "Check the compatibility matrix results for the release candidate against the documented supported platforms; pass if every supported combination passed.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_005-method",
+                      "text": "agent · platform · release",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_005-tool",
+                      "text": "Compatibility matrix as a required release check",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_005-remedy",
+                      "text": "Run the full compatibility matrix on the release candidate and block the release on any failure.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_005-source",
+                  "text": "[[Testing philosophy]] §7 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_005-scope",
+                  "text": "is_multi_platform · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "TESTING_RELEASE_CRITERIA_005-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-105d247df0733083564c",
+                  "text": "left to agent judgment but names a tool: Compatibility matrix as a required release check",
+                  "children": [
+                    {
+                      "id": "finding-105d247df0733083564c-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|TESTING_RELEASE_CRITERIA_005|left to agent judgment but names a tool: Compatibility matri"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_RELEASE_CRITERIA_006",
+          "text": "Performance regressions are reviewed and accepted or fixed before release.",
+          "children": [
+            {
+              "id": "TESTING_RELEASE_CRITERIA_006-review",
+              "text": "[ ] Performance regressions resolved before release #rule [rule:: TESTING_RELEASE_CRITERIA_006] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: RELEASE_CRITERIA] [pack:: base] [severity:: medium] [cadence:: release] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_006-why",
+                  "text": "An unreviewed regression can violate a stated performance requirement after release.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_006-how",
+                      "text": "Compare benchmark results for the release candidate with the previous release and check each regression for a fix or a recorded acceptance with a named approver; pass if none is unreviewed.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_006-method",
+                      "text": "agent · platform · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_006-remedy",
+                      "text": "Add a release checklist step that lists benchmark regressions and requires each to be fixed or explicitly accepted.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_006-source",
+                  "text": "[[Testing philosophy]] §7 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_006-scope",
+                  "text": "is_performance_sensitive · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_RELEASE_CRITERIA_007",
+          "text": "Test results and reproducible failure artifacts are retained.",
+          "children": [
+            {
+              "id": "TESTING_RELEASE_CRITERIA_007-review",
+              "text": "[ ] Test results and failure artifacts are retained #rule [rule:: TESTING_RELEASE_CRITERIA_007] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: RELEASE_CRITERIA] [pack:: base] [severity:: medium] [cadence:: release] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_007-why",
+                  "text": "Without retained results and artifacts, past failures cannot be reproduced and release decisions cannot be audited.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_007-how",
+                      "text": "Check CI artifact settings and the storage for past releases; pass if test results and failure artifacts (logs, crashing inputs, seeds, core dumps) are stored with a stated retention period and can be retrieved for a past release.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_007-method",
+                      "text": "agent · platform · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_RELEASE_CRITERIA_007-remedy",
+                      "text": "Configure CI to upload test reports and failure artifacts to durable storage with a defined retention period.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_007-source",
+                  "text": "[[Testing philosophy]] §7 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_RELEASE_CRITERIA_007-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

@@ -1,0 +1,23 @@
+pillar: OWNERSHIP
+rules_reviewed: 20
+findings:
+  - rule_id: OWNERSHIP_CODE_OWNERS_001
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins two separate conditions, 'Every path matches a CODEOWNERS rule' and 'CI fails on unowned paths', which live in different artifacts and can fail independently (full coverage with no enforcing CI job)."
+    suggestion: "Split into one rule for CODEOWNERS coverage of every tracked path and one rule for a CI job that fails on unmatched paths."
+    confidence: high
+  - rule_id: OWNERSHIP_CODE_OWNERS_003
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement says 'at least 2 active members' but 'active' is never defined in the statement, and the check only says 'recent review or commit activity' with no window."
+    suggestion: "Define 'active' with an explicit window in the statement, for example at least one review or commit in the last 90 days."
+    confidence: low
+  - rule_id: OWNERSHIP_TECH_DEBT_003
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement requires debt to be reviewed and ranked 'regularly', a word with no observable threshold, and the check relies on 'recent ranking activity' with no window."
+    suggestion: "Replace 'regularly' with a stated cadence, such as once per planning cycle and at least quarterly, and have the check test that cadence."
+    confidence: high
+  - rule_id: OWNERSHIP_TECH_DEBT_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement gives only an example ('e.g. 15-20%') rather than a threshold, and the check passes when closed debt issues are 'roughly in line' with the share, with no tolerance stated."
+    suggestion: "State the minimum required share and a numeric tolerance for the closed-issue comparison in the check."
+    confidence: medium

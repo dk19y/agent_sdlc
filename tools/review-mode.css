@@ -1,0 +1,49 @@
+#start-review { white-space: nowrap; font-weight: 600 }
+body:has(#review-mode[open]) { overflow: hidden }
+#review-mode {
+  position: fixed; inset: 0; padding: 0; margin: 0; border: none;
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none;
+  color: var(--fg); background: var(--bg); overscroll-behavior: contain;
+}
+.rm-frame {
+  width: min(100%, 46rem); height: 100%; margin: auto;
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  padding: max(14px, env(safe-area-inset-top)) clamp(16px, 4vw, 40px) max(16px, env(safe-area-inset-bottom));
+}
+.rm-top, #rm-actions { display: flex; align-items: center; gap: 8px }
+.rm-top { justify-content: space-between }
+#rm-back, #rm-actions button[data-action=undo] { border: 0; color: var(--muted) }
+#rm-score, .rm-context { font: 12px/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere }
+#rm-score { font-variant-numeric: tabular-nums }
+#rm-progress { width: 100%; height: 4px; border: 0; border-radius: 3px; overflow: hidden; background: var(--soft); color: var(--fg) }
+#rm-progress::-webkit-progress-bar { background: var(--soft) }
+#rm-progress::-webkit-progress-value { background: var(--fg) }
+#rm-progress::-moz-progress-bar { background: var(--fg) }
+#rm-card { overflow: auto; padding: clamp(24px, 7vh, 76px) 2px 12px; overflow-wrap: anywhere; touch-action: pan-y pinch-zoom }
+#rm-card:focus { outline: none }
+#rm-title { font-size: clamp(25px, 5vw, 42px); letter-spacing: -.035em; line-height: 1.13; margin: 8px 0 20px }
+.rm-statement { font-size: clamp(18px, 3vw, 25px); line-height: 1.5; margin: 0 0 24px }
+#rm-card details { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px }
+#rm-card summary { cursor: pointer; padding: 5px 0 }
+#rm-card blockquote { border-left: 3px solid var(--line); padding-left: 12px; margin: 20px 0 }
+#rm-card .rm-comment { white-space: pre-wrap }
+#review-mode button { min-height: 44px }
+#review-mode button:disabled { opacity: .5; cursor: default }
+.rm-queue { display: flex; width: 100%; justify-content: space-between; text-align: left; padding: 12px 0; border: 0; border-radius: 0; border-top: 1px solid var(--line) }
+.rm-queue span + span { font: 13px var(--mono); align-self: center }
+#rm-message { min-height: 25px; padding: 3px 2px; color: var(--muted); font-size: 13px }
+#rm-actions { flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px }
+#rm-actions:empty { display: none }
+#rm-actions button { flex: 1; white-space: nowrap; font-weight: 600 }
+#rm-actions button[data-action=bless], #rm-actions button[data-action=accepted], #rm-form button { background: var(--fg); color: var(--bg) }
+#rm-card[data-swipe=flag] ~ #rm-actions [data-action=flag],
+#rm-card[data-swipe=bless] ~ #rm-actions [data-action=bless] { outline: 3px solid var(--fg); outline-offset: 2px }
+#rm-form { width: 100%; display: grid; gap: 6px }
+#rm-form textarea { resize: vertical; max-height: 22vh; font: inherit }
+#review-mode[aria-busy=true] #rm-actions { opacity: .65 }
+@media (max-width: 640px) {
+  body > header { flex-wrap: wrap; gap: 6px }
+  body > header #q { flex: 1; min-width: 5rem }
+  body > header .meta { order: 1; width: 100% }
+  #rm-actions kbd { display: none }
+}

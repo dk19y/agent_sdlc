@@ -1,0 +1,508 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-a9e6fa3abf0b",
+  "title": "Setup · ENVIRONMENT",
+  "blocks": [
+    {
+      "id": "ENVIRONMENT_SETUP-intro",
+      "text": "A fresh checkout becomes a working environment reproducibly. Read with [[What belongs on every commit?]].",
+      "children": []
+    },
+    {
+      "id": "topic-a9e6fa3abf0b-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-ENVIRONMENT_SETUP_001",
+          "text": "“((ENVIRONMENT_SETUP_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-ENVIRONMENT_SETUP_002",
+          "text": "“((ENVIRONMENT_SETUP_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-ENVIRONMENT_SETUP_003",
+          "text": "“((ENVIRONMENT_SETUP_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-ENVIRONMENT_SETUP_004",
+          "text": "“((ENVIRONMENT_SETUP_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-ENVIRONMENT_SETUP_005",
+          "text": "“((ENVIRONMENT_SETUP_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-ENVIRONMENT_SETUP_006",
+          "text": "“((ENVIRONMENT_SETUP_006))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-a9e6fa3abf0b-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "ENVIRONMENT_SETUP_001",
+          "text": "One command (`make setup`) installs toolchain, dependencies, hooks, and codegen.",
+          "children": [
+            {
+              "id": "ENVIRONMENT_SETUP_001-review",
+              "text": "[ ] One-command setup #rule [rule:: ENVIRONMENT_SETUP_001] [tier:: T1] [status:: active] [pillar:: ENVIRONMENT] [topic:: SETUP] [pack:: base] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0] [formerly:: DOCS_ONBOARDING_001] [revised:: 0.4.0]",
+              "children": [
+                {
+                  "id": "ENVIRONMENT_SETUP_001-why",
+                  "text": "Multi-step manual setup wastes days per new contributor and produces environments that differ from each other.",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_001-how",
+                      "text": "Find the setup entry point (Makefile target, task runner, or script) and read what it does; pass if a single documented command installs the toolchain and dependencies, installs git hooks, and runs codegen where the project has it, with no extra manual steps in the README.",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_001-remedy",
+                      "text": "Add a setup target that chains toolchain install, dependency install, hook install, and codegen.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_001-source",
+                  "text": "[[Ownership and docs]] §5 · rules/ENVIRONMENT.yaml",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_001-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "ENVIRONMENT_SETUP_002",
+          "text": "Toolchain versions are pinned (devcontainer, Nix, `mise`, `asdf`, `.tool-versions`).",
+          "children": [
+            {
+              "id": "ENVIRONMENT_SETUP_002-review",
+              "text": "[ ] Pinned toolchain versions #rule [rule:: ENVIRONMENT_SETUP_002] [tier:: T1] [status:: active] [pillar:: ENVIRONMENT] [topic:: SETUP] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0] [formerly:: DOCS_ONBOARDING_003] [revised:: 0.4.0]",
+              "children": [
+                {
+                  "id": "ENVIRONMENT_SETUP_002-why",
+                  "text": "Unpinned toolchains cause failures that reproduce on one machine and not on another.",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_002-how",
+                      "text": "Look for a toolchain pin file (devcontainer config, flake.nix, mise or asdf config, .tool-versions, or a language-specific version file); pass if every language runtime and major build tool the project uses has an exact version pinned there.",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_002-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_002-tool",
+                      "text": "File-existence and version-format check in CI",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_002-remedy",
+                      "text": "Add a toolchain version file that pins every runtime and build tool the project uses.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_002-source",
+                  "text": "[[Ownership and docs]] §5 · rules/ENVIRONMENT.yaml",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_002-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "ENVIRONMENT_SETUP_003",
+          "text": "A fresh worktree becomes runnable with one command and no manual copying of untracked files.",
+          "children": [
+            {
+              "id": "ENVIRONMENT_SETUP_003-review",
+              "text": "[ ] A new worktree is ready in one command #rule [rule:: ENVIRONMENT_SETUP_003] [tier:: T1] [status:: proposed] [pillar:: ENVIRONMENT] [topic:: SETUP] [pack:: base] [severity:: low] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.3.0] [formerly:: COLLABORATION_WORKSPACES_006] [revised:: 0.4.0]",
+              "children": [
+                {
+                  "id": "ENVIRONMENT_SETUP_003-why",
+                  "text": "If each worktree needs hand setup, actors skip isolation and share one directory.",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_003-how",
+                      "text": "Check that the setup command works from a fresh worktree without copying files such as local env files by hand.",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_003-remedy",
+                      "text": "Make the setup command create local config from committed templates.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_003-source",
+                  "text": "PROPOSED - · rules/ENVIRONMENT.yaml",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_003-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "ENVIRONMENT_SETUP_004",
+          "text": "A CI job runs the setup command on a fresh checkout and fails if it does not produce a working environment.",
+          "children": [
+            {
+              "id": "ENVIRONMENT_SETUP_004-review",
+              "text": "[ ] Clean-checkout setup is tested in CI #rule [rule:: ENVIRONMENT_SETUP_004] [tier:: T2] [status:: proposed] [pillar:: ENVIRONMENT] [topic:: SETUP] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "ENVIRONMENT_SETUP_004-why",
+                  "text": "Setup scripts rot silently because nobody re-runs them on a clean machine.",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_004-how",
+                      "text": "Look for a CI job that runs setup from a clean checkout and then a smoke command.",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_004-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_004-tool",
+                      "text": "Scheduled CI job",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_004-remedy",
+                      "text": "Add a scheduled CI job that clones, runs setup, and runs the smoke test.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_004-source",
+                  "text": "PROPOSED - · rules/ENVIRONMENT.yaml",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_004-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ENVIRONMENT_SETUP_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-7c661c3bb30d7593f499",
+                  "text": "The rule is one CI job that runs the existing setup command on a clean checkout, which is cheap, needs no specialist, and is what a second contributor's first setup depends on, yet it sits at T2.",
+                  "children": [
+                    {
+                      "id": "finding-7c661c3bb30d7593f499-source",
+                      "text": "((META_TIERS_001)) [source:: review:meta-review] [decision:: open] [confidence:: high]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-7c661c3bb30d7593f499-suggest",
+                      "text": "Move to T1. [suggested-tier:: T1]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_TIERS_001|ENVIRONMENT_SETUP_004|The rule is one CI job that runs the existing setup command "
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "ENVIRONMENT_SETUP_005",
+          "text": "Every service the app needs locally (database, queue, cache, emulators) starts with one documented command.",
+          "children": [
+            {
+              "id": "ENVIRONMENT_SETUP_005-review",
+              "text": "[ ] Local dependencies start with one command #rule [rule:: ENVIRONMENT_SETUP_005] [tier:: T1] [status:: proposed] [pillar:: ENVIRONMENT] [topic:: SETUP] [pack:: base] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "ENVIRONMENT_SETUP_005-why",
+                  "text": "A contributor or agent who has to assemble dependencies by hand rarely gets a faithful environment.",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_005-how",
+                      "text": "Check that the documented dev command brings up every dependency the app's config refers to.",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_005-tool",
+                      "text": "Compose file or dev container",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_005-remedy",
+                      "text": "Define local dependencies in a compose file started by the dev command.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_005-source",
+                  "text": "PROPOSED - · rules/ENVIRONMENT.yaml",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_005-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ENVIRONMENT_SETUP_005-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-0031f94741d5a9977981",
+                  "text": "left to agent judgment but names a tool: Compose file or dev container",
+                  "children": [
+                    {
+                      "id": "finding-0031f94741d5a9977981-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|ENVIRONMENT_SETUP_005|left to agent judgment but names a tool: Compose file or dev"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "ENVIRONMENT_SETUP_006",
+          "text": "The app runs and its tests pass locally using committed templates and local stand-ins; no production or shared secret is required.",
+          "children": [
+            {
+              "id": "ENVIRONMENT_SETUP_006-review",
+              "text": "[x] Local development needs no real secrets #rule [rule:: ENVIRONMENT_SETUP_006] [tier:: T1] [status:: proposed] [pillar:: ENVIRONMENT] [topic:: SETUP] [pack:: base] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "ENVIRONMENT_SETUP_006-why",
+                  "text": "If development needs real secrets, they get copied to laptops and into agent contexts.",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_006-how",
+                      "text": "Check local config templates and test setup for required real credentials; pass if every external dependency has a local stand-in or fake.",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_006-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_006-remedy",
+                      "text": "Provide a committed env template with safe defaults and fakes for external services.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_006-source",
+                  "text": "PROPOSED - · rules/ENVIRONMENT.yaml",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_006-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_SETUP_006-history",
+                  "text": "Review record at import · current",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_SETUP_006-review-reviewed_on",
+                      "text": "Reviewed on — 2026-11-22",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_006-review-reviewed_by",
+                      "text": "Reviewed by — dhana",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_006-review-fingerprint",
+                      "text": "Fingerprint — 3d778295d5e0",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_SETUP_006-review-flagged",
+                      "text": "Flagged — False",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ENVIRONMENT_SETUP_006-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-d6e411222a55fd51179a",
+                  "text": "The statement joins three conditions, 'The app runs', 'its tests pass locally' and 'no production or shared secret is required', which can each fail independently.",
+                  "children": [
+                    {
+                      "id": "finding-d6e411222a55fd51179a-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-d6e411222a55fd51179a-suggest",
+                      "text": "Split into one rule that the app runs locally with no real secrets and one rule that the test suite passes locally using stand-ins.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|ENVIRONMENT_SETUP_006|The statement joins three conditions, 'The app runs', 'its t"
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0029",
+              "author": "dhana",
+              "time": "2026-11-22T20:19:04Z",
+              "text": "You also need good mocks for all external services :)",
+              "resolved": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

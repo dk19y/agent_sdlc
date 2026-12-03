@@ -1,0 +1,823 @@
+discipline: documentation
+name: Documentation
+means: Written explanation lives next to the code, and every change can be traced to the artifacts behind it.
+rules:
+- identifier: docs-in-repo-reviewed-by-pr
+  title: Docs in repo, reviewed by PR
+  former_identifiers:
+  - DOCS_STANDARDS_001
+  discipline: documentation
+  area: docs-as-code
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Engineering docs live in the repository as Markdown and go through PR review.
+  rationale: Docs kept outside the repo are not reviewed with the code and go stale without anyone noticing.
+  verification:
+    procedure: Check that engineering docs exist as Markdown in the repo and that the README does not point to a
+      wiki or external site as the primary documentation; pass if docs are in the repo and their git history shows
+      changes arriving through merged PRs.
+  corrective_action: Move engineering docs from wikis and external tools into Markdown files in the repo.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §3
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: standard-repository-layout
+  title: Standard repository layout
+  former_identifiers:
+  - DOCS_STANDARDS_002
+  discipline: documentation
+  area: docs-as-code
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: The repo follows the standard layout (README, CONTRIBUTING, CODEOWNERS, GLOSSARY, CHANGELOG, `docs/`
+    subfolders).
+  rationale: A predictable layout lets people and tools find documents without searching.
+  verification:
+    procedure: Check for README.md, CONTRIBUTING.md, CODEOWNERS, GLOSSARY.yaml, CHANGELOG.md, and the docs subfolders
+      the project needs (architecture, design, adr, runbooks, postmortems, guides, reference); pass if the root
+      files exist and existing docs sit in the standard subfolders.
+    tooling: Repository structure linter (e.g. repolinter) or a file-existence script in CI
+  corrective_action: Create the missing standard files and move existing docs into the standard docs subfolders.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §3
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: readme-contract
+  title: README contract
+  former_identifiers:
+  - DOCS_STANDARDS_003
+  discipline: documentation
+  area: docs-as-code
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every repo and top-level module README has purpose, owner, quickstart, how to test, and links to
+    architecture and runbooks.
+  rationale: The README is the first thing a newcomer reads and decides whether they can use or change the code
+    without asking someone.
+  verification:
+    procedure: Read the root README and the README of each top-level module; pass if each one states purpose and
+      owner, gives a quickstart and how to run tests, and links to architecture docs and runbooks (or states that
+      none apply).
+    tooling: Required-section check in the docs CI job
+  corrective_action: Add the missing sections to each README from a shared README template.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §3
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: docs-organized-by-di-taxis-type
+  title: Docs organized by Diátaxis type
+  former_identifiers:
+  - DOCS_STANDARDS_004
+  discipline: documentation
+  area: docs-as-code
+  maturity_tier: T3
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: 'Docs are organized by Diátaxis type: tutorial, how-to, reference, explanation.'
+  rationale: Documents that mix learning, task, reference, and background content serve none of those readers well.
+  verification:
+    procedure: Review the docs tree and sample documents; pass if each document is clearly a tutorial, how-to guide,
+      reference, or explanation and is placed or labeled accordingly.
+  corrective_action: Classify each doc by type, split the mixed ones, and place them under the matching folder.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §3
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: generated-api-and-config-reference
+  title: Generated API and config reference
+  former_identifiers:
+  - DOCS_STANDARDS_005
+  discipline: documentation
+  area: docs-as-code
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_public_api
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: API and config reference is generated from IDL or code, never hand-maintained.
+  rationale: Hand-written reference drifts from the real interface and misleads its consumers.
+  verification:
+    procedure: Inspect docs/reference and the build or CI config; pass if the reference files are produced by a
+      generator from IDL or code (generation command present, output regenerated or diff-checked in CI) and no hand-edited
+      API or config reference exists.
+    tooling: Doc generator with a CI check that regenerated output matches the committed files
+  corrective_action: Generate the reference from IDL or code in the build and delete the hand-written copies.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §3
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: docs-change-with-code
+  title: Docs change with code
+  former_identifiers:
+  - DOCS_STANDARDS_006
+  discipline: documentation
+  area: docs-as-code
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: PRs that change public behavior, config, or APIs include doc updates.
+  rationale: Docs that are not updated in the same change are rarely updated later.
+  verification:
+    procedure: Sample recent merged PRs that changed public behavior, config, or APIs; pass if each also changed
+      the relevant docs or states why none were needed, and note whether CI flags such PRs when docs are untouched.
+    tooling: CI check that flags PRs touching API or config paths without touching docs (e.g. Danger)
+  corrective_action: Add a CI check that flags API or config changes without doc changes and update the docs in
+    the same PR.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §3
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: link-checking-in-ci
+  title: Link checking in CI
+  former_identifiers:
+  - DOCS_STANDARDS_007
+  discipline: documentation
+  area: docs-as-code
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: CI checks for broken internal and external links.
+  rationale: Broken links send readers to dead ends and are a sign the docs are not maintained.
+  verification:
+    procedure: Read the CI workflow for a link-check step over the Markdown docs; pass if it checks both internal
+      and external links and fails or reports on broken ones.
+    tooling: lychee or markdown-link-check
+  corrective_action: Add a link checker over all Markdown files to CI.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §3
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: docs-lint-spelling-and-glossary-checks
+  title: Docs lint, spelling, and glossary checks
+  former_identifiers:
+  - DOCS_STANDARDS_008
+  discipline: documentation
+  area: docs-as-code
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Markdown lint, spell check, and glossary banned-synonym check run on docs.
+  rationale: Automated checks keep docs consistent and in the shared vocabulary without spending reviewer attention
+    on it.
+  verification:
+    procedure: Read the CI workflow and tool configs; pass if a Markdown linter, a spell checker, and a banned-synonym
+      check against GLOSSARY.yaml all run on the docs in CI.
+    tooling: markdownlint, cspell or codespell, and Vale or a glossary script
+  corrective_action: Add Markdown lint, spell check, and a glossary banned-synonym check to the docs CI job.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §3
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: docs-have-owners-and-freshness-review
+  title: Docs have owners and freshness review
+  former_identifiers:
+  - DOCS_STANDARDS_009
+  discipline: documentation
+  area: docs-as-code
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Docs carry an owner; docs untouched for 12 months are reviewed or deleted.
+  rationale: Stale docs mislead readers, which is worse than having no docs.
+  verification:
+    procedure: Check that each doc has an owner through front matter or a CODEOWNERS match, and use git log to list
+      docs with no commit in 12 months; pass if every doc has an owner and each stale doc has a recorded review
+      (reviewed date or audit record).
+    tooling: Script over git log last-modified dates and CODEOWNERS coverage
+  corrective_action: Assign owners to docs and run a scheduled job that lists docs older than 12 months for review
+    or deletion.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §3
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Users scan, not read
+    basis: same section
+- identifier: pr-template-has-docs-line
+  title: PR template has docs line
+  former_identifiers:
+  - DOCS_STANDARDS_010
+  discipline: documentation
+  area: docs-as-code
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The PR template has a line for docs updated, ADR linked, dependency justified, or N/A with a reason.
+  rationale: A template prompt makes authors decide about docs, ADRs, and dependencies on every change.
+  verification:
+    procedure: Read the pull request template in the repo; pass if it contains a line or checklist covering docs
+      updated, ADR linked, dependency justified, or N/A with a reason.
+  corrective_action: Add the docs, ADR, and dependency line to the pull request template.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §9
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Knowledge sharing scales
+    basis: same document
+  - work: Site Reliability Engineering
+    author: Google (Beyer, Jones, Petoff, Murphy)
+    idea: Toil
+    basis: same document
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Inverse Conway maneuver
+    basis: same document
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Team types
+    basis: same document
+- identifier: c4-context-and-container-diagrams
+  title: C4 context and container diagrams
+  former_identifiers:
+  - DOCS_ARCHITECTURE_001
+  discipline: documentation
+  area: architecture-diagrams
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every system has C4 context and container diagrams.
+  rationale: Without a current picture of the system and its parts, each newcomer and reviewer has to reconstruct
+    it from the code.
+  verification:
+    procedure: Look in docs/architecture for a context diagram (system, users, external systems) and a container
+      diagram (deployable units, datastores, communication); pass if both exist and agree with the deployables and
+      dependencies visible in the repo.
+  corrective_action: Add C4 context and container diagrams to docs/architecture.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §4
+  references:
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same section
+- identifier: component-diagrams-for-complex-containers
+  title: Component diagrams for complex containers
+  former_identifiers:
+  - DOCS_ARCHITECTURE_002
+  discipline: documentation
+  area: architecture-diagrams
+  maturity_tier: T3
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Complex containers have a C4 component diagram.
+  rationale: A large container's internal structure cannot be read from the container diagram alone.
+  verification:
+    procedure: Identify containers with many modules or several internal subsystems and look for a component diagram
+      for each in docs/architecture; pass if each such container has one showing its major components.
+  corrective_action: Add a C4 component diagram for each complex container.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §4
+  references:
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same section
+- identifier: diagrams-as-code-in-docs-architecture
+  title: Diagrams as code in docs/architecture
+  former_identifiers:
+  - DOCS_ARCHITECTURE_003
+  discipline: documentation
+  area: architecture-diagrams
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Diagrams are written as code and versioned in `docs/architecture/`.
+  rationale: Diagrams kept as text can be diffed and reviewed with the change, while binary images and external
+    tools go stale.
+  verification:
+    procedure: List the architecture diagrams; pass if each has a text source (Structurizr, Mermaid, PlantUML, D2)
+      committed under docs/architecture, with any images rendered from that source.
+  corrective_action: Rewrite image-only or externally hosted diagrams in a diagram-as-code format under docs/architecture.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §4
+  references:
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same section
+- identifier: diagrams-use-glossary-and-stay-current
+  title: Diagrams use glossary and stay current
+  former_identifiers:
+  - DOCS_ARCHITECTURE_004
+  discipline: documentation
+  area: architecture-diagrams
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Diagrams use glossary vocabulary and are updated in the same PR as the architectural change.
+  rationale: A diagram that disagrees with the system or its vocabulary misleads the people who rely on it.
+  verification:
+    procedure: Compare diagram element names with GLOSSARY.yaml, and compare the diagrams with the current services,
+      datastores, and dependencies; also check git history for commits that added or removed containers or dependencies.
+      Pass if names are glossary terms, the diagrams match the code, and those changes touched the diagrams in the
+      same PR.
+  corrective_action: Rename diagram elements to glossary terms and update the diagrams to match the current architecture.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §4
+  references:
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same section
+- identifier: context-map-of-bounded-contexts
+  title: Context map of bounded contexts
+  former_identifiers:
+  - DOCS_ARCHITECTURE_005
+  discipline: documentation
+  area: architecture-diagrams
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions:
+  - has_domain_model
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  gap: true
+  requirement: A context map documents how bounded contexts relate and translate.
+  rationale: The same term can mean different things in different contexts, and undocumented translations between
+    them cause integration bugs.
+  verification:
+    procedure: Look in docs/architecture for a context map; pass if it names each bounded context, the relationships
+      between them, and where and how terms or models are translated at the boundaries.
+  corrective_action: Write a context map in docs/architecture listing the bounded contexts, their relationships,
+    and the translations between them.
+  waiver_policy: waivable
+  source:
+    doc: FOUNDATIONS.md
+    section: §5
+  references: []
+- identifier: each-design-artifact-links-to-its-predecessor
+  title: Each design artifact links to its predecessor
+  former_identifiers:
+  - DOCS_TRACEABILITY_001
+  - DESIGN_FLOW_001
+  discipline: documentation
+  area: traceability
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  revised: 0.4.0
+  requirement: Every artifact (PRD, mocks, design doc, ADR, IDL) links to the one before it.
+  rationale: Without backward links a reader cannot trace a contract or decision to the requirement that motivated
+    it.
+  verification:
+    procedure: Sample recent design docs in docs/design/, ADRs in docs/adr/, and IDL files; confirm each carries
+      a link to its upstream artifact (design doc to PRD and mocks, ADR to design doc, IDL to design doc or ADR).
+      Pass if every sampled artifact has a resolvable upstream link.
+  corrective_action: Add a Links entry to each artifact's metadata pointing at the artifact it derives from.
+  waiver_policy: waivable
+  source:
+    doc: DESIGN_DISCIPLINE.md
+    section: §1
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Information hiding
+    basis: same document
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same document
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Tracer bullets
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Conceptual models
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Loosely coupled architecture
+    basis: same document
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: The log as a foundation
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Conceptual integrity
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Plan to throw one away
+    basis: same document
+  - work: Staff Engineer
+    author: Will Larson / The Staff Engineer's Path — Tanya Reilly
+    idea: Set technical direction
+    basis: same document
+- identifier: prs-link-a-design-artifact-or-justify-absence
+  title: PRs link a design artifact or justify absence
+  former_identifiers:
+  - DOCS_TRACEABILITY_002
+  - DESIGN_FLOW_002
+  discipline: documentation
+  area: traceability
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  revised: 0.4.0
+  requirement: Every PR links its design doc, ADR, or mock, or states why none was needed.
+  rationale: A PR with no stated design context forces reviewers to guess whether the change was ever designed.
+  verification:
+    procedure: 'Confirm the PR template has a design-link field, then sample recently merged PRs; pass if each description
+      links a design doc, ADR, or mock, or contains an explicit "N/A: <reason>".'
+    tooling: PR-description check in CI (e.g. Danger or a PR-template validator action)
+  corrective_action: 'Add a required design-link field to the PR template that accepts a link or "N/A: <reason>".'
+  waiver_policy: waivable
+  source:
+    doc: DESIGN_DISCIPLINE.md
+    section: §1
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Information hiding
+    basis: same document
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same document
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Tracer bullets
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Conceptual models
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Loosely coupled architecture
+    basis: same document
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: The log as a foundation
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Conceptual integrity
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Plan to throw one away
+    basis: same document
+  - work: Staff Engineer
+    author: Will Larson / The Staff Engineer's Path — Tanya Reilly
+    idea: Set technical direction
+    basis: same document
+- identifier: ci-requires-design-link-for-structural-additions
+  title: CI requires design link for structural additions
+  former_identifiers:
+  - DOCS_TRACEABILITY_003
+  - DESIGN_FLOW_003
+  discipline: documentation
+  area: traceability
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  revised: 0.4.0
+  requirement: CI requires a linked design doc or ADR for new IDL files, services, or top-level dependencies.
+  rationale: A convention that depends on reviewers remembering it lapses, so the highest-impact additions need
+    a mechanical gate.
+  verification:
+    procedure: Read the CI configuration for a job that detects added IDL files, new service directories, or new
+      entries in top-level dependency manifests and fails when the PR has no design doc or ADR link. Pass if such
+      a job exists and is a required check.
+    tooling: Custom CI script or Danger rule keyed on changed paths
+  corrective_action: Add a CI job that inspects the diff for new IDL files, services, or top-level dependencies
+    and fails without a linked design doc or ADR.
+  waiver_policy: waivable
+  source:
+    doc: DESIGN_DISCIPLINE.md
+    section: §9
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Information hiding
+    basis: same document
+  - work: Domain-Driven Design
+    author: Eric Evans
+    idea: Context maps
+    basis: same document
+  - work: The Pragmatic Programmer
+    author: Andrew Hunt & David Thomas
+    idea: Tracer bullets
+    basis: same document
+  - work: The Design of Everyday Things
+    author: Don Norman
+    idea: Conceptual models
+    basis: same document
+  - work: Accelerate
+    author: Nicole Forsgren, Jez Humble, Gene Kim
+    idea: Loosely coupled architecture
+    basis: same document
+  - work: Designing Data-Intensive Applications
+    author: Martin Kleppmann
+    idea: The log as a foundation
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Conceptual integrity
+    basis: same document
+  - work: The Mythical Man-Month
+    author: Fred Brooks
+    idea: Plan to throw one away
+    basis: same document
+  - work: Staff Engineer
+    author: Will Larson / The Staff Engineer's Path — Tanya Reilly
+    idea: Set technical direction
+    basis: same document
+- identifier: the-artifact-policy-is-stated-in-one-place
+  title: The artifact policy is stated in one place
+  former_identifiers:
+  - DOCS_TRACEABILITY_004
+  discipline: documentation
+  area: traceability
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: 'One document states which written artifact each kind of change requires: PRD, design doc, ADR, PR
+    one-pager, and changelog entry.'
+  rationale: People and agents cannot follow a documentation policy that is spread across several files or held
+    in someone's head.
+  verification:
+    procedure: Look for a single policy table, in CONTRIBUTING.md or linked from it, mapping change types to required
+      artifacts.
+  corrective_action: Add the artifact policy table to CONTRIBUTING.md and link it from the agent instruction file.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: any-main-commit-traces-back-to-its-reason
+  title: Any main commit traces back to its reason
+  former_identifiers:
+  - DOCS_TRACEABILITY_005
+  discipline: documentation
+  area: traceability
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: From any commit on main, the PR, the issue, and any design doc, ADR, or PRD behind it can be reached
+    by following links.
+  rationale: When the chain breaks, the reason for a change is lost and the next change is made blind.
+  verification:
+    procedure: Sample commits on main and follow links from commit to PR to issue to design artifacts; pass if no
+      sampled chain is broken.
+  corrective_action: Require the issue link in PRs and the design link in issues for changes the policy says need
+    one.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: decisions-link-to-what-implemented-them
+  title: Decisions link to what implemented them
+  former_identifiers:
+  - DOCS_TRACEABILITY_006
+  discipline: documentation
+  area: traceability
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Every accepted ADR and every implemented design doc lists the PRs that implemented it.
+  rationale: Links that only point upward cannot answer what a decision actually changed.
+  verification:
+    procedure: Sample accepted ADRs and implemented design docs for a list of implementing PRs.
+  corrective_action: Add an implemented-by section and fill it when the status changes.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []
+- identifier: changelog-entries-link-to-their-changes
+  title: Changelog entries link to their changes
+  former_identifiers:
+  - DOCS_TRACEABILITY_007
+  discipline: documentation
+  area: traceability
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions:
+  - has_releases
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: proposed
+  introduced_in: 0.4.0
+  requirement: Every changelog entry links the PR or issue it came from.
+  rationale: A release note that cannot be traced to a change cannot be verified or reverted.
+  verification:
+    procedure: Parse the changelog and check each entry carries a PR or issue reference.
+    tooling: Changelog linter
+  corrective_action: Generate entries from commits so the reference is always present.
+  waiver_policy: waivable
+  source:
+    doc: PROPOSED
+    section: '-'
+  references: []

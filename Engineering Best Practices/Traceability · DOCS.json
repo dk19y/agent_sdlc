@@ -1,0 +1,506 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-e902fc07445d",
+  "title": "Traceability · DOCS",
+  "blocks": [
+    {
+      "id": "DOCS_TRACEABILITY-intro",
+      "text": "Every change maps to written artifacts: PRD, design doc, ADR, PR one-pager, and changelog entry, linked to each other. Read with [[How much design does this change need?]].",
+      "children": []
+    },
+    {
+      "id": "topic-e902fc07445d-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-DOCS_TRACEABILITY_001",
+          "text": "“((DOCS_TRACEABILITY_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DOCS_TRACEABILITY_002",
+          "text": "“((DOCS_TRACEABILITY_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DOCS_TRACEABILITY_003",
+          "text": "“((DOCS_TRACEABILITY_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DOCS_TRACEABILITY_004",
+          "text": "“((DOCS_TRACEABILITY_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DOCS_TRACEABILITY_005",
+          "text": "“((DOCS_TRACEABILITY_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DOCS_TRACEABILITY_006",
+          "text": "“((DOCS_TRACEABILITY_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DOCS_TRACEABILITY_007",
+          "text": "“((DOCS_TRACEABILITY_007))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-e902fc07445d-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "DOCS_TRACEABILITY_001",
+          "text": "Every artifact (PRD, mocks, design doc, ADR, IDL) links to the one before it.",
+          "children": [
+            {
+              "id": "DOCS_TRACEABILITY_001-review",
+              "text": "[ ] Each design artifact links to its predecessor #rule [rule:: DOCS_TRACEABILITY_001] [tier:: T2] [status:: active] [pillar:: DOCS] [topic:: TRACEABILITY] [pack:: base] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0] [formerly:: DESIGN_FLOW_001] [revised:: 0.4.0]",
+              "children": [
+                {
+                  "id": "DOCS_TRACEABILITY_001-why",
+                  "text": "Without backward links a reader cannot trace a contract or decision to the requirement that motivated it.",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_001-how",
+                      "text": "Sample recent design docs in docs/design/, ADRs in docs/adr/, and IDL files; confirm each carries a link to its upstream artifact (design doc to PRD and mocks, ADR to design doc, IDL to design doc or ADR). Pass if every sampled artifact has a resolvable upstream link.",
+                      "children": []
+                    },
+                    {
+                      "id": "DOCS_TRACEABILITY_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_001-remedy",
+                      "text": "Add a Links entry to each artifact's metadata pointing at the artifact it derives from.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_001-source",
+                  "text": "[[Design discipline]] §1 · rules/DOCS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_001-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DOCS_TRACEABILITY_002",
+          "text": "Every PR links its design doc, ADR, or mock, or states why none was needed.",
+          "children": [
+            {
+              "id": "DOCS_TRACEABILITY_002-review",
+              "text": "[ ] PRs link a design artifact or justify absence #rule [rule:: DOCS_TRACEABILITY_002] [tier:: T2] [status:: active] [pillar:: DOCS] [topic:: TRACEABILITY] [pack:: base] [severity:: medium] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0] [formerly:: DESIGN_FLOW_002] [revised:: 0.4.0]",
+              "children": [
+                {
+                  "id": "DOCS_TRACEABILITY_002-why",
+                  "text": "A PR with no stated design context forces reviewers to guess whether the change was ever designed.",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_002-how",
+                      "text": "Confirm the PR template has a design-link field, then sample recently merged PRs; pass if each description links a design doc, ADR, or mock, or contains an explicit \"N/A: <reason>\".",
+                      "children": []
+                    },
+                    {
+                      "id": "DOCS_TRACEABILITY_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "DOCS_TRACEABILITY_002-tool",
+                      "text": "PR-description check in CI (e.g. Danger or a PR-template validator action)",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_002-remedy",
+                      "text": "Add a required design-link field to the PR template that accepts a link or \"N/A: <reason>\".",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_002-source",
+                  "text": "[[Design discipline]] §1 · rules/DOCS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_002-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DOCS_TRACEABILITY_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-64b9f8015ea531cf5e09",
+                  "text": "left to agent judgment but names a tool: PR-description check in CI (e.g. Danger or a PR-template validator action)",
+                  "children": [
+                    {
+                      "id": "finding-64b9f8015ea531cf5e09-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|DOCS_TRACEABILITY_002|left to agent judgment but names a tool: PR-description chec"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DOCS_TRACEABILITY_003",
+          "text": "CI requires a linked design doc or ADR for new IDL files, services, or top-level dependencies.",
+          "children": [
+            {
+              "id": "DOCS_TRACEABILITY_003-review",
+              "text": "[ ] CI requires design link for structural additions #rule [rule:: DOCS_TRACEABILITY_003] [tier:: T3] [status:: active] [pillar:: DOCS] [topic:: TRACEABILITY] [pack:: base] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0] [formerly:: DESIGN_FLOW_003] [revised:: 0.4.0]",
+              "children": [
+                {
+                  "id": "DOCS_TRACEABILITY_003-why",
+                  "text": "A convention that depends on reviewers remembering it lapses, so the highest-impact additions need a mechanical gate.",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_003-how",
+                      "text": "Read the CI configuration for a job that detects added IDL files, new service directories, or new entries in top-level dependency manifests and fails when the PR has no design doc or ADR link. Pass if such a job exists and is a required check.",
+                      "children": []
+                    },
+                    {
+                      "id": "DOCS_TRACEABILITY_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "DOCS_TRACEABILITY_003-tool",
+                      "text": "Custom CI script or Danger rule keyed on changed paths",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_003-remedy",
+                      "text": "Add a CI job that inspects the diff for new IDL files, services, or top-level dependencies and fails without a linked design doc or ADR.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_003-source",
+                  "text": "[[Design discipline]] §9 · rules/DOCS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_003-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DOCS_TRACEABILITY_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-180ba0daad64f4e69ce4",
+                  "text": "left to agent judgment but names a tool: Custom CI script or Danger rule keyed on changed paths",
+                  "children": [
+                    {
+                      "id": "finding-180ba0daad64f4e69ce4-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|DOCS_TRACEABILITY_003|left to agent judgment but names a tool: Custom CI script or"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DOCS_TRACEABILITY_004",
+          "text": "One document states which written artifact each kind of change requires: PRD, design doc, ADR, PR one-pager, and changelog entry.",
+          "children": [
+            {
+              "id": "DOCS_TRACEABILITY_004-review",
+              "text": "[ ] The artifact policy is stated in one place #rule [rule:: DOCS_TRACEABILITY_004] [tier:: T1] [status:: proposed] [pillar:: DOCS] [topic:: TRACEABILITY] [pack:: base] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "DOCS_TRACEABILITY_004-why",
+                  "text": "People and agents cannot follow a documentation policy that is spread across several files or held in someone's head.",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_004-how",
+                      "text": "Look for a single policy table, in CONTRIBUTING.md or linked from it, mapping change types to required artifacts.",
+                      "children": []
+                    },
+                    {
+                      "id": "DOCS_TRACEABILITY_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_004-remedy",
+                      "text": "Add the artifact policy table to CONTRIBUTING.md and link it from the agent instruction file.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_004-source",
+                  "text": "PROPOSED - · rules/DOCS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_004-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DOCS_TRACEABILITY_005",
+          "text": "From any commit on main, the PR, the issue, and any design doc, ADR, or PRD behind it can be reached by following links.",
+          "children": [
+            {
+              "id": "DOCS_TRACEABILITY_005-review",
+              "text": "[ ] Any main commit traces back to its reason #rule [rule:: DOCS_TRACEABILITY_005] [tier:: T2] [status:: proposed] [pillar:: DOCS] [topic:: TRACEABILITY] [pack:: base] [severity:: medium] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "DOCS_TRACEABILITY_005-why",
+                  "text": "When the chain breaks, the reason for a change is lost and the next change is made blind.",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_005-how",
+                      "text": "Sample commits on main and follow links from commit to PR to issue to design artifacts; pass if no sampled chain is broken.",
+                      "children": []
+                    },
+                    {
+                      "id": "DOCS_TRACEABILITY_005-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_005-remedy",
+                      "text": "Require the issue link in PRs and the design link in issues for changes the policy says need one.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_005-source",
+                  "text": "PROPOSED - · rules/DOCS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_005-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DOCS_TRACEABILITY_006",
+          "text": "Every accepted ADR and every implemented design doc lists the PRs that implemented it.",
+          "children": [
+            {
+              "id": "DOCS_TRACEABILITY_006-review",
+              "text": "[ ] Decisions link to what implemented them #rule [rule:: DOCS_TRACEABILITY_006] [tier:: T2] [status:: proposed] [pillar:: DOCS] [topic:: TRACEABILITY] [pack:: base] [severity:: low] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "DOCS_TRACEABILITY_006-why",
+                  "text": "Links that only point upward cannot answer what a decision actually changed.",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_006-how",
+                      "text": "Sample accepted ADRs and implemented design docs for a list of implementing PRs.",
+                      "children": []
+                    },
+                    {
+                      "id": "DOCS_TRACEABILITY_006-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_006-remedy",
+                      "text": "Add an implemented-by section and fill it when the status changes.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_006-source",
+                  "text": "PROPOSED - · rules/DOCS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_006-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DOCS_TRACEABILITY_007",
+          "text": "Every changelog entry links the PR or issue it came from.",
+          "children": [
+            {
+              "id": "DOCS_TRACEABILITY_007-review",
+              "text": "[ ] Changelog entries link to their changes #rule [rule:: DOCS_TRACEABILITY_007] [tier:: T2] [status:: proposed] [pillar:: DOCS] [topic:: TRACEABILITY] [pack:: base] [severity:: low] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "DOCS_TRACEABILITY_007-why",
+                  "text": "A release note that cannot be traced to a change cannot be verified or reverted.",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_007-how",
+                      "text": "Parse the changelog and check each entry carries a PR or issue reference.",
+                      "children": []
+                    },
+                    {
+                      "id": "DOCS_TRACEABILITY_007-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "DOCS_TRACEABILITY_007-tool",
+                      "text": "Changelog linter",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DOCS_TRACEABILITY_007-remedy",
+                      "text": "Generate entries from commits so the reference is always present.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_007-source",
+                  "text": "PROPOSED - · rules/DOCS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "DOCS_TRACEABILITY_007-scope",
+                  "text": "has_releases · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

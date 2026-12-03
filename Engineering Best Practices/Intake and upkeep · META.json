@@ -1,0 +1,361 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-c39adfce1320",
+  "title": "Intake and upkeep · META",
+  "blocks": [
+    {
+      "id": "META_INTAKE-intro",
+      "text": "How proposed changes are decided and how rules that stop earning their place leave. Read with [[When should a rule belong in this collection?]].",
+      "children": []
+    },
+    {
+      "id": "topic-c39adfce1320-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-META_INTAKE_001",
+          "text": "“((META_INTAKE_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_INTAKE_002",
+          "text": "“((META_INTAKE_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_INTAKE_003",
+          "text": "“((META_INTAKE_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_INTAKE_004",
+          "text": "“((META_INTAKE_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_INTAKE_005",
+          "text": "“((META_INTAKE_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-c39adfce1320-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "META_INTAKE_001",
+          "text": "Every proposed change is compared with the existing rules before anything is added, and the nearest rules are recorded with the proposal.",
+          "children": [
+            {
+              "id": "META_INTAKE_001-review",
+              "text": "[ ] Proposals are compared with existing rules first #rule [rule:: META_INTAKE_001] [tier:: T0] [status:: proposed] [pillar:: META] [topic:: INTAKE] [pack:: meta] [severity:: high] [cadence:: pr] [method:: agent] [evidence:: repo] [since:: 0.5.0]",
+              "children": [
+                {
+                  "id": "META_INTAKE_001-why",
+                  "text": "Most new ideas are already covered or are a small change to a rule that exists.",
+                  "children": []
+                },
+                {
+                  "id": "META_INTAKE_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_INTAKE_001-how",
+                      "text": "Check each intake entry for a list of nearest rules, and each rule added in a release for an intake entry.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_INTAKE_001-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_INTAKE_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_INTAKE_001-remedy",
+                      "text": "Run tools/similar.py on the proposal and record the nearest rules in the intake entry.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_INTAKE_001-source",
+                  "text": "PROPOSED - · rules/META.yaml",
+                  "children": []
+                },
+                {
+                  "id": "META_INTAKE_001-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_INTAKE_002",
+          "text": "A proposal is settled at the first step of the intake ladder that fits: no change before an amendment, an amendment before a new rule, a new rule before a new sub-dimension, a sub-dimension before a pillar.",
+          "children": [
+            {
+              "id": "META_INTAKE_002-review",
+              "text": "[ ] The smallest sufficient change is chosen #rule [rule:: META_INTAKE_002] [tier:: T0] [status:: proposed] [pillar:: META] [topic:: INTAKE] [pack:: meta] [severity:: medium] [cadence:: pr] [method:: agent] [evidence:: repo] [since:: 0.5.0]",
+              "children": [
+                {
+                  "id": "META_INTAKE_002-why",
+                  "text": "A rule set that only grows becomes too large to review, check, or follow.",
+                  "children": []
+                },
+                {
+                  "id": "META_INTAKE_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_INTAKE_002-how",
+                      "text": "For each rule, sub-dimension, or pillar added in a release, read the intake reason and judge whether an earlier ladder step would have covered it.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_INTAKE_002-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_INTAKE_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_INTAKE_002-remedy",
+                      "text": "Fold the addition into the existing rule or sub-dimension it duplicates.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_INTAKE_002-source",
+                  "text": "PROPOSED - · rules/META.yaml",
+                  "children": []
+                },
+                {
+                  "id": "META_INTAKE_002-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_INTAKE_003",
+          "text": "Every proposal has an intake entry stating its source, outcome, and reason, including proposals that changed nothing.",
+          "children": [
+            {
+              "id": "META_INTAKE_003-review",
+              "text": "[ ] Every proposal is recorded with its reason #rule [rule:: META_INTAKE_003] [tier:: T0] [status:: proposed] [pillar:: META] [topic:: INTAKE] [pack:: meta] [severity:: medium] [cadence:: pr] [method:: agent] [evidence:: repo] [since:: 0.5.0]",
+              "children": [
+                {
+                  "id": "META_INTAKE_003-why",
+                  "text": "Without the record, the same idea is argued again every few months.",
+                  "children": []
+                },
+                {
+                  "id": "META_INTAKE_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_INTAKE_003-how",
+                      "text": "Compare the rules changed in a release with the intake entries; every change must trace to one, and rejected proposals must appear too.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_INTAKE_003-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_INTAKE_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_INTAKE_003-remedy",
+                      "text": "Write the missing intake entries.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_INTAKE_003-source",
+                  "text": "PROPOSED - · rules/META.yaml",
+                  "children": []
+                },
+                {
+                  "id": "META_INTAKE_003-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_INTAKE_004",
+          "text": "Each quarter, every active rule's fail, waiver, unknown, and dispute rates are reviewed, and rules that never fail, are often waived, or are mostly unknown are amended, automated, or retired.",
+          "children": [
+            {
+              "id": "META_INTAKE_004-review",
+              "text": "[ ] Rules that stop earning their place are reviewed #rule [rule:: META_INTAKE_004] [tier:: T0] [status:: proposed] [pillar:: META] [topic:: INTAKE] [pack:: meta] [severity:: medium] [cadence:: quarterly] [method:: attestation] [evidence:: human] [since:: 0.5.0]",
+              "children": [
+                {
+                  "id": "META_INTAKE_004-why",
+                  "text": "A rule nobody fails, everybody waives, or nobody can check costs effort and tells you nothing.",
+                  "children": []
+                },
+                {
+                  "id": "META_INTAKE_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_INTAKE_004-how",
+                      "text": "Look for a current attestation of the quarterly health review and the changes that came out of it.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_INTAKE_004-method",
+                      "text": "attestation · human · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_INTAKE_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_INTAKE_004-remedy",
+                      "text": "Run the health review in INTAKE.md and record its outcome in the changelog.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_INTAKE_004-source",
+                  "text": "PROPOSED - · rules/META.yaml",
+                  "children": []
+                },
+                {
+                  "id": "META_INTAKE_004-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "META_INTAKE_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-bab6d2299ae0f1cf5c22",
+                  "text": "The statement uses 'often waived' with no threshold, so whether a rule is 'often' waived cannot be judged the same way by two reviewers.",
+                  "children": [
+                    {
+                      "id": "finding-bab6d2299ae0f1cf5c22-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-bab6d2299ae0f1cf5c22-suggest",
+                      "text": "Replace 'often waived' with a stated waiver-rate threshold, such as waived in more than a stated share of evaluations in the quarter.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|META_INTAKE_004|The statement uses 'often waived' with no threshold, so whet"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_INTAKE_005",
+          "text": "Every active rule has a recorded review of its current text that is at most 90 days old.",
+          "children": [
+            {
+              "id": "META_INTAKE_005-review",
+              "text": "[ ] Active rules are re-reviewed on a schedule #rule [rule:: META_INTAKE_005] [tier:: T0] [status:: proposed] [pillar:: META] [topic:: INTAKE] [pack:: meta] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.7.0]",
+              "children": [
+                {
+                  "id": "META_INTAKE_005-why",
+                  "text": "A rule nobody has re-read keeps being enforced after the practice, the tooling, or the wording around it has moved on.",
+                  "children": []
+                },
+                {
+                  "id": "META_INTAKE_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_INTAKE_005-how",
+                      "text": "Run the validator; it compares each active rule with its entry in rule-reviews.yaml and counts rules never reviewed, changed since review, or reviewed more than 90 days ago.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_INTAKE_005-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "META_INTAKE_005-tool",
+                      "text": "tools/validate.py",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_INTAKE_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_INTAKE_005-remedy",
+                      "text": "Open the Rule Manager, filter to rules that need review, and bless or flag each one.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_INTAKE_005-source",
+                  "text": "PROPOSED - · rules/META.yaml",
+                  "children": []
+                },
+                {
+                  "id": "META_INTAKE_005-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

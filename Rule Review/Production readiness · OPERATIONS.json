@@ -1,0 +1,260 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-d921409f32ce",
+  "title": "Production readiness · OPERATIONS",
+  "blocks": [
+    {
+      "id": "OPERATIONS_READINESS-intro",
+      "text": "What must be true before a service or feature ships. Read with [[Can this deployment be stopped and reversed?]].",
+      "children": []
+    },
+    {
+      "id": "topic-d921409f32ce-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-OPERATIONS_READINESS_001",
+          "text": "“((OPERATIONS_READINESS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_READINESS_002",
+          "text": "“((OPERATIONS_READINESS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_READINESS_003",
+          "text": "“((OPERATIONS_READINESS_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-d921409f32ce-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "OPERATIONS_READINESS_001",
+          "text": "The readiness checklist is complete before a new service, endpoint, or major feature ships.",
+          "children": [
+            {
+              "id": "OPERATIONS_READINESS_001-review",
+              "text": "[ ] Readiness checklist complete before shipping [rule:: OPERATIONS_READINESS_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_READINESS_001-why",
+                  "text": "The checklist is the last point at which missing instrumentation, timeouts, runbooks, or rollback are caught before users depend on the change.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_READINESS_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_READINESS_001-how",
+                      "text": "For the most recent new service, endpoint, or major feature, find the completed production readiness checklist in the PR, launch ticket, or release gate record; pass if every item is checked or marked not applicable with a reason before the ship date.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_READINESS_001-method",
+                      "text": "agent · platform · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_READINESS_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_READINESS_001-remedy",
+                      "text": "Add the checklist to the launch or PR template and make its completion a release gate.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_READINESS_001-source",
+                  "text": "OPERATIONAL_READINESS.md §9 · rules/OPERATIONS.yaml · OPERATIONS_READINESS_001",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_READINESS_001-scope",
+                  "text": "service pack · is_service · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_READINESS_002",
+          "text": "The service is load tested at twice the expected peak.",
+          "children": [
+            {
+              "id": "OPERATIONS_READINESS_002-review",
+              "text": "[ ] Load tested at twice expected peak [rule:: OPERATIONS_READINESS_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_READINESS_002-why",
+                  "text": "Capacity limits and saturation behavior that are not tested are first discovered during the real peak.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_READINESS_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_READINESS_002-how",
+                      "text": "Find the latest load test script and results and the stated expected peak; pass if a test at or above twice that peak was run against the current architecture and met the latency and error SLOs.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_READINESS_002-method",
+                      "text": "agent · platform · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_READINESS_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_READINESS_002-remedy",
+                      "text": "Write a load test for the critical journeys, run it at twice the expected peak, and record the results with the service.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_READINESS_002-source",
+                  "text": "OPERATIONAL_READINESS.md §9 · rules/OPERATIONS.yaml · OPERATIONS_READINESS_002",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_READINESS_002-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_READINESS_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-b1cf421174ae9f85f814",
+                  "text": "left to agent judgment but names a tool: Load testing tool such as k6, Locust, or Gatling",
+                  "children": [
+                    {
+                      "id": "finding-b1cf421174ae9f85f814-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "finding-49c9c7abe697bbd66b4c",
+                  "text": "The statement says only 'load tested at twice the expected peak', while the check also requires the test to have 'met the latency and error SLOs', a separate result that can fail while the test was run.",
+                  "children": [
+                    {
+                      "id": "finding-49c9c7abe697bbd66b4c-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-49c9c7abe697bbd66b4c-suggest",
+                      "text": "Split into a rule that a test at twice expected peak was run and a rule that the service meets its latency and error SLOs at that load.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_READINESS_003",
+          "text": "The PR template has an observability line: metrics, logs, traces, alerts added, or N/A with a reason.",
+          "children": [
+            {
+              "id": "OPERATIONS_READINESS_003-review",
+              "text": "[ ] PR template has observability line [rule:: OPERATIONS_READINESS_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_READINESS_003-why",
+                  "text": "A prompt in every PR makes instrumentation part of the change instead of something added after an incident.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_READINESS_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_READINESS_003-how",
+                      "text": "Open the pull request template; pass if it contains an observability item asking for metrics, logs, traces, and alerts added, or N/A with a reason.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_READINESS_003-method",
+                      "text": "agent · repo · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_READINESS_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_READINESS_003-remedy",
+                      "text": "Add the observability line to the pull request template.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_READINESS_003-source",
+                  "text": "OPERATIONAL_READINESS.md §11 · rules/OPERATIONS.yaml · OPERATIONS_READINESS_003",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_READINESS_003-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_READINESS_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-848515ab3123cfbf78d1",
+                  "text": "left to agent judgment but names a tool: grep on the pull request template file",
+                  "children": [
+                    {
+                      "id": "finding-848515ab3123cfbf78d1-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

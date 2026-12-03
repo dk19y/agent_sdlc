@@ -1,0 +1,531 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-6860a2448d6d",
+  "title": "Code ownership · OWNERSHIP",
+  "blocks": [
+    {
+      "id": "OWNERSHIP_CODE_OWNERS-intro",
+      "text": "Every path has an owning team whose approval is required. Read with [[Can the next maintainer find their way?]].",
+      "children": []
+    },
+    {
+      "id": "topic-6860a2448d6d-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-OWNERSHIP_CODE_OWNERS_001",
+          "text": "“((OWNERSHIP_CODE_OWNERS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_CODE_OWNERS_002",
+          "text": "“((OWNERSHIP_CODE_OWNERS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_CODE_OWNERS_003",
+          "text": "“((OWNERSHIP_CODE_OWNERS_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_CODE_OWNERS_004",
+          "text": "“((OWNERSHIP_CODE_OWNERS_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_CODE_OWNERS_005",
+          "text": "“((OWNERSHIP_CODE_OWNERS_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OWNERSHIP_CODE_OWNERS_006",
+          "text": "“((OWNERSHIP_CODE_OWNERS_006))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-6860a2448d6d-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "OWNERSHIP_CODE_OWNERS_001",
+          "text": "Every path matches a CODEOWNERS rule; CI fails on unowned paths.",
+          "children": [
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_001-review",
+              "text": "[ ] Every path has a code owner #rule [rule:: OWNERSHIP_CODE_OWNERS_001] [tier:: T1] [status:: active] [pillar:: OWNERSHIP] [topic:: CODE_OWNERS] [pack:: base] [severity:: high] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_001-why",
+                  "text": "Code with no owner has nobody accountable for reviewing changes to it or fixing it when it breaks.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_001-how",
+                      "text": "Evaluate every tracked file against the CODEOWNERS file and confirm the CI configuration has a job that fails on unmatched paths; pass if no file is unowned and the job exists.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_001-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_001-tool",
+                      "text": "CODEOWNERS coverage checker in CI (e.g. codeowners-validator, github-codeowners audit)",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_001-remedy",
+                      "text": "Add CODEOWNERS rules for the unowned paths and a CI job that fails when any path has no owner.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_001-source",
+                  "text": "[[Ownership and docs]] §1 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_001-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-069bc33784440b87dea6",
+                  "text": "The statement joins two separate conditions, 'Every path matches a CODEOWNERS rule' and 'CI fails on unowned paths', which live in different artifacts and can fail independently (full coverage with no enforcing CI job).",
+                  "children": [
+                    {
+                      "id": "finding-069bc33784440b87dea6-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: high]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-069bc33784440b87dea6-suggest",
+                      "text": "Split into one rule for CODEOWNERS coverage of every tracked path and one rule for a CI job that fails on unmatched paths.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|OWNERSHIP_CODE_OWNERS_001|The statement joins two separate conditions, 'Every path mat"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_CODE_OWNERS_002",
+          "text": "Owners are teams or groups; individuals only as secondary contacts.",
+          "children": [
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_002-review",
+              "text": "[ ] Owners are teams, not individuals #rule [rule:: OWNERSHIP_CODE_OWNERS_002] [tier:: T2] [status:: active] [pillar:: OWNERSHIP] [topic:: CODE_OWNERS] [pack:: base] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_002-why",
+                  "text": "Ownership tied to one person disappears when that person changes teams, goes on leave, or leaves.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_002-how",
+                      "text": "Parse the owners on each CODEOWNERS rule; pass if every rule lists at least one team or group handle and no rule is owned only by individual accounts.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_002-tool",
+                      "text": "CODEOWNERS validator configured to require a team handle per rule",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_002-remedy",
+                      "text": "Replace individual owners with the team handle and keep individuals only as additional contacts.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_002-source",
+                  "text": "[[Ownership and docs]] §1 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_002-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-ed4d5a2ef3931c599541",
+                  "text": "left to agent judgment but names a tool: CODEOWNERS validator configured to require a team handle per rule",
+                  "children": [
+                    {
+                      "id": "finding-ed4d5a2ef3931c599541-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|OWNERSHIP_CODE_OWNERS_002|left to agent judgment but names a tool: CODEOWNERS validato"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_CODE_OWNERS_003",
+          "text": "Every owning group has at least 2 active members.",
+          "children": [
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_003-review",
+              "text": "[ ] Owning groups have at least two members #rule [rule:: OWNERSHIP_CODE_OWNERS_003] [tier:: T2] [status:: active] [pillar:: OWNERSHIP] [topic:: CODE_OWNERS] [pack:: base] [severity:: medium] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_003-why",
+                  "text": "A group with one active member is a single person in practice, so reviews stall whenever that person is away.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_003-how",
+                      "text": "For each team named in CODEOWNERS, read its membership from the source-control platform and count members with recent review or commit activity; pass if every team has at least two.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_003-tool",
+                      "text": "Script against the platform's team-membership API",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_003-remedy",
+                      "text": "Add a second active member to each undersized group or merge it into a larger owning team.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_003-source",
+                  "text": "[[Ownership and docs]] §1 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_003-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-ddd5eb11f636e9f8da72",
+                  "text": "left to agent judgment but names a tool: Script against the platform's team-membership API",
+                  "children": [
+                    {
+                      "id": "finding-ddd5eb11f636e9f8da72-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|OWNERSHIP_CODE_OWNERS_003|left to agent judgment but names a tool: Script against the "
+                },
+                {
+                  "id": "finding-af1d4c5dfa04deb8231c",
+                  "text": "The statement says 'at least 2 active members' but 'active' is never defined in the statement, and the check only says 'recent review or commit activity' with no window.",
+                  "children": [
+                    {
+                      "id": "finding-af1d4c5dfa04deb8231c-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: low]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-af1d4c5dfa04deb8231c-suggest",
+                      "text": "Define 'active' with an explicit window in the statement, for example at least one review or commit in the last 90 days.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|OWNERSHIP_CODE_OWNERS_003|The statement says 'at least 2 active members' but 'active' "
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_CODE_OWNERS_004",
+          "text": "Branch protection requires CODEOWNERS approval.",
+          "children": [
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_004-review",
+              "text": "[ ] Branch protection requires code-owner approval #rule [rule:: OWNERSHIP_CODE_OWNERS_004] [tier:: T1] [status:: active] [pillar:: OWNERSHIP] [topic:: CODE_OWNERS] [pack:: base] [severity:: high] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_004-why",
+                  "text": "A CODEOWNERS file that is not enforced is only documentation, and changes can merge without the owner seeing them.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_004-how",
+                      "text": "Read the branch protection or ruleset settings for the default and release branches; pass if review from code owners is required and administrators cannot bypass it without a recorded override.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_004-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_004-tool",
+                      "text": "Platform API query for branch protection (e.g. gh api repos/OWNER/REPO/branches/main/protection) or OpenSSF Scorecard Branch-Protection check",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_004-remedy",
+                      "text": "Enable the require-review-from-code-owners setting on the default and release branches.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_004-source",
+                  "text": "[[Ownership and docs]] §1 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_004-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-4c5d5076d6d2f101c36d",
+                  "text": "left to agent judgment but names a tool: Platform API query for branch protection (e.g. gh api repos/OWNER/REPO/branches/main/protection) or OpenSSF Scorecard Branch-Protection check",
+                  "children": [
+                    {
+                      "id": "finding-4c5d5076d6d2f101c36d-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|OWNERSHIP_CODE_OWNERS_004|left to agent judgment but names a tool: Platform API query "
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_CODE_OWNERS_005",
+          "text": "Owners who have left or been inactive for 90 days are flagged.",
+          "children": [
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_005-review",
+              "text": "[ ] Stale owners are flagged #rule [rule:: OWNERSHIP_CODE_OWNERS_005] [tier:: T3] [status:: active] [pillar:: OWNERSHIP] [topic:: CODE_OWNERS] [pack:: base] [severity:: medium] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_005-why",
+                  "text": "Ownership records decay as people move, and a stale owner means review requests go to someone who will not answer.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_005-how",
+                      "text": "Look for a scheduled job or report that compares CODEOWNERS entries and team membership with organization membership and last activity; pass if it exists, ran recently, and flagged owners have open follow-up items.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_005-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_005-tool",
+                      "text": "Scheduled script using the platform's membership and activity APIs",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_005-remedy",
+                      "text": "Add a scheduled job that flags departed or 90-day-inactive owners and opens an issue to reassign their paths.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_005-source",
+                  "text": "[[Ownership and docs]] §1 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_005-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_005-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-ecf09d775d302cd0bb15",
+                  "text": "left to agent judgment but names a tool: Scheduled script using the platform's membership and activity APIs",
+                  "children": [
+                    {
+                      "id": "finding-ecf09d775d302cd0bb15-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|OWNERSHIP_CODE_OWNERS_005|left to agent judgment but names a tool: Scheduled script us"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OWNERSHIP_CODE_OWNERS_006",
+          "text": "IDL, `docs/adr/`, security code, CI config, and the release pipeline have dedicated owners.",
+          "children": [
+            {
+              "id": "OWNERSHIP_CODE_OWNERS_006-review",
+              "text": "[ ] Sensitive paths have dedicated owners #rule [rule:: OWNERSHIP_CODE_OWNERS_006] [tier:: T2] [status:: active] [pillar:: OWNERSHIP] [topic:: CODE_OWNERS] [pack:: base] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_006-why",
+                  "text": "Changes to contracts, security code, and the build and release path have wide blast radius and need review by people accountable for those areas.",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_006-how",
+                      "text": "Read CODEOWNERS for explicit rules covering IDL files, docs/adr/, security-relevant code, CI configuration, and release pipeline files; pass if each category that exists in the repo has its own rule naming a specific owning group rather than falling through to a catch-all.",
+                      "children": []
+                    },
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_006-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OWNERSHIP_CODE_OWNERS_006-remedy",
+                      "text": "Add explicit CODEOWNERS rules assigning each sensitive path to the group accountable for it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_006-source",
+                  "text": "[[Ownership and docs]] §1 · rules/OWNERSHIP.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OWNERSHIP_CODE_OWNERS_006-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

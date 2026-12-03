@@ -1,0 +1,235 @@
+{
+  "format": "apogee-grammar/2",
+  "title": "Product Spec",
+  "sections": [
+    {
+      "key": "promise",
+      "title": "Customer promise",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "journey",
+      "title": "First user journey",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "acceptance",
+      "title": "Acceptance scenarios",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "failures",
+      "title": "Failure cases",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "scope",
+      "title": "Non-goals",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    },
+    {
+      "key": "metrics",
+      "title": "Success measures",
+      "required": true,
+      "count": {
+        "min": 1
+      }
+    }
+  ],
+  "rules": [
+    {
+      "where": {
+        "section": "promise"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Customer promise"
+    },
+    {
+      "where": {
+        "section": "journey"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under First user journey"
+    },
+    {
+      "where": {
+        "section": "acceptance"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Acceptance scenarios"
+    },
+    {
+      "where": {
+        "section": "failures"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Failure cases"
+    },
+    {
+      "where": {
+        "section": "scope"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Non-goals"
+    },
+    {
+      "where": {
+        "section": "metrics"
+      },
+      "require": {
+        "words": {
+          "min": 1
+        }
+      },
+      "say": "Add an entry under Success measures"
+    },
+    {
+      "where": {
+        "section": "metrics"
+      },
+      "require": {
+        "all": [
+          {
+            "fields": [
+              "target"
+            ],
+            "not": {
+              "values": {
+                "target": [
+                  ""
+                ]
+              }
+            }
+          },
+          {
+            "fields": [
+              "window"
+            ],
+            "not": {
+              "values": {
+                "window": [
+                  ""
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "say": "Give each measure a [target:: …] and a [window:: …]"
+    },
+    {
+      "where": {
+        "tag": "task"
+      },
+      "require": {
+        "fields": [
+          "owner"
+        ],
+        "not": {
+          "values": {
+            "owner": [
+              ""
+            ]
+          }
+        }
+      },
+      "say": "Give this task an [owner:: name]"
+    },
+    {
+      "where": {
+        "tag": "task"
+      },
+      "require": {
+        "fields": [
+          "finish"
+        ],
+        "not": {
+          "values": {
+            "finish": [
+              ""
+            ]
+          }
+        }
+      },
+      "say": "Describe completion in [finish:: observable result]"
+    },
+    {
+      "where": {
+        "tag": "task"
+      },
+      "require": {
+        "fields": [
+          "status"
+        ],
+        "values": {
+          "status": [
+            "open",
+            "in progress",
+            "blocked",
+            "done"
+          ]
+        }
+      },
+      "say": "Set [status:: open], in progress, blocked, or done"
+    },
+    {
+      "where": {
+        "tag": "task",
+        "field": "status",
+        "is": "blocked"
+      },
+      "require": {
+        "fields": [
+          "unblock"
+        ],
+        "not": {
+          "values": {
+            "unblock": [
+              ""
+            ]
+          }
+        }
+      },
+      "say": "Name what would unblock this task in [unblock:: …]"
+    }
+  ],
+  "checks": [
+    "Could two testers independently tell whether the customer promise holds, including when something goes wrong?",
+    "Does the success measure capture a customer outcome that would change the next product decision?"
+  ]
+}

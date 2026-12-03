@@ -1,0 +1,295 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-a04128429e8f",
+  "title": "Runbooks · OPERATIONS",
+  "blocks": [
+    {
+      "id": "OPERATIONS_RUNBOOKS-intro",
+      "text": "Written procedures for every alert and common operation. Read with [[What earns a page to the on-call engineer?]].",
+      "children": []
+    },
+    {
+      "id": "topic-a04128429e8f-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-OPERATIONS_RUNBOOKS_001",
+          "text": "“((OPERATIONS_RUNBOOKS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_RUNBOOKS_002",
+          "text": "“((OPERATIONS_RUNBOOKS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_RUNBOOKS_003",
+          "text": "“((OPERATIONS_RUNBOOKS_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_RUNBOOKS_004",
+          "text": "“((OPERATIONS_RUNBOOKS_004))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-a04128429e8f-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "OPERATIONS_RUNBOOKS_001",
+          "text": "`docs/runbooks/` has a service overview: what it does, owners, dependencies, dashboards.",
+          "children": [
+            {
+              "id": "OPERATIONS_RUNBOOKS_001-review",
+              "text": "[ ] Runbook service overview exists #rule [rule:: OPERATIONS_RUNBOOKS_001] [tier:: T2] [status:: active] [pillar:: OPERATIONS] [topic:: RUNBOOKS] [pack:: service] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OPERATIONS_RUNBOOKS_001-why",
+                  "text": "A responder unfamiliar with the service needs this context before any diagnosis step makes sense.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_001-how",
+                      "text": "Open docs/runbooks/ and find the overview; pass if it states what the service does, its owners, its dependencies, and links to its dashboards.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_001-remedy",
+                      "text": "Add an overview page to docs/runbooks/ covering purpose, owners, dependencies, and dashboard links.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_001-source",
+                  "text": "[[Operational readiness]] §8 · rules/OPERATIONS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_001-scope",
+                  "text": "is_service · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_RUNBOOKS_002",
+          "text": "Every alert has a runbook entry: meaning, impact, diagnosis steps with queries, mitigation, escalation.",
+          "children": [
+            {
+              "id": "OPERATIONS_RUNBOOKS_002-review",
+              "text": "[ ] Runbook entry for every alert #rule [rule:: OPERATIONS_RUNBOOKS_002] [tier:: T2] [status:: active] [pillar:: OPERATIONS] [topic:: RUNBOOKS] [pack:: service] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OPERATIONS_RUNBOOKS_002-why",
+                  "text": "Without a written procedure, time to mitigate depends on who happens to be on call.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_002-how",
+                      "text": "List the service's alert rules and match each to an entry in docs/runbooks/; pass if every alert has an entry covering meaning, impact, diagnosis steps with queries, mitigation, and escalation.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_002-tool",
+                      "text": "Script that cross-references alert names with runbook entries",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_002-remedy",
+                      "text": "Write the missing entries from the runbook template, starting with paging alerts.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_002-source",
+                  "text": "[[Operational readiness]] §8 · rules/OPERATIONS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_002-scope",
+                  "text": "is_service · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_RUNBOOKS_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-4f18d01959063058faa4",
+                  "text": "left to agent judgment but names a tool: Script that cross-references alert names with runbook entries",
+                  "children": [
+                    {
+                      "id": "finding-4f18d01959063058faa4-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|OPERATIONS_RUNBOOKS_002|left to agent judgment but names a tool: Script that cross-r"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_RUNBOOKS_003",
+          "text": "Common operations are documented: rollback, scale, drain, toggle flag, replay queue.",
+          "children": [
+            {
+              "id": "OPERATIONS_RUNBOOKS_003-review",
+              "text": "[ ] Common operations documented #rule [rule:: OPERATIONS_RUNBOOKS_003] [tier:: T2] [status:: active] [pillar:: OPERATIONS] [topic:: RUNBOOKS] [pack:: service] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OPERATIONS_RUNBOOKS_003-why",
+                  "text": "Routine recovery operations performed from memory under pressure are slow and error-prone.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_003-how",
+                      "text": "Check docs/runbooks/ for procedures covering rollback, scale, drain, toggle feature flag, and replay queue; pass if each operation that applies to the service has concrete steps or commands.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_003-remedy",
+                      "text": "Add a common-operations page with the exact commands for each operation.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_003-source",
+                  "text": "[[Operational readiness]] §8 · rules/OPERATIONS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_003-scope",
+                  "text": "is_service · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_RUNBOOKS_004",
+          "text": "Debug tooling is documented: enabling debug logs, capturing profiles, finding a trace by ID.",
+          "children": [
+            {
+              "id": "OPERATIONS_RUNBOOKS_004-review",
+              "text": "[ ] Debug tooling documented #rule [rule:: OPERATIONS_RUNBOOKS_004] [tier:: T2] [status:: active] [pillar:: OPERATIONS] [topic:: RUNBOOKS] [pack:: service] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OPERATIONS_RUNBOOKS_004-why",
+                  "text": "Diagnostic tools that responders do not know how to use are not available when they are needed.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_004-how",
+                      "text": "Check docs/runbooks/ for instructions on enabling debug logs, capturing a profile, and finding a trace by ID; pass if all three are documented with concrete steps.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_RUNBOOKS_004-remedy",
+                      "text": "Add a debug-tooling page with the steps for each of the three tasks.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_004-source",
+                  "text": "[[Operational readiness]] §8 · rules/OPERATIONS.yaml",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_RUNBOOKS_004-scope",
+                  "text": "is_service · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

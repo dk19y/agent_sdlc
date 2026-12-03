@@ -1,0 +1,259 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-6ba140fea16f",
+  "title": "Dev loop · ENVIRONMENT",
+  "blocks": [
+    {
+      "id": "ENVIRONMENT_DEV_LOOP-intro",
+      "text": "The same run, test, and lint commands work for everyone and match CI. Read with [[What belongs on every commit?]].",
+      "children": []
+    },
+    {
+      "id": "topic-6ba140fea16f-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-ENVIRONMENT_DEV_LOOP_001",
+          "text": "“((ENVIRONMENT_DEV_LOOP_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-ENVIRONMENT_DEV_LOOP_002",
+          "text": "“((ENVIRONMENT_DEV_LOOP_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-ENVIRONMENT_DEV_LOOP_003",
+          "text": "“((ENVIRONMENT_DEV_LOOP_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-6ba140fea16f-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "ENVIRONMENT_DEV_LOOP_001",
+          "text": "`make dev`, `make test`, and `make lint` work identically for everyone.",
+          "children": [
+            {
+              "id": "ENVIRONMENT_DEV_LOOP_001-review",
+              "text": "[x] Standard dev, test, and lint commands [rule:: ENVIRONMENT_DEV_LOOP_001] [status:: active] [tier:: T1]",
+              "children": [
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_001-why",
+                  "text": "When each person runs the project differently, results cannot be compared and failures cannot be reproduced.",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_DEV_LOOP_001-how",
+                      "text": "Check that dev, test, and lint entry points (make targets or equivalents) exist, are documented, and do not depend on undeclared machine state such as globally installed tools or personal paths; pass if all three exist and run from a clean checkout after setup.",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_DEV_LOOP_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_DEV_LOOP_001-remedy",
+                      "text": "Add dev, test, and lint targets that use only the pinned toolchain and repo-local configuration.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_001-source",
+                  "text": "OWNERSHIP_AND_DOCS.md §5 · rules/ENVIRONMENT.yaml · ENVIRONMENT_DEV_LOOP_001",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_001-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_001-history",
+                  "text": "Reviewed 2026-11-22 by dhana (current at import)",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ENVIRONMENT_DEV_LOOP_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-bba5fc5e5a43a007f2f4",
+                  "text": "The statement requires that 'make dev', 'make test' and 'make lint' 'work identically for everyone', where 'identically' has no observable threshold, and the check tests different things (targets exist, are documented, do not use undeclared state).",
+                  "children": [
+                    {
+                      "id": "finding-bba5fc5e5a43a007f2f4-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-bba5fc5e5a43a007f2f4-suggest",
+                      "text": "Replace 'work identically for everyone' with the observable conditions the check uses: each target exists, is documented, and runs from a clean checkout after setup.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "ENVIRONMENT_DEV_LOOP_002",
+          "text": "The same commands run locally and in CI.",
+          "children": [
+            {
+              "id": "ENVIRONMENT_DEV_LOOP_002-review",
+              "text": "[ ] Same commands locally and in CI [rule:: ENVIRONMENT_DEV_LOOP_002] [status:: active] [tier:: T1]",
+              "children": [
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_002-why",
+                  "text": "When CI runs different commands from developers, failures cannot be reproduced locally and are debugged by pushing commits.",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_DEV_LOOP_002-how",
+                      "text": "Compare the CI workflow steps with the documented local commands; pass if CI invokes the same build, test, and lint entry points (for example make test and make lint) and does not carry its own inline versions of that logic.",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_DEV_LOOP_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_DEV_LOOP_002-remedy",
+                      "text": "Change the CI steps to call the same make targets or scripts that developers run locally.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_002-source",
+                  "text": "OWNERSHIP_AND_DOCS.md §5 · rules/ENVIRONMENT.yaml · ENVIRONMENT_DEV_LOOP_002",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_002-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "ENVIRONMENT_DEV_LOOP_003",
+          "text": "The tests for a changed module can be run on their own locally and finish in under 5 minutes.",
+          "children": [
+            {
+              "id": "ENVIRONMENT_DEV_LOOP_003-review",
+              "text": "[ ] Tests for a change run in minutes [rule:: ENVIRONMENT_DEV_LOOP_003] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_003-why",
+                  "text": "A slow loop pushes people and agents to skip running tests before pushing.",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_DEV_LOOP_003-how",
+                      "text": "Check that a documented command runs a subset of tests and that its recent duration is under the limit.",
+                      "children": []
+                    },
+                    {
+                      "id": "ENVIRONMENT_DEV_LOOP_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "ENVIRONMENT_DEV_LOOP_003-remedy",
+                      "text": "Add a focused test target and move slow suites to a separate stage.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_003-source",
+                  "text": "Proposed in the rule registry · rules/ENVIRONMENT.yaml · ENVIRONMENT_DEV_LOOP_003",
+                  "children": []
+                },
+                {
+                  "id": "ENVIRONMENT_DEV_LOOP_003-scope",
+                  "text": "base pack · Always within this pack · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ENVIRONMENT_DEV_LOOP_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-b534982fe5cc54338091",
+                  "text": "The statement joins two separate conditions, 'can be run on their own' (test isolation) and 'finish in under 5 minutes' (speed), which are fixed by different work and can fail independently.",
+                  "children": [
+                    {
+                      "id": "finding-b534982fe5cc54338091-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · high confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-b534982fe5cc54338091-suggest",
+                      "text": "Split into one rule that a documented command runs the tests for a changed module in isolation and one rule that this command finishes in under 5 minutes.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

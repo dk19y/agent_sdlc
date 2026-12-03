@@ -1,0 +1,70 @@
+{
+  "format": "apogee-outline/1",
+  "id": "reading-16",
+  "title": "Can we account for what entered the build?",
+  "blocks": [
+    {
+      "id": "reading-16-lead",
+      "text": "A library saves a few lines in the application but brings transitive packages, new licenses, and a second update schedule. The question for the reviewer extends beyond whether the import compiles.",
+      "children": []
+    },
+    {
+      "id": "reading-16-p1",
+      "text": "A dependency proposal can name the capability, owner, and alternatives. A lockfile then makes the selected versions inspectable when two builders produce different results.",
+      "children": [
+        {
+          "id": "reading-16-quote-SECURITY_DEPENDENCIES_001",
+          "text": "“((SECURITY_DEPENDENCIES_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-16-quote-SECURITY_DEPENDENCIES_009",
+          "text": "“((SECURITY_DEPENDENCIES_009))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-16-p2",
+      "text": "The shipped binary raises another question. Its inventory describes the components inside it. Its provenance connects that particular artifact to the build that produced it. A team investigating a release may need both records.",
+      "children": [
+        {
+          "id": "reading-16-quote-SECURITY_SUPPLY_CHAIN_004",
+          "text": "“((SECURITY_SUPPLY_CHAIN_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-16-quote-SECURITY_SUPPLY_CHAIN_005",
+          "text": "“((SECURITY_SUPPLY_CHAIN_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-16-question",
+      "text": "Starting with a shipped artifact, could you identify its inputs, its builder, and the owner of a dependency update?",
+      "children": [],
+      "type": "question"
+    },
+    {
+      "id": "reading-16-library",
+      "text": "Read the complete rules for this decision",
+      "children": [
+        {
+          "id": "reading-16-link-SECURITY_DEPENDENCIES",
+          "text": "[[Dependency governance · SECURITY]] · 9 rules",
+          "children": []
+        },
+        {
+          "id": "reading-16-link-SECURITY_SUPPLY_CHAIN",
+          "text": "[[Supply chain · SECURITY]] · 6 rules",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

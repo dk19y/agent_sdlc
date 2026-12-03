@@ -1,0 +1,130 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-1d167ce1c8ce",
+  "title": "Toil · OPERATIONS",
+  "blocks": [
+    {
+      "id": "OPERATIONS_TOIL-intro",
+      "text": "Manual, repetitive operational work is measured and capped. Read with [[What earns a page to the on-call engineer?]].",
+      "children": []
+    },
+    {
+      "id": "topic-1d167ce1c8ce-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-OPERATIONS_TOIL_001",
+          "text": "“((OPERATIONS_TOIL_001))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-1d167ce1c8ce-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "OPERATIONS_TOIL_001",
+          "text": "Toil (manual, repetitive, automatable work) is measured and capped.",
+          "children": [
+            {
+              "id": "OPERATIONS_TOIL_001-review",
+              "text": "[ ] Toil measured and capped #rule [rule:: OPERATIONS_TOIL_001] [tier:: T3] [status:: active] [pillar:: OPERATIONS] [topic:: TOIL] [pack:: service] [severity:: medium] [cadence:: quarterly] [method:: attestation] [evidence:: human] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "OPERATIONS_TOIL_001-why",
+                  "text": "Unmeasured manual work grows with load until it crowds out engineering work.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TOIL_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TOIL_001-how",
+                      "text": "Ask the owning team for a recorded attestation, or a tracker report, showing the share of time spent on toil and the cap they hold it to; pass if toil is measured on a regular cadence, a cap is stated, and exceeding it triggers automation work.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_TOIL_001-method",
+                      "text": "attestation · human · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TOIL_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_TOIL_001-remedy",
+                      "text": "Track time spent on manual operational work, set a cap such as a percentage of team time, and prioritize automation when the cap is exceeded.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_TOIL_001-source",
+                  "text": "[[Foundations]] §5 · rules/OPERATIONS.yaml · discipline document gap",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_TOIL_001-scope",
+                  "text": "is_service · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_TOIL_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-287304d530bb4ffe2fb9",
+                  "text": "'Toil ... is measured and capped' joins measurement on a regular cadence with a stated cap, and a team can measure toil without holding any cap.",
+                  "children": [
+                    {
+                      "id": "finding-287304d530bb4ffe2fb9-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-287304d530bb4ffe2fb9-suggest",
+                      "text": "Split into a toil-measurement rule and a toil-cap rule that triggers automation work when exceeded.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|OPERATIONS_TOIL_001|'Toil ... is measured and capped' joins measurement on a reg"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_TOIL-findings",
+          "text": "Findings about this group",
+          "children": [
+            {
+              "id": "finding-c31f801574bc088d5cef",
+              "text": "has 1 rules; a sub-dimension holds 2 to 15",
+              "children": [
+                {
+                  "id": "finding-c31f801574bc088d5cef-source",
+                  "text": "((META_TREE_002)) [source:: validator] [decision:: open]",
+                  "children": []
+                }
+              ],
+              "upstreamKey": "validator|META_TREE_002|OPERATIONS_TOIL|has 1 rules; a sub-dimension holds 2 to 15"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

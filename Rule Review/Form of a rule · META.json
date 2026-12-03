@@ -1,0 +1,637 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-6642ebcd18e3",
+  "title": "Form of a rule · META",
+  "blocks": [
+    {
+      "id": "META_RULE_FORM-intro",
+      "text": "What makes a statement a rule and how it is written. Read with [[When should a rule belong in this collection?]].",
+      "children": []
+    },
+    {
+      "id": "topic-6642ebcd18e3-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-META_RULE_FORM_001",
+          "text": "“((META_RULE_FORM_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_RULE_FORM_002",
+          "text": "“((META_RULE_FORM_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_RULE_FORM_003",
+          "text": "“((META_RULE_FORM_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_RULE_FORM_004",
+          "text": "“((META_RULE_FORM_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_RULE_FORM_005",
+          "text": "“((META_RULE_FORM_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_RULE_FORM_006",
+          "text": "“((META_RULE_FORM_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_RULE_FORM_007",
+          "text": "“((META_RULE_FORM_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_RULE_FORM_008",
+          "text": "“((META_RULE_FORM_008))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_RULE_FORM_009",
+          "text": "“((META_RULE_FORM_009))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-META_RULE_FORM_010",
+          "text": "“((META_RULE_FORM_010))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-6642ebcd18e3-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "META_RULE_FORM_001",
+          "text": "Every rule states one pass condition that two reviewers would judge the same way.",
+          "children": [
+            {
+              "id": "META_RULE_FORM_001-review",
+              "text": "[ ] A rule states one checkable pass condition [rule:: META_RULE_FORM_001] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_RULE_FORM_001-why",
+                  "text": "A statement that cannot be judged pass or fail produces arguments, not findings.",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_001-how",
+                      "text": "Read each statement; flag any that bundles several conditions or depends on taste.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_RULE_FORM_001-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_001-remedy",
+                      "text": "Split the rule or rewrite it around one observable condition.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_001-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_RULE_FORM_001",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_001-scope",
+                  "text": "meta pack · Always within this pack · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_RULE_FORM_002",
+          "text": "A rule names no specific incident, person, date, or one-off system; it would make sense to someone who was not there.",
+          "children": [
+            {
+              "id": "META_RULE_FORM_002-review",
+              "text": "[ ] A rule is a principle, not an incident [rule:: META_RULE_FORM_002] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_RULE_FORM_002-why",
+                  "text": "A rule written straight after a failure overfits to it and stops applying.",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_002-how",
+                      "text": "Flag statements, rationales, and check instructions that reference a particular event or only make sense with its backstory.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_RULE_FORM_002-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_002-remedy",
+                      "text": "Keep the principle and delete the story.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_002-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_RULE_FORM_002",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_002-scope",
+                  "text": "meta pack · Always within this pack · medium severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_RULE_FORM_003",
+          "text": "Every rule has all required fields, and every enumerated field holds a value from its closed vocabulary.",
+          "children": [
+            {
+              "id": "META_RULE_FORM_003-review",
+              "text": "[ ] Records are complete and use closed vocabularies [rule:: META_RULE_FORM_003] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_RULE_FORM_003-why",
+                  "text": "Agents and tools read these records mechanically; one malformed record breaks the run.",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_003-how",
+                      "text": "Run the validator; it must report no structural errors.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_RULE_FORM_003-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_003-remedy",
+                      "text": "Fix the fields the validator names.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_003-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_RULE_FORM_003",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_003-scope",
+                  "text": "meta pack · Always within this pack · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_RULE_FORM_004",
+          "text": "Every active rule cites a discipline document and section that states it; only proposed rules may be unsourced.",
+          "children": [
+            {
+              "id": "META_RULE_FORM_004-review",
+              "text": "[ ] Active rules cite the document stating them [rule:: META_RULE_FORM_004] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_RULE_FORM_004-why",
+                  "text": "A rule with no written source has no place where its reasoning can be read or challenged.",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_004-how",
+                      "text": "Run the validator; no active rule may have the source PROPOSED or a missing document.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_RULE_FORM_004-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_004-remedy",
+                      "text": "Write the rule into the discipline document before activating it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_004-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_RULE_FORM_004",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_004-scope",
+                  "text": "meta pack · Always within this pack · medium severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_RULE_FORM_005",
+          "text": "A statement that cannot be checked by a tool, an agent, or an expiring attestation is kept as a guideline in FOUNDATIONS.md, not as a rule.",
+          "children": [
+            {
+              "id": "META_RULE_FORM_005-review",
+              "text": "[ ] What cannot be checked is a guideline [rule:: META_RULE_FORM_005] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_RULE_FORM_005-why",
+                  "text": "Uncheckable rules dilute the meaning of passing.",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_005-how",
+                      "text": "Flag rules whose check instructions give no observable evidence.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_RULE_FORM_005-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_005-remedy",
+                      "text": "Move the statement to FOUNDATIONS.md or give it a real check.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_005-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_RULE_FORM_005",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_005-scope",
+                  "text": "meta pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_RULE_FORM_006",
+          "text": "Every title is a phrase of at most 8 words that names the rule's subject, with no word of obligation and no trailing period.",
+          "children": [
+            {
+              "id": "META_RULE_FORM_006-review",
+              "text": "[ ] Titles name the subject [rule:: META_RULE_FORM_006] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_RULE_FORM_006-why",
+                  "text": "Titles fill report tables, where a sentence or an instruction reads as noise.",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_006-how",
+                      "text": "Run the validator; it flags titles with a word of obligation or a trailing period, and titles longer than 8 words.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_RULE_FORM_006-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_006-remedy",
+                      "text": "Rewrite the title as a short phrase naming what the rule is about.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_006-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_RULE_FORM_006",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_006-scope",
+                  "text": "meta pack · Always within this pack · low severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_RULE_FORM_007",
+          "text": "Every statement is one present-tense sentence of at most 40 words describing the state in which the rule passes, with no word of obligation and no word of taste.",
+          "children": [
+            {
+              "id": "META_RULE_FORM_007-review",
+              "text": "[ ] Statements describe the passing state [rule:: META_RULE_FORM_007] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_RULE_FORM_007-why",
+                  "text": "A statement written as an instruction or with a word two reviewers read differently cannot be judged pass or fail.",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_007-how",
+                      "text": "Run the validator; it flags statements containing a listed word of obligation or taste, statements over 40 words, and statements with no closing period.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_RULE_FORM_007-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_007-remedy",
+                      "text": "Rewrite the statement as what is observably true when the rule passes, with a number in place of any word of taste.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_007-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_RULE_FORM_007",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_007-scope",
+                  "text": "meta pack · Always within this pack · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_RULE_FORM_008",
+          "text": "Every rule's check instructions test the same scope and the same threshold as its statement, and say where to look and what counts as a pass.",
+          "children": [
+            {
+              "id": "META_RULE_FORM_008-review",
+              "text": "[ ] The check tests what the statement says [rule:: META_RULE_FORM_008] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_RULE_FORM_008-why",
+                  "text": "When the check tests less than the statement claims, an app passes a rule it does not meet.",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_008-how",
+                      "text": "Read each statement beside its check instructions; flag any condition, scope, or threshold in one that is absent or different in the other.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_RULE_FORM_008-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_008-remedy",
+                      "text": "Change the check to test every condition in the statement, or narrow the statement to what the check tests.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_008-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_RULE_FORM_008",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_008-scope",
+                  "text": "meta pack · Always within this pack · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_RULE_FORM_009",
+          "text": "Every rationale is one sentence of at most 40 words naming the failure the rule prevents, without restating the rule.",
+          "children": [
+            {
+              "id": "META_RULE_FORM_009-review",
+              "text": "[ ] Rationales name the failure prevented [rule:: META_RULE_FORM_009] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_RULE_FORM_009-why",
+                  "text": "A report quotes the rationale as its explanation, and a rationale that restates the rule explains nothing.",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_009-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_009-how",
+                      "text": "Run the validator for the listed empty phrases and for length; then read each rationale and flag any that only restates its statement.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_RULE_FORM_009-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_009-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_009-remedy",
+                      "text": "Replace the rationale with the concrete thing that goes wrong when the rule is broken.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_009-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_RULE_FORM_009",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_009-scope",
+                  "text": "meta pack · Always within this pack · medium severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "META_RULE_FORM_010",
+          "text": "Every remediation is one imperative sentence that gives the usual fix and ends with a period.",
+          "children": [
+            {
+              "id": "META_RULE_FORM_010-review",
+              "text": "[ ] Remediations are written as instructions [rule:: META_RULE_FORM_010] [status:: proposed] [tier:: T0]",
+              "children": [
+                {
+                  "id": "META_RULE_FORM_010-why",
+                  "text": "The remediation is the line a team acts on, so it has to say what to do.",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_010-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_010-how",
+                      "text": "Run the validator; it flags remediations that do not begin with an instruction or have no closing period.",
+                      "children": []
+                    },
+                    {
+                      "id": "META_RULE_FORM_010-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_010-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "META_RULE_FORM_010-remedy",
+                      "text": "Rewrite the remediation to begin with the action to take.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "META_RULE_FORM_010-source",
+                  "text": "Proposed in the rule registry · rules/META.yaml · META_RULE_FORM_010",
+                  "children": []
+                },
+                {
+                  "id": "META_RULE_FORM_010-scope",
+                  "text": "meta pack · Always within this pack · low severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

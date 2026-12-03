@@ -1,0 +1,29 @@
+pillar: DOCS
+rules_reviewed: 22
+findings:
+  - rule_id: DOCS_STANDARDS_002
+    meta_rule: META_TIERS_001
+    suggested_tier: 1
+    explanation: "The root files (README, CONTRIBUTING, CODEOWNERS, GLOSSARY, CHANGELOG) are cheap to add and are the same files that DOCS_STANDARDS_003, ENVIRONMENT_ONBOARDING_002 and the T1 column of the matrix already place at T1, so a second contributor needs them before T2."
+    suggestion: "Move the root-file part to T1 and keep the docs/ subfolder part at T2, or move the whole rule to T1."
+    confidence: medium
+  - rule_id: DOCS_STANDARDS_004
+    meta_rule: META_RULE_FORM_005
+    explanation: "The check asks a reviewer to judge whether each sampled document is 'clearly' a tutorial, how-to, reference or explanation, which gives no observable criterion to look at."
+    suggestion: "Rewrite check.how to look for tutorial, how-to, reference and explanation folders or a Diataxis type label in front matter on each document."
+    confidence: low
+  - rule_id: DOCS_STANDARDS_009
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins two separate conditions, 'Docs carry an owner' and 'docs untouched for 12 months are reviewed or deleted', which need different fixes (assigning owners versus running a freshness review)."
+    suggestion: "Split into one rule that every doc has an owner and one rule that docs untouched for 12 months have a recorded review or are removed."
+    confidence: medium
+  - rule_id: DOCS_ARCHITECTURE_002
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement says 'Complex containers' with no threshold, and the check depends on 'many modules' or 'several internal subsystems', which are not defined numerically."
+    suggestion: "Define complex with a numeric threshold, for example more than N modules or more than M internal subsystems, in the statement."
+    confidence: medium
+  - rule_id: DOCS_ARCHITECTURE_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins two separate conditions, 'use glossary vocabulary' and 'are updated in the same PR as the architectural change', which are checked against different evidence and fixed by different work (renaming versus process)."
+    suggestion: "Split into one rule for glossary naming of diagram elements and one rule for diagrams changing in the same PR as the architectural change."
+    confidence: medium

@@ -1,0 +1,46 @@
+pillar: QUALITY
+rules_reviewed: 45
+findings:
+  - rule_id: QUALITY_GATES_002
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement bundles 'size/complexity, IDL sync and breaking-change, and glossary checks', which are separate CI jobs fixed by different work, and check.how passes only if all of them run and are required, so a report could not say 'size checks are required but the glossary check is not'."
+    suggestion: "Split into one rule per check family (size and complexity on PRs, IDL sync and breaking-change on PRs, glossary check on PRs), each with its own required-status pass condition."
+    confidence: high
+
+  - rule_id: QUALITY_GATES_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins 'zero unjustified exceptions' with 'all gates green', which are separate states fixed by different work (allowlist cleanup versus pipeline wiring), and check.how also requires that recent releases were cut from green commits."
+    suggestion: "Split into a pipeline rule (the release job blocks on every quality gate) and an allowlist rule (the release has zero exceptions lacking a reason or owner)."
+    confidence: medium
+
+  - rule_id: QUALITY_EXCEPTIONS_003
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement 'reviewed periodically and shrinks over time' bundles a review cadence with a trend, and check.how passes on 'the entry count is not trending up', which is a weaker condition than 'shrinks', so a reviewer could not tell which one failed."
+    suggestion: "Split into a review-cadence rule and a trend rule, and state the trend as a threshold, for example the entry count must not rise between review cycles."
+    confidence: medium
+
+  - rule_id: QUALITY_HYGIENE_008
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement requires that every suppression carries a written reason and that 'unexplained ones fail the build', and check.how passes only if both hold, although the reasons and the CI enforcement are fixed by different work."
+    suggestion: "Split into a reason rule (every suppression names the rule and gives a reason) and a CI enforcement rule (the build fails on any suppression without a reason)."
+    confidence: medium
+
+  - rule_id: QUALITY_NAMING_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement covers 'numeric or version suffixes' but its examples 'customerNew' and 'handlerFinal' are word suffixes, and check.how also bans New, Old, Final, Temp, and Copy, so the stated pass condition and the checked one differ."
+    suggestion: "Make the statement name the suffix families the check uses, or split numeric and version suffixes from word suffixes into two rules."
+    confidence: medium
+
+  - rule_id: QUALITY_SIZE_007
+    meta_rule: META_TIERS_001
+    explanation: "A copy-paste detector run with a single 3% threshold is one tool and one setting, and it serves change safety for a second contributor ('the copy that gets missed becomes a defect'), yet the rule sits at T2 with no cost argument for the higher tier."
+    suggestion: "Move to T1 as a PR-level duplication report that uses the existing exceptions allowlist for legacy clones."
+    suggested_tier: 1
+    confidence: low
+
+  - rule_id: QUALITY_TYPES_003
+    meta_rule: META_TIERS_001
+    explanation: "Banning 'any / Any / interface{} / Object' in exported signatures is one linter rule with a bounded fix, and it protects every caller a second contributor touches, yet it sits at T2 while the T1 type rules already require strict checking."
+    suggestion: "Move to T1 as a linter rule over exported signatures, with the existing allowlist covering the current backlog."
+    suggested_tier: 1
+    confidence: low

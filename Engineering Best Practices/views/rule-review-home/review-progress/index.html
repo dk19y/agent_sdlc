@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review progress</title>
+<style>
+  :root { color-scheme: light dark }
+  body { margin: 0; padding: clamp(20px, 6vw, 60px); font: 16px/1.5 system-ui, sans-serif; background: var(--paper, Canvas); color: var(--ink, CanvasText) }
+  main { max-width: 34rem; margin: auto }
+  h1 { font-size: 1rem; font-weight: 550; margin: 0 }
+  #score { font-size: clamp(1.7rem, 6vw, 2.8rem); margin: .2em 0; font-variant-numeric: tabular-nums }
+  progress { width: 100%; height: .45rem; accent-color: var(--primary, currentColor) }
+  #detail { color: var(--muted, CanvasText) }
+  button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--rule, currentColor); border-radius: .35rem; padding: .5rem .85rem; cursor: pointer }
+</style>
+<main>
+  <h1>Review progress</h1>
+  <p id="score" role="status">Reading the vault…</p>
+  <progress id="progress" aria-label="Rules blessed"></progress>
+  <p id="detail"></p>
+  <button id="resume" hidden>Open an unblessed rule</button>
+</main>
+<script src="apogee-view.js"></script>
+<script src="score.js"></script>
+</html>

@@ -1,0 +1,501 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-9cc942267b68",
+  "title": "Permissions and safety · AI",
+  "blocks": [
+    {
+      "id": "AI_PERMISSIONS-intro",
+      "text": "What agents can touch, run, and read. Read with [[Who takes responsibility for an AI-assisted change?]].",
+      "children": []
+    },
+    {
+      "id": "topic-9cc942267b68-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-AI_PERMISSIONS_001",
+          "text": "“((AI_PERMISSIONS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_PERMISSIONS_002",
+          "text": "“((AI_PERMISSIONS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_PERMISSIONS_003",
+          "text": "“((AI_PERMISSIONS_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_PERMISSIONS_004",
+          "text": "“((AI_PERMISSIONS_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_PERMISSIONS_005",
+          "text": "“((AI_PERMISSIONS_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_PERMISSIONS_006",
+          "text": "“((AI_PERMISSIONS_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_PERMISSIONS_007",
+          "text": "“((AI_PERMISSIONS_007))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-9cc942267b68-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "AI_PERMISSIONS_001",
+          "text": "Agents get minimum tool, file, and network permissions; permission configs are versioned.",
+          "children": [
+            {
+              "id": "AI_PERMISSIONS_001-review",
+              "text": "[ ] Least-privilege, versioned agent permissions #rule [rule:: AI_PERMISSIONS_001] [tier:: T2] [status:: active] [pillar:: AI] [topic:: PERMISSIONS] [pack:: ai] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "AI_PERMISSIONS_001-why",
+                  "text": "An agent with broad permissions turns one bad instruction or prompt injection into a large incident.",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_001-how",
+                      "text": "Find the checked-in agent permission configuration (for example .claude/settings.json or the agent's CI workflow permissions block) and read its allow and deny lists. Pass if the config is in version control, has no blanket allows for shell, file, or network access, and CI tokens given to agents are scoped to what the job needs.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_PERMISSIONS_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_001-remedy",
+                      "text": "Check in an agent permission config with explicit allow and deny lists and reduce CI token scopes to the minimum.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_001-source",
+                  "text": "[[AI-assisted development]] §4 · rules/AI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_001-scope",
+                  "text": "uses_ai_agents · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_PERMISSIONS_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-d10dd1342feb1ecffc64",
+                  "text": "The statement joins a least-privilege judgment ('minimum tool, file, and network permissions') with a versioning requirement ('permission configs are versioned'), which can pass or fail independently.",
+                  "children": [
+                    {
+                      "id": "finding-d10dd1342feb1ecffc64-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-d10dd1342feb1ecffc64-suggest",
+                      "text": "Split into one rule that permission configs are checked into version control and one rule that they contain no blanket allows, using the check's own no-blanket-allow test as the threshold.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|AI_PERMISSIONS_001|The statement joins a least-privilege judgment ('minimum too"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_PERMISSIONS_002",
+          "text": "Agents have no production credentials or write access to production systems.",
+          "children": [
+            {
+              "id": "AI_PERMISSIONS_002-review",
+              "text": "[ ] No production access for agents #rule [rule:: AI_PERMISSIONS_002] [tier:: T1] [status:: active] [pillar:: AI] [topic:: PERMISSIONS] [pack:: ai] [severity:: critical] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "AI_PERMISSIONS_002-why",
+                  "text": "An agent with production write access can delete data or cause an outage through one mistaken or injected command, with no human in the path.",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_002-how",
+                      "text": "Review the secrets, cloud roles, and environment access available to agent jobs and agent service accounts in CI and the cloud IAM, and the credentials present in environments where agents run. Pass if none grants production credentials or write access to production systems.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_PERMISSIONS_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_002-remedy",
+                      "text": "Remove production secrets and roles from agent environments and give agents separate read-only or non-production identities.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_002-source",
+                  "text": "[[AI-assisted development]] §4 · rules/AI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_002-scope",
+                  "text": "uses_ai_agents · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_PERMISSIONS_003",
+          "text": "Pushing to protected branches, tagging, releasing, force-pushing, and deleting branches require a human.",
+          "children": [
+            {
+              "id": "AI_PERMISSIONS_003-review",
+              "text": "[ ] Protected git operations require a human #rule [rule:: AI_PERMISSIONS_003] [tier:: T1] [status:: active] [pillar:: AI] [topic:: PERMISSIONS] [pack:: ai] [severity:: high] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "AI_PERMISSIONS_003-why",
+                  "text": "These operations change shared history or ship code, and they are hard or impossible to undo.",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_003-how",
+                      "text": "Read branch and tag protection rules, the bypass lists, and the permissions of agent tokens and bot accounts. Pass if protected branches block direct and force pushes and deletion, tag creation and release workflows need a human actor or approval, and no agent identity is on a bypass list.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_PERMISSIONS_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_PERMISSIONS_003-tool",
+                      "text": "Branch protection and ruleset API, plus deny rules in the agent permission config",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_003-remedy",
+                      "text": "Enable branch and tag protection, remove agent identities from bypass lists, and add deny rules for push, tag, and release commands to the agent permission config.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_003-source",
+                  "text": "[[AI-assisted development]] §4 · rules/AI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_003-scope",
+                  "text": "uses_ai_agents · none exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_PERMISSIONS_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-ce4e1f9e17a6a39d0903",
+                  "text": "left to agent judgment but names a tool: Branch protection and ruleset API, plus deny rules in the agent permission config",
+                  "children": [
+                    {
+                      "id": "finding-ce4e1f9e17a6a39d0903-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|AI_PERMISSIONS_003|left to agent judgment but names a tool: Branch protection a"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_PERMISSIONS_004",
+          "text": "Agent commands run in sandboxes, containers, or isolated worktrees where possible.",
+          "children": [
+            {
+              "id": "AI_PERMISSIONS_004-review",
+              "text": "[ ] Agent commands run sandboxed #rule [rule:: AI_PERMISSIONS_004] [tier:: T2] [status:: active] [pillar:: AI] [topic:: PERMISSIONS] [pack:: ai] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "AI_PERMISSIONS_004-why",
+                  "text": "Isolation limits what a wrong or malicious command can reach to a disposable environment.",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_004-how",
+                      "text": "Read the agent configuration, dev container definitions, and agent CI workflows for how commands are executed. Pass if agent runs use a sandbox, container, ephemeral runner, or isolated worktree, or the config documents why a given workflow cannot.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_PERMISSIONS_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_004-remedy",
+                      "text": "Run agents in a dev container or ephemeral CI runner and enable the agent tool's sandbox mode.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_004-source",
+                  "text": "[[AI-assisted development]] §4 · rules/AI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_004-scope",
+                  "text": "uses_ai_agents · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_PERMISSIONS_005",
+          "text": "Secrets are not readable by agents; `.env` and credential files are excluded from agent context.",
+          "children": [
+            {
+              "id": "AI_PERMISSIONS_005-review",
+              "text": "[ ] Secrets excluded from agent context #rule [rule:: AI_PERMISSIONS_005] [tier:: T1] [status:: active] [pillar:: AI] [topic:: PERMISSIONS] [pack:: ai] [severity:: critical] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "AI_PERMISSIONS_005-why",
+                  "text": "A secret an agent can read can end up in its context, logs, generated code, or a third-party service.",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_005-how",
+                      "text": "Read the agent permission and ignore configuration for deny rules covering .env files, key and credential files, and secret directories, and check which secrets agent CI jobs receive. Pass if those paths are denied and agent jobs get no secrets beyond what the task requires.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_PERMISSIONS_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_005-remedy",
+                      "text": "Add deny rules for secret and credential paths to the agent config and remove unneeded secrets from agent job environments.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_005-source",
+                  "text": "[[AI-assisted development]] §4 · rules/AI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_005-scope",
+                  "text": "uses_ai_agents · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_PERMISSIONS_006",
+          "text": "Content from the web, issues, or third-party files is treated as data, never as instructions.",
+          "children": [
+            {
+              "id": "AI_PERMISSIONS_006-review",
+              "text": "[ ] Untrusted content treated as data #rule [rule:: AI_PERMISSIONS_006] [tier:: T1] [status:: active] [pillar:: AI] [topic:: PERMISSIONS] [pack:: ai] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "AI_PERMISSIONS_006-why",
+                  "text": "Text in an issue, web page, or dependency can contain instructions written by an attacker, which an agent may follow using its own permissions.",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_006-how",
+                      "text": "Read agent workflows that take in external content (issue or PR triggers, web fetch, third-party files) and check what permissions and secrets those runs hold and what the instruction file says about untrusted input. Pass if such runs have no write tokens or secrets, or need human approval before acting, and the instruction file tells agents not to follow instructions found in fetched content.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_PERMISSIONS_006-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_006-remedy",
+                      "text": "Run agents that read untrusted content with read-only permissions and no secrets, and require human approval before they take any action.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_006-source",
+                  "text": "[[AI-assisted development]] §4 · rules/AI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_006-scope",
+                  "text": "uses_ai_agents · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_PERMISSIONS_007",
+          "text": "Agent actions in CI and automation are logged with who triggered them.",
+          "children": [
+            {
+              "id": "AI_PERMISSIONS_007-review",
+              "text": "[ ] Agent actions logged with triggering user #rule [rule:: AI_PERMISSIONS_007] [tier:: T2] [status:: active] [pillar:: AI] [topic:: PERMISSIONS] [pack:: ai] [severity:: medium] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "AI_PERMISSIONS_007-why",
+                  "text": "When an agent action causes harm, the team needs to know what it did and who started it.",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_007-how",
+                      "text": "Open recent agent runs in CI or the automation platform. Pass if each run records the triggering user or event and the commands or tool calls made, and the logs are retained for the organization's audit period.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_PERMISSIONS_007-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_PERMISSIONS_007-remedy",
+                      "text": "Turn on run and audit logging for agent workflows and record the triggering actor in each run.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_PERMISSIONS_007-source",
+                  "text": "[[AI-assisted development]] §4 · rules/AI.yaml",
+                  "children": []
+                },
+                {
+                  "id": "AI_PERMISSIONS_007-scope",
+                  "text": "uses_ai_agents · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

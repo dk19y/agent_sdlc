@@ -1,0 +1,1004 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-8a48603c06bd",
+  "title": "Metrics · OPERATIONS",
+  "blocks": [
+    {
+      "id": "OPERATIONS_METRICS-intro",
+      "text": "What is measured and how metrics are named, labeled, and documented. Read with [[Can one failed request explain itself?]].",
+      "children": []
+    },
+    {
+      "id": "topic-8a48603c06bd-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-OPERATIONS_METRICS_001",
+          "text": "“((OPERATIONS_METRICS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_002",
+          "text": "“((OPERATIONS_METRICS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_003",
+          "text": "“((OPERATIONS_METRICS_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_004",
+          "text": "“((OPERATIONS_METRICS_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_005",
+          "text": "“((OPERATIONS_METRICS_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_006",
+          "text": "“((OPERATIONS_METRICS_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_007",
+          "text": "“((OPERATIONS_METRICS_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_008",
+          "text": "“((OPERATIONS_METRICS_008))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_009",
+          "text": "“((OPERATIONS_METRICS_009))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_010",
+          "text": "“((OPERATIONS_METRICS_010))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_011",
+          "text": "“((OPERATIONS_METRICS_011))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_012",
+          "text": "“((OPERATIONS_METRICS_012))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_013",
+          "text": "“((OPERATIONS_METRICS_013))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-OPERATIONS_METRICS_014",
+          "text": "“((OPERATIONS_METRICS_014))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-8a48603c06bd-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "OPERATIONS_METRICS_001",
+          "text": "Every request-serving endpoint emits rate, errors, and duration (RED).",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_001-review",
+              "text": "[ ] RED metrics on every endpoint [rule:: OPERATIONS_METRICS_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_001-why",
+                  "text": "Without rate, errors, and duration per endpoint there is no way to tell whether users are being served or to build SLOs and alerts.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_001-how",
+                      "text": "List the request-serving endpoints and confirm each emits request count, error count, and a duration histogram, either directly or through shared server middleware; pass if no endpoint bypasses the instrumentation.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_001-remedy",
+                      "text": "Install server middleware or an interceptor that records rate, errors, and duration for every route.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_001-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_001",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_001-scope",
+                  "text": "service pack · is_service · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_002",
+          "text": "Every resource (pools, queues, threads, disks) emits utilization, saturation, and errors (USE).",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_002-review",
+              "text": "[ ] USE metrics for every resource [rule:: OPERATIONS_METRICS_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_002-why",
+                  "text": "Resource exhaustion is a common outage cause and is invisible until utilization and saturation are measured.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_002-how",
+                      "text": "Identify connection pools, internal queues, thread or worker pools, and disks the service uses; pass if each exposes utilization, saturation (waiters or backlog), and error metrics.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_002-remedy",
+                      "text": "Enable the built-in metrics of each pool or executor, or wrap it to export utilization, saturation, and errors.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_002-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_002",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_002-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_003",
+          "text": "Every outbound dependency call emits rate, errors, and duration per dependency.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_003-review",
+              "text": "[ ] RED metrics per outbound dependency [rule:: OPERATIONS_METRICS_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_003-why",
+                  "text": "Per-dependency metrics are what let responders tell a local fault from a failing downstream.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_003-how",
+                      "text": "List outbound clients (HTTP, RPC, database, cache, external APIs) and confirm each call path records count, errors, and duration with a label identifying the dependency; pass if every dependency is covered.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_003-remedy",
+                      "text": "Instrument the shared client wrapper or use client instrumentation libraries so every outbound call records rate, errors, and duration labeled by dependency.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_003-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_003",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_003-scope",
+                  "text": "service pack · is_service, makes_outbound_calls · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_004",
+          "text": "Every queue or async job emits enqueue rate, processing rate, depth, oldest-item age, failures, and retries.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_004-review",
+              "text": "[ ] Queue and job metrics emitted [rule:: OPERATIONS_METRICS_004] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_004-why",
+                  "text": "A stalled or backlogged queue produces no request errors, so it stays hidden unless depth and age are measured.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_004-how",
+                      "text": "For each queue and async job type, look for metrics covering enqueue rate, processing rate, depth, oldest-item age, failures, and retries; pass if all six exist for every queue or job.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_004-remedy",
+                      "text": "Add the missing metrics in the queue client or worker framework, including a gauge for the age of the oldest unprocessed item.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_004-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_004",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_004-scope",
+                  "text": "service pack · is_service, uses_queues · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_005",
+          "text": "Every cache emits hit rate, miss rate, evictions, and size.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_005-review",
+              "text": "[ ] Cache metrics emitted [rule:: OPERATIONS_METRICS_005] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_005-why",
+                  "text": "A cache that silently stops hitting shifts its full load onto the backing store and looks like an unrelated latency problem.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_005-how",
+                      "text": "For each cache, confirm metrics exist for hits, misses, evictions, and size; pass if all four are emitted per cache.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_005-remedy",
+                      "text": "Enable the cache library's statistics export or wrap cache access to count hits, misses, and evictions and report size.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_005-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_005",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_005-scope",
+                  "text": "service pack · is_service, uses_cache · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_006",
+          "text": "Key domain outcomes are emitted as business-event metrics.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_006-review",
+              "text": "[ ] Business-event metrics for domain outcomes [rule:: OPERATIONS_METRICS_006] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_006-why",
+                  "text": "Technical metrics can look healthy while the business outcome users care about has stopped happening.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_006-how",
+                      "text": "Identify the key domain outcomes of the service (for example order confirmed, payment failed) and confirm each increments a named counter; pass if every key outcome has a business-event metric.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_006-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_006-remedy",
+                      "text": "Add a counter at the point where each key domain outcome is decided, named after the glossary term for that outcome.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_006-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_006",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_006-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_007",
+          "text": "A `build_info` metric exposes version, commit, and build time.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_007-review",
+              "text": "[ ] build_info metric exposes version [rule:: OPERATIONS_METRICS_007] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_007-why",
+                  "text": "Knowing which build each instance runs is needed to correlate a behavior change with a deploy.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_007-how",
+                      "text": "Search metric registration for a build_info gauge with version, commit, and build time labels set to 1; pass if it is registered at startup.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_007-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_007-remedy",
+                      "text": "Register a build_info gauge at startup populated from build-time variables.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_007-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_007",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_007-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_METRICS_007-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-817d23638cbfda48a3c3",
+                  "text": "rationale uses 'is needed'",
+                  "children": [
+                    {
+                      "id": "finding-817d23638cbfda48a3c3-source",
+                      "text": "validator · META_RULE_FORM_009 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_008",
+          "text": "Metric names follow `<domain>_<noun>_<unit>[_total]` in snake_case with base units.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_008-review",
+              "text": "[ ] Metric names follow naming convention [rule:: OPERATIONS_METRICS_008] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_008-why",
+                  "text": "Consistent names and base units let people find metrics and write queries without unit-conversion mistakes.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_008-how",
+                      "text": "Enumerate metric names declared in the code and check each against the pattern: snake_case, domain prefix, base unit suffix such as _seconds or _bytes, and _total on counters; pass if none deviate.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_008-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_008-remedy",
+                      "text": "Rename non-conforming metrics to the convention and add a metric-name lint to CI.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_008-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_008",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_008-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_METRICS_008-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-8122d435dec5d1c3a973",
+                  "text": "left to agent judgment but names a tool: promtool check metrics or a custom metric-name lint",
+                  "children": [
+                    {
+                      "id": "finding-8122d435dec5d1c3a973-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_009",
+          "text": "Latency is recorded as histograms, never averages; p50, p95, p99 are reported.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_009-review",
+              "text": "[ ] Latency recorded as histograms [rule:: OPERATIONS_METRICS_009] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_009-why",
+                  "text": "Averages hide the slow tail that users experience, and averaged latencies cannot be aggregated across instances.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_009-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_009-how",
+                      "text": "Check that every latency or duration metric is a histogram (not a gauge, average, or client-side summary of means) and that dashboards or SLOs query p50, p95, and p99; pass if no latency is recorded as an average.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_009-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_009-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_009-remedy",
+                      "text": "Replace average or gauge latency metrics with histograms using suitable buckets and query percentiles from them.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_009-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_009",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_009-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_METRICS_009-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-d5f828390f346703f117",
+                  "text": "The statement requires 'recorded as histograms, never averages; p50, p95, p99 are reported', but the check's pass condition is only 'no latency is recorded as an average', so percentile reporting is never tested on its own.",
+                  "children": [
+                    {
+                      "id": "finding-d5f828390f346703f117-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-d5f828390f346703f117-suggest",
+                      "text": "Split into a histogram-recording rule and a rule that dashboards and SLOs report p50, p95, and p99, with the pass condition matching each statement.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_010",
+          "text": "Labels never contain user IDs, request IDs, emails, raw URLs, or other unbounded values.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_010-review",
+              "text": "[ ] No unbounded metric label values [rule:: OPERATIONS_METRICS_010] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_010-why",
+                  "text": "Unbounded label values multiply time series until the metrics backend fails or becomes unaffordable, and can leak personal data into telemetry.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_010-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_010-how",
+                      "text": "Inspect every metric label and the values assigned to it; fail if any label is populated from a user ID, request ID, email, raw URL or path, or another value without a fixed upper bound.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_010-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_010-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_010-remedy",
+                      "text": "Remove the label or replace it with a bounded value such as a route template or status class, and move per-request detail to logs or traces.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_010-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_010",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_010-scope",
+                  "text": "service pack · is_service · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_METRICS_010-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-9d722d5a78f80ac33826",
+                  "text": "left to agent judgment but names a tool: Banned-label lint or Semgrep rule on metric label names",
+                  "children": [
+                    {
+                      "id": "finding-9d722d5a78f80ac33826-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_011",
+          "text": "Metrics use the standard labels: `service`, `endpoint`, `method`, `status_class`, `dependency`.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_011-review",
+              "text": "[ ] Standard metric labels used [rule:: OPERATIONS_METRICS_011] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_011-why",
+                  "text": "Shared label names let one dashboard and alert template work across every service.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_011-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_011-how",
+                      "text": "Check that request and dependency metrics use the label names service, endpoint, method, status_class, and dependency rather than synonyms; pass if no metric uses a different name for the same concept.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_011-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_011-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_011-remedy",
+                      "text": "Rename labels to the standard set in the shared instrumentation middleware.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_011-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_011",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_011-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_012",
+          "text": "Errors are labeled by stable error code or class, not message text.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_012-review",
+              "text": "[ ] Errors labeled by stable code [rule:: OPERATIONS_METRICS_012] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_012-why",
+                  "text": "Message text changes between releases and is unbounded, which breaks alerts and inflates cardinality.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_012-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_012-how",
+                      "text": "Find where error metrics are recorded and inspect the error label value; pass if it comes from a fixed set of error codes or classes and never from the exception message.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_012-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_012-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_012-remedy",
+                      "text": "Map errors to a fixed enum of codes or classes and use that value as the metric label.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_012-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_012",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_012-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_013",
+          "text": "Every metric has a description and unit.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_013-review",
+              "text": "[ ] Every metric has description and unit [rule:: OPERATIONS_METRICS_013] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_013-why",
+                  "text": "A metric without a description or unit gets misread or ignored by the person debugging with it.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_013-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_013-how",
+                      "text": "Check each metric declaration for a non-empty description and a unit (as a declared unit or a unit suffix in the name); pass if none are missing.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_013-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_013-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_013-remedy",
+                      "text": "Add the description and unit arguments to each metric declaration.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_013-source",
+                  "text": "OPERATIONAL_READINESS.md §2 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_013",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_013-scope",
+                  "text": "service pack · is_service · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_METRICS_013-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-64aa5134b6b5c0d49f7e",
+                  "text": "left to agent judgment but names a tool: promtool check metrics or OpenTelemetry instrument lint",
+                  "children": [
+                    {
+                      "id": "finding-64aa5134b6b5c0d49f7e-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "OPERATIONS_METRICS_014",
+          "text": "CI rejects metric labels on the banned-label list.",
+          "children": [
+            {
+              "id": "OPERATIONS_METRICS_014-review",
+              "text": "[ ] CI rejects banned metric labels [rule:: OPERATIONS_METRICS_014] [status:: active] [tier:: T3]",
+              "children": [
+                {
+                  "id": "OPERATIONS_METRICS_014-why",
+                  "text": "Cardinality rules that rely on review alone are eventually missed, and one bad label can take down the metrics backend.",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_014-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_014-how",
+                      "text": "Look in the CI configuration for a job that checks metric labels against a banned-label list (user IDs, emails, raw paths) and fails the build on a match; pass if the job exists and runs on pull requests.",
+                      "children": []
+                    },
+                    {
+                      "id": "OPERATIONS_METRICS_014-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_014-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "OPERATIONS_METRICS_014-remedy",
+                      "text": "Add a CI check that scans metric declarations for label names on a banned list and fails on any match.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "OPERATIONS_METRICS_014-source",
+                  "text": "OPERATIONAL_READINESS.md §11 · rules/OPERATIONS.yaml · OPERATIONS_METRICS_014",
+                  "children": []
+                },
+                {
+                  "id": "OPERATIONS_METRICS_014-scope",
+                  "text": "service pack · is_service · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "OPERATIONS_METRICS_014-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-33858525c5b1a2ef89c1",
+                  "text": "left to agent judgment but names a tool: Custom lint or Semgrep rule run in CI",
+                  "children": [
+                    {
+                      "id": "finding-33858525c5b1a2ef89c1-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "finding-f592339aae813cbb9e06",
+                  "text": "'CI rejects metric labels on the banned-label list' is a single CI job, per its own remediation, that needs no specialist and stops a teammate adding an unbounded label, so it meets the T1 test, yet it is tiered T3.",
+                  "children": [
+                    {
+                      "id": "finding-f592339aae813cbb9e06-source",
+                      "text": "review:meta-review · META_TIERS_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-f592339aae813cbb9e06-suggest",
+                      "text": "Move to T1 and keep the banned-label list in the same CI job as the metric-label rule it enforces. (T1)",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

@@ -1,0 +1,1093 @@
+{
+  "format": "apogee-outline/1",
+  "id": "guide-release-discipline",
+  "title": "Release discipline",
+  "blocks": [
+    {
+      "id": "doc-7de241dde21705dd90d7",
+      "text": "Philosophy",
+      "children": [
+        {
+          "id": "doc-dae073719765c059a908",
+          "text": "Every change should be small, traceable, reviewable, and reversible. The history of the repository is a product in its own right: it should explain what changed, why, and how to undo it.",
+          "children": []
+        },
+        {
+          "id": "doc-c528da799c73354cc27b",
+          "text": "Companion to [[Testing philosophy]] and [[Objective quality]]: those define what must pass; this defines how changes move from a developer's machine to production.",
+          "children": []
+        },
+        {
+          "id": "doc-e29083d77b83969c894c",
+          "text": "Inspired by Linux, Git, Kubernetes, Chromium, PostgreSQL, Rust, and Google's trunk-based development.",
+          "children": []
+        },
+        {
+          "id": "doc-9131417680079caa9ccf",
+          "text": "Core principles",
+          "children": [
+            {
+              "id": "doc-71bd0682a92d7bbc493b",
+              "text": "Main is always releasable.",
+              "children": []
+            },
+            {
+              "id": "doc-ac106b23b3d37ca2482c",
+              "text": "Small, atomic changes beat large, batched ones.",
+              "children": []
+            },
+            {
+              "id": "doc-cdeaaddb7bde666b0efd",
+              "text": "Every commit builds and passes tests on its own.",
+              "children": []
+            },
+            {
+              "id": "doc-04431df9d007c355e9be",
+              "text": "Every change is traceable to an issue, a reviewer, and a release.",
+              "children": []
+            },
+            {
+              "id": "doc-ae4e576a7d7a3a3f7b57",
+              "text": "Fix forward on main; backport to release branches — never the reverse.",
+              "children": []
+            },
+            {
+              "id": "doc-fb69161b7f7b2776bf8e",
+              "text": "Releases are reproducible, signed, and immutable.",
+              "children": []
+            },
+            {
+              "id": "doc-a644b7bfb0bc15eb451a",
+              "text": "Every release can be rolled back.",
+              "children": []
+            },
+            {
+              "id": "doc-0e82740e47f4e70d1a5a",
+              "text": "Automate the rules; humans review intent, not formatting.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-8c409c36af28f44dfb8f",
+      "text": "1. Commits",
+      "children": [
+        {
+          "id": "doc-7e7602da8921102ed23d",
+          "text": "Rule · Pass condition · Inspired by",
+          "children": [
+            {
+              "id": "doc-c2fe4618a11024e611da",
+              "text": "Atomic commits",
+              "children": [
+                {
+                  "id": "doc-f24a72038a9cacd1c1a0",
+                  "text": "Pass condition — One logical change per commit; build and tests pass at every commit.",
+                  "children": []
+                },
+                {
+                  "id": "doc-e7bc4aa05dbb3778a404",
+                  "text": "Inspired by — Linux, Git",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2fa7d9beabd123b6af9b",
+              "text": "Conventional message format",
+              "children": [
+                {
+                  "id": "doc-cea752f52d6248cd48f6",
+                  "text": "Pass condition — type(scope): summary — feat, fix, refactor, perf, test, docs, build, ci, chore.",
+                  "children": []
+                },
+                {
+                  "id": "doc-dae75ba9f483970f4bbf",
+                  "text": "Inspired by — Conventional Commits, Angular",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9bde74c132c0595ea411",
+              "text": "Subject line",
+              "children": [
+                {
+                  "id": "doc-8bbc164d919f92fe41e9",
+                  "text": "Pass condition — ≤ 72 characters, imperative mood (\"Add\", not \"Added\"), no trailing period.",
+                  "children": []
+                },
+                {
+                  "id": "doc-6b685205a8984e51097a",
+                  "text": "Inspired by — Linux, Git",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6f8d1072ce53b0406663",
+              "text": "Body explains why",
+              "children": [
+                {
+                  "id": "doc-419d5fb5072c1753ff64",
+                  "text": "Pass condition — Non-trivial commits include a body describing motivation and trade-offs.",
+                  "children": []
+                },
+                {
+                  "id": "doc-2858a3126184999120a3",
+                  "text": "Inspired by — Linux, PostgreSQL",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6a50a7f920f832b1c079",
+              "text": "Issue reference",
+              "children": [
+                {
+                  "id": "doc-90f85711a255ce7c52f4",
+                  "text": "Pass condition — Every commit references an issue or ticket (Refs: #123, Fixes: #123).",
+                  "children": []
+                },
+                {
+                  "id": "doc-bd72cf3ec4b0fded4c4b",
+                  "text": "Inspired by — Chromium, Kubernetes",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-868a46987cc901e94a8f",
+              "text": "Breaking changes declared",
+              "children": [
+                {
+                  "id": "doc-10659a6c458573c69d90",
+                  "text": "Pass condition — BREAKING CHANGE: footer or ! after type.",
+                  "children": []
+                },
+                {
+                  "id": "doc-92af1fcb12d23e30c78f",
+                  "text": "Inspired by — Conventional Commits",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d3d078bd54f572d8fa34",
+              "text": "Signed commits",
+              "children": [
+                {
+                  "id": "doc-0dab27923ac7cae1bb88",
+                  "text": "Pass condition — Commits are GPG/SSH/Sigstore signed and verified.",
+                  "children": []
+                },
+                {
+                  "id": "doc-1c0e1397dbf633c9e51e",
+                  "text": "Inspired by — Linux, Kubernetes",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-71d4cb19e40a609b6f25",
+              "text": "No secrets",
+              "children": [
+                {
+                  "id": "doc-5aea5ab1d8f15748255b",
+                  "text": "Pass condition — No credentials, keys, or tokens in any commit.",
+                  "children": []
+                },
+                {
+                  "id": "doc-92c730186b7deb662462",
+                  "text": "Inspired by — Industry standard",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0d85960f38ad16c59953",
+              "text": "No generated or large binaries",
+              "children": [
+                {
+                  "id": "doc-49ad185ff3f2973d09b8",
+                  "text": "Pass condition — Generated artifacts and files above a size limit (e.g. 1 MB) are rejected unless allowlisted.",
+                  "children": []
+                },
+                {
+                  "id": "doc-228c1e3e2990389ba2a8",
+                  "text": "Inspired by — Chromium",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-f9b8f94df7b92b5181a4",
+      "text": "2. Git hooks",
+      "children": [
+        {
+          "id": "doc-7c6801e73b92b63630d1",
+          "text": "Hooks give fast local feedback. CI is the source of truth — hooks can be bypassed, CI cannot.",
+          "children": []
+        },
+        {
+          "id": "doc-51510426bb178f4c5f43",
+          "text": "Hook · Runs · Purpose",
+          "children": [
+            {
+              "id": "doc-65931bf70ae74f569084",
+              "text": "pre-commit",
+              "children": [
+                {
+                  "id": "doc-370dc3b3cfec98d90889",
+                  "text": "Runs — Format, lint, type check (changed files), secret scan, large-file check, glossary banned-synonym check",
+                  "children": []
+                },
+                {
+                  "id": "doc-6c3b9e2c97f5ca31a164",
+                  "text": "Purpose — Catch cheap mistakes before they enter history.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6622ce579793007fb83c",
+              "text": "commit-msg",
+              "children": [
+                {
+                  "id": "doc-ea80ccf30628e5b69e0d",
+                  "text": "Runs — Message format, subject length, issue reference",
+                  "children": []
+                },
+                {
+                  "id": "doc-da90ba4323a500887b6d",
+                  "text": "Purpose — Enforce traceable, readable history.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-634d466b1cb4c1774158",
+              "text": "pre-push",
+              "children": [
+                {
+                  "id": "doc-57a758c336904401ac58",
+                  "text": "Runs — Unit tests, focused regression tests, IDL generated-code sync",
+                  "children": []
+                },
+                {
+                  "id": "doc-e62a9f1483abd38e0c8e",
+                  "text": "Purpose — Avoid pushing broken builds.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9fd82c43cc7d7002c4df",
+              "text": "post-checkout / post-merge",
+              "children": [
+                {
+                  "id": "doc-f3adb44cdf2f8cafbc40",
+                  "text": "Runs — Dependency and codegen refresh",
+                  "children": []
+                },
+                {
+                  "id": "doc-f251f86503581d319411",
+                  "text": "Purpose — Keep local environment consistent.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-873fcd03b68b76430695",
+          "text": "Hook rules:",
+          "children": []
+        },
+        {
+          "id": "doc-1cbd0c7081b97beb785b",
+          "text": "Hooks are versioned in the repo and installed automatically (e.g. pre-commit, lefthook, husky).",
+          "children": []
+        },
+        {
+          "id": "doc-47bc3d982be235826f3e",
+          "text": "Pre-commit must complete in < 10 seconds; anything slower moves to pre-push or CI.",
+          "children": []
+        },
+        {
+          "id": "doc-3641d4dc962d194ef73e",
+          "text": "--no-verify is allowed locally but CI re-runs every hook check.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-f917c8ce07d1faef0c2d",
+      "text": "3. Branching model",
+      "children": [
+        {
+          "id": "doc-86cd2913544c78120a83",
+          "text": "Default: trunk-based development with short-lived branches and release branches cut from main.",
+          "children": []
+        },
+        {
+          "id": "doc-d8d2b3d2489f7db42189",
+          "text": "Branch · Purpose · Rules",
+          "children": [
+            {
+              "id": "doc-b85a08038f71285c98e6",
+              "text": "main",
+              "children": [
+                {
+                  "id": "doc-6de31d3e0da0fbb831f0",
+                  "text": "Purpose — Integration trunk; always releasable.",
+                  "children": []
+                },
+                {
+                  "id": "doc-26b79faf5e25b2a9c12e",
+                  "text": "Rules — Protected. No direct pushes. Linear history.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a6bc3c7eb4bf9a50a930",
+              "text": "feature/<issue>-<slug>",
+              "children": [
+                {
+                  "id": "doc-ac1956dc343ffa03d4f9",
+                  "text": "Purpose — Short-lived work branch.",
+                  "children": []
+                },
+                {
+                  "id": "doc-e5579ea9ad5f1c876271",
+                  "text": "Rules — Lives ≤ 2–3 days. Rebased on main, not merged from it.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-94ebc4bbde9b4dfe98ee",
+              "text": "release/X.Y",
+              "children": [
+                {
+                  "id": "doc-66dbfc4e55bd1a3dddda",
+                  "text": "Purpose — Stabilization and maintenance of a release line.",
+                  "children": []
+                },
+                {
+                  "id": "doc-5a47e45216a4cfee69cc",
+                  "text": "Rules — Protected. Only cherry-picked fixes from main. No new features.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-17d81891308f680d4a35",
+              "text": "hotfix/<issue>-<slug>",
+              "children": [
+                {
+                  "id": "doc-7eb141225bbe45b9985e",
+                  "text": "Purpose — Urgent fix.",
+                  "children": []
+                },
+                {
+                  "id": "doc-2ed2589884dbdfc43ae5",
+                  "text": "Rules — Lands on main first, then cherry-picked to affected release branches.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-1fae00ecd2af22336569",
+          "text": "Rules:",
+          "children": []
+        },
+        {
+          "id": "doc-ddf4c22d8a346fa485b8",
+          "text": "Unfinished work ships dark behind feature flags, not on long-lived branches.",
+          "children": []
+        },
+        {
+          "id": "doc-a1a41798e0dd65c19c06",
+          "text": "Branch names include the issue ID.",
+          "children": []
+        },
+        {
+          "id": "doc-8893d584be1ee973e74b",
+          "text": "Stale branches (no activity > 30 days) are flagged and deleted.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-3e44ec76a3f1b6701412",
+      "text": "4. Pull requests and merging",
+      "children": [
+        {
+          "id": "doc-c588c87dedc7e45a51ea",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-32b227818f2c7f6eac9d",
+              "text": "Small PRs",
+              "children": [
+                {
+                  "id": "doc-c8e7718c4aaac44ae879",
+                  "text": "Pass condition — ≤ 400 changed lines (excluding generated code and tests); larger PRs require justification.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-ba1d88ceb2cbc0df683c",
+              "text": "Required review",
+              "children": [
+                {
+                  "id": "doc-ce96a9e9e809ce6850eb",
+                  "text": "Pass condition — ≥ 1 approval; ≥ 2 for security-sensitive, IDL, or release-branch changes.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1a7f0df7cdd2dcf2bf95",
+              "text": "Code owners",
+              "children": [
+                {
+                  "id": "doc-0d6cb22bc23af5d4e522",
+                  "text": "Pass condition — CODEOWNERS approval required for owned paths.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-8a1e81c209b9920612f2",
+              "text": "CI green",
+              "children": [
+                {
+                  "id": "doc-9d47741d6143f3733270",
+                  "text": "Pass condition — All PR-stage checks from TESTING_PHILOSOPHY and OBJECTIVE_QUALITY pass.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-757c0f4c4f2999fbcd79",
+              "text": "Up to date",
+              "children": [
+                {
+                  "id": "doc-861d2265236ab848539b",
+                  "text": "Pass condition — Branch is rebased on current main before merge.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e739dd2c87ff3bec89e1",
+              "text": "Linear history",
+              "children": [
+                {
+                  "id": "doc-a593c9c817369ce7732b",
+                  "text": "Pass condition — Squash-merge or rebase-merge only; no merge commits on main.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-415acce7d5da3a47a127",
+              "text": "Description",
+              "children": [
+                {
+                  "id": "doc-a312473d1342c1a83e02",
+                  "text": "Pass condition — States what, why, how tested, and rollback plan. Links the issue.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-419004bc412638cd0ff4",
+              "text": "No self-merge without review",
+              "children": [
+                {
+                  "id": "doc-49d79b88e333fe6179a0",
+                  "text": "Pass condition — Author cannot approve their own PR.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-91a67d8112ef3245a09e",
+              "text": "Conversations resolved",
+              "children": [
+                {
+                  "id": "doc-d446efe639435dd7b390",
+                  "text": "Pass condition — All review threads resolved before merge.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-a65ee6693133846da7ae",
+      "text": "5. Versioning",
+      "children": [
+        {
+          "id": "doc-82a56d025cda4bde2f61",
+          "text": "Use Semantic Versioning (MAJOR.MINOR.PATCH):",
+          "children": []
+        },
+        {
+          "id": "doc-f464d8e9042f84c666d4",
+          "text": "Bump · When",
+          "children": [
+            {
+              "id": "doc-13fff43f5df7cd73f821",
+              "text": "MAJOR",
+              "children": [
+                {
+                  "id": "doc-0afd7bed70c714ee5fa0",
+                  "text": "When — Backward-incompatible API, IDL, data-format, or behavior change.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-22789a577ef08985b348",
+              "text": "MINOR",
+              "children": [
+                {
+                  "id": "doc-d5e6f512615b9fb24b32",
+                  "text": "When — Backward-compatible new functionality.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-19a109870750e425cab8",
+              "text": "PATCH",
+              "children": [
+                {
+                  "id": "doc-06df2f2ea3e97bfa6653",
+                  "text": "When — Backward-compatible bug fixes only.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-5115e179eb00e6285ebd",
+          "text": "Pre-releases use suffixes: 1.4.0-rc.1, 1.4.0-beta.2.",
+          "children": []
+        },
+        {
+          "id": "doc-59d5ef1cba6970d4b183",
+          "text": "Version bumps are derived from commit types (feat → minor, fix → patch, BREAKING CHANGE → major), not chosen by hand.",
+          "children": []
+        },
+        {
+          "id": "doc-3fbd41f9884a6b940415",
+          "text": "IDL breaking-change detection (OBJECTIVE_QUALITY §2) must agree with the version bump.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-58d92fcf445e0a7ed548",
+      "text": "6. Tagging",
+      "children": [
+        {
+          "id": "doc-819cc528701fa5d4a16d",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-40b55551d976ce0ab1ed",
+              "text": "Format",
+              "children": [
+                {
+                  "id": "doc-8f6fea62c10d81744c67",
+                  "text": "Pass condition — vMAJOR.MINOR.PATCH[-pre], e.g. v2.3.1, v2.4.0-rc.1.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-8f6d8a8c50af054d3679",
+              "text": "Annotated",
+              "children": [
+                {
+                  "id": "doc-e89533649b0c7a913b36",
+                  "text": "Pass condition — Tags are annotated, never lightweight.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-4c57429d9e4691e0b1d7",
+              "text": "Signed",
+              "children": [
+                {
+                  "id": "doc-3e71a6b7975707d49070",
+                  "text": "Pass condition — Tags are cryptographically signed and verified in CI.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-95c7b2c843eeafc13e7e",
+              "text": "Immutable",
+              "children": [
+                {
+                  "id": "doc-1e7b4671c419d4380cbd",
+                  "text": "Pass condition — Published tags are never moved or deleted. A bad release gets a new version.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-df7993cbf76e342a647a",
+              "text": "Tag from release branch",
+              "children": [
+                {
+                  "id": "doc-b1a1cbb06569ce6a3dec",
+                  "text": "Pass condition — Release tags point to commits on release/X.Y (or main for trunk releases) that passed release qualification.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-07a65753f128ca82fa6b",
+              "text": "Automated",
+              "children": [
+                {
+                  "id": "doc-36aca1d81c42892e3106",
+                  "text": "Pass condition — Tags are created by the release pipeline, not by hand.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-6fac00a94b5347c45ea0",
+      "text": "7. Release process",
+      "children": [
+        {
+          "id": "doc-3cfef825a9259d109230",
+          "text": "Cutting a release",
+          "children": [
+            {
+              "id": "doc-32bdc01ac1394371fdec",
+              "text": "1. Cut release/X.Y from a green main commit.",
+              "children": []
+            },
+            {
+              "id": "doc-da5d3df8779db23a254b",
+              "text": "2. Tag vX.Y.0-rc.1; run release qualification (TESTING_PHILOSOPHY §7).",
+              "children": []
+            },
+            {
+              "id": "doc-d22c5fc546a6dadd4661",
+              "text": "3. Fix issues on main first, cherry-pick to release/X.Y (git cherry-pick -x to record origin).",
+              "children": []
+            },
+            {
+              "id": "doc-fa2bbb3f38729391732a",
+              "text": "4. Tag further release candidates until qualification is clean.",
+              "children": []
+            },
+            {
+              "id": "doc-08df1897335f3836a7ce",
+              "text": "5. Tag vX.Y.0; the pipeline builds, signs, and publishes artifacts.",
+              "children": []
+            },
+            {
+              "id": "doc-a9c922607bd0188c1e09",
+              "text": "6. Generate the changelog and release notes from commit history.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "doc-3b994c32950f3113e15e",
+          "text": "Backports and hotfixes",
+          "children": [
+            {
+              "id": "doc-dbca0db7fac41e499225",
+              "text": "Every backport references the original main commit (cherry picked from commit ...).",
+              "children": []
+            },
+            {
+              "id": "doc-ee35b8f00ea9d2d2f36f",
+              "text": "A fix that cannot land on main first (e.g. code no longer exists) is documented in the PR.",
+              "children": []
+            },
+            {
+              "id": "doc-786c996bd09f905bdbd1",
+              "text": "Hotfix releases bump PATCH only.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "doc-bf5dd726c046eea35078",
+          "text": "Support window",
+          "children": [
+            {
+              "id": "doc-dc52e9a15b0a8799f1f6",
+              "text": "Declare which release lines are supported (e.g. latest two MINOR versions).",
+              "children": []
+            },
+            {
+              "id": "doc-5b939487abd2c44c9984",
+              "text": "Unsupported branches are archived; no further tags.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-215ee0ca3e6ea821e57a",
+      "text": "8. Build artifacts and supply chain",
+      "children": [
+        {
+          "id": "doc-6b403344ae2c3c1bc6e0",
+          "text": "Rule · Pass condition · Inspired by",
+          "children": [
+            {
+              "id": "doc-35aed9b7f82e6e022520",
+              "text": "Reproducible builds",
+              "children": [
+                {
+                  "id": "doc-994cdc125361ac4a83a8",
+                  "text": "Pass condition — Building the same tag twice produces bit-identical artifacts.",
+                  "children": []
+                },
+                {
+                  "id": "doc-d18c3563cad93e07f455",
+                  "text": "Inspired by — Reproducible Builds, Debian",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-cd459adabaffbd7940e1",
+              "text": "Built by CI only",
+              "children": [
+                {
+                  "id": "doc-62b75a9abe47461a3573",
+                  "text": "Pass condition — Release artifacts are never built on developer machines.",
+                  "children": []
+                },
+                {
+                  "id": "doc-50fa672f51d8606e57c0",
+                  "text": "Inspired by — SLSA",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-aed1f11e90096e28c49f",
+              "text": "Signed artifacts",
+              "children": [
+                {
+                  "id": "doc-dae0cb317c6cc87b0e39",
+                  "text": "Pass condition — Binaries, packages, and container images are signed (e.g. Sigstore/cosign).",
+                  "children": []
+                },
+                {
+                  "id": "doc-dfd94efb872d35791a4b",
+                  "text": "Inspired by — Sigstore, Kubernetes",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-94c31661c37d933e4771",
+              "text": "Provenance",
+              "children": [
+                {
+                  "id": "doc-9e823632429cbf94c6b2",
+                  "text": "Pass condition — Build provenance attestation published (SLSA level ≥ 2).",
+                  "children": []
+                },
+                {
+                  "id": "doc-e656d7f5853b099b12c5",
+                  "text": "Inspired by — SLSA",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6058b64e6058754a6145",
+              "text": "SBOM",
+              "children": [
+                {
+                  "id": "doc-e69488dd20ec2623560e",
+                  "text": "Pass condition — Software bill of materials published with every release.",
+                  "children": []
+                },
+                {
+                  "id": "doc-136221c73cb5b7f84554",
+                  "text": "Inspired by — CISA, SPDX, CycloneDX",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a02a13e20ea6ebebc69f",
+              "text": "Pinned dependencies",
+              "children": [
+                {
+                  "id": "doc-8a1880bc14f4acbd26d8",
+                  "text": "Pass condition — Lockfiles committed; dependencies pinned to exact versions/hashes.",
+                  "children": []
+                },
+                {
+                  "id": "doc-4cd6f6ecf06eb34198d7",
+                  "text": "Inspired by — Go, Cargo, npm",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3e68f555895f194dc964",
+              "text": "Vulnerability scan",
+              "children": [
+                {
+                  "id": "doc-18d1e26beedf26004770",
+                  "text": "Pass condition — No unresolved critical/high CVEs in shipped dependencies.",
+                  "children": []
+                },
+                {
+                  "id": "doc-de8b6906428d468ce1a6",
+                  "text": "Inspired by — Industry standard",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-50a37a39ab19009518bf",
+              "text": "Artifacts retained",
+              "children": [
+                {
+                  "id": "doc-09e306e66585197705c7",
+                  "text": "Pass condition — Release artifacts, test results, and failure artifacts are retained.",
+                  "children": []
+                },
+                {
+                  "id": "doc-da7baad84218bf5b35cf",
+                  "text": "Inspired by — TESTING_PHILOSOPHY §7",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-b2698442eed3c08f9313",
+      "text": "9. Changelog and release notes",
+      "children": [
+        {
+          "id": "doc-6102f31a4e21dd12b026",
+          "text": "CHANGELOG.md follows Keep a Changelog (https://keepachangelog.com) format.",
+          "children": []
+        },
+        {
+          "id": "doc-09fd1b1043cc054b971c",
+          "text": "Generated from conventional commits, then edited for human readability.",
+          "children": []
+        },
+        {
+          "id": "doc-3f1514128a2a0157ed8e",
+          "text": "Every release lists: Added, Changed, Deprecated, Removed, Fixed, Security.",
+          "children": []
+        },
+        {
+          "id": "doc-e6503beb046ec8d5ec02",
+          "text": "Breaking changes include migration instructions.",
+          "children": []
+        },
+        {
+          "id": "doc-592cc43c79044b1d98fa",
+          "text": "Deprecations are announced at least one MINOR release before removal.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-92083f3f6edabdcfb385",
+      "text": "10. Deployment and rollback",
+      "children": [
+        {
+          "id": "doc-b12a11064024870e07d7",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-bb477e40a548ace3c699",
+              "text": "Progressive rollout",
+              "children": [
+                {
+                  "id": "doc-48f58a88b46d12832d60",
+                  "text": "Pass condition — Canary → partial → full, with automated health checks gating each step.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a2ef7499f8386f8e0127",
+              "text": "Feature flags",
+              "children": [
+                {
+                  "id": "doc-43d122d1438847c523cc",
+                  "text": "Pass condition — Risky or incomplete features ship disabled; flags have owners and removal dates.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-752b68a6e7cb7c762e05",
+              "text": "Rollback tested",
+              "children": [
+                {
+                  "id": "doc-95419a6a16232b06e625",
+                  "text": "Pass condition — Rollback to the previous release is exercised before every release.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-bfb74aefbe74d019a081",
+              "text": "Backward-compatible migrations",
+              "children": [
+                {
+                  "id": "doc-cfb5a80571439ac43404",
+                  "text": "Pass condition — Schema/data changes use expand → migrate → contract; old and new versions run side by side.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7e88543446644429208e",
+              "text": "Deploy what was tagged",
+              "children": [
+                {
+                  "id": "doc-2df512a7f8de9b729939",
+                  "text": "Pass condition — Production runs only signed artifacts built from a release tag.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e8174d7c951f63e402cb",
+              "text": "Release audit trail",
+              "children": [
+                {
+                  "id": "doc-3736479061077a84c470",
+                  "text": "Pass condition — Every deployment records who, what version, when, and where.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-1bd49388a66e8a1fef27",
+      "text": "11. Enforcement",
+      "children": [
+        {
+          "id": "doc-9daea101ed08bd518c09",
+          "text": "Mechanism · Enforces",
+          "children": [
+            {
+              "id": "doc-7a196e6465113ea016e6",
+              "text": "Git hooks",
+              "children": [
+                {
+                  "id": "doc-56f8c019c07781841516",
+                  "text": "Enforces — Fast local checks (§2).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-b533d6f4acdc814efb59",
+              "text": "Branch protection",
+              "children": [
+                {
+                  "id": "doc-05f207625c93f0551a5d",
+                  "text": "Enforces — No direct pushes, required reviews, required checks, linear history, signed commits.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-4752c96982c3635258ae",
+              "text": "CI",
+              "children": [
+                {
+                  "id": "doc-8fdaab45a63d089e2ccf",
+                  "text": "Enforces — Re-runs all hook checks; commit message lint; PR size; tests; quality gates.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-8f14e22c19f3b5d6a4d2",
+              "text": "Release pipeline",
+              "children": [
+                {
+                  "id": "doc-ab5ec47e2b67615469a0",
+                  "text": "Enforces — Tagging, versioning, artifact build/sign/publish, changelog, SBOM, provenance.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-2118090c555c93b46862",
+              "text": "Periodic audit",
+              "children": [
+                {
+                  "id": "doc-f969864d63b1f081df99",
+                  "text": "Enforces — Stale branches, long-lived flags, unsupported release lines, unsigned history.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-a5f742bbc22b03315680",
+          "text": "Guiding principle:",
+          "children": []
+        },
+        {
+          "id": "doc-16eeba7330609bfd54d7",
+          "text": "Keep main green. Ship small. Make every change traceable. Fix forward, backport deliberately. Sign what you ship. Never move a tag. Always know how to roll back.",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "source": "RELEASE_DISCIPLINE.md",
+  "revision": "0.7.0"
+}

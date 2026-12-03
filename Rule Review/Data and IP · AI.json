@@ -1,0 +1,244 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-9722ce72a2d4",
+  "title": "Data and IP · AI",
+  "blocks": [
+    {
+      "id": "AI_DATA-intro",
+      "text": "Which tools may see which code and data. Read with [[Who takes responsibility for an AI-assisted change?]].",
+      "children": []
+    },
+    {
+      "id": "topic-9722ce72a2d4-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-AI_DATA_001",
+          "text": "“((AI_DATA_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_DATA_002",
+          "text": "“((AI_DATA_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_DATA_003",
+          "text": "“((AI_DATA_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-9722ce72a2d4-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "AI_DATA_001",
+          "text": "Only AI tools approved for the code's data classification are used.",
+          "children": [
+            {
+              "id": "AI_DATA_001-review",
+              "text": "[ ] Only approved AI tools for classification [rule:: AI_DATA_001] [status:: active] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_DATA_001-why",
+                  "text": "AI tools differ in how they retain data and train on it, and an unapproved tool can expose code or data the organization is required to protect.",
+                  "children": []
+                },
+                {
+                  "id": "AI_DATA_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_DATA_001-how",
+                      "text": "Find the organization's approved AI tool list and the repo's data classification, and compare them with tool config files in the repo and trailers in commit history. Pass if every tool in evidence is approved for this classification and the team has attested that no others are used; report as unknown if there is no approved list.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_DATA_001-method",
+                      "text": "attestation · human · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_DATA_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_DATA_001-remedy",
+                      "text": "Record the repo's data classification, publish the approved tool list, and remove configuration for unapproved tools.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_DATA_001-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §5 · rules/AI.yaml · AI_DATA_001",
+                  "children": []
+                },
+                {
+                  "id": "AI_DATA_001-scope",
+                  "text": "ai pack · uses_ai_agents · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_DATA_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-100c0c86d0cf2939eed4",
+                  "text": "rationale uses 'is required'",
+                  "children": [
+                    {
+                      "id": "finding-100c0c86d0cf2939eed4-source",
+                      "text": "validator · META_RULE_FORM_009 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_DATA_002",
+          "text": "No customer data, PII, credentials, or restricted code is sent to unapproved services.",
+          "children": [
+            {
+              "id": "AI_DATA_002-review",
+              "text": "[ ] No restricted data to unapproved services [rule:: AI_DATA_002] [status:: active] [tier:: T0]",
+              "children": [
+                {
+                  "id": "AI_DATA_002-why",
+                  "text": "Data sent to an unapproved service cannot be recalled and can be a breach of contract or law.",
+                  "children": []
+                },
+                {
+                  "id": "AI_DATA_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_DATA_002-how",
+                      "text": "Ask for a recorded attestation from the team, and for any egress or DLP controls that back it. Also check that agent configs and CI send data only to approved endpoints and that fixtures and prompts in the repo hold no real customer data or credentials; a pass needs the attestation and no contrary evidence.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_DATA_002-method",
+                      "text": "attestation · human · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_DATA_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_DATA_002-remedy",
+                      "text": "Stop using the unapproved service, rotate any exposed credentials, report the exposure through the security incident process, and block the endpoint.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_DATA_002-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §5 · rules/AI.yaml · AI_DATA_002",
+                  "children": []
+                },
+                {
+                  "id": "AI_DATA_002-scope",
+                  "text": "ai pack · uses_ai_agents · critical severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_DATA_003",
+          "text": "Generated code that closely reproduces third-party code is checked for license compatibility.",
+          "children": [
+            {
+              "id": "AI_DATA_003-review",
+              "text": "[ ] License check for reproduced third-party code [rule:: AI_DATA_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_DATA_003-why",
+                  "text": "Generated code can reproduce licensed source closely enough to carry obligations the project cannot meet.",
+                  "children": []
+                },
+                {
+                  "id": "AI_DATA_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_DATA_003-how",
+                      "text": "Check whether the AI tool's public-code matching filter or a snippet-level code scanner is enabled, and whether flagged matches have a recorded license decision. Pass if a detection mechanism is on and every flagged match was resolved.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_DATA_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_DATA_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_DATA_003-remedy",
+                      "text": "Enable public-code matching in the AI tool or add a snippet scan to CI, and rewrite or properly license any matched code.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_DATA_003-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §5 · rules/AI.yaml · AI_DATA_003",
+                  "children": []
+                },
+                {
+                  "id": "AI_DATA_003-scope",
+                  "text": "ai pack · uses_ai_agents · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_DATA_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-612a0130264360c4db59",
+                  "text": "left to agent judgment but names a tool: AI tool duplicate-detection or code-referencing setting, or snippet scanners such as FOSSA, Black Duck, or ScanCode",
+                  "children": [
+                    {
+                      "id": "finding-612a0130264360c4db59-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

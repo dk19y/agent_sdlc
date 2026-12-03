@@ -1,0 +1,1057 @@
+{
+  "format": "apogee-outline/1",
+  "id": "guide-testing-philosophy",
+  "title": "Testing philosophy",
+  "blocks": [
+    {
+      "id": "doc-4b4199a7081ed0977576",
+      "text": "Philosophy",
+      "children": [
+        {
+          "id": "doc-0ed36d732447356dde8e",
+          "text": "We aim for correctness, reliability, security, and performance through a combination of automated testing, formal verification, and continuous benchmarking.",
+          "children": []
+        },
+        {
+          "id": "doc-f839fabeea64d7852328",
+          "text": "Inspired by mature open-source projects including SQLite, PostgreSQL, Vim, Linux, LLVM, Git, RocksDB, CPython, curl, and HACL*.",
+          "children": []
+        },
+        {
+          "id": "doc-a2aa2c665f8d984a0e1f",
+          "text": "Core principles",
+          "children": [
+            {
+              "id": "doc-a813cc14f76a4574b52a",
+              "text": "Test behavior, not implementation details.",
+              "children": []
+            },
+            {
+              "id": "doc-8a3944eb2be8dad074e5",
+              "text": "Prove what we can; test what we cannot.",
+              "children": []
+            },
+            {
+              "id": "doc-cd8a5e9537fec8cb08ba",
+              "text": "Every discovered bug should become a permanent regression test.",
+              "children": []
+            },
+            {
+              "id": "doc-4c6f9a012790fc460b41",
+              "text": "Prefer deterministic, isolated, reproducible tests.",
+              "children": []
+            },
+            {
+              "id": "doc-a5ffc6d475322d4da135",
+              "text": "Test failure paths as rigorously as success paths.",
+              "children": []
+            },
+            {
+              "id": "doc-1183d8f46c7cfa9ab89f",
+              "text": "Use multiple independent techniques to catch different bug classes.",
+              "children": []
+            },
+            {
+              "id": "doc-747976e9f4b70fa94fd1",
+              "text": "Measure performance continuously, not just before release.",
+              "children": []
+            },
+            {
+              "id": "doc-ae96f23589f3932d4684",
+              "text": "Keep fast tests fast and run expensive tests separately.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-32d15834522337ea605d",
+      "text": "1. Core test types",
+      "children": [
+        {
+          "id": "doc-f9829d8439680f87d6ea",
+          "text": "Test type · Purpose · Inspired by",
+          "children": [
+            {
+              "id": "doc-897a42b0864702946430",
+              "text": "Unit",
+              "children": [
+                {
+                  "id": "doc-785e5e538efe5b27cc4a",
+                  "text": "Purpose — Verify individual functions and components.",
+                  "children": []
+                },
+                {
+                  "id": "doc-efc3e56ee9a36f15f38f",
+                  "text": "Inspired by — CPython, Git",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-04e060dc2af78d3aa8b4",
+              "text": "Integration",
+              "children": [
+                {
+                  "id": "doc-1b24e50635a0df59c4ad",
+                  "text": "Purpose — Verify components work correctly together.",
+                  "children": []
+                },
+                {
+                  "id": "doc-4ee98a3cd2c1876b7930",
+                  "text": "Inspired by — PostgreSQL, Chromium",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-47a275b8c5c1496b5b10",
+              "text": "End-to-end",
+              "children": [
+                {
+                  "id": "doc-fc4144ca777cf59cd7ec",
+                  "text": "Purpose — Verify complete user workflows.",
+                  "children": []
+                },
+                {
+                  "id": "doc-18693820b445bd48e09c",
+                  "text": "Inspired by — Chromium, Kubernetes",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d73c8f56ff32e16be40d",
+              "text": "Regression",
+              "children": [
+                {
+                  "id": "doc-7a2a2b67298f3ddcef7c",
+                  "text": "Purpose — Prevent previously fixed bugs from returning.",
+                  "children": []
+                },
+                {
+                  "id": "doc-779914952b117f96e742",
+                  "text": "Inspired by — Vim, Git, LLVM",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-61e7e6de27585d63ff84",
+              "text": "Boundary / Edge Case",
+              "children": [
+                {
+                  "id": "doc-e0b6464ea4b80a5e93a6",
+                  "text": "Purpose — Exercise limits, empty inputs, invalid inputs, and unusual conditions.",
+                  "children": []
+                },
+                {
+                  "id": "doc-d98aa144af94958757ba",
+                  "text": "Inspired by — SQLite, CPython",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9ba49a4a4c4433238c31",
+              "text": "Property-based",
+              "children": [
+                {
+                  "id": "doc-d4490357bbe0e5392b40",
+                  "text": "Purpose — Generate many inputs and verify general invariants.",
+                  "children": []
+                },
+                {
+                  "id": "doc-914b559647ecfbf6bbf7",
+                  "text": "Inspired by — QuickCheck, Hypothesis",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e357c76d56021113bb1c",
+              "text": "Differential",
+              "children": [
+                {
+                  "id": "doc-f2aef193b87d83715724",
+                  "text": "Purpose — Compare outputs against independent implementations.",
+                  "children": []
+                },
+                {
+                  "id": "doc-e97a32e026d08ea7214e",
+                  "text": "Inspired by — SQLite, SQLancer, GCC/LLVM",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-887ffb4b2cfb8f939ca9",
+              "text": "Metamorphic",
+              "children": [
+                {
+                  "id": "doc-76bf9c0f05a132aaa939",
+                  "text": "Purpose — Check that equivalent transformations preserve expected relationships.",
+                  "children": []
+                },
+                {
+                  "id": "doc-d8f3175d05aa5295d125",
+                  "text": "Inspired by — SQLancer, DuckDB",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-160cbd8c5965a0d1e3d6",
+              "text": "Model-based",
+              "children": [
+                {
+                  "id": "doc-8367eb9dbdfb89106fa7",
+                  "text": "Purpose — Compare actual behavior against a simplified reference state machine.",
+                  "children": []
+                },
+                {
+                  "id": "doc-bdeb09346c9ca7ef4e65",
+                  "text": "Inspired by — etcd, database testing",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-86ab2e7b13cb53688e88",
+              "text": "Fuzz",
+              "children": [
+                {
+                  "id": "doc-c186a42faebf18a8c107",
+                  "text": "Purpose — Generate unexpected inputs to discover crashes and correctness bugs.",
+                  "children": []
+                },
+                {
+                  "id": "doc-96a1ab90d65238e2df97",
+                  "text": "Inspired by — SQLite, Chromium, Linux",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6844b02c40f3b2cba435",
+              "text": "Mutation",
+              "children": [
+                {
+                  "id": "doc-d0e2bde61ecec16f6c6d",
+                  "text": "Purpose — Introduce deliberate defects to measure test effectiveness.",
+                  "children": []
+                },
+                {
+                  "id": "doc-e8166e7eb3b93f8cb8b6",
+                  "text": "Inspired by — LLVM ecosystem, mutation-testing frameworks",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-ac94c94b61bc6b9d3258",
+              "text": "Snapshot / Golden",
+              "children": [
+                {
+                  "id": "doc-d376d765f28a2c80920b",
+                  "text": "Purpose — Compare outputs against approved reference results.",
+                  "children": []
+                },
+                {
+                  "id": "doc-823f6d8b1ecf9549c790",
+                  "text": "Inspired by — LLVM, Vim, FFmpeg",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-d409816a7634f59bf041",
+      "text": "2. Isolation and test infrastructure",
+      "children": [
+        {
+          "id": "doc-151ee292c6add3217ee3",
+          "text": "Technique · Purpose · Inspired by",
+          "children": [
+            {
+              "id": "doc-08716948c330da83a3a5",
+              "text": "Mocks",
+              "children": [
+                {
+                  "id": "doc-8cd6946063db4cc0e644",
+                  "text": "Purpose — Verify expected interactions with dependencies.",
+                  "children": []
+                },
+                {
+                  "id": "doc-1e51f24ae9aca882ba1f",
+                  "text": "Inspired by — Python unittest.mock",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9b786af054476c7a2e7d",
+              "text": "Stubs",
+              "children": [
+                {
+                  "id": "doc-846c4d7c0befcd258c9a",
+                  "text": "Purpose — Provide predetermined dependency responses.",
+                  "children": []
+                },
+                {
+                  "id": "doc-d89b4dc778b2428ee359",
+                  "text": "Inspired by — xUnit testing",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a45859b29ae9e4b1d2eb",
+              "text": "Fakes",
+              "children": [
+                {
+                  "id": "doc-02ada3e3d48543123bf2",
+                  "text": "Purpose — Replace dependencies with simplified working implementations.",
+                  "children": []
+                },
+                {
+                  "id": "doc-28b7f85c83f5fcb54726",
+                  "text": "Inspired by — SQLite in-memory testing, xUnit",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-44791989118472950ef7",
+              "text": "Spies",
+              "children": [
+                {
+                  "id": "doc-ce8fe6c645e7d4d60919",
+                  "text": "Purpose — Record calls and interactions for verification.",
+                  "children": []
+                },
+                {
+                  "id": "doc-4efb20d8b9cb511a471c",
+                  "text": "Inspired by — xUnit testing",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-8d3ea6af57208798c7b0",
+              "text": "Fixtures",
+              "children": [
+                {
+                  "id": "doc-b3283b458cff02715c90",
+                  "text": "Purpose — Establish consistent initial test data and state.",
+                  "children": []
+                },
+                {
+                  "id": "doc-8bb2bd9f1f8a930a2653",
+                  "text": "Inspired by — pytest, PostgreSQL",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d7fe7c8ceecdf11df526",
+              "text": "Dependency Injection",
+              "children": [
+                {
+                  "id": "doc-f2a7dd54991ca191d23c",
+                  "text": "Purpose — Make dependencies replaceable and testable.",
+                  "children": []
+                },
+                {
+                  "id": "doc-263aa5bac8a1680faf4f",
+                  "text": "Inspired by — Large-scale application testing",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-cef960fdc97c2d8a38d9",
+              "text": "Hermetic Tests",
+              "children": [
+                {
+                  "id": "doc-97f4da785896585b9b0e",
+                  "text": "Purpose — Eliminate uncontrolled external dependencies.",
+                  "children": []
+                },
+                {
+                  "id": "doc-551aaf8fee92f0596e04",
+                  "text": "Inspired by — Chromium, Bazel",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-95a16d7af47614eb08d7",
+              "text": "Deterministic Replay",
+              "children": [
+                {
+                  "id": "doc-07dadc36fbbeb8d79735",
+                  "text": "Purpose — Reproduce failures using saved inputs, seeds, and execution traces.",
+                  "children": []
+                },
+                {
+                  "id": "doc-547f24c1cdf09283a40b",
+                  "text": "Inspired by — Distributed-systems testing",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-ab924362fcc2b8194ada",
+      "text": "3. Reliability and systems testing",
+      "children": [
+        {
+          "id": "doc-5b09c20de1832887ad20",
+          "text": "Test type · Purpose · Inspired by",
+          "children": [
+            {
+              "id": "doc-791486dd90c297619a86",
+              "text": "Fault Injection",
+              "children": [
+                {
+                  "id": "doc-50b7841584e0c4978e32",
+                  "text": "Purpose — Deliberately fail allocations, disk operations, or network requests.",
+                  "children": []
+                },
+                {
+                  "id": "doc-b824a03381851651c199",
+                  "text": "Inspired by — SQLite, curl",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1c63a04070b95416e846",
+              "text": "Crash Recovery",
+              "children": [
+                {
+                  "id": "doc-427c38e9a39f4f6f884a",
+                  "text": "Purpose — Verify state remains recoverable after unexpected termination.",
+                  "children": []
+                },
+                {
+                  "id": "doc-3f640ae3866a4263ae09",
+                  "text": "Inspired by — PostgreSQL, RocksDB",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-056ba6693c9e10b42189",
+              "text": "Concurrency",
+              "children": [
+                {
+                  "id": "doc-66b2169ec8a7284b5b46",
+                  "text": "Purpose — Detect races, deadlocks, and incorrect interleavings.",
+                  "children": []
+                },
+                {
+                  "id": "doc-5a3950f866f929491ae1",
+                  "text": "Inspired by — Linux, Go, OpenJDK",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-883dd5a6a597dffd7fa8",
+              "text": "Consistency",
+              "children": [
+                {
+                  "id": "doc-d0c1130f78d24ef2fa16",
+                  "text": "Purpose — Verify transactional, serializability, or linearizability guarantees.",
+                  "children": []
+                },
+                {
+                  "id": "doc-e767a0f09b18a2e22929",
+                  "text": "Inspired by — PostgreSQL, etcd",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-47c425966722b7cf640e",
+              "text": "Stress",
+              "children": [
+                {
+                  "id": "doc-bd11234b00dfd8614561",
+                  "text": "Purpose — Push beyond normal operating limits.",
+                  "children": []
+                },
+                {
+                  "id": "doc-ac8151d15ecb0be52406",
+                  "text": "Inspired by — RocksDB, Linux",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9f0773931ae66c3b6150",
+              "text": "Soak",
+              "children": [
+                {
+                  "id": "doc-b20b82046cca61bf6969",
+                  "text": "Purpose — Run sustained workloads to uncover leaks and cumulative failures.",
+                  "children": []
+                },
+                {
+                  "id": "doc-141edeb588df633b08fb",
+                  "text": "Inspired by — RocksDB, Kafka",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-83aedbca9655424ac1a5",
+              "text": "Memory Safety",
+              "children": [
+                {
+                  "id": "doc-f4e629317d93254243d8",
+                  "text": "Purpose — Detect invalid memory access, leaks, and undefined behavior.",
+                  "children": []
+                },
+                {
+                  "id": "doc-72854196691fd6854aa1",
+                  "text": "Inspired by — LLVM Sanitizers, Linux",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9a766d84a37317a7a7c7",
+              "text": "Security",
+              "children": [
+                {
+                  "id": "doc-cfd757898d7b034128ae",
+                  "text": "Purpose — Test input handling, permissions, vulnerabilities, and trust boundaries.",
+                  "children": []
+                },
+                {
+                  "id": "doc-2c68df14d23f923f3984",
+                  "text": "Inspired by — Chromium, OpenSSL",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-51871f441fbe9ac3f3d6",
+      "text": "4. Formal verification and code generation",
+      "children": [
+        {
+          "id": "doc-5c5a01b20403010d7787",
+          "text": "Technique · Purpose · Inspired by",
+          "children": [
+            {
+              "id": "doc-7cd59ac8b7115d3c2d43",
+              "text": "Formal Proofs",
+              "children": [
+                {
+                  "id": "doc-ca0eacc915c52aa32611",
+                  "text": "Purpose — Mathematically verify specified properties and invariants.",
+                  "children": []
+                },
+                {
+                  "id": "doc-49490272d4e80c6d2b2a",
+                  "text": "Inspired by — Lean, mathlib",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-bc8f579ac5fc86db3387",
+              "text": "Refinement Proofs",
+              "children": [
+                {
+                  "id": "doc-fcae999396075fcba84e",
+                  "text": "Purpose — Prove an implementation conforms to an abstract specification.",
+                  "children": []
+                },
+                {
+                  "id": "doc-57c11b2829c46ebf3302",
+                  "text": "Inspired by — CompCert, formal methods",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e2022bf0259cefe84039",
+              "text": "Translation Validation",
+              "children": [
+                {
+                  "id": "doc-bbbcdd966dd9793e7a89",
+                  "text": "Purpose — Verify that generated or optimized code preserves source behavior.",
+                  "children": []
+                },
+                {
+                  "id": "doc-b871f5c2535fa8f3b0fe",
+                  "text": "Inspired by — Compiler verification research",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-865830a92b4b911d2bc3",
+              "text": "Cross-Language Differential",
+              "children": [
+                {
+                  "id": "doc-2087603f83767d7202c0",
+                  "text": "Purpose — Compare source and generated implementations on identical inputs.",
+                  "children": []
+                },
+                {
+                  "id": "doc-6c14ae0c411e01f0309a",
+                  "text": "Inspired by — HACL*, compiler testing",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-adb2b1034719c0dd087b",
+              "text": "Proof Auditing",
+              "children": [
+                {
+                  "id": "doc-d151f4733b9e60f5facd",
+                  "text": "Purpose — Review axioms, assumptions, trusted dependencies, and incomplete proofs.",
+                  "children": []
+                },
+                {
+                  "id": "doc-c2e48ad19b43cea6a900",
+                  "text": "Inspired by — Lean, CompCert",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-4e39057624475b2831ab",
+              "text": "FFI / ABI Testing",
+              "children": [
+                {
+                  "id": "doc-d873d713b19f86e042d1",
+                  "text": "Purpose — Verify cross-language boundaries, layouts, calling conventions, and ownership.",
+                  "children": []
+                },
+                {
+                  "id": "doc-51781dcea3c3fbcac44e",
+                  "text": "Inspired by — Lean/C interoperability, systems projects",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-de31841990eee4f00659",
+          "text": "Rule: A proof of source code does not automatically establish correctness of generated C/Rust. The translation boundary must be justified through verification or independently tested.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-fdcafcdf9573db6b4569",
+      "text": "5. Performance and compatibility",
+      "children": [
+        {
+          "id": "doc-aea87bca14cb51c52688",
+          "text": "Test type · Purpose · Inspired by",
+          "children": [
+            {
+              "id": "doc-765346f41b8e32e02c77",
+              "text": "Microbenchmarks",
+              "children": [
+                {
+                  "id": "doc-64499209b2c031cbfc24",
+                  "text": "Purpose — Measure individual operations and algorithms.",
+                  "children": []
+                },
+                {
+                  "id": "doc-c40314097aa10305c7af",
+                  "text": "Inspired by — SQLite speedtest1, Go",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-76caf6c56ecd6bf7a2e6",
+              "text": "Macrobenchmarks",
+              "children": [
+                {
+                  "id": "doc-94ddebfc0d4a0c0c63d4",
+                  "text": "Purpose — Measure realistic complete workloads.",
+                  "children": []
+                },
+                {
+                  "id": "doc-ddc6b7ce61811bb40873",
+                  "text": "Inspired by — PostgreSQL pgbench, RocksDB db_bench",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-b7c490358ee6de92b3f3",
+              "text": "Performance Regression",
+              "children": [
+                {
+                  "id": "doc-e1ef7a27e3b3a215fa0d",
+                  "text": "Purpose — Detect speed or resource degradation between revisions.",
+                  "children": []
+                },
+                {
+                  "id": "doc-fe338fba3ea824e4c797",
+                  "text": "Inspired by — LLVM, Chromium",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1b2ea6b08cf45878a0ab",
+              "text": "Scalability",
+              "children": [
+                {
+                  "id": "doc-8d4966ec56e1db0c8902",
+                  "text": "Purpose — Measure behavior as workload, CPU count, or concurrency increases.",
+                  "children": []
+                },
+                {
+                  "id": "doc-ac85dfa000d4eeb28320",
+                  "text": "Inspired by — PostgreSQL, RocksDB",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-f74c5954b872e4672832",
+              "text": "Resource Usage",
+              "children": [
+                {
+                  "id": "doc-09cf446126c0d9f4adfd",
+                  "text": "Purpose — Track memory, CPU, allocations, I/O, and startup costs.",
+                  "children": []
+                },
+                {
+                  "id": "doc-e850d768e10313b673d6",
+                  "text": "Inspired by — Linux, Chromium",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-31faff9451013ed78888",
+              "text": "Compatibility",
+              "children": [
+                {
+                  "id": "doc-7e04c0a65e098185e630",
+                  "text": "Purpose — Verify behavior across operating systems, architectures, and compilers.",
+                  "children": []
+                },
+                {
+                  "id": "doc-595891f717da81968b3a",
+                  "text": "Inspired by — SQLite, curl, CPython",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-28f22d82b8aefb7a8d83",
+              "text": "Protocol / Standards Conformance",
+              "children": [
+                {
+                  "id": "doc-68bf0fbe7094e549978e",
+                  "text": "Purpose — Verify compliance with externally specified behavior.",
+                  "children": []
+                },
+                {
+                  "id": "doc-1adc10e50e298b2507fd",
+                  "text": "Inspired by — OpenSSL, Chromium",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-e0b9ec88436ee3f3a5aa",
+      "text": "6. Test quality requirements",
+      "children": [
+        {
+          "id": "doc-7b338fd164f8fefb1c72",
+          "text": "Every test must have a clear assertion or correctness oracle.",
+          "children": []
+        },
+        {
+          "id": "doc-9b001e2e92576c249432",
+          "text": "Every failure must report enough information to reproduce it.",
+          "children": []
+        },
+        {
+          "id": "doc-c28d6798dfa2c30d1897",
+          "text": "Randomized tests must record seeds and relevant configurations.",
+          "children": []
+        },
+        {
+          "id": "doc-a1b55680ccb2e4b7fc8c",
+          "text": "Tests must be independent and safe to run in arbitrary order.",
+          "children": []
+        },
+        {
+          "id": "doc-ae48a298ae9b921dc4b7",
+          "text": "Bugs discovered through fuzzing or production failures must become regression tests.",
+          "children": []
+        },
+        {
+          "id": "doc-0768ffaa72f24d5562c5",
+          "text": "Use coverage to identify gaps, not as the sole measure of quality.",
+          "children": []
+        },
+        {
+          "id": "doc-efa694ca8462210a257b",
+          "text": "Use mutation testing to evaluate whether assertions actually detect defects.",
+          "children": []
+        },
+        {
+          "id": "doc-312a96d43d4b176fbd42",
+          "text": "Quarantine and investigate flaky tests; do not silently ignore them.",
+          "children": []
+        },
+        {
+          "id": "doc-4da17f256d7320b6dcdc",
+          "text": "Performance comparisons must use controlled environments and repeated measurements.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-fcf5da7cd1ae29cfe4e7",
+      "text": "7. Recommended test execution stages (sample)",
+      "children": [
+        {
+          "id": "doc-86036401bca69793f510",
+          "text": "Stage · Frequency · Tests",
+          "children": [
+            {
+              "id": "doc-95dd9859931088997d56",
+              "text": "Developer loop",
+              "children": [
+                {
+                  "id": "doc-02b3dd0ce2d2b6e9d496",
+                  "text": "Frequency — Every change",
+                  "children": []
+                },
+                {
+                  "id": "doc-d83a0bb11d25ff1f99e8",
+                  "text": "Tests — Unit, focused regression, Lean proofs, lint/type checks",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-f07ddfbe00a61b388c1e",
+              "text": "Pull request",
+              "children": [
+                {
+                  "id": "doc-abaa80bc8c186e78c95a",
+                  "text": "Frequency — Every PR",
+                  "children": []
+                },
+                {
+                  "id": "doc-8eb2f36b332b6eb17d22",
+                  "text": "Tests — Unit, integration, property-based, differential, sanitizers",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9a8d15a130f39a52ab01",
+              "text": "Nightly",
+              "children": [
+                {
+                  "id": "doc-05a858e08bd5f41adda2",
+                  "text": "Frequency — Daily",
+                  "children": []
+                },
+                {
+                  "id": "doc-bc6153f71eb1c100fc6e",
+                  "text": "Tests — Fuzzing, broad compatibility matrix, mutation samples, benchmarks",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-46a5787d0e3e9a93a6f6",
+              "text": "Deep validation",
+              "children": [
+                {
+                  "id": "doc-0a190c3a0515ad4a1e60",
+                  "text": "Frequency — Weekly",
+                  "children": []
+                },
+                {
+                  "id": "doc-195a40adfc8290995103",
+                  "text": "Tests — Fault injection, crash recovery, concurrency, stress, extended fuzzing",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-970358733ac5dbf7e336",
+              "text": "Release qualification",
+              "children": [
+                {
+                  "id": "doc-7dcdcd3dbf57e4f1bcc3",
+                  "text": "Frequency — Before release",
+                  "children": []
+                },
+                {
+                  "id": "doc-3034e4af3e1c1449f0a0",
+                  "text": "Tests — Complete regression suite, security, compatibility, proof audit, performance, soak",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-9c6c6be6273d7bd4dfd3",
+          "text": "Release requirements",
+          "children": [
+            {
+              "id": "doc-f35748d2c66eecad6296",
+              "text": "A release should not proceed unless:",
+              "children": []
+            },
+            {
+              "id": "doc-7016f96aa69a0d7fe4f2",
+              "text": "All required correctness and regression tests pass.",
+              "children": []
+            },
+            {
+              "id": "doc-fe617136c9ab16ae5d1b",
+              "text": "Formal proof checks pass where applicable.",
+              "children": []
+            },
+            {
+              "id": "doc-fc863b866edda8263f19",
+              "text": "No unresolved critical memory-safety or security failures remain.",
+              "children": []
+            },
+            {
+              "id": "doc-315a19e6df29dbe65e87",
+              "text": "Recovery and fault-injection requirements are satisfied.",
+              "children": []
+            },
+            {
+              "id": "doc-6e51799c2b5a4b9bfc94",
+              "text": "Compatibility requirements are met.",
+              "children": []
+            },
+            {
+              "id": "doc-58873de57ecd02976604",
+              "text": "Performance regressions are reviewed and accepted or fixed.",
+              "children": []
+            },
+            {
+              "id": "doc-16214cce9a483ec829dc",
+              "text": "Results and reproducible failure artifacts are retained.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-4b403a357262c356cb02",
+      "text": "8. Reference projects",
+      "children": [
+        {
+          "id": "doc-36832e3cc2e860e37fd2",
+          "text": "SQLite: SQL correctness, exhaustive fault simulation, fuzzing.",
+          "children": []
+        },
+        {
+          "id": "doc-c445ae89f939b9c0b7ed",
+          "text": "PostgreSQL: SQL semantics, transactions, isolation, recovery.",
+          "children": []
+        },
+        {
+          "id": "doc-c56e498cdf5eadd97f7e",
+          "text": "Vim: Stateful editing, scripting, regression testing.",
+          "children": []
+        },
+        {
+          "id": "doc-ce89930d83a9bbc36873",
+          "text": "Linux: Concurrency, sanitizers, fault injection.",
+          "children": []
+        },
+        {
+          "id": "doc-770fc90a07fba009219f",
+          "text": "LLVM/GCC: Compiler correctness, regression and optimization testing.",
+          "children": []
+        },
+        {
+          "id": "doc-f3a5aa328f0a83c60b67",
+          "text": "Git: Data integrity, deterministic regression testing.",
+          "children": []
+        },
+        {
+          "id": "doc-09ae833ba45e2afcd279",
+          "text": "RocksDB: Storage stress, recovery, performance.",
+          "children": []
+        },
+        {
+          "id": "doc-77224ea66bd11b9ef259",
+          "text": "curl: Protocol testing, systematic failure injection.",
+          "children": []
+        },
+        {
+          "id": "doc-fad8600c433b54306db9",
+          "text": "CPython: Language correctness, portability, regression testing.",
+          "children": []
+        },
+        {
+          "id": "doc-d1b4edb229a32d85c4e9",
+          "text": "Chromium: Integration, fuzzing, cross-platform validation.",
+          "children": []
+        },
+        {
+          "id": "doc-b2281f8e8be93750a9e7",
+          "text": "etcd: Distributed consistency, concurrency, failure recovery.",
+          "children": []
+        },
+        {
+          "id": "doc-4e8ae5653faf5bec89a3",
+          "text": "Lean / HACL* / CompCert: Formal verification and verified compilation.",
+          "children": []
+        },
+        {
+          "id": "doc-5fb4930ea3f069126992",
+          "text": "Guiding principle:",
+          "children": []
+        },
+        {
+          "id": "doc-a04af828092eb8e98cb2",
+          "text": "Test with examples. Explore with generated inputs. Compare against independent implementations. Inject failures. Prove critical invariants. Measure performance. Preserve every discovered bug as a permanent regression test.",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "source": "TESTING_PHILOSOPHY.md",
+  "revision": "0.7.0"
+}

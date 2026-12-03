@@ -1,0 +1,914 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-cb41fdbf11eb",
+  "title": "Pull requests and merging · RELEASE",
+  "blocks": [
+    {
+      "id": "RELEASE_PULL_REQUESTS-intro",
+      "text": "PRs are small, reviewed, green, and described. Read with [[What does a reviewer need before merge?]].",
+      "children": []
+    },
+    {
+      "id": "topic-cb41fdbf11eb-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_001",
+          "text": "“((RELEASE_PULL_REQUESTS_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_002",
+          "text": "“((RELEASE_PULL_REQUESTS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_003",
+          "text": "“((RELEASE_PULL_REQUESTS_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_004",
+          "text": "“((RELEASE_PULL_REQUESTS_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_005",
+          "text": "“((RELEASE_PULL_REQUESTS_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_006",
+          "text": "“((RELEASE_PULL_REQUESTS_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_007",
+          "text": "“((RELEASE_PULL_REQUESTS_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_008",
+          "text": "“((RELEASE_PULL_REQUESTS_008))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_009",
+          "text": "“((RELEASE_PULL_REQUESTS_009))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_010",
+          "text": "“((RELEASE_PULL_REQUESTS_010))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_011",
+          "text": "“((RELEASE_PULL_REQUESTS_011))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_PULL_REQUESTS_012",
+          "text": "“((RELEASE_PULL_REQUESTS_012))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-cb41fdbf11eb-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "RELEASE_PULL_REQUESTS_001",
+          "text": "PRs are at most 400 changed lines (excluding generated code and tests) or carry a justification.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_001-review",
+              "text": "[ ] PRs at most 400 changed lines #rule [rule:: RELEASE_PULL_REQUESTS_001] [tier:: T1] [status:: active] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: medium] [cadence:: pr] [method:: tool] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_001-why",
+                  "text": "Review quality drops sharply as a change grows, so large PRs let more defects through.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_001-how",
+                      "text": "For recently merged pull requests, compute changed lines excluding generated code and tests; pass when every PR is at or under 400 lines or its description or a label gives a justification for the size.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_001-method",
+                      "text": "tool · platform · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_001-tool",
+                      "text": "CI PR-size check or bot that excludes generated and test paths",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_001-remedy",
+                      "text": "Split the change into smaller PRs that each stand alone, or state in the description why it cannot be split.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_001-source",
+                  "text": "[[Release discipline]] §4 · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_001-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_002",
+          "text": "Every PR has at least 1 approval.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_002-review",
+              "text": "[ ] At least one approval per PR #rule [rule:: RELEASE_PULL_REQUESTS_002] [tier:: T1] [status:: active] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: high] [cadence:: pr] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_002-why",
+                  "text": "Unreviewed changes are the most common way defects and unintended changes reach main.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_002-how",
+                      "text": "Read the branch protection for main and confirm it requires at least one approving review, then sample recently merged pull requests; pass when the setting is on and no sampled PR merged without an approval.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_002-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_002-tool",
+                      "text": "Hosting platform branch-protection API (required approving review count)",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_002-remedy",
+                      "text": "Set the required approving review count to at least 1 in branch protection for main.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_002-source",
+                  "text": "[[Release discipline]] §4 · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_002-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "RELEASE_PULL_REQUESTS_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-3c0a61d40cfd5247af30",
+                  "text": "left to agent judgment but names a tool: Hosting platform branch-protection API (required approving review count)",
+                  "children": [
+                    {
+                      "id": "finding-3c0a61d40cfd5247af30-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|RELEASE_PULL_REQUESTS_002|left to agent judgment but names a tool: Hosting platform br"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_003",
+          "text": "Security-sensitive, IDL, and release-branch changes have at least 2 approvals.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_003-review",
+              "text": "[ ] Two approvals for sensitive changes #rule [rule:: RELEASE_PULL_REQUESTS_003] [tier:: T2] [status:: active] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: high] [cadence:: pr] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_003-why",
+                  "text": "Mistakes in security code, shared contracts, and release branches affect many consumers and are costly to undo.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_003-how",
+                      "text": "Confirm that rulesets, CODEOWNERS, or release-branch protection require two approvals for security-sensitive paths, IDL files, and release branches, then sample recently merged PRs of those kinds; pass when each had at least two approvals.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_003-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_003-remedy",
+                      "text": "Add a ruleset or review-policy check that requires two approvals for the sensitive paths and for the release branch pattern.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_003-source",
+                  "text": "[[Release discipline]] §4 · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_003-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_004",
+          "text": "All PR-stage CI checks pass before merge.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_004-review",
+              "text": "[ ] PR-stage CI green before merge #rule [rule:: RELEASE_PULL_REQUESTS_004] [tier:: T1] [status:: active] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: high] [cadence:: pr] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_004-why",
+                  "text": "Merging with failing checks moves known defects onto the trunk that everyone builds on.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_004-how",
+                      "text": "Read the branch protection for main and confirm every PR-stage test and quality job is listed as a required status check, then sample recently merged pull requests; pass when none merged with a failing or skipped required check.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_004-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_004-tool",
+                      "text": "Hosting platform branch-protection API (required status checks)",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_004-remedy",
+                      "text": "Mark every PR-stage CI job as a required status check on main and remove any bypass permissions.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_004-source",
+                  "text": "[[Release discipline]] §4 · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_004-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "RELEASE_PULL_REQUESTS_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-e109ed2fc24f50b21512",
+                  "text": "left to agent judgment but names a tool: Hosting platform branch-protection API (required status checks)",
+                  "children": [
+                    {
+                      "id": "finding-e109ed2fc24f50b21512-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|RELEASE_PULL_REQUESTS_004|left to agent judgment but names a tool: Hosting platform br"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_005",
+          "text": "The branch is rebased on current main before merge.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_005-review",
+              "text": "[ ] Branch rebased on main before merge #rule [rule:: RELEASE_PULL_REQUESTS_005] [tier:: T2] [status:: active] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: medium] [cadence:: pr] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_005-why",
+                  "text": "Checks that ran against an old base do not show whether the change still works with what has merged since.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_005-how",
+                      "text": "Check that branch protection for main requires branches to be up to date before merging, or that a merge queue re-tests each change on the current head; pass when either is enabled.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_005-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_005-tool",
+                      "text": "Hosting platform branch-protection API (strict status checks) or merge queue settings",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_005-remedy",
+                      "text": "Enable the require-up-to-date setting or a merge queue on main.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_005-source",
+                  "text": "[[Release discipline]] §4 · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_005-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "RELEASE_PULL_REQUESTS_005-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-33c0941eeb29a41cb3c9",
+                  "text": "left to agent judgment but names a tool: Hosting platform branch-protection API (strict status checks) or merge queue settings",
+                  "children": [
+                    {
+                      "id": "finding-33c0941eeb29a41cb3c9-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|RELEASE_PULL_REQUESTS_005|left to agent judgment but names a tool: Hosting platform br"
+                },
+                {
+                  "id": "finding-dd0e2675bce53d5367c1",
+                  "text": "Requiring the branch to be \"rebased on current main before merge\" is met by one branch-protection setting (require branches to be up to date), which is cheap, needs no specialist, and helps a second contributor, yet the rule sits at T2.",
+                  "children": [
+                    {
+                      "id": "finding-dd0e2675bce53d5367c1-source",
+                      "text": "((META_TIERS_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-dd0e2675bce53d5367c1-suggest",
+                      "text": "Move to T1, since enabling the up-to-date-before-merge setting is a single configuration change. [suggested-tier:: T1]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_TIERS_001|RELEASE_PULL_REQUESTS_005|Requiring the branch to be \"rebased on current main before m"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_006",
+          "text": "PR description states what, why, how tested, and rollback plan, and links the issue.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_006-review",
+              "text": "[ ] PR description covers the required points #rule [rule:: RELEASE_PULL_REQUESTS_006] [tier:: T1] [status:: active] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: medium] [cadence:: pr] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_006-why",
+                  "text": "Reviewers and future maintainers need the intent, the evidence of testing, and the way back out to judge and support the change.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_006-how",
+                      "text": "Confirm the repo has a pull request template with sections for what, why, how tested, rollback plan, and issue link, then sample recently merged PRs; pass when the sampled descriptions fill in all five with real content.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_006-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_006-remedy",
+                      "text": "Add a pull request template with the five sections and have reviewers or a CI check reject PRs that leave them empty.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_006-source",
+                  "text": "[[Release discipline]] §4 · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_006-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_007",
+          "text": "The author cannot approve their own PR.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_007-review",
+              "text": "[ ] No self-approval of PRs #rule [rule:: RELEASE_PULL_REQUESTS_007] [tier:: T1] [status:: active] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: high] [cadence:: pr] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_007-why",
+                  "text": "Self-approval removes the independent second look that review exists to provide.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_007-how",
+                      "text": "Confirm the platform blocks authors from approving their own PRs, that approval of the most recent push by someone other than the pusher is required, and that no admin bypass is in use; pass when sampled merged PRs each have an approver who is not an author of the change.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_007-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_007-remedy",
+                      "text": "Enable the require-approval-of-most-recent-push setting and remove admin bypass on main.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_007-source",
+                  "text": "[[Release discipline]] §4 · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_007-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_008",
+          "text": "All review threads are resolved before merge.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_008-review",
+              "text": "[ ] Review threads resolved before merge #rule [rule:: RELEASE_PULL_REQUESTS_008] [tier:: T1] [status:: active] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: medium] [cadence:: pr] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_008-why",
+                  "text": "An unresolved thread is review feedback that was neither addressed nor consciously declined.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_008-how",
+                      "text": "Confirm branch protection for main requires conversation resolution before merging and sample recently merged PRs; pass when the setting is on and no sampled PR merged with open threads.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_008-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_008-tool",
+                      "text": "Hosting platform branch-protection API (required conversation resolution)",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_008-remedy",
+                      "text": "Enable the require-conversation-resolution setting in branch protection for main.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_008-source",
+                  "text": "[[Release discipline]] §4 · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_008-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "RELEASE_PULL_REQUESTS_008-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-96326ff14b67fcc996b4",
+                  "text": "left to agent judgment but names a tool: Hosting platform branch-protection API (required conversation resolution)",
+                  "children": [
+                    {
+                      "id": "finding-96326ff14b67fcc996b4-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|RELEASE_PULL_REQUESTS_008|left to agent judgment but names a tool: Hosting platform br"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_009",
+          "text": "CI lints commit messages and PR size.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_009-review",
+              "text": "[ ] CI lints commit messages and PR size #rule [rule:: RELEASE_PULL_REQUESTS_009] [tier:: T1] [status:: active] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: low] [cadence:: pr] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_009-why",
+                  "text": "Message and size rules that only a hook or a reviewer enforces are applied inconsistently.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_009-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_009-how",
+                      "text": "Read the CI configuration for pull requests; pass when it contains a job that lints commit messages (or the PR title when squash-merging) and a job that checks changed-line count against the size limit.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_009-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_009-tool",
+                      "text": "commitlint in CI plus a PR-size action or script",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_009-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_009-remedy",
+                      "text": "Add commit-message lint and PR-size check jobs to the pull request CI workflow.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_009-source",
+                  "text": "[[Release discipline]] §11 · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_009-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "RELEASE_PULL_REQUESTS_009-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-766df15b6d30bbef97b5",
+                  "text": "left to agent judgment but names a tool: commitlint in CI plus a PR-size action or script",
+                  "children": [
+                    {
+                      "id": "finding-766df15b6d30bbef97b5-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|RELEASE_PULL_REQUESTS_009|left to agent judgment but names a tool: commitlint in CI pl"
+                },
+                {
+                  "id": "finding-2ee95defd34ea54dafae",
+                  "text": "The statement \"CI lints commit messages and PR size\" joins two unrelated checks (a commit-message lint and a changed-line check) that a repository can satisfy independently.",
+                  "children": [
+                    {
+                      "id": "finding-2ee95defd34ea54dafae-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: high]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-2ee95defd34ea54dafae-suggest",
+                      "text": "Split into one rule for CI commit-message linting and one rule for CI PR-size checking.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|RELEASE_PULL_REQUESTS_009|The statement \"CI lints commit messages and PR size\" joins t"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_010",
+          "text": "A bug-fix PR shows the reproduction of the bug and the same steps passing after the change.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_010-review",
+              "text": "[ ] Bug fixes show the reproduction #rule #verification [rule:: RELEASE_PULL_REQUESTS_010] [tier:: T1] [status:: proposed] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: high] [cadence:: pr] [method:: agent] [evidence:: platform] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_010-why",
+                  "text": "A fix for a bug that was never reproduced fixes a guess.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_010-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_010-how",
+                      "text": "Sample bug-fix PRs; each must show the failing reproduction and the same steps passing, as a test or recorded steps.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_010-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_010-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_010-remedy",
+                      "text": "Add reproduction and result sections to the PR template for fixes.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_010-source",
+                  "text": "PROPOSED - · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_010-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_011",
+          "text": "Every PR attaches proof matched to its change type: a screenshot or recording for UI, before-and-after numbers for performance, a passing test or flow for behavior.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_011-review",
+              "text": "[ ] PRs carry proof matched to the change #rule #verification [rule:: RELEASE_PULL_REQUESTS_011] [tier:: T1] [status:: proposed] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: medium] [cadence:: pr] [method:: agent] [evidence:: platform] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_011-why",
+                  "text": "Proof lets the reviewer judge the result without re-running the work.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_011-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_011-how",
+                      "text": "Sample merged PRs, classify each by change type, and check that matching proof is attached.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_011-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_011-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_011-remedy",
+                      "text": "Add a proof section to the PR template and have the reviewer agent return PRs without it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_011-source",
+                  "text": "PROPOSED - · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_011-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_PULL_REQUESTS_012",
+          "text": "The PR description states what was deliberately not changed and anything the author is unsure about.",
+          "children": [
+            {
+              "id": "RELEASE_PULL_REQUESTS_012-review",
+              "text": "[ ] PRs state omissions and uncertainty #rule #verification [rule:: RELEASE_PULL_REQUESTS_012] [tier:: T2] [status:: proposed] [pillar:: RELEASE] [topic:: PULL_REQUESTS] [pack:: base] [severity:: low] [cadence:: pr] [method:: agent] [evidence:: platform] [since:: 0.4.0]",
+              "children": [
+                {
+                  "id": "RELEASE_PULL_REQUESTS_012-why",
+                  "text": "Unstated gaps and doubts are the ones a reviewer cannot catch.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_012-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_012-how",
+                      "text": "Sample PR descriptions for an explicit not-changed and uncertainty statement.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_012-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_012-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_PULL_REQUESTS_012-remedy",
+                      "text": "Add both prompts to the PR template.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_012-source",
+                  "text": "PROPOSED - · rules/RELEASE.yaml",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_PULL_REQUESTS_012-scope",
+                  "text": "Always within this pack · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

@@ -1,0 +1,371 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-241b7aa322a1",
+  "title": "Agents in the workflow · AI",
+  "blocks": [
+    {
+      "id": "AI_WORKFLOW-intro",
+      "text": "Where agents act and where a human must decide. Read with [[Who takes responsibility for an AI-assisted change?]].",
+      "children": []
+    },
+    {
+      "id": "topic-241b7aa322a1-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-AI_WORKFLOW_001",
+          "text": "“((AI_WORKFLOW_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_WORKFLOW_002",
+          "text": "“((AI_WORKFLOW_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_WORKFLOW_003",
+          "text": "“((AI_WORKFLOW_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_WORKFLOW_004",
+          "text": "“((AI_WORKFLOW_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_WORKFLOW_005",
+          "text": "“((AI_WORKFLOW_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-241b7aa322a1-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "AI_WORKFLOW_001",
+          "text": "Agents may draft design docs and ADRs; humans own the decision and approval.",
+          "children": [
+            {
+              "id": "AI_WORKFLOW_001-review",
+              "text": "[ ] Humans own design decisions and approval [rule:: AI_WORKFLOW_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_WORKFLOW_001-why",
+                  "text": "A design decision needs someone accountable who understands the trade-offs, and an agent cannot be accountable.",
+                  "children": []
+                },
+                {
+                  "id": "AI_WORKFLOW_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_WORKFLOW_001-how",
+                      "text": "Read recent design docs and ADRs and their merge history. Pass if each names a human author or decider and human approvers, and the PR that marked it accepted was approved by a human.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_WORKFLOW_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_WORKFLOW_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_WORKFLOW_001-remedy",
+                      "text": "Add decider and approver fields to the design doc and ADR templates and require human approval to change status to accepted.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_WORKFLOW_001-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §6 · rules/AI.yaml · AI_WORKFLOW_001",
+                  "children": []
+                },
+                {
+                  "id": "AI_WORKFLOW_001-scope",
+                  "text": "ai pack · uses_ai_agents · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_WORKFLOW_002",
+          "text": "Agents implement against an approved design, IDL, and glossary.",
+          "children": [
+            {
+              "id": "AI_WORKFLOW_002-review",
+              "text": "[ ] Agents implement against approved design [rule:: AI_WORKFLOW_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_WORKFLOW_002-why",
+                  "text": "Without an approved design and contract the agent makes the design decisions itself, implicitly and without review.",
+                  "children": []
+                },
+                {
+                  "id": "AI_WORKFLOW_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_WORKFLOW_002-how",
+                      "text": "Sample agent-assisted feature PRs and check that each links a design doc or issue that was approved before the implementation, and that any IDL or glossary change it depends on was merged earlier or reviewed separately. Pass if the samples follow this; small fixes that need no design doc are out of scope.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_WORKFLOW_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_WORKFLOW_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_WORKFLOW_002-remedy",
+                      "text": "Get the design, IDL, and glossary changes approved first and link them in the PR before asking an agent to implement.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_WORKFLOW_002-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §6 · rules/AI.yaml · AI_WORKFLOW_002",
+                  "children": []
+                },
+                {
+                  "id": "AI_WORKFLOW_002-scope",
+                  "text": "ai pack · uses_ai_agents · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_WORKFLOW_003",
+          "text": "AI review is an additional reviewer, never a replacement for human approval.",
+          "children": [
+            {
+              "id": "AI_WORKFLOW_003-review",
+              "text": "[ ] AI review never replaces human approval [rule:: AI_WORKFLOW_003] [status:: active] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_WORKFLOW_003-why",
+                  "text": "If an AI approval satisfies the merge requirement, agent-written code can merge without any person having read it.",
+                  "children": []
+                },
+                {
+                  "id": "AI_WORKFLOW_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_WORKFLOW_003-how",
+                      "text": "Read branch protection and the permissions of AI reviewer accounts or apps, and sample merged PRs. Pass if AI reviewers cannot satisfy the required-approval count or CODEOWNERS review and every sampled PR has at least one human approval.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_WORKFLOW_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_WORKFLOW_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_WORKFLOW_003-remedy",
+                      "text": "Configure the AI reviewer to comment only, or exclude bot accounts from required approvals.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_WORKFLOW_003-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §6 · rules/AI.yaml · AI_WORKFLOW_003",
+                  "children": []
+                },
+                {
+                  "id": "AI_WORKFLOW_003-scope",
+                  "text": "ai pack · uses_ai_agents · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_WORKFLOW_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-0446711153996070e639",
+                  "text": "left to agent judgment but names a tool: Branch protection or ruleset API, and the PR reviews API filtered by account type",
+                  "children": [
+                    {
+                      "id": "finding-0446711153996070e639-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_WORKFLOW_004",
+          "text": "Large mechanical refactors are split into reviewable PRs with no behavior change.",
+          "children": [
+            {
+              "id": "AI_WORKFLOW_004-review",
+              "text": "[ ] Mechanical refactors split, no behavior change [rule:: AI_WORKFLOW_004] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_WORKFLOW_004-why",
+                  "text": "A very large diff cannot really be reviewed, and a behavior change hidden inside a mechanical refactor is rarely caught.",
+                  "children": []
+                },
+                {
+                  "id": "AI_WORKFLOW_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_WORKFLOW_004-how",
+                      "text": "Find recent refactor PRs (renames, moves, codemods) and check their size against the PR size limits in RELEASE_DISCIPLINE.md §4 and their diffs for behavior or test-expectation changes. Pass if they are within the limits or split into a series, and none mixes a behavior change with the mechanical one.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_WORKFLOW_004-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_WORKFLOW_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_WORKFLOW_004-remedy",
+                      "text": "Split the refactor by module or by step into a stack of PRs and move any behavior change into its own PR.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_WORKFLOW_004-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §6 · rules/AI.yaml · AI_WORKFLOW_004",
+                  "children": []
+                },
+                {
+                  "id": "AI_WORKFLOW_004-scope",
+                  "text": "ai pack · uses_ai_agents · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_WORKFLOW_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-765fcf30498874b595a7",
+                  "text": "The statement bundles 'split into reviewable PRs' with 'no behavior change', and 'Large' has no threshold in the statement itself, so a refactor could be split and still mix in a behavior change.",
+                  "children": [
+                    {
+                      "id": "finding-765fcf30498874b595a7-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · low confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-765fcf30498874b595a7-suggest",
+                      "text": "Split into a rule on PR size for refactors and a rule that no mechanical-refactor PR contains a behavior change, with the size threshold stated in the rule.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_WORKFLOW_005",
+          "text": "Agents may analyze logs, traces, and incidents; mitigation actions require a human.",
+          "children": [
+            {
+              "id": "AI_WORKFLOW_005-review",
+              "text": "[ ] Human required for mitigation actions [rule:: AI_WORKFLOW_005] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_WORKFLOW_005-why",
+                  "text": "A mitigation taken on a wrong diagnosis makes an incident worse, so a human who is accountable for the outcome must make that call.",
+                  "children": []
+                },
+                {
+                  "id": "AI_WORKFLOW_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_WORKFLOW_005-how",
+                      "text": "Review the permissions of agents connected to observability, incident, and deployment tooling. Pass if they have read-only access to telemetry and any rollback, restart, scaling, flag change, or config change they propose needs a human to approve or run it.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_WORKFLOW_005-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_WORKFLOW_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_WORKFLOW_005-remedy",
+                      "text": "Reduce operations-agent credentials to read-only and put a human approval step in front of any mitigation they propose.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_WORKFLOW_005-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §6 · rules/AI.yaml · AI_WORKFLOW_005",
+                  "children": []
+                },
+                {
+                  "id": "AI_WORKFLOW_005-scope",
+                  "text": "ai pack · uses_ai_agents, is_service · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

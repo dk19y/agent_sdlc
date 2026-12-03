@@ -1,0 +1,178 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-45b4c8fb3255",
+  "title": "Web security · SECURITY",
+  "blocks": [
+    {
+      "id": "SECURITY_WEB-intro",
+      "text": "Browser-side protections against injection. Read with [[What crosses a trust boundary here?]].",
+      "children": []
+    },
+    {
+      "id": "topic-45b4c8fb3255-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-SECURITY_WEB_001",
+          "text": "“((SECURITY_WEB_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_WEB_002",
+          "text": "“((SECURITY_WEB_002))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-45b4c8fb3255-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "SECURITY_WEB_001",
+          "text": "No `innerHTML` / `dangerouslySetInnerHTML` without sanitization; lint-enforced.",
+          "children": [
+            {
+              "id": "SECURITY_WEB_001-review",
+              "text": "[ ] No unsanitized HTML injection #rule [rule:: SECURITY_WEB_001] [tier:: T1] [status:: active] [pillar:: SECURITY] [topic:: WEB] [pack:: web] [severity:: high] [cadence:: pr] [method:: tool] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "SECURITY_WEB_001-why",
+                  "text": "Unsanitized HTML insertion is the most direct route to cross-site scripting.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_WEB_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_WEB_001-how",
+                      "text": "Confirm a lint rule banning raw HTML sinks is enabled in the lint configuration and run the linter; pass if the rule is on and every remaining use passes its input through an approved sanitizer.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_WEB_001-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_WEB_001-tool",
+                      "text": "ESLint react/no-danger or eslint-plugin-no-unsanitized, or equivalent Semgrep rules",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_WEB_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_WEB_001-remedy",
+                      "text": "Render the content as text, or pass it through a vetted sanitizer such as DOMPurify inside one shared wrapper component.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_WEB_001-source",
+                  "text": "[[UI discipline]] §8 · rules/SECURITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_WEB_001-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_WEB_002",
+          "text": "A strict Content Security Policy is deployed; no inline scripts without nonces.",
+          "children": [
+            {
+              "id": "SECURITY_WEB_002-review",
+              "text": "[ ] Strict Content Security Policy deployed #rule [rule:: SECURITY_WEB_002] [tier:: T2] [status:: active] [pillar:: SECURITY] [topic:: WEB] [pack:: web] [severity:: high] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "SECURITY_WEB_002-why",
+                  "text": "A strict policy limits what injected script can do when another defense fails.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_WEB_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_WEB_002-how",
+                      "text": "Fetch the response headers of the deployed app and read the Content-Security-Policy; pass if script sources are restricted without unsafe-inline or wildcards and every inline script carries a nonce or hash.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_WEB_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_WEB_002-tool",
+                      "text": "CSP Evaluator or Mozilla Observatory",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_WEB_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_WEB_002-remedy",
+                      "text": "Deploy a nonce-based policy, starting in report-only mode, and move inline scripts to files or give them nonces.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_WEB_002-source",
+                  "text": "[[UI discipline]] §8 · rules/SECURITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_WEB_002-scope",
+                  "text": "has_ui · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "SECURITY_WEB_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-c6f9df37c12323af3dd2",
+                  "text": "left to agent judgment but names a tool: CSP Evaluator or Mozilla Observatory",
+                  "children": [
+                    {
+                      "id": "finding-c6f9df37c12323af3dd2-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|SECURITY_WEB_002|left to agent judgment but names a tool: CSP Evaluator or Mo"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

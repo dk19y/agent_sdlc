@@ -1,0 +1,332 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-fa0e750cc08b",
+  "title": "Threat model · SECURITY",
+  "blocks": [
+    {
+      "id": "SECURITY_THREAT_MODEL-intro",
+      "text": "Designs that cross a trust boundary enumerate threats and mitigations. Read with [[What crosses a trust boundary here?]].",
+      "children": []
+    },
+    {
+      "id": "topic-fa0e750cc08b-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-SECURITY_THREAT_MODEL_001",
+          "text": "“((SECURITY_THREAT_MODEL_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_THREAT_MODEL_002",
+          "text": "“((SECURITY_THREAT_MODEL_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_THREAT_MODEL_003",
+          "text": "“((SECURITY_THREAT_MODEL_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_THREAT_MODEL_004",
+          "text": "“((SECURITY_THREAT_MODEL_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_THREAT_MODEL_005",
+          "text": "“((SECURITY_THREAT_MODEL_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-fa0e750cc08b-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "SECURITY_THREAT_MODEL_001",
+          "text": "A threat model exists when a design crosses a trust boundary, handles PII or secrets, or adds an external dependency.",
+          "children": [
+            {
+              "id": "SECURITY_THREAT_MODEL_001-review",
+              "text": "[ ] Threat model exists when required [rule:: SECURITY_THREAT_MODEL_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "SECURITY_THREAT_MODEL_001-why",
+                  "text": "Threats found at design time cost far less to address than vulnerabilities found after release.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_THREAT_MODEL_001-how",
+                      "text": "Identify designs in docs/design that cross a trust boundary, handle PII or secrets, or add an external dependency, and look for a threat model section or linked document for each; pass if each has one, and report not applicable if no design meets the conditions.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_THREAT_MODEL_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_THREAT_MODEL_001-remedy",
+                      "text": "Write a threat model for each qualifying design using the DESIGN_DISCIPLINE section 8 template and link it from the design doc.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_001-source",
+                  "text": "DESIGN_DISCIPLINE.md §8 · rules/SECURITY.yaml · SECURITY_THREAT_MODEL_001",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_001-scope",
+                  "text": "base pack · Always within this pack · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_THREAT_MODEL_002",
+          "text": "The threat model lists assets and trust boundaries with a data-flow diagram.",
+          "children": [
+            {
+              "id": "SECURITY_THREAT_MODEL_002-review",
+              "text": "[ ] Threat model lists assets, boundaries, data flow [rule:: SECURITY_THREAT_MODEL_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "SECURITY_THREAT_MODEL_002-why",
+                  "text": "Threats cannot be enumerated completely without knowing what is protected and where untrusted data enters.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_THREAT_MODEL_002-how",
+                      "text": "Read each threat model; pass if it lists the assets being protected, marks where untrusted input enters, and includes a data-flow diagram showing the trust boundaries.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_THREAT_MODEL_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_THREAT_MODEL_002-remedy",
+                      "text": "Add an assets list and a data-flow diagram with marked trust boundaries to the threat model.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_002-source",
+                  "text": "DESIGN_DISCIPLINE.md §8 · rules/SECURITY.yaml · SECURITY_THREAT_MODEL_002",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_002-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_THREAT_MODEL_003",
+          "text": "Threats are enumerated using STRIDE.",
+          "children": [
+            {
+              "id": "SECURITY_THREAT_MODEL_003-review",
+              "text": "[ ] Threats enumerated using STRIDE [rule:: SECURITY_THREAT_MODEL_003] [status:: active] [tier:: T3]",
+              "children": [
+                {
+                  "id": "SECURITY_THREAT_MODEL_003-why",
+                  "text": "A fixed set of categories prevents whole classes of threat from being overlooked.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_THREAT_MODEL_003-how",
+                      "text": "Read each threat model; pass if threats are listed under all six STRIDE categories for each trust boundary, with an explicit note where a category does not apply.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_THREAT_MODEL_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_THREAT_MODEL_003-remedy",
+                      "text": "Go through each trust boundary against the six STRIDE categories and record the threats found.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_003-source",
+                  "text": "DESIGN_DISCIPLINE.md §8 · rules/SECURITY.yaml · SECURITY_THREAT_MODEL_003",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_003-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_THREAT_MODEL_004",
+          "text": "Every threat has a mitigation or an accepted risk with an owner.",
+          "children": [
+            {
+              "id": "SECURITY_THREAT_MODEL_004-review",
+              "text": "[ ] Every threat has mitigation or owned risk [rule:: SECURITY_THREAT_MODEL_004] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "SECURITY_THREAT_MODEL_004-why",
+                  "text": "A threat that is listed but not mitigated or accepted is a known weakness nobody is responsible for.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_THREAT_MODEL_004-how",
+                      "text": "For every threat listed in each threat model, check for a stated control or an accepted-risk entry that names an owner; pass if no threat lacks both.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_THREAT_MODEL_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_THREAT_MODEL_004-remedy",
+                      "text": "Add a mitigation to each open threat, or record it as an accepted risk with a named owner.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_004-source",
+                  "text": "DESIGN_DISCIPLINE.md §8 · rules/SECURITY.yaml · SECURITY_THREAT_MODEL_004",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_004-scope",
+                  "text": "base pack · Always within this pack · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_THREAT_MODEL_005",
+          "text": "Data is classified, PII fields are identified, and retention is stated.",
+          "children": [
+            {
+              "id": "SECURITY_THREAT_MODEL_005-review",
+              "text": "[ ] Data classified, PII identified, retention stated [rule:: SECURITY_THREAT_MODEL_005] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "SECURITY_THREAT_MODEL_005-why",
+                  "text": "Data that is not classified is not protected to the level it needs, and PII without a retention period is kept indefinitely.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_THREAT_MODEL_005-how",
+                      "text": "Read the data classification section of each threat model or design doc; pass if each data set has a classification level, PII fields are named, and a retention period is given.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_THREAT_MODEL_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_THREAT_MODEL_005-remedy",
+                      "text": "Add a data classification table with the level, PII fields, and retention period for each data set.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_005-source",
+                  "text": "DESIGN_DISCIPLINE.md §8 · rules/SECURITY.yaml · SECURITY_THREAT_MODEL_005",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_THREAT_MODEL_005-scope",
+                  "text": "base pack · Always within this pack · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

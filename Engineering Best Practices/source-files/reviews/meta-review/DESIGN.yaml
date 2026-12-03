@@ -1,0 +1,45 @@
+pillar: DESIGN
+rules_reviewed: 55
+findings:
+  - rule_id: DESIGN_PRD_007
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement requires non-goals to be stated 'in enough detail that a request can be declined by pointing at it', and the check asks whether each one 'would let a reader decline a plausible out-of-scope request'; neither gives an observable threshold for 'enough detail' or 'plausible'."
+    suggestion: "Rewrite the statement as a checkable condition, such as 'each non-goal has a stated reason', and drop the open-ended 'enough detail' test."
+    confidence: medium
+
+  - rule_id: DESIGN_RFC_014
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement describes what an audit 'finds' rather than a pass condition, and the check bundles two independent conditions, that an audit ran 'within the team's stated period' and that its 'findings were acted on', with no threshold for the period."
+    suggestion: "Split into one rule that a dated audit ran within a stated number of days and one rule that its findings were acted on."
+    confidence: medium
+
+  - rule_id: DESIGN_RFC_010
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement joins two separate concerns with a semicolon, 'The review window is declared; silence is not approval', and the check passes only if both hold, so a doc could declare a window yet still be approved without explicit approvals."
+    suggestion: "Split into a metadata rule (a stated review window) and an approval rule (Approved status only after explicit approvals from the named reviewers)."
+    confidence: medium
+
+  - rule_id: DESIGN_REQUIRED_ARTIFACTS_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement covers 'A new dependency, framework, or datastore' with no qualifier, but the check narrows scope to 'newly introduced major dependencies', and 'major' has no observable threshold."
+    suggestion: "Define the trigger with an observable threshold, such as a new entry in a dependency manifest or a new datastore in infrastructure config, and use the same scope in the statement and the check."
+    confidence: medium
+
+  - rule_id: DESIGN_REQUIRED_ARTIFACTS_005
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement applies to 'A data model or schema change' with no qualifier, but the check only requires coverage of 'each non-trivial change', and 'non-trivial' has no observable threshold."
+    suggestion: "Replace 'non-trivial' with an observable trigger, such as any new migration file or any changed schema-definition file, and align the statement with it."
+    confidence: medium
+
+  - rule_id: DESIGN_API_REVIEW_008
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement 'All observable API behavior is treated as contract' has no observable pass condition for 'treated as contract', and the check samples a subset of PRs while the statement says 'All'."
+    suggestion: "Rewrite the statement as a checkable condition, such as 'each PR that changes undocumented observable behavior of a public API has a recorded breaking-change review', and keep the Hyrum's Law framing in the rationale."
+    confidence: medium
+
+  - rule_id: DESIGN_API_REVIEW_006
+    meta_rule: META_TIERS_001
+    explanation: "The check is a single CI step (run the breaking-change detector, such as buf breaking, on each PR) that needs no specialist and would let a second contributor catch breaking API changes before merge, which meets the T1 membership test rather than T2."
+    suggestion: "Move to T1 as a PR-level check."
+    suggested_tier: 1
+    confidence: medium

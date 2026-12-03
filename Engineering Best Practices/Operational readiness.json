@@ -1,0 +1,1375 @@
+{
+  "format": "apogee-outline/1",
+  "id": "guide-operational-readiness",
+  "title": "Operational readiness",
+  "blocks": [
+    {
+      "id": "doc-6b2d05b3805228117880",
+      "text": "Philosophy",
+      "children": [
+        {
+          "id": "doc-562b2c6b1a00164008fe",
+          "text": "Code is not done when it passes tests — it is done when you can tell what it is doing in production. Observability is a feature that developers build, not something operations adds later.",
+          "children": []
+        },
+        {
+          "id": "doc-bac57a3cb3d9e2c52aba",
+          "text": "This document is written from the developer's point of view: what every engineer must instrument, emit, and verify in code before it ships.",
+          "children": []
+        },
+        {
+          "id": "doc-534e49b5426f00683112",
+          "text": "Companion to [[Design discipline]], [[Testing philosophy]], and [[Release discipline]].",
+          "children": []
+        },
+        {
+          "id": "doc-96e80587da9850ad0397",
+          "text": "Inspired by Google SRE, OpenTelemetry, Honeycomb, Brendan Gregg's USE method, Tom Wilkie's RED method, and Stripe/Amazon operational culture.",
+          "children": []
+        },
+        {
+          "id": "doc-6019eca03ea16b864f3b",
+          "text": "Core principles",
+          "children": [
+            {
+              "id": "doc-071890f71a08c4393472",
+              "text": "If it isn't observable, it isn't shippable.",
+              "children": []
+            },
+            {
+              "id": "doc-b9dfa7471f830da541ea",
+              "text": "Instrument while writing the code, not after the incident.",
+              "children": []
+            },
+            {
+              "id": "doc-330bcfb30a86a8e99460",
+              "text": "Every request is traceable end to end.",
+              "children": []
+            },
+            {
+              "id": "doc-2bbb6391aa410bc515b1",
+              "text": "Logs are structured data, not prose.",
+              "children": []
+            },
+            {
+              "id": "doc-c3555c1ceeb3f8bc401c",
+              "text": "Measure what users experience, not just what machines do.",
+              "children": []
+            },
+            {
+              "id": "doc-88821c03abbefc1ba979",
+              "text": "Every alert is actionable and links to a runbook.",
+              "children": []
+            },
+            {
+              "id": "doc-292416f4b30ee68004c2",
+              "text": "Failure is expected; design so it is detectable, contained, and recoverable.",
+              "children": []
+            },
+            {
+              "id": "doc-fadae583a58ba6ef77df",
+              "text": "Every incident ends with a permanent improvement.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-3613fa0059c101351635",
+      "text": "1. The three signals (plus one)",
+      "children": [
+        {
+          "id": "doc-862355994ef63ad923f1",
+          "text": "Signal · Answers · Standard",
+          "children": [
+            {
+              "id": "doc-bf28543d827a3b7d4b7f",
+              "text": "Metrics",
+              "children": [
+                {
+                  "id": "doc-eeb8ce285059f594bab8",
+                  "text": "Answers — Is something wrong? How much?",
+                  "children": []
+                },
+                {
+                  "id": "doc-8635941f820db77c0cd7",
+                  "text": "Standard — OpenTelemetry metrics / Prometheus",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d780b5077195cf763790",
+              "text": "Logs",
+              "children": [
+                {
+                  "id": "doc-512cb49032a23390bf1d",
+                  "text": "Answers — What happened in this specific event?",
+                  "children": []
+                },
+                {
+                  "id": "doc-8114e44a9840e4330bf8",
+                  "text": "Standard — Structured JSON via OpenTelemetry logs",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-ee09842ef01f810161f2",
+              "text": "Traces",
+              "children": [
+                {
+                  "id": "doc-86e57a5a88be11a98236",
+                  "text": "Answers — Where did time go across services?",
+                  "children": []
+                },
+                {
+                  "id": "doc-b478933934fdc1440a8f",
+                  "text": "Standard — OpenTelemetry tracing, W3C Trace Context",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3ddd60ff2b6f5edca488",
+              "text": "Profiles",
+              "children": [
+                {
+                  "id": "doc-af1950b90a2221369c1e",
+                  "text": "Answers — Which code is consuming CPU/memory?",
+                  "children": []
+                },
+                {
+                  "id": "doc-7832fb383bad92ea1168",
+                  "text": "Standard — Continuous profiling (pprof, Pyroscope, Parca)",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-4ecab99aea883b4af4cd",
+          "text": "All four are correlated through shared trace ID, service name, and version.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-83f68d8792fb4a3eb61f",
+      "text": "2. Metrics",
+      "children": [
+        {
+          "id": "doc-a057501309f9042144bb",
+          "text": "Required metrics",
+          "children": [
+            {
+              "id": "doc-131ae836e98facece40e",
+              "text": "Category · Metric · Method",
+              "children": [
+                {
+                  "id": "doc-6c37959c349df18fba54",
+                  "text": "Every request-serving endpoint",
+                  "children": [
+                    {
+                      "id": "doc-22e89a9afae27cd4e807",
+                      "text": "Metric — Rate, Errors, Duration (histogram)",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-5699b2f9d0064e7bb845",
+                      "text": "Method — RED",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-a24a732428a253b5bf13",
+                  "text": "Every resource (pools, queues, threads, disks)",
+                  "children": [
+                    {
+                      "id": "doc-1ea44f8a6ad6c92a7175",
+                      "text": "Metric — Utilization, Saturation, Errors",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-1732e71fb19ac8e425ca",
+                      "text": "Method — USE",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-070ba750cab926ddcc79",
+                  "text": "Every outbound dependency call",
+                  "children": [
+                    {
+                      "id": "doc-dee4bd1f049b77507837",
+                      "text": "Metric — Rate, errors, duration, per dependency",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-c5616662135f304202ca",
+                      "text": "Method — RED",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-090ae72454e601a8f3e2",
+                  "text": "Every queue / async job",
+                  "children": [
+                    {
+                      "id": "doc-81e73f5f6bfd8ebb46f8",
+                      "text": "Metric — Enqueue rate, processing rate, depth, age of oldest item, failures, retries",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-108258de8db706913c6c",
+                      "text": "Method — —",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-65938e6fea40c37f1043",
+                  "text": "Every cache",
+                  "children": [
+                    {
+                      "id": "doc-b2924c89e299fc3d9d86",
+                      "text": "Metric — Hit rate, miss rate, evictions, size",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-624919854330201d5269",
+                      "text": "Method — —",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-f7edfd5919418e1ea563",
+                  "text": "Business events",
+                  "children": [
+                    {
+                      "id": "doc-83b20394ae02d1b1454d",
+                      "text": "Metric — Domain outcomes (orders_confirmed_total, payments_failed_total)",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-dc4283e5064b4137726d",
+                      "text": "Method — —",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-99eb47ec24b06ba1fcc4",
+                  "text": "Build info",
+                  "children": [
+                    {
+                      "id": "doc-56ac90ebc9932507eb63",
+                      "text": "Metric — build_info{version, commit, build_time} 1",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-3ae99858c16a562aa94c",
+                      "text": "Method — —",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-ec7a527ab2c677bf169a",
+          "text": "Rules",
+          "children": [
+            {
+              "id": "doc-cee1b18a2da8382c5d58",
+              "text": "Rule · Pass condition",
+              "children": [
+                {
+                  "id": "doc-042ce1b10bcb682882d1",
+                  "text": "Naming",
+                  "children": [
+                    {
+                      "id": "doc-6a051fe581e4c16d33ed",
+                      "text": "Pass condition — <domain>_<noun>_<unit>[_total], snake_case, base units (_seconds, _bytes). Domain nouns from GLOSSARY.yaml.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-a93ad0a9ba4f75ad5a96",
+                  "text": "Histograms for latency",
+                  "children": [
+                    {
+                      "id": "doc-1a34b02f942b0b678027",
+                      "text": "Pass condition — Latency recorded as histograms, never averages. Report p50, p95, p99.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-b161bbc8dca00f481f6d",
+                  "text": "Bounded cardinality",
+                  "children": [
+                    {
+                      "id": "doc-5d5488ea7f0d54a859ae",
+                      "text": "Pass condition — Labels never contain user IDs, request IDs, emails, raw URLs, or other unbounded values.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-1c5ede7d4b28865ff9f8",
+                  "text": "Consistent labels",
+                  "children": [
+                    {
+                      "id": "doc-0eb1cac8412f63ec7d7e",
+                      "text": "Pass condition — Standard labels: service, endpoint, method, status_class, dependency.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-fd10368aafbcac27b785",
+                  "text": "Errors classified",
+                  "children": [
+                    {
+                      "id": "doc-0b98bd69d8acc0c6c993",
+                      "text": "Pass condition — Errors labeled by stable error code / class, not by message text.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-7264791a3ef19b61e9e9",
+                  "text": "Documented",
+                  "children": [
+                    {
+                      "id": "doc-e011784595592df5761d",
+                      "text": "Pass condition — Every metric has a description and unit.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-f4e8f8e5ddb42affd237",
+      "text": "3. Logs",
+      "children": [
+        {
+          "id": "doc-f4f9eb9a1306ddbe4bc4",
+          "text": "Required fields (every log line)",
+          "children": [
+            {
+              "id": "doc-e1f2071e228d0abc60fc",
+              "text": "Field · Example",
+              "children": [
+                {
+                  "id": "doc-9cde11b60e12e1ce9e60",
+                  "text": "timestamp",
+                  "children": [
+                    {
+                      "id": "doc-a702793f47c4e27cef4c",
+                      "text": "Example — RFC 3339 UTC with milliseconds",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-52406ac1680752f2492b",
+                  "text": "level",
+                  "children": [
+                    {
+                      "id": "doc-bf8e8298059babb49b96",
+                      "text": "Example — DEBUG, INFO, WARN, ERROR",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-e6b11b55b8e6414e7f24",
+                  "text": "service, version, env",
+                  "children": [
+                    {
+                      "id": "doc-76e81af5653178cc09dd",
+                      "text": "Example — order-service, 2.3.1, prod",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-d77eab044b303ba06a55",
+                  "text": "trace_id, span_id",
+                  "children": [
+                    {
+                      "id": "doc-a01ade34e115d498155a",
+                      "text": "Example — W3C Trace Context IDs",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-a9c091a9fdcc64c8b70f",
+                  "text": "event",
+                  "children": [
+                    {
+                      "id": "doc-ec1fbbe135bf3d34d8e6",
+                      "text": "Example — Stable machine-readable name: order.confirmed",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-558c5a3e8d5440871d1c",
+                  "text": "message",
+                  "children": [
+                    {
+                      "id": "doc-5d6fbc07722d56803a3d",
+                      "text": "Example — Short human-readable summary",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-b14ad3f7b0c926795c49",
+                  "text": "Context fields",
+                  "children": [
+                    {
+                      "id": "doc-4da6222f71a97bbba37b",
+                      "text": "Example — order_id, customer_id, error_code, duration_ms",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-2e5ea1b950e17ca6656c",
+          "text": "Log levels",
+          "children": [
+            {
+              "id": "doc-319aa7c31918374e7429",
+              "text": "Level · Use when · Production default",
+              "children": [
+                {
+                  "id": "doc-88ff355bdc0b740e5ce8",
+                  "text": "ERROR",
+                  "children": [
+                    {
+                      "id": "doc-0da09fe690a728d1b14b",
+                      "text": "Use when — Request or operation failed and needs attention.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-1457e4060edacdfe37e3",
+                      "text": "Production default — On",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-b376df685bae9f1e5f79",
+                  "text": "WARN",
+                  "children": [
+                    {
+                      "id": "doc-ef0e6e208d0ce55e24c3",
+                      "text": "Use when — Unexpected but handled; degraded behavior; retry succeeded.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-9e8ad5019dc434ef1c29",
+                      "text": "Production default — On",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-b2a64ef46d84cd40d36a",
+                  "text": "INFO",
+                  "children": [
+                    {
+                      "id": "doc-0201d7fc852786b6b4b9",
+                      "text": "Use when — Significant business or lifecycle events (startup, config loaded, order confirmed).",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-494fbc6d8c40d5943675",
+                      "text": "Production default — On",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-bf5dfb0e2d2e7a2f4b2d",
+                  "text": "DEBUG",
+                  "children": [
+                    {
+                      "id": "doc-deea5ed993eded735405",
+                      "text": "Use when — Developer diagnostics.",
+                      "children": []
+                    },
+                    {
+                      "id": "doc-2613a1ba5561150a0ac0",
+                      "text": "Production default — Off, dynamically enableable",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-df0b78b9631e016a49a4",
+          "text": "Rules",
+          "children": [
+            {
+              "id": "doc-de1ae0387359ad666c88",
+              "text": "Rule · Pass condition",
+              "children": [
+                {
+                  "id": "doc-f71bcad93487896c3ee9",
+                  "text": "Structured only",
+                  "children": [
+                    {
+                      "id": "doc-d9cab3e75cdbfee9673e",
+                      "text": "Pass condition — No print, console.log, or unstructured string logging (lint-enforced).",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-f0630ec44dbca0144cd2",
+                  "text": "Stable event names",
+                  "children": [
+                    {
+                      "id": "doc-230cf982c795ace78f64",
+                      "text": "Pass condition — Dashboards and alerts key on event, never on message text.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-c931310d0ad9e4046405",
+                  "text": "No sensitive data",
+                  "children": [
+                    {
+                      "id": "doc-ff9a48788af6f6b7178f",
+                      "text": "Pass condition — No passwords, tokens, keys, full card numbers, or unredacted PII. Redaction enforced in the logging library.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-4e607de925c475e5ab1b",
+                  "text": "Log once",
+                  "children": [
+                    {
+                      "id": "doc-4e61d2abd57ff38ce325",
+                      "text": "Pass condition — An error is logged once, where it is handled — not at every layer it passes through.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-b510581456c2f46e2776",
+                  "text": "Errors carry context",
+                  "children": [
+                    {
+                      "id": "doc-92f5fa0ba52c76605375",
+                      "text": "Pass condition — Error logs include error code, cause chain, and relevant domain IDs. Stack traces for unexpected errors.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-714f08d81a08a31ab762",
+                  "text": "No log-and-throw",
+                  "children": [
+                    {
+                      "id": "doc-f85aaff76408dfe5dbb5",
+                      "text": "Pass condition — Either handle-and-log or wrap-and-rethrow; never both.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-011ec91986319cc481a5",
+                  "text": "Volume budget",
+                  "children": [
+                    {
+                      "id": "doc-f33a08cb1250c27b1e77",
+                      "text": "Pass condition — No per-item logging inside hot loops; sample high-volume INFO logs.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-bd5905946abf197db0a4",
+                  "text": "Domain vocabulary",
+                  "children": [
+                    {
+                      "id": "doc-e290bc093c598a5c64a0",
+                      "text": "Pass condition — Event names and field names use glossary terms.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-921ce36da0e637edc48f",
+      "text": "4. Traces",
+      "children": [
+        {
+          "id": "doc-018be802547b0b27aa9a",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-31df3983a876dd9f8a39",
+              "text": "Context propagation",
+              "children": [
+                {
+                  "id": "doc-8d2c5db5a0554fd9d298",
+                  "text": "Pass condition — Trace context propagated across every HTTP, RPC, queue, and async boundary (W3C traceparent).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-95e5df5e66b11a0ae263",
+              "text": "Inbound spans",
+              "children": [
+                {
+                  "id": "doc-3b478e5656f437372628",
+                  "text": "Pass condition — Every request handler creates a server span.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-95e821337a30211e6614",
+              "text": "Outbound spans",
+              "children": [
+                {
+                  "id": "doc-5549a6cda80bb08c922b",
+                  "text": "Pass condition — Every DB query, cache call, external API call, and queue publish creates a client span.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-db2e1e77e48018f89c06",
+              "text": "Meaningful internal spans",
+              "children": [
+                {
+                  "id": "doc-439c42aebbebe908b36a",
+                  "text": "Pass condition — Significant internal steps (validation, pricing, serialization of large payloads) get spans.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-103c4fe52aa1aa8ce26d",
+              "text": "Semantic conventions",
+              "children": [
+                {
+                  "id": "doc-115296e49c497bc58ea7",
+                  "text": "Pass condition — Span names and attributes follow OpenTelemetry semantic conventions.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-ad261778f2d95472a4f5",
+              "text": "Errors recorded",
+              "children": [
+                {
+                  "id": "doc-05afa6f322eacfe78f76",
+                  "text": "Pass condition — Failed spans set error status and record the exception.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-c2a7ceefaf1b3aaae0b2",
+              "text": "Async linkage",
+              "children": [
+                {
+                  "id": "doc-8c3cd97433e0b0343821",
+                  "text": "Pass condition — Background jobs link to the originating trace via span links.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-ef2a668975726d86c0ce",
+              "text": "Sampling",
+              "children": [
+                {
+                  "id": "doc-a77ccec2fc429cd9b1f9",
+                  "text": "Pass condition — Head sampling for volume; tail sampling to always keep errors and slow requests.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-fd8df0df6df589700219",
+      "text": "5. Error handling for operability",
+      "children": [
+        {
+          "id": "doc-1806f689ad7cd0f7fb32",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-9a29501108d7af18a61c",
+              "text": "Stable error codes",
+              "children": [
+                {
+                  "id": "doc-c17b2aa4cde34fadf720",
+                  "text": "Pass condition — Every error returned across a boundary has a stable, documented code.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-de531606bbdd268fec27",
+              "text": "Classified",
+              "children": [
+                {
+                  "id": "doc-8cc483fd3fc9abe104ea",
+                  "text": "Pass condition — Errors classified as client error, server error, dependency error, or timeout — reflected in metrics.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-a4505029bf6fd5feda73",
+              "text": "Timeouts everywhere",
+              "children": [
+                {
+                  "id": "doc-33823b5e8e6374d1ce5b",
+                  "text": "Pass condition — Every outbound call has an explicit timeout; no infinite waits.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-271e0889627e0384561b",
+              "text": "Bounded retries",
+              "children": [
+                {
+                  "id": "doc-a590d16002617b323706",
+                  "text": "Pass condition — Retries use exponential backoff with jitter, a max attempt count, and only for idempotent/retryable errors.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-cb531ef0a676836f7ee9",
+              "text": "Circuit breakers",
+              "children": [
+                {
+                  "id": "doc-f38859bf086a9da1395c",
+                  "text": "Pass condition — Calls to unreliable dependencies are protected by circuit breakers or load shedding.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-735362878054c310fda2",
+              "text": "Graceful degradation",
+              "children": [
+                {
+                  "id": "doc-a3714f0c24aa8f960735",
+                  "text": "Pass condition — Non-critical dependency failure degrades the feature, not the whole request.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-516794cef4ef1e18905a",
+              "text": "Cause preserved",
+              "children": [
+                {
+                  "id": "doc-b6d9440681de7ae9ec7f",
+                  "text": "Pass condition — Wrapped errors preserve the original cause chain.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-a596c0981011fbd2e2ad",
+      "text": "6. Health, lifecycle, and configuration",
+      "children": [
+        {
+          "id": "doc-fb1a2cd7e25ac641f886",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-2363a7b193a089914c2a",
+              "text": "Liveness endpoint",
+              "children": [
+                {
+                  "id": "doc-e698f53bfbef68d44a65",
+                  "text": "Pass condition — Reports whether the process should be restarted. Does not check dependencies.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-79ba28f359835c719f59",
+              "text": "Readiness endpoint",
+              "children": [
+                {
+                  "id": "doc-ea9775553dfbda9b2882",
+                  "text": "Pass condition — Reports whether the instance can serve traffic, including critical dependencies.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-389eca945607c244f870",
+              "text": "Startup logging",
+              "children": [
+                {
+                  "id": "doc-3d6811c36ac91c604133",
+                  "text": "Pass condition — Logs version, commit, effective config (secrets redacted), and feature-flag state.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-444043411a8a821b5ab8",
+              "text": "Graceful shutdown",
+              "children": [
+                {
+                  "id": "doc-2b0a62886aea5c3bd757",
+                  "text": "Pass condition — Stops accepting traffic, drains in-flight work, flushes telemetry, then exits within a bounded time.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1150bfc4cfdbe25f9674",
+              "text": "Config validated at startup",
+              "children": [
+                {
+                  "id": "doc-145fb3ff0227992bd3e7",
+                  "text": "Pass condition — Invalid configuration fails fast with a clear error.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e4d76883e4fdb6bbdd37",
+              "text": "Feature flags observable",
+              "children": [
+                {
+                  "id": "doc-6a0af58068e03fc973e8",
+                  "text": "Pass condition — Flag evaluations are visible in logs/traces; flag state exposed via metrics or an endpoint.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-bd995ceb6541b0a5e6bd",
+      "text": "7. SLOs, dashboards, and alerts",
+      "children": [
+        {
+          "id": "doc-61236264fdc8e2c46c96",
+          "text": "SLOs",
+          "children": [
+            {
+              "id": "doc-013a6136cdec61dcfabb",
+              "text": "Rule · Pass condition",
+              "children": [
+                {
+                  "id": "doc-fce2673dfdf0e36e8aeb",
+                  "text": "Defined per user journey",
+                  "children": [
+                    {
+                      "id": "doc-3ec9a0a9d947d83369c5",
+                      "text": "Pass condition — Each critical journey has availability and latency SLIs, e.g. \"99.9% of ConfirmOrder requests succeed within 300 ms\".",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-9cefa8cb8ae7bb1eae52",
+                  "text": "Measured from metrics",
+                  "children": [
+                    {
+                      "id": "doc-b3b8f84d91cd1c7abfa2",
+                      "text": "Pass condition — SLIs computed from existing RED metrics, not ad-hoc queries.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-f44174d0586dd40eca96",
+                  "text": "Error budget",
+                  "children": [
+                    {
+                      "id": "doc-cf44851ae05533aed65c",
+                      "text": "Pass condition — Error budget tracked; budget exhaustion pauses risky releases (see RELEASE_DISCIPLINE §10).",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-77e60f82c8142d7f83b2",
+                  "text": "In code repo",
+                  "children": [
+                    {
+                      "id": "doc-e27ccb7383e0e0772bfb",
+                      "text": "Pass condition — SLO definitions versioned alongside the service (e.g. OpenSLO, Sloth).",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-4c9bbdbd854ff752b239",
+          "text": "Dashboards",
+          "children": [
+            {
+              "id": "doc-695d33c618d124c43659",
+              "text": "Rule · Pass condition",
+              "children": [
+                {
+                  "id": "doc-3613cba210ad8985b026",
+                  "text": "Dashboards as code",
+                  "children": [
+                    {
+                      "id": "doc-b68253e7dcc2f08e0058",
+                      "text": "Pass condition — Dashboards are versioned in the repo and reviewed like code.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-34c2da00d2bad0589b9a",
+                  "text": "Standard service dashboard",
+                  "children": [
+                    {
+                      "id": "doc-05a6ac93fad551be32a1",
+                      "text": "Pass condition — Every service has: SLO status, RED per endpoint, dependency health, saturation, version deployed.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-343be3ec9b47e7aadad0",
+                  "text": "Deploy markers",
+                  "children": [
+                    {
+                      "id": "doc-659b28114eb8bc74a273",
+                      "text": "Pass condition — Deployments and flag changes are annotated on dashboards.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-87ff510419831a9c3f69",
+          "text": "Alerts",
+          "children": [
+            {
+              "id": "doc-82a2ccdb683b8b61127b",
+              "text": "Rule · Pass condition",
+              "children": [
+                {
+                  "id": "doc-d473177d5637bec97cd6",
+                  "text": "Alert on symptoms",
+                  "children": [
+                    {
+                      "id": "doc-3ad8887a6c4b05ea33b3",
+                      "text": "Pass condition — Page on SLO burn rate (user impact), not on raw CPU or single errors.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-05d1d0fdd25db4fb40c0",
+                  "text": "Actionable",
+                  "children": [
+                    {
+                      "id": "doc-c3d308e1836a8b7353f3",
+                      "text": "Pass condition — Every alert has a clear action; alerts with no action are deleted.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-2e486e7d9f40caaad1ce",
+                  "text": "Runbook linked",
+                  "children": [
+                    {
+                      "id": "doc-8b5117b60ea7dc51c9f7",
+                      "text": "Pass condition — Every alert links to a runbook.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-427b9add57adfedb8109",
+                  "text": "Alerts as code",
+                  "children": [
+                    {
+                      "id": "doc-7fa54c3198fef8eabea4",
+                      "text": "Pass condition — Alert rules versioned and reviewed in the repo.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-ede5d30ec4ca0815e631",
+                  "text": "Tested",
+                  "children": [
+                    {
+                      "id": "doc-8463e0deb72c81f23899",
+                      "text": "Pass condition — Alert rules are unit-tested against synthetic data where tooling allows.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-144bddd0addd1cf46765",
+      "text": "8. Runbooks",
+      "children": [
+        {
+          "id": "doc-a46726b4a93ea8ce9ef8",
+          "text": "Every service has docs/runbooks/ with one entry per alert plus:",
+          "children": []
+        },
+        {
+          "id": "doc-6a0fd6c19ce3630c2b1f",
+          "text": "Section · Contents",
+          "children": [
+            {
+              "id": "doc-2f1453ab43c2253f9816",
+              "text": "Overview",
+              "children": [
+                {
+                  "id": "doc-0a7478c588a84deb4916",
+                  "text": "Contents — What the service does, owners, dependencies, dashboards.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-fa4a99a4105668d84fb0",
+              "text": "Per-alert entry",
+              "children": [
+                {
+                  "id": "doc-7666748f30cf3099eeb0",
+                  "text": "Contents — Meaning, impact, diagnosis steps (with queries), mitigation, escalation.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-5ef1fbce35dbba4c6eee",
+              "text": "Common operations",
+              "children": [
+                {
+                  "id": "doc-36094795d527cf02a64b",
+                  "text": "Contents — Rollback, scale, drain, toggle feature flag, replay queue.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-cd3ca2cd416d46cac1e3",
+              "text": "Debug tooling",
+              "children": [
+                {
+                  "id": "doc-863cb8242f333e861303",
+                  "text": "Contents — How to enable debug logs, capture profiles, find a trace by ID.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-9b7157084165140e6760",
+      "text": "9. Developer-side production readiness checklist",
+      "children": [
+        {
+          "id": "doc-ad94459c40a34675fc89",
+          "text": "Before a new service, endpoint, or major feature ships:",
+          "children": []
+        },
+        {
+          "id": "doc-dc4f0483305f49be8097",
+          "text": "[ ] RED metrics for every new endpoint and dependency call.",
+          "children": []
+        },
+        {
+          "id": "doc-1baeeb23ab366b29530d",
+          "text": "[ ] Business-event metrics for key domain outcomes.",
+          "children": []
+        },
+        {
+          "id": "doc-ffe623f9815adaef4b9d",
+          "text": "[ ] Structured logs with required fields and stable event names.",
+          "children": []
+        },
+        {
+          "id": "doc-0f0f86886a9a28247905",
+          "text": "[ ] Trace context propagated across all new boundaries.",
+          "children": []
+        },
+        {
+          "id": "doc-1eef9176962035a07ab5",
+          "text": "[ ] Timeouts, bounded retries, and error classification on every outbound call.",
+          "children": []
+        },
+        {
+          "id": "doc-9b0dc2784459cb0971bf",
+          "text": "[ ] Liveness, readiness, and graceful shutdown implemented.",
+          "children": []
+        },
+        {
+          "id": "doc-5a0b1352be98afe44573",
+          "text": "[ ] SLOs defined; dashboard and alerts committed as code.",
+          "children": []
+        },
+        {
+          "id": "doc-c096b2ee69fd3c3d1b90",
+          "text": "[ ] Runbook entry for every new alert.",
+          "children": []
+        },
+        {
+          "id": "doc-a5fb3ee661fc38109e98",
+          "text": "[ ] Rollback path verified (see RELEASE_DISCIPLINE §10).",
+          "children": []
+        },
+        {
+          "id": "doc-7fd68690acb9673f26d3",
+          "text": "[ ] Load tested at expected peak × 2 (see TESTING_PHILOSOPHY §5).",
+          "children": []
+        },
+        {
+          "id": "doc-e3311bb1d5da737b15f7",
+          "text": "[ ] No sensitive data in logs, metrics labels, or span attributes.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-e66502c7c24259bbc572",
+      "text": "10. Incidents and postmortems",
+      "children": [
+        {
+          "id": "doc-a30474bee2dd1ed33e63",
+          "text": "Rule · Pass condition",
+          "children": [
+            {
+              "id": "doc-1c5b27b2a5883ea5f8d9",
+              "text": "Blameless",
+              "children": [
+                {
+                  "id": "doc-8fe5ca7e04ed8fecf272",
+                  "text": "Pass condition — Postmortems focus on systems and processes, not individuals.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3083ac14cc24864ec585",
+              "text": "Template",
+              "children": [
+                {
+                  "id": "doc-69ea2478cc2922c6c97e",
+                  "text": "Pass condition — Summary, impact, timeline, root cause(s), contributing factors, what went well, action items.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9f5c882d8a78dcf76715",
+              "text": "Detection review",
+              "children": [
+                {
+                  "id": "doc-c529a1087f5e8f9ce1c8",
+                  "text": "Pass condition — Records how the incident was detected and how it should have been — missing signals become instrumentation tasks.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-fb40e4509ba321ec8f19",
+              "text": "Action items owned",
+              "children": [
+                {
+                  "id": "doc-bc0a8a3a789193ce182c",
+                  "text": "Pass condition — Every action item has an owner, issue, and due date.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-5d51e91f104db2cab22c",
+              "text": "Regression test",
+              "children": [
+                {
+                  "id": "doc-9a8552220f5a02fb4831",
+                  "text": "Pass condition — Every incident root cause becomes a permanent regression test (TESTING_PHILOSOPHY principle).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-e496eefeadf8d05717d0",
+              "text": "Published",
+              "children": [
+                {
+                  "id": "doc-a7f2abf637ec701b9a67",
+                  "text": "Pass condition — Postmortems are stored in the repo or a shared archive and are searchable.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-3a3b2db0d4e6538f4d36",
+      "text": "11. Enforcement",
+      "children": [
+        {
+          "id": "doc-168260d2f4370a460633",
+          "text": "Mechanism · Enforces",
+          "children": [
+            {
+              "id": "doc-a78525b6e02c7a68b1ab",
+              "text": "Lint",
+              "children": [
+                {
+                  "id": "doc-266b59b3eead8e5d2e67",
+                  "text": "Enforces — No unstructured logging; no print/console.log; required log fields via logging wrapper.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-bb9da53dbefafece6beb",
+              "text": "Static checks",
+              "children": [
+                {
+                  "id": "doc-8a80c06c2745c340395d",
+                  "text": "Enforces — Outbound clients must be constructed with timeouts; metric names match conventions.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-7e8d773824c69ee24375",
+              "text": "Cardinality check",
+              "children": [
+                {
+                  "id": "doc-397660da9dbc2f72581d",
+                  "text": "Enforces — CI rejects metric labels from a banned-label list (user IDs, emails, raw paths).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-11ec009345dca2533c37",
+              "text": "Integration tests",
+              "children": [
+                {
+                  "id": "doc-78f6642ee99c28a6961c",
+                  "text": "Enforces — Assert that key metrics, log events, and spans are emitted for core flows.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-f06c639c5e27b409d95b",
+              "text": "PR template",
+              "children": [
+                {
+                  "id": "doc-8604efe983d0acfedd63",
+                  "text": "Enforces — \"Observability: metrics / logs / traces / alerts added or N/A: <reason>\".",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3b79aa504384c6bc5166",
+              "text": "Release gate",
+              "children": [
+                {
+                  "id": "doc-937e354d29b724b236f1",
+                  "text": "Enforces — New services cannot ship without the §9 checklist complete.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-bd0015349bc74b33726c",
+          "text": "Guiding principle:",
+          "children": []
+        },
+        {
+          "id": "doc-fce07f824ed1f2d0cd30",
+          "text": "Instrument as you code. Measure what users feel. Make every request traceable and every log queryable. Alert on symptoms, with a runbook. Turn every incident into a signal, a test, and a fix.",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "source": "OPERATIONAL_READINESS.md",
+  "revision": "0.7.0"
+}

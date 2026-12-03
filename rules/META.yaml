@@ -1,0 +1,749 @@
+rules:
+- id: META_RULE_FORM_001
+  title: A rule states one checkable pass condition
+  dimension: META
+  sub_dimension: RULE_FORM
+  maturity_level: 0
+  severity: high
+  statement: Every rule states one pass condition that two reviewers would judge the same way.
+  rationale: A statement that cannot be judged pass or fail produces arguments, not findings.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read each statement; flag any that bundles several conditions or depends on taste.
+  cadence: pr
+  remediation: Split the rule or rewrite it around one observable condition.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_RULE_FORM_002
+  title: A rule is a principle, not an incident
+  dimension: META
+  sub_dimension: RULE_FORM
+  maturity_level: 0
+  severity: medium
+  statement: A rule names no specific incident, person, date, or one-off system; it would make sense to someone who was not there.
+  rationale: A rule written straight after a failure overfits to it and stops applying.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Flag statements, rationales, and check instructions that reference a particular event or only make sense with its backstory.
+  cadence: pr
+  remediation: Keep the principle and delete the story.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_RULE_FORM_003
+  title: Records are complete and use closed vocabularies
+  dimension: META
+  sub_dimension: RULE_FORM
+  maturity_level: 0
+  severity: high
+  statement: Every rule has all required fields, and every enumerated field holds a value from its closed vocabulary.
+  rationale: Agents and tools read these records mechanically; one malformed record breaks the run.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it must report no structural errors.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Fix the fields the validator names.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_RULE_FORM_004
+  title: Active rules cite the document stating them
+  dimension: META
+  sub_dimension: RULE_FORM
+  maturity_level: 0
+  severity: medium
+  statement: Every active rule cites a discipline document and section that states it; only proposed rules may be unsourced.
+  rationale: A rule with no written source has no place where its reasoning can be read or challenged.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; no active rule may have the source PROPOSED or a missing document.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Write the rule into the discipline document before activating it.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_RULE_FORM_005
+  title: What cannot be checked is a guideline
+  dimension: META
+  sub_dimension: RULE_FORM
+  maturity_level: 0
+  severity: medium
+  statement: A statement that cannot be checked by a tool, an agent, or an expiring attestation is kept as a guideline in FOUNDATIONS.md, not as a rule.
+  rationale: Uncheckable rules dilute the meaning of passing.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Flag rules whose check instructions give no observable evidence.
+  cadence: pr
+  remediation: Move the statement to FOUNDATIONS.md or give it a real check.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_RULE_FORM_006
+  title: Titles name the subject
+  dimension: META
+  sub_dimension: RULE_FORM
+  maturity_level: 0
+  severity: low
+  statement: Every title is a phrase of at most 8 words that names the rule's subject, with no word of obligation and no trailing period.
+  rationale: Titles fill report tables, where a sentence or an instruction reads as noise.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it flags titles with a word of obligation or a trailing period, and titles longer than 8 words.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Rewrite the title as a short phrase naming what the rule is about.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.6.0
+- id: META_RULE_FORM_007
+  title: Statements describe the passing state
+  dimension: META
+  sub_dimension: RULE_FORM
+  maturity_level: 0
+  severity: high
+  statement: Every statement is one present-tense sentence of at most 40 words describing the state in which the rule passes, with no word of obligation and no word of taste.
+  rationale: A statement written as an instruction or with a word two reviewers read differently cannot be judged pass or fail.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it flags statements containing a listed word of obligation or taste, statements over 40 words, and statements with no closing period.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Rewrite the statement as what is observably true when the rule passes, with a number in place of any word of taste.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.6.0
+- id: META_RULE_FORM_008
+  title: The check tests what the statement says
+  dimension: META
+  sub_dimension: RULE_FORM
+  maturity_level: 0
+  severity: high
+  statement: Every rule's check instructions test the same scope and the same threshold as its statement, and say where to look and what counts as a pass.
+  rationale: When the check tests less than the statement claims, an app passes a rule it does not meet.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read each statement beside its check instructions; flag any condition, scope, or threshold in one that is absent or different in the other.
+  cadence: pr
+  remediation: Change the check to test every condition in the statement, or narrow the statement to what the check tests.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.6.0
+- id: META_RULE_FORM_009
+  title: Rationales name the failure prevented
+  dimension: META
+  sub_dimension: RULE_FORM
+  maturity_level: 0
+  severity: medium
+  statement: Every rationale is one sentence of at most 40 words naming the failure the rule prevents, without restating the rule.
+  rationale: A report quotes the rationale as its explanation, and a rationale that restates the rule explains nothing.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Run the validator for the listed empty phrases and for length; then read each rationale and flag any that only restates its statement.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Replace the rationale with the concrete thing that goes wrong when the rule is broken.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.6.0
+- id: META_RULE_FORM_010
+  title: Remediations are written as instructions
+  dimension: META
+  sub_dimension: RULE_FORM
+  maturity_level: 0
+  severity: low
+  statement: Every remediation is one imperative sentence that gives the usual fix and ends with a period.
+  rationale: The remediation is the line a team acts on, so it has to say what to do.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it flags remediations that do not begin with an instruction or have no closing period.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Rewrite the remediation to begin with the action to take.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.6.0
+- id: META_TREE_001
+  title: Every rule sits in exactly one existing sub-dimension
+  dimension: META
+  sub_dimension: TREE
+  maturity_level: 0
+  severity: high
+  statement: Every rule belongs to exactly one sub-dimension that exists in DIMENSIONS.yaml, and its ID begins with that pillar and sub-dimension.
+  rationale: A rule with no clear home cannot be rolled up or found.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it checks tree membership and ID prefixes.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Move the rule or add the sub-dimension.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_TREE_002
+  title: A sub-dimension holds 2 to 15 rules
+  dimension: META
+  sub_dimension: TREE
+  maturity_level: 0
+  severity: low
+  statement: Every sub-dimension holds at least 2 and at most 15 rules.
+  rationale: A leaf with one rule is not a category, and one with thirty is hiding several.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it lists sub-dimensions outside the range.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Merge thin sub-dimensions and split crowded ones.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_TREE_003
+  title: Pillars only where a sub-dimension will not do
+  dimension: META
+  sub_dimension: TREE
+  maturity_level: 0
+  severity: medium
+  statement: A new pillar is added only when its rules cannot be expressed as a sub-dimension of an existing pillar, and the reason is recorded in the changelog.
+  rationale: Pillars are cheap to add and each one makes the report harder to read.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: For each pillar added in a release, check the changelog for the reason it could not be a sub-dimension.
+  cadence: pr
+  remediation: Fold the pillar into an existing one or record the reason.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_TIERS_001
+  title: A rule's tier follows the membership test
+  dimension: META
+  sub_dimension: TIERS
+  maturity_level: 0
+  severity: high
+  statement: Every rule sits in the lowest tier at which it is worth its cost, as defined by the membership test in MATURITY_MATRIX.md.
+  rationale: Tiers assigned by how important a rule sounds make the lower tiers heavy and the tiers meaningless.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Sample rules per tier and apply the membership test; flag rules that are cheap and automatic but sit at T2 or T3.
+  cadence: pr
+  remediation: Move the rule to the tier the test gives.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_TIERS_002
+  title: No critical rule waits past T1
+  dimension: META
+  sub_dimension: TIERS
+  maturity_level: 0
+  severity: high
+  statement: No rule with critical severity has a maturity level above 1.
+  rationale: If a violation is critical, it should not be allowed until production.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it lists critical rules at T2 or T3.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Lower the tier or reconsider the severity.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_TIERS_003
+  title: Every pillar says something by T1
+  dimension: META
+  sub_dimension: TIERS
+  maturity_level: 0
+  severity: medium
+  statement: Every pillar has at least one rule at T1 or below.
+  rationale: A pillar that is silent until production gives a growing team no guidance.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it lists pillars with no rule at T0 or T1.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Find the cheapest rules in the pillar and apply the membership test.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_TIERS_004
+  title: No tier brings most of a pillar
+  dimension: META
+  sub_dimension: TIERS
+  maturity_level: 0
+  severity: medium
+  statement: No single tier introduces more than 70% of a pillar's rules.
+  rationale: A pillar that arrives all at once at one tier is a wall, not a ladder.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it lists pillars where one tier holds more than 70% of the rules.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Apply the membership test to the crowded tier and spread the rules.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_TIERS_005
+  title: Every pillar has a maturity matrix row
+  dimension: META
+  sub_dimension: TIERS
+  maturity_level: 0
+  severity: medium
+  statement: Every pillar that applies to apps has a section in MATURITY_MATRIX.md describing all four tiers.
+  rationale: Rules without a description of the tier they prove have no stated purpose.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it checks the matrix for a section per pillar.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Write the missing matrix section.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_TIERS_006
+  title: Attested rules stay a small share
+  dimension: META
+  sub_dimension: TIERS
+  maturity_level: 0
+  severity: low
+  statement: Rules that can only be checked by human attestation are at most 5% of the active rule set.
+  rationale: A rule set that leans on attestations measures what people say, not what is true.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it reports the share of attestation rules.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Find observable evidence for the practice or demote the rule to a guideline.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_CHANGE_001
+  title: IDs are unique and never reused
+  dimension: META
+  sub_dimension: CHANGE
+  maturity_level: 0
+  severity: critical
+  statement: Every rule ID is unique, and the ID of a retired or renamed rule is never given to another rule.
+  rationale: Waivers, comments, and old reports refer to rules by ID.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator for uniqueness; check the git history of rule files for reused IDs.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Give the newer rule a fresh number.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_CHANGE_002
+  title: New rules are proposed, reviewed, then activated
+  dimension: META
+  sub_dimension: CHANGE
+  maturity_level: 0
+  severity: high
+  statement: A rule enters as proposed and becomes active only in a release, with its comments resolved.
+  rationale: Rules that skip review are enforced before anyone has challenged them.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator, which checks that every comment targets an existing rule or group; then check the release diff for rules that became active with a comment still open.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Resolve the comments or return the rule to proposed.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_CHANGE_003
+  title: Every release is recorded
+  dimension: META
+  sub_dimension: CHANGE
+  maturity_level: 0
+  severity: medium
+  statement: The VERSION file matches the newest changelog entry, and that entry names the rules that were added, changed, moved, or retired.
+  rationale: Without the record, nobody can tell whether the app or the rules changed.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it compares VERSION with the first changelog heading.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Add the changelog entry before changing VERSION.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_CHANGE_004
+  title: Retired rules remain as tombstones
+  dimension: META
+  sub_dimension: CHANGE
+  maturity_level: 0
+  severity: medium
+  statement: A retired rule stays in its file with a retired reason and, where relevant, the IDs that replace it.
+  rationale: Deleting a rule breaks every reference to it.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; every retired rule must carry a retired reason.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Restore the record and mark it retired.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_CHANGE_005
+  title: Renamed rules record their former ID
+  dimension: META
+  sub_dimension: CHANGE
+  maturity_level: 0
+  severity: low
+  statement: A rule that was renamed or moved before version 1.0.0 records its former ID; from 1.0.0 on, IDs do not change.
+  rationale: The former ID is the only link from older comments and reports to the rule.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Compare rule IDs between releases in git; every changed ID must appear as the former ID of exactly one rule.
+  cadence: pr
+  remediation: Add the former ID to the renamed rule.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_CHANGE_006
+  title: The index is generated from the records
+  dimension: META
+  sub_dimension: CHANGE
+  maturity_level: 0
+  severity: medium
+  statement: RULES.md lists exactly the rules in the YAML records and is generated from them, never edited by hand.
+  rationale: A hand-edited index drifts from the records and misleads readers.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it compares the IDs in RULES.md with the IDs in the records.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Run tools/build_index.py.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_CHECKING_001
+  title: Every rule names the event that checks it
+  dimension: META
+  sub_dimension: CHECKING
+  maturity_level: 0
+  severity: high
+  statement: 'Every rule has a cadence: commit, PR, nightly, release, weekly, or quarterly.'
+  rationale: Without a cadence, no enforcement agent knows which rules are its job.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; every rule must carry a valid cadence.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Set the cadence from how the rule is checked.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_CHECKING_002
+  title: The cheapest checks run most often
+  dimension: META
+  sub_dimension: CHECKING
+  maturity_level: 0
+  severity: medium
+  statement: Every rule that a tool checks from the repository has a cadence of commit or PR.
+  rationale: A cheap deterministic check that runs rarely lets cheap mistakes live for days.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it lists tool-checked repo rules with a slower cadence.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Move the check to the PR stage.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_CHECKING_003
+  title: Tool-checkable rules are not left to judgment
+  dimension: META
+  sub_dimension: CHECKING
+  maturity_level: 0
+  severity: low
+  statement: A rule that names a tool able to check it deterministically uses the tool method, not agent judgment.
+  rationale: Agent judgment costs more and varies between runs.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it lists agent-checked rules that carry a tool hint.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Adopt the tool and change the method, or remove the hint.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.4.0
+- id: META_INTAKE_001
+  title: Proposals are compared with existing rules first
+  dimension: META
+  sub_dimension: INTAKE
+  maturity_level: 0
+  severity: high
+  statement: Every proposed change is compared with the existing rules before anything is added, and the nearest rules are recorded with the proposal.
+  rationale: Most new ideas are already covered or are a small change to a rule that exists.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check each intake entry for a list of nearest rules, and each rule added in a release for an intake entry.
+  cadence: pr
+  remediation: Run tools/similar.py on the proposal and record the nearest rules in the intake entry.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.5.0
+- id: META_INTAKE_002
+  title: The smallest sufficient change is chosen
+  dimension: META
+  sub_dimension: INTAKE
+  maturity_level: 0
+  severity: medium
+  statement: 'A proposal is settled at the first step of the intake ladder that fits: no change before an amendment, an amendment before a new rule, a new rule before a new sub-dimension, a sub-dimension before a pillar.'
+  rationale: A rule set that only grows becomes too large to review, check, or follow.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: For each rule, sub-dimension, or pillar added in a release, read the intake reason and judge whether an earlier ladder step would have covered it.
+  cadence: pr
+  remediation: Fold the addition into the existing rule or sub-dimension it duplicates.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.5.0
+- id: META_INTAKE_003
+  title: Every proposal is recorded with its reason
+  dimension: META
+  sub_dimension: INTAKE
+  maturity_level: 0
+  severity: medium
+  statement: Every proposal has an intake entry stating its source, outcome, and reason, including proposals that changed nothing.
+  rationale: Without the record, the same idea is argued again every few months.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Compare the rules changed in a release with the intake entries; every change must trace to one, and rejected proposals must appear too.
+  cadence: pr
+  remediation: Write the missing intake entries.
+  exception_policy: none
+  pack: meta
+  status: proposed
+  since: 0.5.0
+- id: META_INTAKE_004
+  title: Rules that stop earning their place are reviewed
+  dimension: META
+  sub_dimension: INTAKE
+  maturity_level: 0
+  severity: medium
+  statement: Each quarter, every active rule's fail, waiver, unknown, and dispute rates are reviewed, and rules that never fail, are often waived, or are mostly unknown are amended, automated, or retired.
+  rationale: A rule nobody fails, everybody waives, or nobody can check costs effort and tells you nothing.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: attestation
+    evidence: human
+    how: Look for a current attestation of the quarterly health review and the changes that came out of it.
+  cadence: quarterly
+  remediation: Run the health review in INTAKE.md and record its outcome in the changelog.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.5.0
+- id: META_INTAKE_005
+  title: Active rules are re-reviewed on a schedule
+  dimension: META
+  sub_dimension: INTAKE
+  maturity_level: 0
+  severity: medium
+  statement: Every active rule has a recorded review of its current text that is at most 90 days old.
+  rationale: A rule nobody has re-read keeps being enforced after the practice, the tooling, or the wording around it has moved on.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the validator; it compares each active rule with its entry in rule-reviews.yaml and counts rules never reviewed, changed since review, or reviewed more than 90 days ago.
+    tool_hint: tools/validate.py
+  cadence: pr
+  remediation: Open the Rule Manager, filter to rules that need review, and bless or flag each one.
+  exception_policy: allowlist
+  pack: meta
+  status: proposed
+  since: 0.7.0

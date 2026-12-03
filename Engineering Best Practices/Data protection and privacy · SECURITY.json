@@ -1,0 +1,337 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-5a1a8c0285d8",
+  "title": "Data protection and privacy · SECURITY",
+  "blocks": [
+    {
+      "id": "SECURITY_DATA_PROTECTION-intro",
+      "text": "Sensitive data stays out of telemetry and user consent is respected. Read with [[What crosses a trust boundary here?]].",
+      "children": []
+    },
+    {
+      "id": "topic-5a1a8c0285d8-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-SECURITY_DATA_PROTECTION_001",
+          "text": "“((SECURITY_DATA_PROTECTION_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_DATA_PROTECTION_002",
+          "text": "“((SECURITY_DATA_PROTECTION_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-SECURITY_DATA_PROTECTION_003",
+          "text": "“((SECURITY_DATA_PROTECTION_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-5a1a8c0285d8-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "SECURITY_DATA_PROTECTION_001",
+          "text": "No passwords, tokens, keys, card numbers, or unredacted PII in logs; redaction is enforced in the logging library.",
+          "children": [
+            {
+              "id": "SECURITY_DATA_PROTECTION_001-review",
+              "text": "[ ] No sensitive data in logs #rule [rule:: SECURITY_DATA_PROTECTION_001] [tier:: T1] [status:: active] [pillar:: SECURITY] [topic:: DATA_PROTECTION] [pack:: base] [severity:: critical] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "SECURITY_DATA_PROTECTION_001-why",
+                  "text": "Logs are widely readable and retained for long periods, so sensitive data written to them is exposed.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_001-how",
+                      "text": "Check that the shared logging library applies redaction to sensitive fields, then search log statements for passwords, tokens, keys, card numbers, and PII fields passed unredacted; pass if redaction is enforced in the library and no such statements are found.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_001-tool",
+                      "text": "Semgrep rules on logging calls and a sensitive-data scan over sampled log output",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_001-remedy",
+                      "text": "Enforce field redaction in the logging library, remove the offending log statements, and purge affected logs.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_001-source",
+                  "text": "[[Operational readiness]] §3 · rules/SECURITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_001-scope",
+                  "text": "Always within this pack · none exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "SECURITY_DATA_PROTECTION_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-6c2e1966b74c8e07cce5",
+                  "text": "left to agent judgment but names a tool: Semgrep rules on logging calls and a sensitive-data scan over sampled log output",
+                  "children": [
+                    {
+                      "id": "finding-6c2e1966b74c8e07cce5-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: accepted]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-6c2e1966b74c8e07cce5-decision",
+                      "text": "Accepted by dhana · 2026-11-22T19:53:59Z",
+                      "children": [],
+                      "type": "decision",
+                      "upstreamKey": "validator|META_CHECKING_003|SECURITY_DATA_PROTECTION_001|left to agent judgment but names a tool: Semgrep rules on lo"
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|SECURITY_DATA_PROTECTION_001|left to agent judgment but names a tool: Semgrep rules on lo"
+                },
+                {
+                  "id": "finding-b1bf207bd978d5c04b8e",
+                  "text": "The statement joins 'No passwords, tokens, keys, card numbers, or unredacted PII in logs' with 'redaction is enforced in the logging library', and the check passes only if both hold: 'pass if redaction is enforced in the library and no such statements are found'. These are separate controls fixed by different work (library change versus removing log statements).",
+                  "children": [
+                    {
+                      "id": "finding-b1bf207bd978d5c04b8e-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: accepted] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-b1bf207bd978d5c04b8e-suggest",
+                      "text": "Split into 'no sensitive values appear in log output' and 'the shared logging library enforces field redaction'.",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-b1bf207bd978d5c04b8e-decision",
+                      "text": "Accepted by dhana · 2026-11-22T19:54:03Z",
+                      "children": [],
+                      "type": "decision",
+                      "upstreamKey": "review:meta-review|META_RULE_FORM_001|SECURITY_DATA_PROTECTION_001|The statement joins 'No passwords, tokens, keys, card number"
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|SECURITY_DATA_PROTECTION_001|The statement joins 'No passwords, tokens, keys, card number"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_DATA_PROTECTION_002",
+          "text": "No sensitive data in metric labels or span attributes.",
+          "children": [
+            {
+              "id": "SECURITY_DATA_PROTECTION_002-review",
+              "text": "[ ] No sensitive data in metrics or traces #rule [rule:: SECURITY_DATA_PROTECTION_002] [tier:: T2] [status:: active] [pillar:: SECURITY] [topic:: DATA_PROTECTION] [pack:: service] [severity:: critical] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "SECURITY_DATA_PROTECTION_002-why",
+                  "text": "Telemetry backends are broadly accessible and often run by third parties, so sensitive values sent there are disclosed.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_002-how",
+                      "text": "Search metric label definitions and span attribute assignments for user identifiers, emails, tokens, request bodies, or other sensitive values; pass if none are found.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_002-tool",
+                      "text": "Semgrep rules on metric and tracing calls, or attribute filtering in the telemetry collector",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_002-remedy",
+                      "text": "Remove or hash the sensitive labels and attributes and add an attribute allowlist to the telemetry pipeline.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_002-source",
+                  "text": "[[Operational readiness]] §9 · rules/SECURITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_002-scope",
+                  "text": "is_service · none exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "SECURITY_DATA_PROTECTION_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-3891caf9de68bbc45a74",
+                  "text": "critical severity but required only from T2",
+                  "children": [
+                    {
+                      "id": "finding-3891caf9de68bbc45a74-source",
+                      "text": "((META_TIERS_002)) [source:: validator] [decision:: accepted]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-3891caf9de68bbc45a74-decision",
+                      "text": "Accepted by dhana · 2026-11-22T19:54:19Z",
+                      "children": [],
+                      "type": "decision",
+                      "upstreamKey": "validator|META_TIERS_002|SECURITY_DATA_PROTECTION_002|critical severity but required only from T2"
+                    }
+                  ],
+                  "upstreamKey": "validator|META_TIERS_002|SECURITY_DATA_PROTECTION_002|critical severity but required only from T2"
+                },
+                {
+                  "id": "finding-2200acf0482c583bb783",
+                  "text": "left to agent judgment but names a tool: Semgrep rules on metric and tracing calls, or attribute filtering in the telemetry collector",
+                  "children": [
+                    {
+                      "id": "finding-2200acf0482c583bb783-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: accepted]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-2200acf0482c583bb783-decision",
+                      "text": "Accepted by dhana · 2026-11-22T19:54:22Z",
+                      "children": [],
+                      "type": "decision",
+                      "upstreamKey": "validator|META_CHECKING_003|SECURITY_DATA_PROTECTION_002|left to agent judgment but names a tool: Semgrep rules on me"
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|SECURITY_DATA_PROTECTION_002|left to agent judgment but names a tool: Semgrep rules on me"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "SECURITY_DATA_PROTECTION_003",
+          "text": "Analytics and tracking respect user consent settings.",
+          "children": [
+            {
+              "id": "SECURITY_DATA_PROTECTION_003-review",
+              "text": "[ ] Analytics and tracking respect consent #rule [rule:: SECURITY_DATA_PROTECTION_003] [tier:: T2] [status:: active] [pillar:: SECURITY] [topic:: DATA_PROTECTION] [pack:: ui] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "SECURITY_DATA_PROTECTION_003-why",
+                  "text": "Tracking users without consent violates their stated choice and privacy law in many jurisdictions.",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_003-how",
+                      "text": "Find where analytics and tracking scripts are loaded and events are sent; pass if every one is gated on the user's stored consent state and nothing is sent before consent or after it is withdrawn.",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_003-tool",
+                      "text": "Browser network inspection with consent declined",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "SECURITY_DATA_PROTECTION_003-remedy",
+                      "text": "Route all analytics and tracking through one wrapper that checks consent before loading scripts or sending events.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_003-source",
+                  "text": "[[UI discipline]] §8 · rules/SECURITY.yaml",
+                  "children": []
+                },
+                {
+                  "id": "SECURITY_DATA_PROTECTION_003-scope",
+                  "text": "has_ui · none exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "SECURITY_DATA_PROTECTION_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-851f1e32be65857c065b",
+                  "text": "left to agent judgment but names a tool: Browser network inspection with consent declined",
+                  "children": [
+                    {
+                      "id": "finding-851f1e32be65857c065b-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|SECURITY_DATA_PROTECTION_003|left to agent judgment but names a tool: Browser network ins"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

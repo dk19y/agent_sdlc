@@ -1,0 +1,631 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-fa1ac542261b",
+  "title": "Performance and compatibility · TESTING",
+  "blocks": [
+    {
+      "id": "TESTING_PERFORMANCE-intro",
+      "text": "Benchmarks, regression detection, and platform compatibility. Read with [[What evidence would make us ship this interface?]].",
+      "children": []
+    },
+    {
+      "id": "topic-fa1ac542261b-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-TESTING_PERFORMANCE_001",
+          "text": "“((TESTING_PERFORMANCE_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_PERFORMANCE_002",
+          "text": "“((TESTING_PERFORMANCE_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_PERFORMANCE_003",
+          "text": "“((TESTING_PERFORMANCE_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_PERFORMANCE_004",
+          "text": "“((TESTING_PERFORMANCE_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_PERFORMANCE_005",
+          "text": "“((TESTING_PERFORMANCE_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_PERFORMANCE_006",
+          "text": "“((TESTING_PERFORMANCE_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_PERFORMANCE_007",
+          "text": "“((TESTING_PERFORMANCE_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-TESTING_PERFORMANCE_008",
+          "text": "“((TESTING_PERFORMANCE_008))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-fa1ac542261b-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "TESTING_PERFORMANCE_001",
+          "text": "Microbenchmarks measure individual operations and algorithms.",
+          "children": [
+            {
+              "id": "TESTING_PERFORMANCE_001-review",
+              "text": "[ ] Microbenchmarks measure individual operations #rule [rule:: TESTING_PERFORMANCE_001] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: PERFORMANCE] [pack:: base] [severity:: low] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_PERFORMANCE_001-why",
+                  "text": "Microbenchmarks locate which operation caused a slowdown.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_001-how",
+                      "text": "Find benchmark code for the hot-path operations and algorithms; pass if the operations named in the performance requirements each have a microbenchmark that can be run with one command.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_001-tool",
+                      "text": "Benchmark harness (Criterion, Google Benchmark, JMH, go test -bench, pytest-benchmark)",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_001-remedy",
+                      "text": "Add microbenchmarks for each hot-path operation using the language's standard benchmark harness.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_001-source",
+                  "text": "[[Testing philosophy]] §5 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_001-scope",
+                  "text": "is_performance_sensitive · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "TESTING_PERFORMANCE_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-4b524fc535f180095a3f",
+                  "text": "left to agent judgment but names a tool: Benchmark harness (Criterion, Google Benchmark, JMH, go test -bench, pytest-benchmark)",
+                  "children": [
+                    {
+                      "id": "finding-4b524fc535f180095a3f-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|TESTING_PERFORMANCE_001|left to agent judgment but names a tool: Benchmark harness ("
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_PERFORMANCE_002",
+          "text": "Macrobenchmarks measure realistic complete workloads.",
+          "children": [
+            {
+              "id": "TESTING_PERFORMANCE_002-review",
+              "text": "[ ] Macrobenchmarks measure realistic workloads #rule [rule:: TESTING_PERFORMANCE_002] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: PERFORMANCE] [pack:: base] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_PERFORMANCE_002-why",
+                  "text": "Operation-level numbers do not predict how a complete workload performs.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_002-how",
+                      "text": "Find a benchmark that runs a complete, realistic workload end to end and reports the metrics named in the performance requirements; pass if one exists and is runnable from the repo.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_002-remedy",
+                      "text": "Add a workload benchmark modelled on production usage that reports the required latency, throughput, and resource figures.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_002-source",
+                  "text": "[[Testing philosophy]] §5 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_002-scope",
+                  "text": "is_performance_sensitive · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_PERFORMANCE_003",
+          "text": "Performance regressions between revisions are detected automatically.",
+          "children": [
+            {
+              "id": "TESTING_PERFORMANCE_003-review",
+              "text": "[ ] Performance regressions detected automatically #rule [rule:: TESTING_PERFORMANCE_003] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: PERFORMANCE] [pack:: base] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_PERFORMANCE_003-why",
+                  "text": "Without automatic comparison, small slowdowns accumulate across revisions until a stated requirement is missed.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_003-how",
+                      "text": "Check CI and scheduled job definitions for a step that runs benchmarks on new revisions and compares against a baseline with a failure or alert threshold; pass if such a step exists and is active.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_003-tool",
+                      "text": "Continuous benchmarking tool or CI benchmark-comparison step",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_003-remedy",
+                      "text": "Add a CI or nightly job that runs the benchmarks and fails or alerts when results exceed a set threshold over baseline.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_003-source",
+                  "text": "[[Testing philosophy]] §5 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_003-scope",
+                  "text": "is_performance_sensitive · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "TESTING_PERFORMANCE_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-7b48b47153008a136cf3",
+                  "text": "left to agent judgment but names a tool: Continuous benchmarking tool or CI benchmark-comparison step",
+                  "children": [
+                    {
+                      "id": "finding-7b48b47153008a136cf3-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|TESTING_PERFORMANCE_003|left to agent judgment but names a tool: Continuous benchmar"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_PERFORMANCE_004",
+          "text": "Scalability is measured as workload, CPU count, or concurrency increases.",
+          "children": [
+            {
+              "id": "TESTING_PERFORMANCE_004-review",
+              "text": "[ ] Scalability is measured under increasing load #rule [rule:: TESTING_PERFORMANCE_004] [tier:: T3] [status:: active] [pillar:: TESTING] [topic:: PERFORMANCE] [pack:: base] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_PERFORMANCE_004-why",
+                  "text": "Contention and super-linear costs only appear when load or parallelism is increased.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_004-how",
+                      "text": "Find benchmarks or reports that vary workload size, CPU count, or concurrency and record the results at each step; pass if at least the dimensions relevant to the stated requirements are measured.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_004-remedy",
+                      "text": "Parameterize the benchmarks over workload size and concurrency and record the scaling curve.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_004-source",
+                  "text": "[[Testing philosophy]] §5 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_004-scope",
+                  "text": "is_performance_sensitive · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_PERFORMANCE_005",
+          "text": "Memory, CPU, allocations, I/O, and startup cost are tracked.",
+          "children": [
+            {
+              "id": "TESTING_PERFORMANCE_005-review",
+              "text": "[ ] Resource usage is tracked #rule [rule:: TESTING_PERFORMANCE_005] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: PERFORMANCE] [pack:: base] [severity:: medium] [cadence:: weekly] [method:: agent] [evidence:: platform] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_PERFORMANCE_005-why",
+                  "text": "Resource growth degrades a system even when latency figures look unchanged.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_005-how",
+                      "text": "Check that benchmark runs record memory, CPU, allocations, I/O, and startup time and that the results are stored over time in a benchmark history or dashboard; pass if all five are recorded per run.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_005-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_005-remedy",
+                      "text": "Extend the benchmark harness to record memory, CPU, allocation, I/O, and startup figures and store them with each run.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_005-source",
+                  "text": "[[Testing philosophy]] §5 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_005-scope",
+                  "text": "is_performance_sensitive · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_PERFORMANCE_006",
+          "text": "Behavior is verified across supported operating systems, architectures, and compilers.",
+          "children": [
+            {
+              "id": "TESTING_PERFORMANCE_006-review",
+              "text": "[ ] Behavior verified across supported platforms #rule [rule:: TESTING_PERFORMANCE_006] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: PERFORMANCE] [pack:: base] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_PERFORMANCE_006-why",
+                  "text": "A platform that is claimed as supported but never tested breaks without notice.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_006-how",
+                      "text": "Compare the documented list of supported operating systems, architectures, and compilers or runtimes with the CI test matrix; pass if every supported combination, or a documented representative subset, runs the test suite.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_006-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_006-tool",
+                      "text": "CI matrix definition",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_006-remedy",
+                      "text": "Add the missing platforms to the CI matrix or remove them from the supported list.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_006-source",
+                  "text": "[[Testing philosophy]] §5 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_006-scope",
+                  "text": "is_multi_platform · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "TESTING_PERFORMANCE_006-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-8658eaf6395f0725f07f",
+                  "text": "left to agent judgment but names a tool: CI matrix definition",
+                  "children": [
+                    {
+                      "id": "finding-8658eaf6395f0725f07f-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|TESTING_PERFORMANCE_006|left to agent judgment but names a tool: CI matrix definitio"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_PERFORMANCE_007",
+          "text": "Conformance to external protocols and standards is tested.",
+          "children": [
+            {
+              "id": "TESTING_PERFORMANCE_007-review",
+              "text": "[ ] Conformance to external standards is tested #rule [rule:: TESTING_PERFORMANCE_007] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: PERFORMANCE] [pack:: base] [severity:: high] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_PERFORMANCE_007-why",
+                  "text": "Deviations from a standard cause interoperability failures with other implementations.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_007-how",
+                      "text": "Identify each external protocol or standard implemented and find a conformance suite or tests derived from the specification; pass if each one has such tests running in CI.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_007-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_007-tool",
+                      "text": "Official conformance or interoperability test suite for the standard",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_007-remedy",
+                      "text": "Integrate the standard's conformance suite, or write tests from the specification's requirements and test vectors.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_007-source",
+                  "text": "[[Testing philosophy]] §5 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_007-scope",
+                  "text": "implements_standard · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "TESTING_PERFORMANCE_007-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-5aec87ebe386f318db64",
+                  "text": "left to agent judgment but names a tool: Official conformance or interoperability test suite for the standard",
+                  "children": [
+                    {
+                      "id": "finding-5aec87ebe386f318db64-source",
+                      "text": "((META_CHECKING_003)) [source:: validator] [decision:: open]",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "validator|META_CHECKING_003|TESTING_PERFORMANCE_007|left to agent judgment but names a tool: Official conformanc"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "TESTING_PERFORMANCE_008",
+          "text": "Performance comparisons use controlled environments and repeated measurements.",
+          "children": [
+            {
+              "id": "TESTING_PERFORMANCE_008-review",
+              "text": "[ ] Benchmarks use controlled, repeated measurements #rule [rule:: TESTING_PERFORMANCE_008] [tier:: T2] [status:: active] [pillar:: TESTING] [topic:: PERFORMANCE] [pack:: base] [severity:: medium] [cadence:: nightly] [method:: agent] [evidence:: repo] [since:: 0.1.0]",
+              "children": [
+                {
+                  "id": "TESTING_PERFORMANCE_008-why",
+                  "text": "Single measurements on noisy machines produce differences that are not real and hide ones that are.",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_008-how",
+                      "text": "Inspect the benchmark harness and its CI job; pass if runs are repeated with a reported spread or statistical test, and the job uses a fixed, dedicated environment rather than shared machines.",
+                      "children": []
+                    },
+                    {
+                      "id": "TESTING_PERFORMANCE_008-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "TESTING_PERFORMANCE_008-remedy",
+                      "text": "Run benchmarks on dedicated hardware with warm-up and repetitions, and compare using a statistical threshold.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_008-source",
+                  "text": "[[Testing philosophy]] §5 · rules/TESTING.yaml",
+                  "children": []
+                },
+                {
+                  "id": "TESTING_PERFORMANCE_008-scope",
+                  "text": "is_performance_sensitive · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "TESTING_PERFORMANCE_008-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-ba0219f635213d12f3f6",
+                  "text": "The statement 'Performance comparisons use controlled environments and repeated measurements' joins two separate conditions: the check needs repeated runs with a reported spread, and also 'a fixed, dedicated environment rather than shared machines', which is infrastructure work and is graded separately from repetition.",
+                  "children": [
+                    {
+                      "id": "finding-ba0219f635213d12f3f6-source",
+                      "text": "((META_RULE_FORM_001)) [source:: review:meta-review] [decision:: open] [confidence:: medium]",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-ba0219f635213d12f3f6-suggest",
+                      "text": "Split into one rule for repeated measurements with a reported spread and one rule for benchmarks running on a fixed, dedicated environment.",
+                      "children": []
+                    }
+                  ],
+                  "upstreamKey": "review:meta-review|META_RULE_FORM_001|TESTING_PERFORMANCE_008|The statement 'Performance comparisons use controlled enviro"
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ],
+  "grammar": "engineering-rules"
+}

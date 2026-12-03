@@ -1,0 +1,670 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-d7e62259853d",
+  "title": "Product requirements · DESIGN",
+  "blocks": [
+    {
+      "id": "DESIGN_PRD-intro",
+      "text": "The PRD states the problem, goals, non-goals, and success metrics. Read with [[How much design does this change need?]].",
+      "children": []
+    },
+    {
+      "id": "topic-d7e62259853d-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-DESIGN_PRD_001",
+          "text": "“((DESIGN_PRD_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_PRD_002",
+          "text": "“((DESIGN_PRD_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_PRD_003",
+          "text": "“((DESIGN_PRD_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_PRD_004",
+          "text": "“((DESIGN_PRD_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_PRD_005",
+          "text": "“((DESIGN_PRD_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_PRD_006",
+          "text": "“((DESIGN_PRD_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_PRD_007",
+          "text": "“((DESIGN_PRD_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_PRD_008",
+          "text": "“((DESIGN_PRD_008))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_PRD_009",
+          "text": "“((DESIGN_PRD_009))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-DESIGN_PRD_010",
+          "text": "“((DESIGN_PRD_010))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-d7e62259853d-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "DESIGN_PRD_001",
+          "text": "The PRD has all required sections: problem, users and scenarios, goals, non-goals, success metrics, requirements, glossary terms, open questions.",
+          "children": [
+            {
+              "id": "DESIGN_PRD_001-review",
+              "text": "[ ] PRD has all required sections [rule:: DESIGN_PRD_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_PRD_001-why",
+                  "text": "A PRD missing a section leaves engineering to guess the part that was left out, most often scope and success criteria.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_001-how",
+                      "text": "Open the PRDs linked from recent design docs, wherever they are kept; pass if each contains all eight sections with non-placeholder content.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_PRD_001-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_001-remedy",
+                      "text": "Adopt a PRD template with the eight sections and fill in the ones that are missing.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_001-source",
+                  "text": "DESIGN_DISCIPLINE.md §3 · rules/DESIGN.yaml · DESIGN_PRD_001",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_001-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_PRD_002",
+          "text": "Goals are measurable; success metrics have a baseline and a target.",
+          "children": [
+            {
+              "id": "DESIGN_PRD_002-review",
+              "text": "[ ] Goals measurable; metrics have baseline and target [rule:: DESIGN_PRD_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_PRD_002-why",
+                  "text": "Without a baseline and a target nobody can tell whether the feature worked.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_002-how",
+                      "text": "Read the Goals and Success metrics sections of recent PRDs; pass if each goal names an observable outcome and each metric states a current baseline value and a numeric target.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_PRD_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_002-remedy",
+                      "text": "Rewrite each goal as a measurable outcome and add the current value and target for every success metric.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_002-source",
+                  "text": "DESIGN_DISCIPLINE.md §3 · rules/DESIGN.yaml · DESIGN_PRD_002",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_002-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_PRD_003",
+          "text": "Requirements cover non-functional needs (latency, scale, availability, compliance).",
+          "children": [
+            {
+              "id": "DESIGN_PRD_003-review",
+              "text": "[ ] Requirements include non-functional needs [rule:: DESIGN_PRD_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_PRD_003-why",
+                  "text": "Non-functional requirements discovered after the design is fixed usually force a redesign.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_003-how",
+                      "text": "Read the Requirements section of recent PRDs; pass if latency, scale, availability, and compliance are each addressed with a value or an explicit statement that no requirement exists.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_PRD_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_003-remedy",
+                      "text": "Add a non-functional subsection to the PRD requirements with a stated value or \"none\" for each of the four areas.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_003-source",
+                  "text": "DESIGN_DISCIPLINE.md §3 · rules/DESIGN.yaml · DESIGN_PRD_003",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_003-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_PRD_004",
+          "text": "New or changed domain terms land in `GLOSSARY.yaml`.",
+          "children": [
+            {
+              "id": "DESIGN_PRD_004-review",
+              "text": "[ ] New domain terms land in the glossary [rule:: DESIGN_PRD_004] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_PRD_004-why",
+                  "text": "Terms introduced in a PRD but absent from the glossary drift into inconsistent names across design, IDL, and code.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_004-how",
+                      "text": "Take the terms listed in the Glossary terms section of recent PRDs and look each one up in GLOSSARY.yaml; pass if every term is present with a definition that matches the PRD.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_PRD_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_004-remedy",
+                      "text": "Add or update the GLOSSARY.yaml entries in the same change that introduces the term.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_004-source",
+                  "text": "DESIGN_DISCIPLINE.md §3 · rules/DESIGN.yaml · DESIGN_PRD_004",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_004-scope",
+                  "text": "base pack · has_domain_model · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_PRD_005",
+          "text": "Open questions have owners.",
+          "children": [
+            {
+              "id": "DESIGN_PRD_005-review",
+              "text": "[ ] PRD open questions have owners [rule:: DESIGN_PRD_005] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_PRD_005-why",
+                  "text": "A question with no owner does not get answered and resurfaces during implementation.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_005-how",
+                      "text": "Read the Open questions section of recent PRDs; pass if every listed question names a person or team responsible for resolving it.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_PRD_005-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_005-remedy",
+                      "text": "Assign a named owner to every open question in the PRD.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_005-source",
+                  "text": "DESIGN_DISCIPLINE.md §3 · rules/DESIGN.yaml · DESIGN_PRD_005",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_005-scope",
+                  "text": "base pack · Always within this pack · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_PRD_006",
+          "text": "The PRD is owned by product and reviewed by engineering and design.",
+          "children": [
+            {
+              "id": "DESIGN_PRD_006-review",
+              "text": "[ ] PRD owned by product, reviewed cross-functionally [rule:: DESIGN_PRD_006] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_PRD_006-why",
+                  "text": "A PRD that engineering and design have not reviewed tends to contain requirements that are infeasible or unusable.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_006-how",
+                      "text": "Look in the PRD's metadata, comment history, or approval record for a product owner and for named engineering and design reviewers who signed off; pass if all three roles are recorded, otherwise ask the team to attest.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_PRD_006-method",
+                      "text": "attestation · platform · quarterly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_006-remedy",
+                      "text": "Record the product owner and the engineering and design reviewers with their approval in the PRD header.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_006-source",
+                  "text": "DESIGN_DISCIPLINE.md §3 · rules/DESIGN.yaml · DESIGN_PRD_006",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_006-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_PRD_007",
+          "text": "The PRD states what the product will not do and why, in enough detail that a request can be declined by pointing at it.",
+          "children": [
+            {
+              "id": "DESIGN_PRD_007-review",
+              "text": "[ ] The PRD says what the product is not [rule:: DESIGN_PRD_007] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_PRD_007-why",
+                  "text": "Without stated limits and reasons, people and agents accept every request.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_007-how",
+                      "text": "Read the non-goals; pass if each has a reason and they would let a reader decline a plausible out-of-scope request.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_PRD_007-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_007-remedy",
+                      "text": "Expand each non-goal with the reasoning behind it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_007-source",
+                  "text": "Proposed in the rule registry · rules/DESIGN.yaml · DESIGN_PRD_007",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_007-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "DESIGN_PRD_007-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-1fe7026ffb1efcdebf6c",
+                  "text": "statement uses 'enough'",
+                  "children": [
+                    {
+                      "id": "finding-1fe7026ffb1efcdebf6c-source",
+                      "text": "validator · META_RULE_FORM_007 · open",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "finding-fb64e3c48ac897484849",
+                  "text": "The statement requires non-goals to be stated 'in enough detail that a request can be declined by pointing at it', and the check asks whether each one 'would let a reader decline a plausible out-of-scope request'; neither gives an observable threshold for 'enough detail' or 'plausible'.",
+                  "children": [
+                    {
+                      "id": "finding-fb64e3c48ac897484849-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-fb64e3c48ac897484849-suggest",
+                      "text": "Rewrite the statement as a checkable condition, such as 'each non-goal has a stated reason', and drop the open-ended 'enough detail' test.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_PRD_008",
+          "text": "Claims in the PRD about users, usage, or the market cite their source: data, interviews, or observation.",
+          "children": [
+            {
+              "id": "DESIGN_PRD_008-review",
+              "text": "[ ] PRD claims cite their evidence [rule:: DESIGN_PRD_008] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_PRD_008-why",
+                  "text": "Plausible invented facts in a PRD become the foundation of everything built on it.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_008-how",
+                      "text": "Identify factual claims in the problem and users sections; each must cite a source.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_PRD_008-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_008-remedy",
+                      "text": "Add the source next to each claim or mark it as an assumption to test.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_008-source",
+                  "text": "Proposed in the rule registry · rules/DESIGN.yaml · DESIGN_PRD_008",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_008-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_PRD_009",
+          "text": "After launch, each success metric is measured against its target and the result is recorded in the PRD.",
+          "children": [
+            {
+              "id": "DESIGN_PRD_009-review",
+              "text": "[ ] Success metrics are reviewed after launch [rule:: DESIGN_PRD_009] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_PRD_009-why",
+                  "text": "A metric that is never checked after launch did not guide anything.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_009-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_009-how",
+                      "text": "For PRDs of launched features, look for a recorded result against each success metric.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_PRD_009-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_009-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_009-remedy",
+                      "text": "Schedule a post-launch review when the feature ships and record the outcome in the PRD.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_009-source",
+                  "text": "Proposed in the rule registry · rules/DESIGN.yaml · DESIGN_PRD_009",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_009-scope",
+                  "text": "base pack · Always within this pack · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "DESIGN_PRD_010",
+          "text": "A PRD that proposes automating a workflow shows the workflow was first carried out manually at least once.",
+          "children": [
+            {
+              "id": "DESIGN_PRD_010-review",
+              "text": "[ ] Automated workflows were first done by hand [rule:: DESIGN_PRD_010] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "DESIGN_PRD_010-why",
+                  "text": "Automating a process nobody has done encodes guesses about the domain.",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_010-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_010-how",
+                      "text": "For PRDs proposing automation, look for an account of the manual run and what it taught.",
+                      "children": []
+                    },
+                    {
+                      "id": "DESIGN_PRD_010-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_010-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "DESIGN_PRD_010-remedy",
+                      "text": "Run the workflow by hand and record the steps before specifying the automation.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "DESIGN_PRD_010-source",
+                  "text": "Proposed in the rule registry · rules/DESIGN.yaml · DESIGN_PRD_010",
+                  "children": []
+                },
+                {
+                  "id": "DESIGN_PRD_010-scope",
+                  "text": "base pack · Always within this pack · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

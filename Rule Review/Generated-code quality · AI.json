@@ -1,0 +1,701 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-7e23a5729284",
+  "title": "Generated-code quality · AI",
+  "blocks": [
+    {
+      "id": "AI_GENERATED_CODE-intro",
+      "text": "Agent-written code and tests meet the same bar and are not weakened. Read with [[Who takes responsibility for an AI-assisted change?]].",
+      "children": []
+    },
+    {
+      "id": "topic-7e23a5729284-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-AI_GENERATED_CODE_001",
+          "text": "“((AI_GENERATED_CODE_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_GENERATED_CODE_002",
+          "text": "“((AI_GENERATED_CODE_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_GENERATED_CODE_003",
+          "text": "“((AI_GENERATED_CODE_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_GENERATED_CODE_004",
+          "text": "“((AI_GENERATED_CODE_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_GENERATED_CODE_005",
+          "text": "“((AI_GENERATED_CODE_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_GENERATED_CODE_006",
+          "text": "“((AI_GENERATED_CODE_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_GENERATED_CODE_007",
+          "text": "“((AI_GENERATED_CODE_007))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_GENERATED_CODE_008",
+          "text": "“((AI_GENERATED_CODE_008))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_GENERATED_CODE_009",
+          "text": "“((AI_GENERATED_CODE_009))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-7e23a5729284-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "AI_GENERATED_CODE_001",
+          "text": "Agent-written code passes the same quality, testing, and UI gates, unchanged.",
+          "children": [
+            {
+              "id": "AI_GENERATED_CODE_001-review",
+              "text": "[ ] Same gates for agent-written code [rule:: AI_GENERATED_CODE_001] [status:: active] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_GENERATED_CODE_001-why",
+                  "text": "A lower bar for agent-written code lets a large volume of unchecked changes reach main.",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_001-how",
+                      "text": "Read the CI workflows and branch protection for any condition that skips or relaxes checks by author, bot account, label, or branch prefix, and confirm required checks ran and passed on recent agent-authored PRs. Pass if no bypass exists and the same required checks apply to every PR.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_GENERATED_CODE_001-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_001-remedy",
+                      "text": "Remove author- or label-based skips from CI and require the same status checks for all PRs.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_001-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §2 · rules/AI.yaml · AI_GENERATED_CODE_001",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_001-scope",
+                  "text": "ai pack · uses_ai_agents · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_GENERATED_CODE_002",
+          "text": "Agent-written changes include tests that fail when the change is reverted.",
+          "children": [
+            {
+              "id": "AI_GENERATED_CODE_002-review",
+              "text": "[ ] Agent changes include tests that detect revert [rule:: AI_GENERATED_CODE_002] [status:: active] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_GENERATED_CODE_002-why",
+                  "text": "Agents readily write tests that pass whether or not the change is present, and such tests protect nothing.",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_002-how",
+                      "text": "Sample recent agent-assisted PRs (found by commit trailer); for each, confirm the diff adds or changes tests, then revert only the non-test changes and run those tests. Pass if at least one test fails for each sampled behavior change.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_GENERATED_CODE_002-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_002-remedy",
+                      "text": "Add a test that exercises the new behavior and confirm it fails on the parent commit before merging.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_002-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §2 · rules/AI.yaml · AI_GENERATED_CODE_002",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_002-scope",
+                  "text": "ai pack · uses_ai_agents · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_GENERATED_CODE_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-b4f7b1d79060cce47d60",
+                  "text": "left to agent judgment but names a tool: Script that checks out the PR, reverts the non-test paths, and runs the changed tests",
+                  "children": [
+                    {
+                      "id": "finding-b4f7b1d79060cce47d60-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_GENERATED_CODE_003",
+          "text": "Deleting, skipping, or loosening tests or assertions needs explicit human justification in the PR.",
+          "children": [
+            {
+              "id": "AI_GENERATED_CODE_003-review",
+              "text": "[ ] Test weakening needs human justification [rule:: AI_GENERATED_CODE_003] [status:: active] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_GENERATED_CODE_003-why",
+                  "text": "The quickest way for an agent to make a failing build pass is to weaken the test, which removes the protection the test gave.",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_003-how",
+                      "text": "Find recent agent-assisted PRs whose diff removes test files or cases, adds skip markers, or loosens assertions, and read the PR description and review comments. Pass if each such PR has a justification written by a human that a reviewer acknowledged.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_GENERATED_CODE_003-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_003-remedy",
+                      "text": "Restore the test, or have the human author state in the PR why it is being removed or loosened and get reviewer sign-off on that point.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_003-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §2 · rules/AI.yaml · AI_GENERATED_CODE_003",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_003-scope",
+                  "text": "ai pack · uses_ai_agents · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_GENERATED_CODE_004",
+          "text": "New suppressions, `any`, or `# type: ignore` follow the justified-suppression rule; CI flags increases.",
+          "children": [
+            {
+              "id": "AI_GENERATED_CODE_004-review",
+              "text": "[ ] New suppressions justified and flagged [rule:: AI_GENERATED_CODE_004] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_GENERATED_CODE_004-why",
+                  "text": "Suppressing a check is the cheapest way to make CI pass, so the count grows unnoticed unless every increase is surfaced.",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_004-how",
+                      "text": "Confirm a PR check counts lint and type suppressions and catch-all types at base and head and reports any increase, and that the linter rejects suppressions without a reason. Pass if both are configured and run on every PR.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_GENERATED_CODE_004-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_004-remedy",
+                      "text": "Add a CI step that diffs suppression counts against the base branch and enable the linter rules that require a reason on each suppression.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_004-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §2 · rules/AI.yaml · AI_GENERATED_CODE_004",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_004-scope",
+                  "text": "ai pack · uses_ai_agents · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_GENERATED_CODE_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-d2d150f3c40717a6736a",
+                  "text": "The statement bundles a justification requirement ('follow the justified-suppression rule', a rule not stated in this record) with a CI requirement ('CI flags increases'), so a report could say one is met and the other is not.",
+                  "children": [
+                    {
+                      "id": "finding-d2d150f3c40717a6736a-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · high confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-d2d150f3c40717a6736a-suggest",
+                      "text": "Split into a rule that requires a reason on each new suppression and a rule that CI flags any increase in suppression counts, and state the referenced requirement in full.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_GENERATED_CODE_005",
+          "text": "Code compiles and type-checks against real dependencies; no invented functions, flags, or packages.",
+          "children": [
+            {
+              "id": "AI_GENERATED_CODE_005-review",
+              "text": "[ ] No hallucinated APIs [rule:: AI_GENERATED_CODE_005] [status:: active] [tier:: T0]",
+              "children": [
+                {
+                  "id": "AI_GENERATED_CODE_005-why",
+                  "text": "Agents produce calls to functions, flags, and packages that do not exist, and these fail at runtime if nothing resolves them first.",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_005-how",
+                      "text": "Install dependencies from the lockfile and run the build and type checker without stubbing or ignoring missing imports. Pass if both succeed and the type checker is not configured to skip unresolved imports or third-party types.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_GENERATED_CODE_005-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_005-remedy",
+                      "text": "Replace each invented call with the real API from the dependency's documentation and turn off settings that hide unresolved imports.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_005-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §2 · rules/AI.yaml · AI_GENERATED_CODE_005",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_005-scope",
+                  "text": "ai pack · uses_ai_agents · high severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_GENERATED_CODE_006",
+          "text": "New packages are verified to exist, be the intended package (not a typosquat), and pass dependency governance.",
+          "children": [
+            {
+              "id": "AI_GENERATED_CODE_006-review",
+              "text": "[x] New packages verified as real and intended [rule:: AI_GENERATED_CODE_006] [status:: active] [tier:: T0]",
+              "children": [
+                {
+                  "id": "AI_GENERATED_CODE_006-why",
+                  "text": "Agents suggest package names that do not exist or are near-misses of real ones, and attackers register those names to deliver malicious code.",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_006-how",
+                      "text": "For each dependency added in recent agent-assisted PRs, confirm the name resolves in the official registry, matches the project the code intends to use (publisher, source repository, age, and download history), and went through the dependency governance check. Pass if every added package is verified and none is flagged.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_GENERATED_CODE_006-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_006-remedy",
+                      "text": "Remove unverified packages, replace near-miss names with the intended package, and require a dependency review check on every manifest change.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_006-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §2 · rules/AI.yaml · AI_GENERATED_CODE_006",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_006-scope",
+                  "text": "ai pack · uses_ai_agents, has_dependencies · critical severity · none exception policy",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_006-history",
+                  "text": "Reviewed 2026-11-22 by dhana (current at import)",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_GENERATED_CODE_006-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-f9e161b5368d8a9b8012",
+                  "text": "left to agent judgment but names a tool: Dependency review action, Socket, or OSV-Scanner on manifest and lockfile diffs",
+                  "children": [
+                    {
+                      "id": "finding-f9e161b5368d8a9b8012-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "finding-6c9fa60237898106750c",
+                  "text": "The statement joins existence and intent checks ('verified to exist, be the intended package') with 'pass dependency governance', which is a separate gate that can fail while the package is real and intended.",
+                  "children": [
+                    {
+                      "id": "finding-6c9fa60237898106750c-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-6c9fa60237898106750c-suggest",
+                      "text": "Split dependency governance into its own rule, checked by the dependency review tool, and keep the existence and intended-package check here.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence",
+          "comments": [
+            {
+              "id": "c0010",
+              "author": "dhana",
+              "time": "2026-11-22T19:53:53Z",
+              "text": "I dont understand this. Help me",
+              "resolved": false
+            }
+          ]
+        },
+        {
+          "id": "AI_GENERATED_CODE_007",
+          "text": "Agent-written tests are sampled by mutation testing.",
+          "children": [
+            {
+              "id": "AI_GENERATED_CODE_007-review",
+              "text": "[ ] Mutation testing samples agent-written tests [rule:: AI_GENERATED_CODE_007] [status:: active] [tier:: T3]",
+              "children": [
+                {
+                  "id": "AI_GENERATED_CODE_007-why",
+                  "text": "Coverage shows that tests ran the code, while mutation testing shows whether they would notice if the code were wrong.",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_007-how",
+                      "text": "Look for a mutation testing job (per-PR on changed files, or scheduled on a sample) and its recent results. Pass if it runs regularly, its scope includes code covered by agent-written tests, and results are published.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_GENERATED_CODE_007-method",
+                      "text": "agent · platform · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_007-remedy",
+                      "text": "Add a mutation testing job scoped to files changed in agent-assisted PRs and publish the score.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_007-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §2 · rules/AI.yaml · AI_GENERATED_CODE_007",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_007-scope",
+                  "text": "ai pack · uses_ai_agents · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_GENERATED_CODE_007-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-2a3c86299f23fa2d85d4",
+                  "text": "left to agent judgment but names a tool: Stryker, mutmut, PIT, cargo-mutants, or go-mutesting",
+                  "children": [
+                    {
+                      "id": "finding-2a3c86299f23fa2d85d4-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_GENERATED_CODE_008",
+          "text": "Agent-written code follows existing patterns, naming, and comment density; no gratuitous rewrites.",
+          "children": [
+            {
+              "id": "AI_GENERATED_CODE_008-review",
+              "text": "[ ] Agent code matches surrounding code [rule:: AI_GENERATED_CODE_008] [status:: active] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_GENERATED_CODE_008-why",
+                  "text": "Code that ignores local patterns or rewrites unrelated lines makes diffs larger, hides the real change, and fragments the codebase.",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_008-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_008-how",
+                      "text": "Sample recent agent-assisted diffs and compare them with the surrounding files for error-handling style, naming, helper reuse, and comment density, and look for changed lines unrelated to the stated purpose. Pass if the samples follow local conventions and contain no unrelated rewrites.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_GENERATED_CODE_008-method",
+                      "text": "agent · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_008-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_008-remedy",
+                      "text": "Revert the unrelated changes and rework the code to use the existing helpers and conventions of the files it touches.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_008-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §2 · rules/AI.yaml · AI_GENERATED_CODE_008",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_008-scope",
+                  "text": "ai pack · uses_ai_agents · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_GENERATED_CODE_008-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-5b5d3667a0a62739c933",
+                  "text": "'Follows existing patterns, naming, and comment density' and 'no gratuitous rewrites' depend on taste, since no threshold for conformance or for gratuitous is stated.",
+                  "children": [
+                    {
+                      "id": "finding-5b5d3667a0a62739c933-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · high confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-5b5d3667a0a62739c933-suggest",
+                      "text": "Replace the taste terms with observable conditions, such as lint and format conformance plus no changed lines outside the files the PR states it touches, and move the remaining style judgment to FOUNDATIONS.md as a guideline.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_GENERATED_CODE_009",
+          "text": "CI flags removed tests, skipped tests, loosened assertions, and new suppressions.",
+          "children": [
+            {
+              "id": "AI_GENERATED_CODE_009-review",
+              "text": "[ ] CI flags test weakening and suppressions [rule:: AI_GENERATED_CODE_009] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_GENERATED_CODE_009-why",
+                  "text": "Reviewers miss a deleted assertion inside a large diff, so a mechanical flag is the reliable way to bring it to their attention.",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_009-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_009-how",
+                      "text": "Read the CI configuration for a PR job that diffs test and suppression counts between base and head and reports removed tests, new skip markers, reduced assertions, and new suppressions. Pass if the job exists, runs on every PR, and posts its result as a status check or PR comment.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_GENERATED_CODE_009-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_009-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_GENERATED_CODE_009-remedy",
+                      "text": "Add a CI job that compares test, skip, assertion, and suppression counts against the base branch and marks the PR when any of them gets worse.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_GENERATED_CODE_009-source",
+                  "text": "AI_ASSISTED_DEVELOPMENT.md §8 · rules/AI.yaml · AI_GENERATED_CODE_009",
+                  "children": []
+                },
+                {
+                  "id": "AI_GENERATED_CODE_009-scope",
+                  "text": "ai pack · uses_ai_agents · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

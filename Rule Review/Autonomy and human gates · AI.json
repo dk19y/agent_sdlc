@@ -1,0 +1,354 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-2a581d7f14ea",
+  "title": "Autonomy and human gates · AI",
+  "blocks": [
+    {
+      "id": "AI_AUTONOMY-intro",
+      "text": "How much an agent may do unattended is set from the cost of being wrong. Read with [[When has an agent earned more autonomy?]].",
+      "children": []
+    },
+    {
+      "id": "topic-2a581d7f14ea-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-AI_AUTONOMY_001",
+          "text": "“((AI_AUTONOMY_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_AUTONOMY_002",
+          "text": "“((AI_AUTONOMY_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_AUTONOMY_003",
+          "text": "“((AI_AUTONOMY_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_AUTONOMY_004",
+          "text": "“((AI_AUTONOMY_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-AI_AUTONOMY_005",
+          "text": "“((AI_AUTONOMY_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-2a581d7f14ea-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "AI_AUTONOMY_001",
+          "text": "Each agent lane states its autonomy level (investigate, draft, merge on green, or fully unattended), set from the cost of being wrong.",
+          "children": [
+            {
+              "id": "AI_AUTONOMY_001-review",
+              "text": "[ ] Every agent lane has a named autonomy level [rule:: AI_AUTONOMY_001] [status:: proposed] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_AUTONOMY_001-why",
+                  "text": "Autonomy granted by habit ends up pointed at something that cannot afford it.",
+                  "children": []
+                },
+                {
+                  "id": "AI_AUTONOMY_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_AUTONOMY_001-how",
+                      "text": "Check each role file or lane config for a named autonomy level and the reason for it.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_AUTONOMY_001-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_AUTONOMY_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_AUTONOMY_001-remedy",
+                      "text": "Add an autonomy field to the role template and set it per lane.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_AUTONOMY_001-source",
+                  "text": "Proposed in the rule registry · rules/AI.yaml · AI_AUTONOMY_001",
+                  "children": []
+                },
+                {
+                  "id": "AI_AUTONOMY_001-scope",
+                  "text": "ai pack · uses_ai_agents · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "AI_AUTONOMY_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-11850f51e0f6708f2ed9",
+                  "text": "The statement requires a named autonomy level and also that it is 'set from the cost of being wrong', a judgment with no observable threshold that the check does not verify beyond finding a reason.",
+                  "children": [
+                    {
+                      "id": "finding-11850f51e0f6708f2ed9-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-11850f51e0f6708f2ed9-suggest",
+                      "text": "Keep the requirement that each lane names one of the four autonomy levels and move the cost-of-being-wrong reasoning into the role template or to FOUNDATIONS.md as a guideline.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_AUTONOMY_002",
+          "text": "Migrations, production deploys, and changes touching money, permissions, or credentials require a human, whatever the lane's autonomy level.",
+          "children": [
+            {
+              "id": "AI_AUTONOMY_002-review",
+              "text": "[ ] Human gates hold at every autonomy level [rule:: AI_AUTONOMY_002] [status:: proposed] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_AUTONOMY_002-why",
+                  "text": "One unattended bad migration or deploy can take the product down for every user.",
+                  "children": []
+                },
+                {
+                  "id": "AI_AUTONOMY_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_AUTONOMY_002-how",
+                      "text": "Check branch protection, deploy approvals, and agent permissions; fail if an agent can complete any gated action without a human.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_AUTONOMY_002-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_AUTONOMY_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_AUTONOMY_002-remedy",
+                      "text": "Enforce the gates in the platform, not only in instructions.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_AUTONOMY_002-source",
+                  "text": "Proposed in the rule registry · rules/AI.yaml · AI_AUTONOMY_002",
+                  "children": []
+                },
+                {
+                  "id": "AI_AUTONOMY_002-scope",
+                  "text": "ai pack · uses_ai_agents · critical severity · none exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_AUTONOMY_003",
+          "text": "No agent merges unattended into an app at T2 or above, except in lanes explicitly approved as low-risk.",
+          "children": [
+            {
+              "id": "AI_AUTONOMY_003-review",
+              "text": "[ ] Unattended merging is limited by the app's tier [rule:: AI_AUTONOMY_003] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_AUTONOMY_003-why",
+                  "text": "A loop that worked on a throwaway project has not earned the same freedom on a product with users.",
+                  "children": []
+                },
+                {
+                  "id": "AI_AUTONOMY_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_AUTONOMY_003-how",
+                      "text": "Check which identities can merge without human approval and compare with the recorded list of approved low-risk lanes.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_AUTONOMY_003-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_AUTONOMY_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_AUTONOMY_003-remedy",
+                      "text": "Require human approval on main and list any exempt lanes with their approver.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_AUTONOMY_003-source",
+                  "text": "Proposed in the rule registry · rules/AI.yaml · AI_AUTONOMY_003",
+                  "children": []
+                },
+                {
+                  "id": "AI_AUTONOMY_003-scope",
+                  "text": "ai pack · uses_ai_agents · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_AUTONOMY_004",
+          "text": "A new agent runs read-only first, then draft-only, and gains the ability to act only after a recorded review of its results.",
+          "children": [
+            {
+              "id": "AI_AUTONOMY_004-review",
+              "text": "[ ] New agents earn write access in stages [rule:: AI_AUTONOMY_004] [status:: proposed] [tier:: T2]",
+              "children": [
+                {
+                  "id": "AI_AUTONOMY_004-why",
+                  "text": "Trust should follow evidence from the agent's own output.",
+                  "children": []
+                },
+                {
+                  "id": "AI_AUTONOMY_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_AUTONOMY_004-how",
+                      "text": "For each recently added agent, look for the recorded stage changes and the review behind each.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_AUTONOMY_004-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_AUTONOMY_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_AUTONOMY_004-remedy",
+                      "text": "Start every agent in report-only mode and record each promotion.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_AUTONOMY_004-source",
+                  "text": "Proposed in the rule registry · rules/AI.yaml · AI_AUTONOMY_004",
+                  "children": []
+                },
+                {
+                  "id": "AI_AUTONOMY_004-scope",
+                  "text": "ai pack · uses_ai_agents · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "AI_AUTONOMY_005",
+          "text": "After two failed attempts at the same approach, an agent stops and reports what it tried instead of retrying.",
+          "children": [
+            {
+              "id": "AI_AUTONOMY_005-review",
+              "text": "[ ] Agents stop after two failed attempts [rule:: AI_AUTONOMY_005] [status:: proposed] [tier:: T1]",
+              "children": [
+                {
+                  "id": "AI_AUTONOMY_005-why",
+                  "text": "A third identical attempt costs tokens and hides that the approach is wrong.",
+                  "children": []
+                },
+                {
+                  "id": "AI_AUTONOMY_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "AI_AUTONOMY_005-how",
+                      "text": "Check agent instructions for the stop rule; where traces exist, sample them for repeated identical attempts.",
+                      "children": []
+                    },
+                    {
+                      "id": "AI_AUTONOMY_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_AUTONOMY_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "AI_AUTONOMY_005-remedy",
+                      "text": "Add the stop rule to the agent instruction file.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_AUTONOMY_005-source",
+                  "text": "Proposed in the rule registry · rules/AI.yaml · AI_AUTONOMY_005",
+                  "children": []
+                },
+                {
+                  "id": "AI_AUTONOMY_005-scope",
+                  "text": "ai pack · uses_ai_agents · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

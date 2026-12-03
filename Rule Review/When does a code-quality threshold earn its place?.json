@@ -1,0 +1,85 @@
+{
+  "format": "apogee-outline/1",
+  "id": "reading-4",
+  "title": "When does a code-quality threshold earn its place?",
+  "blocks": [
+    {
+      "id": "reading-4-lead",
+      "text": "A function grows from 79 to 81 lines when someone adds an error case. Splitting it satisfies one threshold. Whether the next reader can follow the error case is a second question.",
+      "children": []
+    },
+    {
+      "id": "reading-4-p1",
+      "text": "The size rules measure several different properties. A line count measures length. Cognitive complexity assigns cost to control flow such as nested decisions. For a numerical gate, try the same function with the named analyzer and ask whether two reviewers would get the same result.",
+      "children": [
+        {
+          "id": "reading-4-quote-QUALITY_SIZE_002",
+          "text": "“((QUALITY_SIZE_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-4-quote-QUALITY_SIZE_004",
+          "text": "“((QUALITY_SIZE_004))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-4-p2",
+      "text": "A suppression creates work that outlives the PR. An owner can explain why it exists. A debt issue can track when to revisit it. Your question about an ETA matters here because a falling count across the whole repo says little about one exception that has sat for a year.",
+      "children": [
+        {
+          "id": "reading-4-quote-QUALITY_EXCEPTIONS_002",
+          "text": "“((QUALITY_EXCEPTIONS_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "reading-4-quote-QUALITY_EXCEPTIONS_003",
+          "text": "“((QUALITY_EXCEPTIONS_003))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "reading-4-question",
+      "text": "Which threshold should block this change, and what would make an exception specific enough to revisit?",
+      "children": [],
+      "type": "question"
+    },
+    {
+      "id": "reading-4-library",
+      "text": "Read the complete rules for this decision",
+      "children": [
+        {
+          "id": "reading-4-link-QUALITY_SIZE",
+          "text": "[[Size and complexity · QUALITY]] · 7 rules",
+          "children": []
+        },
+        {
+          "id": "reading-4-link-QUALITY_NAMING",
+          "text": "[[Naming conventions · QUALITY]] · 5 rules",
+          "children": []
+        },
+        {
+          "id": "reading-4-link-QUALITY_HYGIENE",
+          "text": "[[Structure and hygiene · QUALITY]] · 8 rules",
+          "children": []
+        },
+        {
+          "id": "reading-4-link-QUALITY_EXCEPTIONS",
+          "text": "[[Exceptions · QUALITY]] · 3 rules",
+          "children": []
+        },
+        {
+          "id": "reading-4-link-OWNERSHIP_TECH_DEBT",
+          "text": "[[Tech debt · OWNERSHIP]] · 7 rules",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

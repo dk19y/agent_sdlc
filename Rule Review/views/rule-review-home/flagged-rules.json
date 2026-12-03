@@ -1,0 +1,23 @@
+{
+  "format": "apogee-view/1",
+  "title": "Flagged rules",
+  "question": {
+    "scope": "vault",
+    "tags": [
+      "flagged"
+    ],
+    "fields": [
+      "rule",
+      "done"
+    ]
+  },
+  "layout": {
+    "kind": "table",
+    "columns": [
+      "rule",
+      "status",
+      "tier",
+      "done"
+    ]
+  }
+}

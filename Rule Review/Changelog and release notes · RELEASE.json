@@ -1,0 +1,404 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-42c46b6205ec",
+  "title": "Changelog and release notes · RELEASE",
+  "blocks": [
+    {
+      "id": "RELEASE_CHANGELOG-intro",
+      "text": "Releases are explained to the people who consume them. Read with [[What exactly are we calling a release?]].",
+      "children": []
+    },
+    {
+      "id": "topic-42c46b6205ec-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-RELEASE_CHANGELOG_001",
+          "text": "“((RELEASE_CHANGELOG_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_CHANGELOG_002",
+          "text": "“((RELEASE_CHANGELOG_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_CHANGELOG_003",
+          "text": "“((RELEASE_CHANGELOG_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_CHANGELOG_004",
+          "text": "“((RELEASE_CHANGELOG_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-RELEASE_CHANGELOG_005",
+          "text": "“((RELEASE_CHANGELOG_005))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-42c46b6205ec-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "RELEASE_CHANGELOG_001",
+          "text": "`CHANGELOG.md` follows Keep a Changelog format.",
+          "children": [
+            {
+              "id": "RELEASE_CHANGELOG_001-review",
+              "text": "[ ] CHANGELOG.md follows Keep a Changelog [rule:: RELEASE_CHANGELOG_001] [status:: active] [tier:: T1]",
+              "children": [
+                {
+                  "id": "RELEASE_CHANGELOG_001-why",
+                  "text": "A standard changelog layout lets users find what changed in a version without reading the commit log.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_CHANGELOG_001-how",
+                      "text": "Open CHANGELOG.md at the repository root; pass when it exists, has an Unreleased section, lists versions newest first with a version and ISO date heading each, and groups entries by change type.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_CHANGELOG_001-method",
+                      "text": "agent · repo · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_CHANGELOG_001-remedy",
+                      "text": "Create or restructure CHANGELOG.md to the Keep a Changelog layout.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_001-source",
+                  "text": "RELEASE_DISCIPLINE.md §9 · rules/RELEASE.yaml · RELEASE_CHANGELOG_001",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_001-scope",
+                  "text": "base pack · has_releases · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "RELEASE_CHANGELOG_001-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-0758843f5fa4dbf23f12",
+                  "text": "left to agent judgment but names a tool: A Keep a Changelog linter or parser, where one exists for the ecosystem",
+                  "children": [
+                    {
+                      "id": "finding-0758843f5fa4dbf23f12-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_CHANGELOG_002",
+          "text": "The changelog is generated from conventional commits, then edited for readability.",
+          "children": [
+            {
+              "id": "RELEASE_CHANGELOG_002-review",
+              "text": "[ ] Changelog generated from commits, then edited [rule:: RELEASE_CHANGELOG_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "RELEASE_CHANGELOG_002-why",
+                  "text": "Generating from commits keeps the changelog complete, and the edit makes it readable for users rather than committers.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_CHANGELOG_002-how",
+                      "text": "Look for changelog generation configuration or a release pipeline step that builds entries from conventional commits, and compare the latest release's entries with the commits in that range; pass when generation is configured, user-visible commits are covered, and entries read as user-facing notes rather than raw subjects.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_CHANGELOG_002-method",
+                      "text": "agent · repo · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_CHANGELOG_002-remedy",
+                      "text": "Add a changelog generator to the release pipeline and include a review-and-edit step before the release is published.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_002-source",
+                  "text": "RELEASE_DISCIPLINE.md §9 · rules/RELEASE.yaml · RELEASE_CHANGELOG_002",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_002-scope",
+                  "text": "base pack · has_releases · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "RELEASE_CHANGELOG_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-653a99547a97130752de",
+                  "text": "left to agent judgment but names a tool: git-cliff, release-please, or conventional-changelog",
+                  "children": [
+                    {
+                      "id": "finding-653a99547a97130752de-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "finding-3530d66ae0f58c1cc485",
+                  "text": "The statement bundles generating the changelog from commits with \"then edited for readability\", and \"readability\" has no observable threshold in the statement or in check.how.",
+                  "children": [
+                    {
+                      "id": "finding-3530d66ae0f58c1cc485-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · high confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-3530d66ae0f58c1cc485-suggest",
+                      "text": "Keep the generation requirement and replace \"edited for readability\" with an observable check, such as a recorded review-and-edit step in each release PR.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_CHANGELOG_003",
+          "text": "Every release lists Added, Changed, Deprecated, Removed, Fixed, Security.",
+          "children": [
+            {
+              "id": "RELEASE_CHANGELOG_003-review",
+              "text": "[ ] Release entries use the six categories [rule:: RELEASE_CHANGELOG_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "RELEASE_CHANGELOG_003-why",
+                  "text": "Fixed categories let a reader find removals, deprecations, and security fixes without reading every entry.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_CHANGELOG_003-how",
+                      "text": "Read the entries for recent releases in CHANGELOG.md; pass when every entry sits under one of the six headings (Added, Changed, Deprecated, Removed, Fixed, Security), no other headings are used, and a category is left out only when it has no entries.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_CHANGELOG_003-method",
+                      "text": "agent · repo · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_CHANGELOG_003-remedy",
+                      "text": "Map commit types to the six categories in the changelog generator configuration and regroup existing entries.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_003-source",
+                  "text": "RELEASE_DISCIPLINE.md §9 · rules/RELEASE.yaml · RELEASE_CHANGELOG_003",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_003-scope",
+                  "text": "base pack · has_releases · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "RELEASE_CHANGELOG_003-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-4ec3fe45c285ad310201",
+                  "text": "The statement says \"Every release lists Added, Changed, Deprecated, Removed, Fixed, Security\", which requires all six in every release, while check.how passes when \"a category is left out only when it has no entries\", so the statement and check disagree on the pass condition.",
+                  "children": [
+                    {
+                      "id": "finding-4ec3fe45c285ad310201-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-4ec3fe45c285ad310201-suggest",
+                      "text": "Rewrite the statement so it says each release lists every category that has entries and uses no other headings, matching check.how.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_CHANGELOG_004",
+          "text": "Breaking changes include migration instructions.",
+          "children": [
+            {
+              "id": "RELEASE_CHANGELOG_004-review",
+              "text": "[ ] Breaking changes include migration instructions [rule:: RELEASE_CHANGELOG_004] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "RELEASE_CHANGELOG_004-why",
+                  "text": "Consumers hit by a breaking change with no migration path are blocked from upgrading or break in production.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_CHANGELOG_004-how",
+                      "text": "For each release that contains a breaking change (a MAJOR bump or a breaking-change marker in its commits), read its changelog and release notes; pass when every breaking change has concrete steps for moving from the old behavior to the new, or a link to a migration guide.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_CHANGELOG_004-method",
+                      "text": "agent · repo · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_CHANGELOG_004-remedy",
+                      "text": "Add a migration section to the release notes for each breaking change, stating what to change and in what order.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_004-source",
+                  "text": "RELEASE_DISCIPLINE.md §9 · rules/RELEASE.yaml · RELEASE_CHANGELOG_004",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_004-scope",
+                  "text": "base pack · has_releases, has_public_api · high severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "RELEASE_CHANGELOG_005",
+          "text": "Deprecations are announced at least one MINOR release before removal.",
+          "children": [
+            {
+              "id": "RELEASE_CHANGELOG_005-review",
+              "text": "[ ] Deprecate one MINOR before removal [rule:: RELEASE_CHANGELOG_005] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "RELEASE_CHANGELOG_005-why",
+                  "text": "Removing something without prior notice gives consumers no release in which to migrate.",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "RELEASE_CHANGELOG_005-how",
+                      "text": "For each item under Removed in recent changelog entries, find a matching Deprecated entry in an earlier release; pass when every removal was announced at least one MINOR release before the release that removed it.",
+                      "children": []
+                    },
+                    {
+                      "id": "RELEASE_CHANGELOG_005-method",
+                      "text": "agent · repo · release",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "RELEASE_CHANGELOG_005-remedy",
+                      "text": "Restore the removed item as deprecated, announce it under Deprecated in the next MINOR release, and remove it in a later release.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_005-source",
+                  "text": "RELEASE_DISCIPLINE.md §9 · rules/RELEASE.yaml · RELEASE_CHANGELOG_005",
+                  "children": []
+                },
+                {
+                  "id": "RELEASE_CHANGELOG_005-scope",
+                  "text": "base pack · has_releases, has_public_api · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

@@ -1,0 +1,559 @@
+{
+  "format": "apogee-outline/1",
+  "id": "topic-b7e9ec41dbc1",
+  "title": "Internationalization and copy · UI",
+  "blocks": [
+    {
+      "id": "UI_I18N-intro",
+      "text": "Text is externalized, locale-aware, and uses product vocabulary. Read with [[Can a person finish the screen when something goes wrong?]].",
+      "children": []
+    },
+    {
+      "id": "topic-b7e9ec41dbc1-read",
+      "text": "Read the rules together",
+      "children": [
+        {
+          "id": "read-UI_I18N_001",
+          "text": "“((UI_I18N_001))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_I18N_002",
+          "text": "“((UI_I18N_002))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_I18N_003",
+          "text": "“((UI_I18N_003))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_I18N_004",
+          "text": "“((UI_I18N_004))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_I18N_005",
+          "text": "“((UI_I18N_005))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_I18N_006",
+          "text": "“((UI_I18N_006))”",
+          "children": [],
+          "type": "evidence"
+        },
+        {
+          "id": "read-UI_I18N_007",
+          "text": "“((UI_I18N_007))”",
+          "children": [],
+          "type": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "topic-b7e9ec41dbc1-records",
+      "text": "Review each rule and its evidence",
+      "children": [
+        {
+          "id": "UI_I18N_001",
+          "text": "All user-facing text comes from message catalogs; lint-enforced.",
+          "children": [
+            {
+              "id": "UI_I18N_001-review",
+              "text": "[ ] User-facing text from message catalogs [rule:: UI_I18N_001] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "UI_I18N_001-why",
+                  "text": "Hard-coded strings cannot be translated or reviewed as copy.",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_001-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_I18N_001-how",
+                      "text": "Confirm a lint rule that rejects string literals in rendered UI is configured and runs in CI; pass if it reports zero violations.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_I18N_001-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_001-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_I18N_001-remedy",
+                      "text": "Move literal strings into message catalogs and enable the no-literal-string lint rule in CI.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_001-source",
+                  "text": "UI_DISCIPLINE.md §4 · rules/UI.yaml · UI_I18N_001",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_001-scope",
+                  "text": "ui pack · has_ui · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_I18N_002",
+          "text": "Plurals, gender, and interpolation use ICU message format, never string concatenation.",
+          "children": [
+            {
+              "id": "UI_I18N_002-review",
+              "text": "[ ] ICU message format, no concatenation [rule:: UI_I18N_002] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "UI_I18N_002-why",
+                  "text": "Concatenated sentences cannot be reordered or pluralized correctly in other languages.",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_002-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_I18N_002-how",
+                      "text": "Search UI code for translated strings joined with concatenation or template literals and for count-based ternaries choosing between strings; pass if none exist and catalogs use ICU plural, select, and placeholder syntax.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_I18N_002-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_002-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_I18N_002-remedy",
+                      "text": "Rewrite concatenated and hand-pluralized strings as single ICU messages with placeholders.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_002-source",
+                  "text": "UI_DISCIPLINE.md §4 · rules/UI.yaml · UI_I18N_002",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_002-scope",
+                  "text": "ui pack · has_ui · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_I18N_002-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-d1001ae2169520a4e8c6",
+                  "text": "left to agent judgment but names a tool: eslint-plugin-formatjs",
+                  "children": [
+                    {
+                      "id": "finding-d1001ae2169520a4e8c6-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_I18N_003",
+          "text": "Dates, times, numbers, and currency are formatted via locale APIs.",
+          "children": [
+            {
+              "id": "UI_I18N_003-review",
+              "text": "[ ] Locale-aware formatting APIs [rule:: UI_I18N_003] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "UI_I18N_003-why",
+                  "text": "Hand-formatted values are wrong or ambiguous for users in other locales.",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_003-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_I18N_003-how",
+                      "text": "Search UI code for manual date, number, and currency formatting (hard-coded format patterns, toFixed, manual separators or currency symbols); pass if displayed values go through Intl or the i18n library's formatters with the active locale.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_I18N_003-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_003-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_I18N_003-remedy",
+                      "text": "Replace manual formatting with Intl or i18n library formatters that take the active locale.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_003-source",
+                  "text": "UI_DISCIPLINE.md §4 · rules/UI.yaml · UI_I18N_003",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_003-scope",
+                  "text": "ui pack · has_ui · medium severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_I18N_004",
+          "text": "Layouts tolerate about 40% text expansion; pseudo-localization is tested in CI.",
+          "children": [
+            {
+              "id": "UI_I18N_004-review",
+              "text": "[ ] Text expansion tolerance and pseudo-localization [rule:: UI_I18N_004] [status:: active] [tier:: T3]",
+              "children": [
+                {
+                  "id": "UI_I18N_004-why",
+                  "text": "Translated text is often much longer than the source and truncates or overflows fixed layouts.",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_004-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_I18N_004-how",
+                      "text": "Check the CI config for a job that renders the UI with a pseudo-locale that expands text by about 40% and compares snapshots or asserts no overflow; pass if the job exists and passes.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_I18N_004-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_004-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_I18N_004-remedy",
+                      "text": "Add a pseudo-locale with text expansion and run visual tests against it in CI.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_004-source",
+                  "text": "UI_DISCIPLINE.md §4 · rules/UI.yaml · UI_I18N_004",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_004-scope",
+                  "text": "ui pack · has_ui · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_I18N_004-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-bbebbdcea778983aa0c1",
+                  "text": "left to agent judgment but names a tool: Pseudo-locale build plus visual regression run",
+                  "children": [
+                    {
+                      "id": "finding-bbebbdcea778983aa0c1-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "finding-a0724c06f49b57732de8",
+                  "text": "'Layouts tolerate about 40% text expansion; pseudo-localization is tested in CI' combines a layout property with a CI job, which can pass or fail independently.",
+                  "children": [
+                    {
+                      "id": "finding-a0724c06f49b57732de8-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · high confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-a0724c06f49b57732de8-suggest",
+                      "text": "Split into a layout text-expansion tolerance rule and a rule that a pseudo-locale job runs in CI.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_I18N_005",
+          "text": "Logical CSS properties are used; RTL snapshots are tested where supported.",
+          "children": [
+            {
+              "id": "UI_I18N_005-review",
+              "text": "[ ] Logical CSS properties and RTL snapshots [rule:: UI_I18N_005] [status:: active] [tier:: T3]",
+              "children": [
+                {
+                  "id": "UI_I18N_005-why",
+                  "text": "Physical left and right properties render mirrored layouts incorrectly in right-to-left languages.",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_005-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_I18N_005-how",
+                      "text": "Search styles for physical direction properties (margin-left, padding-right, left, right, text-align left or right) and check for RTL visual snapshots if an RTL locale is supported; pass if styles use logical properties and RTL snapshots exist where RTL is supported.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_I18N_005-method",
+                      "text": "agent · repo · nightly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_005-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_I18N_005-remedy",
+                      "text": "Convert physical direction properties to logical ones and add RTL visual snapshots for supported RTL locales.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_005-source",
+                  "text": "UI_DISCIPLINE.md §4 · rules/UI.yaml · UI_I18N_005",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_005-scope",
+                  "text": "ui pack · has_ui · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_I18N_005-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-d2106e39c21b4344f339",
+                  "text": "left to agent judgment but names a tool: stylelint-use-logical",
+                  "children": [
+                    {
+                      "id": "finding-d2106e39c21b4344f339-source",
+                      "text": "validator · META_CHECKING_003 · open",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "finding-adfde6602594deac8b10",
+                  "text": "'Logical CSS properties are used; RTL snapshots are tested where supported' combines a style rule checked by stylelint with a snapshot-test requirement, which can pass or fail independently.",
+                  "children": [
+                    {
+                      "id": "finding-adfde6602594deac8b10-source",
+                      "text": "review:meta-review · META_RULE_FORM_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-adfde6602594deac8b10-suggest",
+                      "text": "Split into a logical-properties style rule and a separate RTL snapshot test rule.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_I18N_006",
+          "text": "UI copy uses glossary terms; banned synonyms fail the build.",
+          "children": [
+            {
+              "id": "UI_I18N_006-review",
+              "text": "[ ] UI copy uses glossary terms [rule:: UI_I18N_006] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "UI_I18N_006-why",
+                  "text": "Different words for the same concept make users think they are different things.",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_006-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_I18N_006-how",
+                      "text": "Confirm a CI check scans the message catalogs against the banned synonyms in GLOSSARY.yaml and fails the build on a match; pass if the check exists and reports zero matches.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_I18N_006-method",
+                      "text": "tool · repo · pr",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_006-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_I18N_006-remedy",
+                      "text": "Add a banned-synonym check over the message catalogs to CI and replace the flagged terms with glossary terms.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_006-source",
+                  "text": "UI_DISCIPLINE.md §4 · rules/UI.yaml · UI_I18N_006",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_006-scope",
+                  "text": "ui pack · has_ui · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        },
+        {
+          "id": "UI_I18N_007",
+          "text": "User-facing copy changes are reviewed by the product or content owner.",
+          "children": [
+            {
+              "id": "UI_I18N_007-review",
+              "text": "[ ] Copy changes reviewed by content owner [rule:: UI_I18N_007] [status:: active] [tier:: T2]",
+              "children": [
+                {
+                  "id": "UI_I18N_007-why",
+                  "text": "Copy is part of the product and unreviewed wording drifts in tone, accuracy, and vocabulary.",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_007-check",
+                  "text": "How to check",
+                  "children": [
+                    {
+                      "id": "UI_I18N_007-how",
+                      "text": "Check whether CODEOWNERS assigns the message catalog paths to a product or content owner and sample recent merged PRs that changed catalogs; pass if those PRs carry an approval from that owner.",
+                      "children": []
+                    },
+                    {
+                      "id": "UI_I18N_007-method",
+                      "text": "agent · platform · weekly",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_007-fix",
+                  "text": "Usual fix",
+                  "children": [
+                    {
+                      "id": "UI_I18N_007-remedy",
+                      "text": "Assign the message catalog paths to the product or content owner in CODEOWNERS and require code owner review.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "UI_I18N_007-source",
+                  "text": "UI_DISCIPLINE.md §4 · rules/UI.yaml · UI_I18N_007",
+                  "children": []
+                },
+                {
+                  "id": "UI_I18N_007-scope",
+                  "text": "ui pack · has_ui · low severity · allowlist exception policy",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "UI_I18N_007-findings",
+              "text": "Review findings",
+              "children": [
+                {
+                  "id": "finding-a5537745827efd44294f",
+                  "text": "The check is a CODEOWNERS entry for the message catalog paths, the same path-ownership control that the OWNERSHIP T1 cell already expects for every path, and it needs no specialist.",
+                  "children": [
+                    {
+                      "id": "finding-a5537745827efd44294f-source",
+                      "text": "review:meta-review · META_TIERS_001 · open · medium confidence",
+                      "children": []
+                    },
+                    {
+                      "id": "finding-a5537745827efd44294f-suggest",
+                      "text": "Move to T1 as part of path ownership. (T1)",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "evidence"
+        }
+      ]
+    }
+  ],
+  "views": [
+    "table"
+  ]
+}

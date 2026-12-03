@@ -1,0 +1,64 @@
+pillar: OPERATIONS
+rules_reviewed: 74
+findings:
+  - rule_id: OPERATIONS_LOGS_002
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement bundles 'Log levels are used as defined', 'DEBUG is off in production', and 'can be enabled dynamically', which a team can pass or fail independently."
+    suggestion: "Split into a log-level usage rule, a production default rule (production level INFO or higher), and a runtime log-level switch rule."
+    confidence: high
+
+  - rule_id: OPERATIONS_ERROR_HANDLING_008
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement 'Static checks verify outbound clients are constructed with timeouts and metric names match conventions' bundles two unrelated lints, and the check passes only if both exist."
+    suggestion: "Split into one rule for static timeout checks on outbound clients and one rule for static metric-name checks."
+    confidence: high
+
+  - rule_id: OPERATIONS_METRICS_009
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement requires 'recorded as histograms, never averages; p50, p95, p99 are reported', but the check's pass condition is only 'no latency is recorded as an average', so percentile reporting is never tested on its own."
+    suggestion: "Split into a histogram-recording rule and a rule that dashboards and SLOs report p50, p95, and p99, with the pass condition matching each statement."
+    confidence: medium
+
+  - rule_id: OPERATIONS_READINESS_002
+    meta_rule: META_RULE_FORM_001
+    explanation: "The statement says only 'load tested at twice the expected peak', while the check also requires the test to have 'met the latency and error SLOs', a separate result that can fail while the test was run."
+    suggestion: "Split into a rule that a test at twice expected peak was run and a rule that the service meets its latency and error SLOs at that load."
+    confidence: medium
+
+  - rule_id: OPERATIONS_SLO_003
+    meta_rule: META_RULE_FORM_001
+    explanation: "'Error budget is tracked; exhaustion pauses risky releases' joins a dashboard view of the budget with a written release gate, and a team can have the first without the second."
+    suggestion: "Split into an error-budget tracking rule and a release-gate rule that pauses risky releases when the budget is exhausted."
+    confidence: medium
+
+  - rule_id: OPERATIONS_TOIL_001
+    meta_rule: META_RULE_FORM_001
+    explanation: "'Toil ... is measured and capped' joins measurement on a regular cadence with a stated cap, and a team can measure toil without holding any cap."
+    suggestion: "Split into a toil-measurement rule and a toil-cap rule that triggers automation work when exceeded."
+    confidence: medium
+
+  - rule_id: OPERATIONS_TRACES_004
+    meta_rule: META_RULE_FORM_001
+    explanation: "'Significant internal steps get their own spans' depends on the word 'significant' and on 'the main steps of each core flow', with no observable threshold for which steps qualify."
+    suggestion: "Rewrite the statement to name the step types that must have spans (for example validation, pricing, and serialization above a stated size) so the check can list them."
+    confidence: medium
+
+  - rule_id: OPERATIONS_TRACES_008
+    meta_rule: META_RULE_FORM_001
+    explanation: "'Head sampling controls volume; tail sampling always keeps errors and slow requests' combines an SDK head-sampling setting with a collector tail-sampling policy, which can pass or fail independently."
+    suggestion: "Split into a head-sampling rate rule and a tail-sampling rule that keeps all error traces and traces above a latency threshold."
+    confidence: medium
+
+  - rule_id: OPERATIONS_METRICS_014
+    meta_rule: META_TIERS_001
+    explanation: "'CI rejects metric labels on the banned-label list' is a single CI job, per its own remediation, that needs no specialist and stops a teammate adding an unbounded label, so it meets the T1 test, yet it is tiered T3."
+    suggestion: "Move to T1 and keep the banned-label list in the same CI job as the metric-label rule it enforces."
+    suggested_tier: 1
+    confidence: medium
+
+  - rule_id: OPERATIONS_ERROR_HANDLING_008
+    meta_rule: META_TIERS_001
+    explanation: "Its check is 'Semgrep or custom lint rules run in CI', which is a cheap configuration needing no specialist that protects a second contributor from unbounded calls, so it meets the T1 test, yet it is tiered T3."
+    suggestion: "Move to T1 once it is split into its timeout lint and metric-name lint."
+    suggested_tier: 1
+    confidence: medium

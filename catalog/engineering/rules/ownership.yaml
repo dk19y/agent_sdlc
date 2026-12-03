@@ -1,0 +1,794 @@
+discipline: ownership
+name: Ownership
+means: Every piece of code, service, and debt has an owner.
+rules:
+- identifier: every-path-has-a-code-owner
+  title: Every path has a code owner
+  former_identifiers:
+  - OWNERSHIP_CODE_OWNERS_001
+  discipline: ownership
+  area: code-ownership
+  maturity_tier: T1
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every path matches a CODEOWNERS rule; CI fails on unowned paths.
+  rationale: Code with no owner has nobody accountable for reviewing changes to it or fixing it when it breaks.
+  verification:
+    procedure: Evaluate every tracked file against the CODEOWNERS file and confirm the CI configuration has a job
+      that fails on unmatched paths; pass if no file is unowned and the job exists.
+    tooling: CODEOWNERS coverage checker in CI (e.g. codeowners-validator, github-codeowners audit)
+  corrective_action: Add CODEOWNERS rules for the unowned paths and a CI job that fails when any path has no owner.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §1
+  references:
+  - work: Conway's Law
+    author: Melvin Conway
+    idea: Systems mirror communication structure
+    basis: same section
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Cognitive load is a design constraint
+    basis: same section
+- identifier: owners-are-teams-not-individuals
+  title: Owners are teams, not individuals
+  former_identifiers:
+  - OWNERSHIP_CODE_OWNERS_002
+  discipline: ownership
+  area: code-ownership
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Owners are teams or groups; individuals only as secondary contacts.
+  rationale: Ownership tied to one person disappears when that person changes teams, goes on leave, or leaves.
+  verification:
+    procedure: Parse the owners on each CODEOWNERS rule; pass if every rule lists at least one team or group handle
+      and no rule is owned only by individual accounts.
+    tooling: CODEOWNERS validator configured to require a team handle per rule
+  corrective_action: Replace individual owners with the team handle and keep individuals only as additional contacts.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §1
+  references:
+  - work: Conway's Law
+    author: Melvin Conway
+    idea: Systems mirror communication structure
+    basis: same section
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Cognitive load is a design constraint
+    basis: same section
+- identifier: owning-groups-have-at-least-two-members
+  title: Owning groups have at least two members
+  former_identifiers:
+  - OWNERSHIP_CODE_OWNERS_003
+  discipline: ownership
+  area: code-ownership
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every owning group has at least 2 active members.
+  rationale: A group with one active member is a single person in practice, so reviews stall whenever that person
+    is away.
+  verification:
+    procedure: For each team named in CODEOWNERS, read its membership from the source-control platform and count
+      members with recent review or commit activity; pass if every team has at least two.
+    tooling: Script against the platform's team-membership API
+  corrective_action: Add a second active member to each undersized group or merge it into a larger owning team.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §1
+  references:
+  - work: Conway's Law
+    author: Melvin Conway
+    idea: Systems mirror communication structure
+    basis: same section
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Cognitive load is a design constraint
+    basis: same section
+- identifier: branch-protection-requires-code-owner-approval
+  title: Branch protection requires code-owner approval
+  former_identifiers:
+  - OWNERSHIP_CODE_OWNERS_004
+  discipline: ownership
+  area: code-ownership
+  maturity_tier: T1
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Branch protection requires CODEOWNERS approval.
+  rationale: A CODEOWNERS file that is not enforced is only documentation, and changes can merge without the owner
+    seeing them.
+  verification:
+    procedure: Read the branch protection or ruleset settings for the default and release branches; pass if review
+      from code owners is required and administrators cannot bypass it without a recorded override.
+    tooling: Platform API query for branch protection (e.g. gh api repos/OWNER/REPO/branches/main/protection) or
+      OpenSSF Scorecard Branch-Protection check
+  corrective_action: Enable the require-review-from-code-owners setting on the default and release branches.
+  waiver_policy: not_waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §1
+  references:
+  - work: Conway's Law
+    author: Melvin Conway
+    idea: Systems mirror communication structure
+    basis: same section
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Cognitive load is a design constraint
+    basis: same section
+- identifier: stale-owners-are-flagged
+  title: Stale owners are flagged
+  former_identifiers:
+  - OWNERSHIP_CODE_OWNERS_005
+  discipline: ownership
+  area: code-ownership
+  maturity_tier: T3
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Owners who have left or been inactive for 90 days are flagged.
+  rationale: Ownership records decay as people move, and a stale owner means review requests go to someone who will
+    not answer.
+  verification:
+    procedure: Look for a scheduled job or report that compares CODEOWNERS entries and team membership with organization
+      membership and last activity; pass if it exists, ran recently, and flagged owners have open follow-up items.
+    tooling: Scheduled script using the platform's membership and activity APIs
+  corrective_action: Add a scheduled job that flags departed or 90-day-inactive owners and opens an issue to reassign
+    their paths.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §1
+  references:
+  - work: Conway's Law
+    author: Melvin Conway
+    idea: Systems mirror communication structure
+    basis: same section
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Cognitive load is a design constraint
+    basis: same section
+- identifier: sensitive-paths-have-dedicated-owners
+  title: Sensitive paths have dedicated owners
+  former_identifiers:
+  - OWNERSHIP_CODE_OWNERS_006
+  discipline: ownership
+  area: code-ownership
+  maturity_tier: T2
+  severity: high
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: IDL, `docs/adr/`, security code, CI config, and the release pipeline have dedicated owners.
+  rationale: Changes to contracts, security code, and the build and release path have wide blast radius and need
+    review by people accountable for those areas.
+  verification:
+    procedure: Read CODEOWNERS for explicit rules covering IDL files, docs/adr/, security-relevant code, CI configuration,
+      and release pipeline files; pass if each category that exists in the repo has its own rule naming a specific
+      owning group rather than falling through to a catch-all.
+  corrective_action: Add explicit CODEOWNERS rules assigning each sensitive path to the group accountable for it.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §1
+  references:
+  - work: Conway's Law
+    author: Melvin Conway
+    idea: Systems mirror communication structure
+    basis: same section
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Cognitive load is a design constraint
+    basis: same section
+- identifier: every-service-has-a-catalog-file
+  title: Every service has a catalog file
+  former_identifiers:
+  - OWNERSHIP_CATALOG_001
+  discipline: ownership
+  area: service-catalog
+  maturity_tier: T2
+  severity: medium
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: Every deployable service has a `catalog-info.yaml` at its root.
+  rationale: During an incident, responders need one known place to find who owns a service and how to reach them.
+  verification:
+    procedure: Identify each deployable unit from deployment manifests, Dockerfiles, or build targets and check
+      for catalog-info.yaml or the project's stated equivalent at its root; pass if every deployable has one.
+    tooling: CI script that maps deployables to catalog files
+  corrective_action: Add a catalog-info.yaml at the root of each service that lacks one.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §2
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Knowledge sharing scales
+    basis: same document
+  - work: Site Reliability Engineering
+    author: Google (Beyer, Jones, Petoff, Murphy)
+    idea: Toil
+    basis: same document
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Inverse Conway maneuver
+    basis: same document
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Team types
+    basis: same document
+- identifier: catalog-entry-has-all-required-fields
+  title: Catalog entry has all required fields
+  former_identifiers:
+  - OWNERSHIP_CATALOG_002
+  discipline: ownership
+  area: service-catalog
+  maturity_tier: T2
+  severity: medium
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: The catalog entry has name, description, owner team, lifecycle, tier, dependencies, APIs, and links.
+  rationale: A partial entry cannot answer who owns the service, how critical it is, or what breaks when it does.
+  verification:
+    procedure: Read each catalog-info.yaml; pass if all eight fields are present with real values, the owner is
+      a team, and the links to dashboards, runbooks, and design docs resolve.
+    tooling: JSON Schema validation of catalog-info.yaml
+  corrective_action: Fill in the missing fields in the catalog entry.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §2
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Knowledge sharing scales
+    basis: same document
+  - work: Site Reliability Engineering
+    author: Google (Beyer, Jones, Petoff, Murphy)
+    idea: Toil
+    basis: same document
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Inverse Conway maneuver
+    basis: same document
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Team types
+    basis: same document
+- identifier: ci-validates-the-catalog-schema
+  title: CI validates the catalog schema
+  former_identifiers:
+  - OWNERSHIP_CATALOG_003
+  discipline: ownership
+  area: service-catalog
+  maturity_tier: T3
+  severity: low
+  applicability: service
+  conditions:
+  - is_service
+  verification_method: test
+  determinism: deterministic
+  evidence_source: repo
+  verification_frequency: pr
+  status: active
+  introduced_in: 0.1.0
+  requirement: CI validates the catalog schema.
+  rationale: Without validation, catalog entries become malformed or incomplete and tooling that reads them fails
+    silently.
+  verification:
+    procedure: Find the CI step that validates catalog-info.yaml files against a schema; pass if it exists, runs
+      on every PR, and is passing.
+    tooling: Schema validator in CI (e.g. Backstage entity validator, check-jsonschema)
+  corrective_action: Add a CI job that validates every catalog file against the catalog schema.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §2
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Knowledge sharing scales
+    basis: same document
+  - work: Site Reliability Engineering
+    author: Google (Beyer, Jones, Petoff, Murphy)
+    idea: Toil
+    basis: same document
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Inverse Conway maneuver
+    basis: same document
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Team types
+    basis: same document
+- identifier: debt-tracked-as-labeled-issues
+  title: Debt tracked as labeled issues
+  former_identifiers:
+  - OWNERSHIP_TECH_DEBT_001
+  discipline: ownership
+  area: tech-debt
+  maturity_tier: T1
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Debt is recorded as issues with a `tech-debt` label, not only as TODO comments.
+  rationale: Debt that exists only in code comments cannot be counted, ranked, or scheduled.
+  verification:
+    procedure: Query the issue tracker for the tech-debt label and search the code for TODO, FIXME, and HACK comments;
+      pass if the label is in use and the comments reference an issue, in the form TODO(#123).
+    tooling: Lint rule requiring an issue reference on TODO comments, plus an issue-tracker label query
+  corrective_action: File a tech-debt issue for each untracked TODO and reference the issue number in the comment.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §7
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Strategic vs. tactical programming
+    basis: same section
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Tidy first, when it pays
+    basis: same section
+- identifier: debt-items-state-what-why-and-costs
+  title: Debt items state what, why, and costs
+  former_identifiers:
+  - OWNERSHIP_TECH_DEBT_002
+  discipline: ownership
+  area: tech-debt
+  maturity_tier: T2
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Each debt item states what, why it exists, cost of keeping it, and cost of fixing it.
+  rationale: Debt cannot be ranked against feature work without knowing what it costs to keep and what it costs
+    to fix.
+  verification:
+    procedure: Sample open issues labeled tech-debt; pass if each describes the debt, why it was incurred, the ongoing
+      cost of leaving it, and an estimate of the fix.
+    tooling: Issue template with required fields for the tech-debt label
+  corrective_action: Add a tech-debt issue template with the four fields and complete them on existing items.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §7
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Strategic vs. tactical programming
+    basis: same section
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Tidy first, when it pays
+    basis: same section
+- identifier: debt-ranked-regularly-with-feature-work
+  title: Debt ranked regularly with feature work
+  former_identifiers:
+  - OWNERSHIP_TECH_DEBT_003
+  discipline: ownership
+  area: tech-debt
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: attestation
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: quarterly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Debt is reviewed and ranked regularly alongside feature work.
+  rationale: Debt kept in a separate list that is never prioritized is never paid down.
+  verification:
+    procedure: Look in the issue tracker for evidence that tech-debt issues carry priorities and appear in the same
+      backlog or planning boards as features, with recent ranking activity; pass if so, otherwise ask the team to
+      attest to its review cadence.
+  corrective_action: Include tech-debt issues in the regular planning session and rank them in the same backlog
+    as features.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §7
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Strategic vs. tactical programming
+    basis: same section
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Tidy first, when it pays
+    basis: same section
+- identifier: fixed-capacity-share-for-debt-and-maintenance
+  title: Fixed capacity share for debt and maintenance
+  former_identifiers:
+  - OWNERSHIP_TECH_DEBT_004
+  discipline: ownership
+  area: tech-debt
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: attestation
+  determinism: judged
+  evidence_source: human
+  verification_frequency: quarterly
+  status: active
+  introduced_in: 0.1.0
+  requirement: A fixed share of capacity (e.g. 15–20%) goes to debt and maintenance.
+  rationale: Without a reserved share, debt work loses to feature work in every planning cycle.
+  verification:
+    procedure: Ask the team for its stated capacity share for debt and maintenance and where it is written down;
+      pass if a share is documented and recent iterations show closed tech-debt issues roughly in line with it.
+  corrective_action: Agree a capacity share for debt and maintenance, write it into the team's planning doc, and
+    plan each cycle against it.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §7
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Strategic vs. tactical programming
+    basis: same section
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Tidy first, when it pays
+    basis: same section
+- identifier: quality-exceptions-are-tracked-as-debt
+  title: Quality exceptions are tracked as debt
+  former_identifiers:
+  - OWNERSHIP_TECH_DEBT_005
+  discipline: ownership
+  area: tech-debt
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Entries in `quality-exceptions.yaml` are tracked as debt items.
+  rationale: An exception with no debt item is a permanent waiver that nobody is asked to remove.
+  verification:
+    procedure: Read quality-exceptions.yaml; pass if every entry references an issue, and spot-check that the referenced
+      issues exist, are open, and carry the tech-debt label.
+    tooling: Schema check requiring an issue reference on every exception entry
+  corrective_action: File a tech-debt issue for each exception entry and record the issue reference in the entry.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §7
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Strategic vs. tactical programming
+    basis: same section
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Tidy first, when it pays
+    basis: same section
+- identifier: debt-trend-reported-over-time
+  title: Debt trend reported over time
+  former_identifiers:
+  - OWNERSHIP_TECH_DEBT_006
+  discipline: ownership
+  area: tech-debt
+  maturity_tier: T3
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: platform
+  verification_frequency: weekly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Debt count, age, and exception-allowlist size are reported over time.
+  rationale: A point-in-time count does not show whether debt is being paid down or accumulating.
+  verification:
+    procedure: Look for a dashboard or recurring report that shows open tech-debt issue count, issue age, and the
+      number of entries in quality-exceptions.yaml as a time series; pass if all three are tracked and the data
+      is current.
+    tooling: Scheduled job exporting issue-tracker and allowlist counts to a dashboard
+  corrective_action: Add a scheduled job that records the three numbers and publishes them on a team dashboard.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §7
+  references:
+  - work: A Philosophy of Software Design
+    author: John Ousterhout
+    idea: Strategic vs. tactical programming
+    basis: same section
+  - work: Tidy First?
+    author: Kent Beck
+    idea: Tidy first, when it pays
+    basis: same section
+- identifier: quarterly-ownership-and-debt-audit
+  title: Quarterly ownership and debt audit
+  former_identifiers:
+  - OWNERSHIP_TECH_DEBT_007
+  discipline: ownership
+  area: tech-debt
+  maturity_tier: T3
+  severity: low
+  applicability: base
+  conditions: []
+  verification_method: attestation
+  determinism: judged
+  evidence_source: platform
+  verification_frequency: quarterly
+  status: active
+  introduced_in: 0.1.0
+  requirement: A quarterly audit covers stale owners, stale docs, debt trend, and overdue deprecations.
+  rationale: Ownership, docs, debt, and deprecations all decay slowly, and only a scheduled review catches what
+    per-PR checks cannot.
+  verification:
+    procedure: Look for a dated audit record, such as a recurring issue or a document, from within the last quarter;
+      pass if it covers all four topics and its findings have follow-up items.
+  corrective_action: Create a recurring quarterly audit issue with a checklist for the four topics and an assigned
+    owner.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §9
+  references:
+  - work: Don't Make Me Think
+    author: Steve Krug
+    idea: Self-evident over self-explanatory
+    basis: same document
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Knowledge sharing scales
+    basis: same document
+  - work: Site Reliability Engineering
+    author: Google (Beyer, Jones, Petoff, Murphy)
+    idea: Toil
+    basis: same document
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Inverse Conway maneuver
+    basis: same document
+  - work: Team Topologies
+    author: Matthew Skelton & Manuel Pais
+    idea: Team types
+    basis: same document
+- identifier: deprecations-announced-in-changelog-with-dates
+  title: Deprecations announced in CHANGELOG with dates
+  former_identifiers:
+  - OWNERSHIP_DEPRECATION_001
+  discipline: ownership
+  area: deprecation-and-removal
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_public_api
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Deprecations are announced in CHANGELOG with replacement and removal date.
+  rationale: Consumers can only migrate in time if they are told what replaces the deprecated item and when it goes
+    away.
+  verification:
+    procedure: List the deprecated items marked in code and find each in CHANGELOG.md; pass if every one has an
+      entry that names its replacement and a removal date or version.
+  corrective_action: Add a Deprecated entry to the CHANGELOG for each item, stating the replacement and the removal
+    date.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §8
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Hyrum's Law
+    basis: same section
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Deprecation is a skill
+    basis: same section
+- identifier: deprecated-apis-annotated-with-replacement
+  title: Deprecated APIs annotated with replacement
+  former_identifiers:
+  - OWNERSHIP_DEPRECATION_002
+  discipline: ownership
+  area: deprecation-and-removal
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions:
+  - has_public_api
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Deprecated APIs are annotated in code with their replacement.
+  rationale: An annotation warns callers at compile or lint time, where a changelog entry alone is easily missed.
+  verification:
+    procedure: Take the deprecations listed in the CHANGELOG and docs and find each symbol, endpoint, or IDL element
+      in code; pass if each carries the language's or IDL's deprecation marker with a message naming the replacement.
+    tooling: Lint rule requiring a message on deprecation annotations
+  corrective_action: Add the deprecation annotation with a message naming the replacement to each deprecated API.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §8
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Hyrum's Law
+    basis: same section
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Deprecation is a skill
+    basis: same section
+- identifier: deprecated-paths-emit-usage-metrics
+  title: Deprecated paths emit usage metrics
+  former_identifiers:
+  - OWNERSHIP_DEPRECATION_003
+  discipline: ownership
+  area: deprecation-and-removal
+  maturity_tier: T3
+  severity: medium
+  applicability: service
+  conditions:
+  - has_public_api
+  - is_service
+  verification_method: inspection
+  determinism: judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Deprecated paths emit usage metrics so removal is data-driven.
+  rationale: Without usage data, removal is either unsafe or postponed indefinitely because nobody knows who still
+    calls the path.
+  verification:
+    procedure: For each deprecated endpoint or code path, look for a counter or log emitted when it is invoked,
+      labeled so callers can be identified; pass if every deprecated path is instrumented.
+  corrective_action: Emit a usage counter labeled by caller from every deprecated path and review it before the
+    removal date.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §8
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Hyrum's Law
+    basis: same section
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Deprecation is a skill
+    basis: same section
+- identifier: deprecated-code-removed-on-schedule
+  title: Deprecated code removed on schedule
+  former_identifiers:
+  - OWNERSHIP_DEPRECATION_004
+  discipline: ownership
+  area: deprecation-and-removal
+  maturity_tier: T2
+  severity: medium
+  applicability: base
+  conditions: []
+  verification_method: inspection
+  determinism: partially_judged
+  evidence_source: repo
+  verification_frequency: nightly
+  status: active
+  introduced_in: 0.1.0
+  requirement: Deprecated code is removed on schedule.
+  rationale: Deprecated code that stays keeps costing maintenance and makes future removal dates less credible.
+  verification:
+    procedure: Compare the removal date or version announced for each deprecation with today's date and the current
+      version; pass if no deprecated item is still present past its announced removal, or each overdue one has a
+      tracked tech-debt issue with a new date.
+    tooling: CI check that fails when a deprecation annotation's removal date or version has passed
+  corrective_action: Remove the overdue deprecated code, or re-announce a new date and track the delay as a tech-debt
+    issue.
+  waiver_policy: waivable
+  source:
+    doc: OWNERSHIP_AND_DOCS.md
+    section: §8
+  references:
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Hyrum's Law
+    basis: same section
+  - work: Software Engineering at Google
+    author: Titus Winters, Tom Manshreck, Hyrum Wright
+    idea: Deprecation is a skill
+    basis: same section

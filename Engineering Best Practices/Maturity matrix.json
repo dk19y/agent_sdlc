@@ -1,0 +1,1128 @@
+{
+  "format": "apogee-outline/1",
+  "id": "guide-maturity-matrix",
+  "title": "Maturity matrix",
+  "blocks": [
+    {
+      "id": "doc-d997c4b825efc0c33a7b",
+      "text": "The level above the rules. It describes what an app looks like at each maturity tier, in each dimension, the way an engineering competency matrix describes what an engineer looks like at each level.",
+      "children": []
+    },
+    {
+      "id": "doc-e7bb9359aa8a5642b80a",
+      "text": "The rules in rules/ are the evidence for this matrix: every rule belongs to exactly one cell (its dimension and its tier). If a rule does not help prove the description in its cell, it is in the wrong cell or the description is wrong.",
+      "children": []
+    },
+    {
+      "id": "doc-da269979a9465196736b",
+      "text": "The rules about rules: [[Constitution]]",
+      "children": []
+    },
+    {
+      "id": "doc-f3e77f5f8be81d10ec31",
+      "text": "Rule records and reports: [[Rule schema]]",
+      "children": []
+    },
+    {
+      "id": "doc-6f71f0fb492b21de85b7",
+      "text": "Dimension tree: [[Rule index]]",
+      "children": []
+    },
+    {
+      "id": "doc-4106d6ae58d89d7e9981",
+      "text": "Rule index: [[Rule index]]",
+      "children": []
+    },
+    {
+      "id": "doc-0d353c8559e764d2d696",
+      "text": "1. The four tiers",
+      "children": [
+        {
+          "id": "doc-863388764958f7009380",
+          "text": "T0 Prototype · T1 Team · T2 Production · T3 Critical",
+          "children": [
+            {
+              "id": "doc-9084595e5e91e68a974e",
+              "text": "In one sentence",
+              "children": [
+                {
+                  "id": "doc-e2ae49e829f020fa1ec4",
+                  "text": "T0 Prototype — It runs, and I can show it to someone.",
+                  "children": []
+                },
+                {
+                  "id": "doc-3ce3670abc7c3e370f17",
+                  "text": "T1 Team — A teammate can pick it up and change it safely without asking me.",
+                  "children": []
+                },
+                {
+                  "id": "doc-29654b43f9549ebc0ec2",
+                  "text": "T2 Production — Strangers depend on it, and we know it is broken before they tell us.",
+                  "children": []
+                },
+                {
+                  "id": "doc-a440b02f17ae0bccae66",
+                  "text": "T3 Critical — Its failure is an incident for the business, and we can prove what we shipped and that it survives failure.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-6a2fdcfa5e3eb1f690fb",
+              "text": "Who uses it",
+              "children": [
+                {
+                  "id": "doc-5cdc257d1404978a1863",
+                  "text": "T0 Prototype — The author.",
+                  "children": []
+                },
+                {
+                  "id": "doc-a10a428f043dd4d44e3e",
+                  "text": "T1 Team — Colleagues.",
+                  "children": []
+                },
+                {
+                  "id": "doc-9312291136b1007d749c",
+                  "text": "T2 Production — Customers or other teams.",
+                  "children": []
+                },
+                {
+                  "id": "doc-abc1c2f2266f7e27be7a",
+                  "text": "T3 Critical — Many customers, or other teams build on it.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-068c705a09ab6cf23366",
+              "text": "Who maintains it",
+              "children": [
+                {
+                  "id": "doc-78cb4b0545f115376285",
+                  "text": "T0 Prototype — One person, from memory.",
+                  "children": []
+                },
+                {
+                  "id": "doc-ce9f86867e8a8f3d663f",
+                  "text": "T1 Team — A team, from the repo.",
+                  "children": []
+                },
+                {
+                  "id": "doc-243da059a565147827dd",
+                  "text": "T2 Production — A team with on-call, from runbooks.",
+                  "children": []
+                },
+                {
+                  "id": "doc-c005c38258df11dc1bd5",
+                  "text": "T3 Critical — A team with on-call, backed by audits and measurement.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-130a9a49e67788d47e5b",
+              "text": "What failure costs",
+              "children": [
+                {
+                  "id": "doc-aec99fc643583451119e",
+                  "text": "T0 Prototype — Nothing.",
+                  "children": []
+                },
+                {
+                  "id": "doc-64d24c0e21fd5a3ff981",
+                  "text": "T1 Team — Colleagues' time.",
+                  "children": []
+                },
+                {
+                  "id": "doc-7a5120f97d0613c148e0",
+                  "text": "T2 Production — Users, money, or reputation.",
+                  "children": []
+                },
+                {
+                  "id": "doc-0e4d0d6d271ac25ce68d",
+                  "text": "T3 Critical — Revenue, safety, or compliance.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-d9ceff8183f80c7b6248",
+              "text": "How change happens",
+              "children": [
+                {
+                  "id": "doc-5e4fa5dbb046443896a3",
+                  "text": "T0 Prototype — Straight to main.",
+                  "children": []
+                },
+                {
+                  "id": "doc-60cba736d161fbc9cbb9",
+                  "text": "T1 Team — Reviewed PRs with tests in CI.",
+                  "children": []
+                },
+                {
+                  "id": "doc-23e918b8a190f80d44b2",
+                  "text": "T2 Production — Designed in writing, rolled out progressively, reversible.",
+                  "children": []
+                },
+                {
+                  "id": "doc-f3e297dd87ffa21d0d6b",
+                  "text": "T3 Critical — Signed, attested, and gated by error budgets.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-11a57bbe742da843e2e3",
+              "text": "What \"done\" means",
+              "children": [
+                {
+                  "id": "doc-4100afb78403a097d968",
+                  "text": "T0 Prototype — It works on my machine.",
+                  "children": []
+                },
+                {
+                  "id": "doc-dd4447131fd9aae64ef7",
+                  "text": "T1 Team — It passes CI and a teammate approved it.",
+                  "children": []
+                },
+                {
+                  "id": "doc-b179242194680227111d",
+                  "text": "T2 Production — It is observable, documented, and can be rolled back.",
+                  "children": []
+                },
+                {
+                  "id": "doc-687e657852ee5cb06a82",
+                  "text": "T3 Critical — It has been proven under failure and its provenance is verifiable.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-8e6e2c0628cd315902da",
+          "text": "Tiers are cumulative: a T2 app also looks like a T1 and a T0 app.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-3bd59162b7fc31297ac7",
+      "text": "2. Membership test: which tier does a rule belong to?",
+      "children": [
+        {
+          "id": "doc-9c540073a6f156f6d23e",
+          "text": "A rule goes in the lowest tier whose test it meets.",
+          "children": []
+        },
+        {
+          "id": "doc-b515185952791eb26f67",
+          "text": "Tier · A rule belongs here when...",
+          "children": [
+            {
+              "id": "doc-097f3e4c92b561fbbc86",
+              "text": "T0",
+              "children": [
+                {
+                  "id": "doc-86d1f6dd847fec4a0764",
+                  "text": "A rule belongs here when... — Breaking it can hurt someone other than the author even in a throwaway (a leaked secret, restricted data sent to the wrong place, a typosquatted package), or following it costs nothing (a formatter).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-9ae4d7a92f4c1ed0312a",
+              "text": "T1",
+              "children": [
+                {
+                  "id": "doc-c53891f1e30c53eb0559",
+                  "text": "A rule belongs here when... — A second person needs it to change the code safely. It is cheap, needs no specialist, and pays off within weeks.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-55fb052266de04ec7b6d",
+              "text": "T2",
+              "children": [
+                {
+                  "id": "doc-c8ff3760118e66ae5bf4",
+                  "text": "A rule belongs here when... — It prevents or shortens a user-facing incident, or makes a production change traceable and reversible. It needs real investment or operational capability.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-dce512f030be0e581be7",
+              "text": "T3",
+              "children": [
+                {
+                  "id": "doc-73a5cbf4b48e6c4069ea",
+                  "text": "A rule belongs here when... — It only pays off when failure is very costly or the threat is deliberate. It needs specialists or significant ongoing cost, or it is assurance (proof, audit, measurement) that lower-tier practices actually hold.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-373aeeb2c2022c59432d",
+          "text": "A rule's tier is about when it becomes worth its cost, not how important it sounds and not how easy it is to check.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-ed21b7c677215d3798e4",
+      "text": "3. Which tier is my app?",
+      "children": [
+        {
+          "id": "doc-a4a8127a2e27197f6fa1",
+          "text": "Answer four questions. The highest tier any answer points to is the app's minimum tier. A team may declare a higher tier, and may only declare a lower one with a recorded waiver.",
+          "children": []
+        },
+        {
+          "id": "doc-93e279640516c1579b69",
+          "text": "Question · T0 · T1 · T2 · T3",
+          "children": [
+            {
+              "id": "doc-f785e0778794f4061ecd",
+              "text": "Who uses it?",
+              "children": [
+                {
+                  "id": "doc-b9e3543950107d9946f8",
+                  "text": "T0 — Only me.",
+                  "children": []
+                },
+                {
+                  "id": "doc-e15ea7ed50c55a3b0f4e",
+                  "text": "T1 — My team or other colleagues.",
+                  "children": []
+                },
+                {
+                  "id": "doc-721f0ad46995fb14255b",
+                  "text": "T2 — Customers, or other teams in production.",
+                  "children": []
+                },
+                {
+                  "id": "doc-36d95116bec11b1b648e",
+                  "text": "T3 — A large population, or other teams build on it.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-1cd6fba3c149e9308b36",
+              "text": "What happens if it is down for a day?",
+              "children": [
+                {
+                  "id": "doc-522369ca06ca2fa7e2b9",
+                  "text": "T0 — Nothing.",
+                  "children": []
+                },
+                {
+                  "id": "doc-02a4e9df5b648302e0d0",
+                  "text": "T1 — Colleagues are inconvenienced.",
+                  "children": []
+                },
+                {
+                  "id": "doc-dd623c95f3c8d06f460c",
+                  "text": "T2 — Users are affected; revenue or reputation takes a hit.",
+                  "children": []
+                },
+                {
+                  "id": "doc-45886ddc1e92ecdd4f45",
+                  "text": "T3 — Safety, contractual, or business-critical impact.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-0d2dee35fd303c3a4855",
+              "text": "What data does it touch?",
+              "children": [
+                {
+                  "id": "doc-8e952affdb5b75b34238",
+                  "text": "T0 — None, or synthetic.",
+                  "children": []
+                },
+                {
+                  "id": "doc-34d8f6f7e0e504c87494",
+                  "text": "T1 — Internal, non-sensitive.",
+                  "children": []
+                },
+                {
+                  "id": "doc-600f7f35bbe65c1067c1",
+                  "text": "T2 — Personal or customer data.",
+                  "children": []
+                },
+                {
+                  "id": "doc-281f25c3ef471d3e90f0",
+                  "text": "T3 — Regulated data (financial, health, and similar).",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "doc-3bac5c82b8a90c320c60",
+              "text": "How long will it live?",
+              "children": [
+                {
+                  "id": "doc-dcd5d423ee7c1e2e7c34",
+                  "text": "T0 — Days to weeks.",
+                  "children": []
+                },
+                {
+                  "id": "doc-af28dedaf62ac4baa611",
+                  "text": "T1 — Months.",
+                  "children": []
+                },
+                {
+                  "id": "doc-f76390544e00dbd52072",
+                  "text": "T2 — Years, with on-call.",
+                  "children": []
+                },
+                {
+                  "id": "doc-73894874d4b7551bb877",
+                  "text": "T3 — Years, as a dependency of other systems.",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-e300e2715109caba4b4f",
+          "text": "The declared tier, the answers, and the rule-set version are recorded in the app's catalog-info.yaml.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "doc-9d2aa4c2c56996166fc9",
+      "text": "4. The matrix",
+      "children": [
+        {
+          "id": "doc-f8d8e640a0b04fb5e4fb",
+          "text": "Each cell describes what you would observe in an app at that tier. \"Nothing required\" means no rule applies yet, not that anything goes.",
+          "children": []
+        },
+        {
+          "id": "doc-af54d7530ce0dd6ce6ee",
+          "text": "QUALITY: Code quality",
+          "children": [
+            {
+              "id": "doc-4abb31170dd5bcc55edf",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-3d4d56325eb91584a26e",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-a5f0738bb86fd91e6adb",
+                      "text": "What you would see — The code is formatted, lint-clean, and follows the language's naming conventions.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-c772abce50987346af5d",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-6ac8487e5d89e76180c8",
+                      "text": "What you would see — Types are checked in strict mode. Files and functions are small. There is no dead code, no import cycles, and no unexplained suppression. Every TODO points at an issue. A glossary of domain terms exists.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-7d5c8ac41fad940ea607",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-928e913d7a4ed6f14a72",
+                      "text": "What you would see — Public interfaces are defined in an IDL with breaking-change detection. Complexity thresholds and layering are enforced on every PR. Docs, IDL, and code use the same glossary words. Every exception to a rule sits in one owned allowlist.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-9b33f38eb1bd467c9768",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-2fce676a54b4c1da4614",
+                      "text": "What you would see — Domain concepts are named types at every boundary. Vocabulary coverage is measured. The exception list shrinks over time, and nightly reports show the trend.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-39832886b72aa44b5a33",
+          "text": "TESTING: Testing",
+          "children": [
+            {
+              "id": "doc-282f6deb56d3129c00f3",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-76ce614b8e0e68b05095",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-a01c2bab5bc18a122b56",
+                      "text": "What you would see — Nothing required. The author tries it by hand.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-f0d5be4a2409bf9b4bf1",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-1994ff0410cfb9931805",
+                      "text": "What you would see — Unit and integration tests run on every change. Every fixed bug has a regression test. Tests are independent, have clear assertions, and report enough to reproduce a failure.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-1c7587897a56e2d728db",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-c6f8199692ee8ffd9d09",
+                      "text": "What you would see — End-to-end tests cover real user workflows. Failure paths are tested as hard as success paths. Tests are hermetic, flaky ones are quarantined, and performance regressions are caught automatically. A release qualification suite gates every release.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-0e94e388d24ce2745261",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-eb91032feb4631f92e48",
+                      "text": "What you would see — The app is attacked on purpose: fuzzing, fault injection, crash recovery, stress, and soak tests. Mutation testing shows the tests detect defects. Critical invariants are proven where feasible. Deep validation runs nightly and weekly.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-bb420c02eb3bd9bae22a",
+          "text": "RELEASE: Release",
+          "children": [
+            {
+              "id": "doc-894b50d651ffeddf3042",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-2384c52e8023e74932f6",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-fd399388db2c9f7e2b45",
+                      "text": "What you would see — Nothing required. Commits go straight to main.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-3f447867fa98b9605332",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-2c8593cc1b6fc79e85a7",
+                      "text": "What you would see — Main is protected and always releasable. Changes arrive as small, reviewed PRs with green CI. Commits are atomic, conventional, and linked to issues. Versions follow SemVer and a changelog exists.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-922265bf5a4abee0010c",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-17d09a3102f2feefb021",
+                      "text": "What you would see — Branches live for days, and unfinished work hides behind flags. The pipeline, not a person, produces versions, tags, and artifacts. Rollouts are progressive with automated health gates, rollback is rehearsed, migrations are backward compatible, and delivery metrics are tracked.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-9f9631a881802467ee57",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-f80d83b0fb9f8d53ec2c",
+                      "text": "What you would see — Commits, tags, and artifacts are signed. Production runs only signed artifacts built from a release tag. Stale branches, long-lived flags, and unsigned history are audited.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-f63680818a78aa395260",
+          "text": "DESIGN: Design",
+          "children": [
+            {
+              "id": "doc-475b7d20acc4cc5c573c",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-5cda6f898fb5f399c61b",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-a19a15c7e770b9044781",
+                      "text": "What you would see — Nothing required. The prototype is the design.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-612ab4d8c6b07078a634",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-51a502688bb5c19319ce",
+                      "text": "What you would see — Significant decisions are written down as design docs and ADRs in the repo.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-01db973740d30977f17a",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-83a3804993a255b121e5",
+                      "text": "What you would see — Features start from a PRD that says what the product is not, cites its evidence, and is checked against its metrics after launch. Design docs weigh alternatives and are approved by named reviewers. Public APIs get an API review. No UI is built without an approved mock.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-1fa869442450dbc2bf8b",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-68bccca6c866ccd128ef",
+                      "text": "What you would see — Drift between design and implementation is recorded. CI refuses new services or interfaces without a linked design. Every observable API behavior is treated as a contract.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-b498ad02e47d68012eed",
+          "text": "OPERATIONS: Operations",
+          "children": [
+            {
+              "id": "doc-f98841eebdf4214a39c1",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-c94f9e841fccbd523a13",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-f26e360cf3d6180340cf",
+                      "text": "What you would see — Nothing required. The author watches it run.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-cf2649b27cb29e9b585a",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-f2dcdb4f8eab1f0a4041",
+                      "text": "What you would see — Logs are structured. Bad configuration fails at startup with a clear error. Errors keep their cause chain.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-4aedfca28745720ca070",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-d6c299dc217efd83cca5",
+                      "text": "What you would see — Every request is measured and traceable end to end. Every outbound call has a timeout and bounded retries. The service has health probes, graceful shutdown, SLOs, and a standard dashboard. Alerts fire on user impact and each one links to a runbook. Incidents end with a blameless postmortem and a regression test.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-5b7b7cc0318da8b8d476",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-ea2e00bfaeed7d591027",
+                      "text": "What you would see — Error budgets decide whether risky releases go out. Unreliable dependencies sit behind circuit breakers. Profiling is continuous, alert rules are tested, CI enforces instrumentation, and toil is measured and capped.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-dc6bd261a84b02fb297e",
+          "text": "UI: User interface",
+          "children": [
+            {
+              "id": "doc-029884fe38d0194a55a4",
+              "text": "Applies only to apps with a user interface.",
+              "children": []
+            },
+            {
+              "id": "doc-c45b63171f8d6e34cd71",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-601c49c4753820075f58",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-ed8a807c1471ea634cff",
+                      "text": "What you would see — Nothing required. The happy path works.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-bd2a01b9b059375c0be6",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-21f160bd03510b36288f",
+                      "text": "What you would see — Loading, empty, error, and success states exist. Markup is semantic and every control has an accessible name. Components are tested by role, not by CSS selector.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-5e9f2cf62fefe44d60cb",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-ffd67896c023110719f7",
+                      "text": "What you would see — The UI is built from design-system tokens and components and matches the approved mock in every state. It meets WCAG 2.2 AA, checked by tools and by a screen reader. Text is externalized, performance budgets fail the build, and visual, end-to-end, and cross-browser tests run in CI. Client errors and real-user metrics are collected.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-b2a40d0b049423c5e0ac",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-5e0c3eb36762c53d9519",
+                      "text": "What you would see — Layouts survive right-to-left text and long translations. Design-tool components and code components share names and tokens. Destructive actions can be undone.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-25d9747fa043bf78ec0a",
+          "text": "OWNERSHIP: Ownership",
+          "children": [
+            {
+              "id": "doc-388294a471cb4127ea96",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-953ae382e65f8b9cfb7d",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-4df686d379f80bc337a6",
+                      "text": "What you would see — Nothing required. The author owns everything.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-73e981c2bea77c760ecc",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-f643abee069b172059c5",
+                      "text": "What you would see — Every path in the repo has an owner whose approval is required. Tech debt is tracked as issues, not only as comments.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-1496e5187a5b12d9e1d7",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-053f7f2bfe2163d5c143",
+                      "text": "What you would see — Owners are teams with at least two active people. The service has a catalog entry naming its owner, tier, and dependencies. Debt is described, ranked, and given a share of capacity. Deprecated code is announced, marked, and removed on schedule.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-7fe0512f6f337ba4ceb7",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-3f7c34ed6c7a49ebf338",
+                      "text": "What you would see — Stale owners are detected automatically. The catalog is validated in CI. Debt trends and deprecated-path usage are measured, and a quarterly audit checks all of it.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-f44f018c602dddf2696b",
+          "text": "DOCS: Documentation",
+          "children": [
+            {
+              "id": "doc-57af8ce0753960272726",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-f458f014c14c83c47d1c",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-3e89b0e9b5b297d315ec",
+                      "text": "What you would see — Nothing required.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-84c31fbbef8da6809df1",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-58af16e26b918b17eeac",
+                      "text": "What you would see — A README says what the project is and how to run and test it. Docs live in the repo and are reviewed like code. One page states which written artifact each kind of change needs.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-200256235319f2b38bcd",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-3c8445d26ceb1c972e34",
+                      "text": "What you would see — The repo follows the standard layout. API and config reference is generated, never hand-written. Docs change in the same PR as the behavior, and links and style are checked in CI. Architecture diagrams exist as code. Any commit on main can be traced to its PR, its issue, and the design or decision behind it.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-33835883b02b202aa4b4",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-1e4d2f603a18674adbc5",
+                      "text": "What you would see — Docs are organized by purpose (tutorial, how-to, reference, explanation). Docs nobody has touched in a year are reviewed or deleted. Complex parts have component diagrams and context maps.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-c4a311d3cbf9469a2795",
+          "text": "ENVIRONMENT: Development environment",
+          "children": [
+            {
+              "id": "doc-c5c0f63ef6dc7c405133",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-50c92f9d43896926c4b4",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-db1f890b675b2ff7c5c2",
+                      "text": "What you would see — Nothing required.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-50dc89f4c5adbdb653e8",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-81fcbacb69a35412fb33",
+                      "text": "What you would see — One command turns a fresh checkout into a working environment, including the services the app needs, with pinned tool versions and no real secrets. The same commands run locally and in CI, and hooks catch cheap mistakes before they are committed. One command puts the app in a known state. A contributor guide and an agent instruction file say how work is done here.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-e7e37b7e6308f93dacda",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-360d2ece152a99c724c0",
+                      "text": "What you would see — Setup is proven on a clean checkout in CI. Every critical flow can be run by name and fails loudly. A feature map lists features, flows, and invariants, and every invariant is checked by a command. Proof for a PR can be captured by command. A new engineer or agent opens a PR on day one.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-33e98e75015ce31bf491",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-f52fef2033ea67996e53",
+                      "text": "What you would see — Nothing further required.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-ac37e7657e30ac9ae5ab",
+          "text": "SECURITY: Security",
+          "children": [
+            {
+              "id": "doc-fa9d8a7007659dce84db",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-af3c4394f84d0527f1f2",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-8e18dcec3f0e28897f7d",
+                      "text": "What you would see — No credentials in any commit.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-dd9fd1892f9400deec08",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-5c1dfc5a547f5d020aca",
+                      "text": "What you would see — Dependencies are locked and each new one is justified. No secrets ship in bundles, no sensitive data lands in logs, and no unsanitized HTML reaches the page.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-011c6858dcc138f07efa",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-0409c5a14ff3be1df805",
+                      "text": "What you would see — Designs that cross a trust boundary have a threat model. Shipped dependencies have no critical or high vulnerabilities, licenses are allowlisted, and updates are automated. Artifacts are built only by CI. Telemetry carries no sensitive data and tracking respects consent.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-cc8913e122e2d8542eda",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-be77d89fcecf5422d136",
+                      "text": "What you would see — Builds are reproducible. Artifacts are signed and ship with provenance and a bill of materials. Threats are enumerated systematically, and each dependency exists in one version.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-c8dc544ecdab04fd4d61",
+          "text": "AI: AI-assisted development",
+          "children": [
+            {
+              "id": "doc-c0db6b7acdec31b36289",
+              "text": "Applies only where AI agents contribute code or operate in the workflow.",
+              "children": []
+            },
+            {
+              "id": "doc-4c0d7e09af0c068b916a",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-6cc06688838f4d63559f",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-c819e9e903caa35e60e2",
+                      "text": "What you would see — Generated code compiles against real dependencies. New packages are verified to be real and intended. No restricted data goes to an unapproved tool.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-b0a8186c3d4c571228dd",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-b2aaddf29dc4f887beb5",
+                      "text": "What you would see — A human who did not write the prompt reviews the diff. Agent code passes the same gates, tests are not weakened, and commits show provenance. Agents hold no production credentials. Every standing agent has a written role and a named autonomy level, and migrations, deploys, money, and credentials always need a human.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-e4a3b9d10fa69f26e988",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-d4c40e737c716043eb8e",
+                      "text": "What you would see — Agent permissions are minimal, versioned, and sandboxed. PRs disclose what was generated and how it was verified. CI flags removed tests and new suppressions. No agent merges unattended outside approved low-risk lanes, and new agents earn write access in stages. Routines run on events, stay silent when nothing changed, and every run leaves a trace.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-0cc20725b13ce3f98075",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-6fd0c1670d9bd5a5fa6e",
+                      "text": "What you would see — Agent-assisted work is measured against the same outcomes as human work (revert rate, defect rate, mutation score), and guardrails tighten when the numbers get worse.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "doc-bb584ea9e82a0cd0f22b",
+          "text": "COLLABORATION: Collaboration",
+          "children": [
+            {
+              "id": "doc-d8e245f66984e1add927",
+              "text": "Proposed in 0.3.0; under review, not yet enforced.",
+              "children": []
+            },
+            {
+              "id": "doc-207416a7b2d107d4240f",
+              "text": "Tier · What you would see",
+              "children": [
+                {
+                  "id": "doc-309d6891f863c85cefb0",
+                  "text": "T0",
+                  "children": [
+                    {
+                      "id": "doc-f3d9485494bf3ae9c143",
+                      "text": "What you would see — Nothing required. One person, one working copy.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-4d5e2866e618756ec0d6",
+                  "text": "T1",
+                  "children": [
+                    {
+                      "id": "doc-0453239d7915d28d726b",
+                      "text": "What you would see — Every task has one owner, one branch, and its own worktree. Nobody touches work they do not own. Every commit shows a real human or agent, and which human an agent acted for. Lockfile and generated-code conflicts are resolved by regenerating. A red main stops all merges until it is fixed or reverted. Handoffs are written down.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-fb4d1e6d57e242e251b7",
+                  "text": "T2",
+                  "children": [
+                    {
+                      "id": "doc-5b4e42e0b90b5cdb6251",
+                      "text": "What you would see — A merge queue keeps main green while many changes land. Parallel worktrees run without colliding on ports, databases, or caches. Migrations, changelogs, and shared registries are structured so concurrent changes do not conflict. Reviews get a response within a day and open work is capped. Only the pipeline or release owners can tag, freezes are enforced automatically, and deployments run one at a time.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "doc-8a89f1fe4e417a84fe4a",
+                  "text": "T3",
+                  "children": [
+                    {
+                      "id": "doc-db8ad306ec28515b9612",
+                      "text": "What you would see — Conflict hot-spots are found from history and restructured. Every fix is tracked across each release line it must reach.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc-509d1ba6fcf5258fbfed",
+      "text": "5. How to use the matrix",
+      "children": [
+        {
+          "id": "doc-602d02f2775ddb9d3085",
+          "text": "Placing a new rule: pick the dimension, then apply the membership test in §2. Check that the rule is evidence for the description in that cell.",
+          "children": []
+        },
+        {
+          "id": "doc-09a09c8a176c0c84637b",
+          "text": "Reviewing tiers: read a cell, then read its rules in the rule browser. A rule that proves more or less than the cell describes should move.",
+          "children": []
+        },
+        {
+          "id": "doc-7c43100857c1a836e323",
+          "text": "Explaining a report: a failed rule is reported as a gap against its cell, for example \"Operations at T2 expects every outbound call to have a timeout\".",
+          "children": []
+        },
+        {
+          "id": "doc-372cdbdb43057491278d",
+          "text": "Changing a cell: a cell description is part of the rule set and is versioned with it. Changing what a tier means is a major version.",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "source": "MATURITY_MATRIX.md",
+  "revision": "0.7.0"
+}
