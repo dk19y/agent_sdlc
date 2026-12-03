@@ -1,60 +1,127 @@
 # agent_sdlc
 
-How a change goes from a one-line request to running in production when an owner directs agents: the documents written along the way, the standard each one is held to, and the tools that check it.
+A written engineering standard for software built by one owner directing AI agents, and the tools that check work against it.
 
-Start at [docs/home.md](docs/home.md). `docs/` is an Obsidian vault: open that folder in Obsidian to follow the `[[links]]` and see the graph.
+It answers three questions for any change:
+
+1. **What has to be written?** The documents a change produces, from a one-line request to a postmortem, and who writes and checks each.
+2. **What does good look like?** 585 rules, each a pass condition two reviewers would judge the same way, sorted into four maturity tiers.
+3. **Who checks it?** Tools where a tool can decide, an agent where judgment is needed, a person only where nothing else works.
+
+Version 0.7.0. A draft: tiers, rules and the flow can still change in any release.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    A[Ask<br/>request] --> B[Define<br/>spec, PRD]
+    B --> C[Design<br/>mocks, design doc, ADR]
+    C --> D[Build<br/>code, tests]
+    D --> E[Review<br/>PR, check record]
+    E --> F[Release<br/>changelog]
+    F --> G[Operate<br/>runbook, postmortem]
+    G -. what went wrong becomes a rule .-> R[(Rule set)]
+    R -. the standard at every gate .-> B & C & D & E & F
+```
+
+Each stage produces a document. Each document has a maker, a checker, and rules it is held to before the next stage starts. How strict the gate is depends on the app's tier and on how much autonomy the owner has given the agents.
+
+Around that loop sits a second one that governs the rules themselves: a constitution, an intake procedure for new rules, and a validator that checks the rule set against its own rules.
+
+## What is in here
+
+| | Count | Where |
+|---|---|---|
+| Rules | 585 (468 active, 117 proposed) | `rules/*.yaml` |
+| Pillars | 13: quality, testing, release, design, operations, UI, ownership, docs, environment, security, AI, collaboration, and rules about rules | `rules/dimensions.yaml` |
+| Tiers | 4: T0 prototype, T1 team, T2 production, T3 critical | [maturity-matrix](docs/governance/maturity-matrix.md) |
+| Discipline documents | 8, the prose the rules are drawn from | `docs/disciplines/` |
+| Flow documents | 21, with 6 roles and 4 autonomy levels | `flow/documents.yaml` |
+| Reading chapters | 20, each a question a reviewer faces | `docs/reading/` |
+| Checkers | 1: `spec-lint` | `checkers/spec-lint/` |
+
+A rule looks like this:
+
+```yaml
+- id: OPERATIONS_ERROR_HANDLING_003
+  title: Explicit timeout on every outbound call
+  maturity_level: 2          # required from T2 Production
+  severity: high
+  statement: Every outbound call has an explicit timeout.
+  rationale: One slow dependency without a timeout blocks threads and cascades into a full outage.
+  check:
+    method: agent            # tool | agent | attestation
+    how: Find every outbound call site; pass if each sets a finite timeout.
+  remediation: Route outbound calls through a shared client factory that requires a timeout argument.
+```
+
+## Where to start
+
+| You want to | Go to |
+|---|---|
+| Read the standard | [docs/home.md](docs/home.md), or open `docs/` as a vault in Obsidian and follow the `[[links]]` |
+| Start from a real question, such as "what does a reviewer need before merge?" | [docs/reading/](docs/reading/) |
+| See what a change has to produce | [docs/flow/flow.md](docs/flow/flow.md) |
+| Find out which tier an app is | [maturity-matrix](docs/governance/maturity-matrix.md) §3 |
+| See every rule on one page | [docs/governance/rules.md](docs/governance/rules.md) |
+| Browse and filter rules in a browser | open `catalog/index.html` locally |
+| Understand how a rule is written and changed | [constitution](docs/governance/constitution.md), [rule-schema](docs/governance/rule-schema.md), [intake](docs/governance/intake.md) |
+| Review, comment on and bless rules | `python3 tools/server.py`, then http://localhost:8765 |
+| Lint a spec | below |
+
+## Linting a spec
+
+`spec-lint` checks the document at the Define stage: that the required sections exist, that each requirement is one testable sentence in EARS form ("When X, the System shall Y"), that every requirement has an acceptance check, and that every domain word is declared.
+
+```bash
+cd checkers/spec-lint && go build -o bin/spec-lint .
+bin/spec-lint check testdata/vault-bad/upload-files.md
+```
+
+```
+upload-files.md:9   GLOSS-09 error   REQ-1 links to [[Queue]], which is not a declared term
+upload-files.md:10  GLOSS-02 warning REQ-2 shows "document" for [[Upload]], which is neither its name nor an alias
+terms/User.md:4     GLOSS-04 error   "User" has unknown kind "person"
+```
+
+A spec can carry its own glossary, or sit in a vault where each domain term is a note and a requirement names it with a link. The rules and both formats are in [checkers/spec-lint/rules.md](checkers/spec-lint/rules.md). Rules that need judgment, such as whether a response is testable, are answered by a model and then guarded by the binary; the steps are in [SKILL.md](checkers/spec-lint/SKILL.md).
 
 ## Layout
 
-| Path | What it is |
-|---|---|
-| `docs/` | The vault. Discipline documents, governance and reading chapters written by people, plus one generated note per rule, area, pillar, tier, document and role. Conventions: [docs/governance/vault.md](docs/governance/vault.md). |
-| `rules/` | The rule records, one YAML file per pillar, and `dimensions.yaml`, the tree they sit in. The source of truth for every rule. |
-| `flow/` | `documents.yaml` and `tags.yaml`: every document that passes between the owner and the agents, the roles, the autonomy levels, and what a tag brings. Draft. |
-| `reviews/` | Comments, decisions and recurring reviews of the rules. |
-| `checkers/spec-lint/` | Lints a spec: structure, EARS requirement syntax, glossary as types. Reads a standalone spec or one in a vault of linked term notes. |
-| `tools/` | The validator, the Rule Manager, and the builders for the index, vault, catalog and site. |
-| `catalog/` | The generated standards site and rule browser. |
-| `examples/` | A sample documentation set laid out by purpose. |
-
-File names are lower case with hyphens. The exceptions are the conventional ones (`README.md`, `CHANGELOG.md`, `VERSION`, `SKILL.md`), Python modules, and a spec's term notes, which are named as the term is written.
-
-## The flow
-
-Each stage produces a document, and each document has a gate before the next stage starts. The full table, with who writes and checks each document, is [docs/flow/flow.md](docs/flow/flow.md).
-
-| Stage | Document | Gate | Gate exists today |
-|---|---|---|---|
-| 1. Ask | Request, with tier, tags and autonomy level | Communicator | no, proposed |
-| 2. Define | Spec: one-pager, growing into the PRD at T2 | `spec-lint`, then the owner approves | yes |
-| 3. Design | UI mocks, design doc, ADR, threat model, API review, as the kind of change requires | The `DESIGN_` and `SECURITY_THREAT_MODEL_` rules, then the owner approves | rules only |
-| 4. Build | Code and tests | The acceptance checks named in the spec; the rules verified on a commit or a pull request | rules only |
-| 5. Review | PR description, check record, review verdict | Reviewer | rules only |
-| 6. Release | Changelog entry, load test report | Release gate | rules only |
-| 7. Operate | Runbook, postmortem | A postmortem is an input to rule intake | rules only |
-
-A second loop governs the rules, not any app: the constitution, intake, and the rule steward, all under `docs/governance/` and `docs/agents/`.
-
-## Run it
-
-```bash
-python3 tools/validate.py            # the rule set against its constitution
-python3 tools/build_index.py         # docs/governance/rules.md
-python3 tools/build_vault.py         # the generated notes, then check every link
-python3 tools/build_catalog.py && python3 tools/build_browser.py && python3 tools/build_site.py   # catalog/
-
-cd checkers/spec-lint && go build -o bin/spec-lint . && go test ./...
-bin/spec-lint check testdata/vault/upload-files.md
+```
+docs/        the vault: everything meant to be read
+  disciplines/  governance/  foundations/  reading/  agents/  decisions/    written by people
+  rules/  areas/  pillars/  tiers/  flow/                                   generated, one note each
+rules/       the rule records, one YAML file per pillar; the source of truth
+flow/        the documents, roles, autonomy levels and tags of the flow
+reviews/     comments, decisions and recurring reviews of the rules
+checkers/    tools that check a document against the standard
+tools/       validator, Rule Manager, and builders for the index, vault, catalog and site
+catalog/     the generated standards site and rule browser
+examples/    a sample documentation set
 ```
 
-The Python tools need PyYAML. The semantic rules of `spec-lint` need a model; the steps are in [checkers/spec-lint/SKILL.md](checkers/spec-lint/SKILL.md).
+Edit the YAML in `rules/` and `flow/` and the notes people write. Everything else is rebuilt from them.
 
-## Not joined yet
+## What is real and what is not yet
 
-The rule set and the checker sit side by side. These decisions would join them; none has been made.
+| Works today | Draft or missing |
+|---|---|
+| The rule set, its validator and the Rule Manager | Only 51 of 468 active rules have a current review |
+| The vault, with a check that every link resolves | The flow in `flow/documents.yaml` is not yet approved |
+| `spec-lint`, deterministic and model-judged rules | No tool here assesses an app against the rules and gives a tier verdict |
+| The catalog and standards site | No rule names `spec-lint` as its check, and its results are not yet in the rule set's finding format |
 
-1. **The spec is not a document in `flow/documents.yaml`.** Either add it, or name it the required form of the one-pager from T1.
-2. **No rule names spec-lint.** Rules such as `DESIGN_PRD_001` and `QUALITY_VOCABULARY_003` cover what it checks. Pointing them at it goes through intake.
-3. **Where the terms live.** The rule set expects a `GLOSSARY.yaml` per bounded context. A spec in a vault takes its terms from notes. One has to become the source of the other.
-4. **Two result vocabularies.** spec-lint reports error, warning, info; a finding in the rule schema §7 is pass, fail, unknown with a severity.
-5. **Traceability stops at the spec.** Nothing checks that the acceptance check named for a `REQ-n` exists or ran.
+## Working on it
+
+Needs Python 3 with PyYAML, and Go 1.24 or later for `spec-lint`.
+
+```bash
+python3 tools/validate.py       # the rule set against its constitution
+python3 tools/build_index.py    # docs/governance/rules.md
+python3 tools/build_vault.py    # the generated notes, then check every link
+python3 tools/build_catalog.py && python3 tools/build_browser.py && python3 tools/build_site.py
+cd checkers/spec-lint && go test ./...
+```
+
+File names are lower case with hyphens. The conventions for notes and links are in [docs/governance/vault.md](docs/governance/vault.md). A change to a rule goes through [intake](docs/governance/intake.md) and gets a line in [CHANGELOG.md](CHANGELOG.md).
