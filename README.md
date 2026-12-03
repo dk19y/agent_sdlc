@@ -1,6 +1,13 @@
-# agent_sdlc
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/plumb-dark.svg">
+  <img src="docs/brand/plumb-light.svg" alt="Plumb" height="56">
+</picture>
 
-A written engineering standard for software built by one owner directing AI agents, and the tools that check work against it.
+# Plumb
+
+**A standard you can check.**
+
+Plumb is a written engineering standard for software built by one owner directing AI agents, and the tools that check work against it. A plumb line shows whether a wall is true without anyone's opinion; the rules here are written to do the same for a change.
 
 It answers three questions for any change:
 
