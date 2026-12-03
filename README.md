@@ -11,7 +11,7 @@ Give it one line. Plumb lays out the whole life cycle: every document that gets 
 
 **[Try the flow → dk19y.github.io/agent_sdlc](https://dk19y.github.io/agent_sdlc/)**
 
-[![The flow for one request at tier T1: the owner gives one line, agents write and review, scripts check, and the owner decides at two red gates.](docs/brand/flow.png)](https://dk19y.github.io/agent_sdlc/)
+[![The flow for one request at tier T1: the owner gives one line, agents write and review, scripts check, and the owner decides at two red gates.](site/flow.png)](https://dk19y.github.io/agent_sdlc/)
 
 - **Agents do the work.** One writes, another reviews, a third keeps the record. No agent checks its own work.
 - **Scripts check what a script can.** Most of the rules that gate a merge are decided by a tool, before anyone spends attention on the change.
@@ -132,6 +132,7 @@ python3 tools/build_index.py    # docs/governance/rules.md
 python3 tools/build_vault.py    # the generated notes, then check every link
 python3 tools/build_catalog.py && python3 tools/build_browser.py && python3 tools/build_site.py
 python3 tools/build_pages.py    # the public site, into _site/ (also needs markdown-it-py)
+python3 tools/build_pages.py --capture   # also retake the front page's screenshot (needs Chrome and Pillow)
 cd tools/spec-lint && go test ./...
 ```
 
