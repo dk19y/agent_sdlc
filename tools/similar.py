@@ -35,10 +35,10 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     proposal = " ".join(sys.argv[1:])
-    tree = yaml.safe_load((ROOT / "rules" / "dimensions.yaml").read_text())["dimensions"]
+    tree = yaml.safe_load((ROOT / "standard" / "rules" / "dimensions.yaml").read_text())["dimensions"]
     rules = []
     for dim in tree:
-        rules += yaml.safe_load((ROOT / "rules" / f"{dim.lower()}.yaml").read_text())["rules"]
+        rules += yaml.safe_load((ROOT / "standard" / "rules" / f"{dim.lower()}.yaml").read_text())["rules"]
 
     docs = [tokens(f"{r['title']} {r['statement']} {r['rationale']}") for r in rules]
     frequency = Counter(w for doc in docs for w in set(doc))

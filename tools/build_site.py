@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build catalog/index.html, the standards page: for a tier and a kind of app, the things that
+"""Build site/index.html, the standards page: for a tier and a kind of app, the things that
 are produced, the flow that produces them, who owns what, and the rules.
 
-Reads flow/documents.yaml, flow/tags.yaml and catalog/engineering (run build_catalog.py, then build_browser.py, first;
+Reads standard/flow/documents.yaml, standard/flow/tags.yaml and site/engineering (run build_catalog.py, then build_browser.py, first;
 the rules view is the catalog browser, carried inside this page). The instructions on
 the page are assembled by plain string templates from the tier, the kind of change, the autonomy
 level, the prescription level and the agent; no model is involved.
@@ -16,8 +16,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-CATALOG = ROOT / "catalog" / "engineering"
-OUT = ROOT / "catalog" / "index.html"
+CATALOG = ROOT / "site" / "engineering"
+OUT = ROOT / "site" / "index.html"
 
 # The flow has code for exactly these four autonomy levels; their wording is in documents.yaml.
 LEVELS = ["investigate", "draft", "merge_on_green", "unattended"]
@@ -878,8 +878,8 @@ render();
 
 def main():
     facets = yaml.safe_load((CATALOG / "facets.yaml").read_text())["facets"]
-    source = yaml.safe_load((ROOT / "flow" / "documents.yaml").read_text())
-    registry = yaml.safe_load((ROOT / "flow" / "tags.yaml").read_text())
+    source = yaml.safe_load((ROOT / "standard" / "flow" / "documents.yaml").read_text())
+    registry = yaml.safe_load((ROOT / "standard" / "flow" / "tags.yaml").read_text())
     icons = {path.stem: re.search(r"<svg[^>]*>(.*)</svg>", path.read_text(), re.S).group(1).strip() for path in sorted((ROOT / "tools" / "icons").glob("*.svg"))}
     # A tag is used only if it is defined, and it may only point at things that exist.
     for key, tag in registry["tags"].items():
@@ -933,7 +933,7 @@ def main():
         "quoted": {name: former[name]["requirement"] for name in QUOTED},
         "gate": [{"title": r["title"], "tier": tier(r), "method": r["verification_method"], "pack": r["applicability"]} for r in rules if at_gate(r)],
         "rules": [{"tier": tier(r), "pack": r["applicability"]} for r in rules],
-        "version": (ROOT / "VERSION").read_text().strip(),
+        "version": (ROOT / "standard" / "VERSION").read_text().strip(),
         "icons": icons,
     }
     browser = (CATALOG / "index.html").read_text()

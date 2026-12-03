@@ -4,10 +4,10 @@ Defines the records this system runs on: the **rule** (what we check), the **fin
 
 - The rules about rules, which this schema implements: [[constitution|Constitution]].
 - What an app looks like at each tier, the tier membership test, and the tier questionnaire: [[maturity-matrix|Maturity Matrix]].
-- The dimension tree: [dimensions.yaml](../../rules/dimensions.yaml).
+- The dimension tree: [dimensions.yaml](../../standard/rules/dimensions.yaml).
 - The human-readable index of every rule: [[rules|Rules]].
 - The full rule records: `rules/<DIMENSION>.yaml`, one file per dimension.
-- The current rule-set version: [VERSION](../../VERSION). History: [CHANGELOG.md](../../CHANGELOG.md).
+- The current rule-set version: [VERSION](../../standard/VERSION). History: [CHANGELOG.md](../../standard/CHANGELOG.md).
 
 ## 1. Maturity tiers
 
@@ -56,7 +56,7 @@ How to choose an app's tier, and how to decide which tier a rule belongs to, are
 |---|---|---|
 | `id` | yes | `<PILLAR>_<SUB_DIMENSION>_<NNN>`. The pillar code is one word, so it is always the first word of the ID. Never reused. Before 1.0.0 a rule that moves is renamed to match its new place and records its old ID in `formerly`; from 1.0.0 on, IDs are frozen and only the `dimension` and `sub_dimension` fields change. |
 | `title` | yes | Short label, at most 8 words, no trailing period. Used in report tables. |
-| `dimension` | yes | A dimension code from `rules/dimensions.yaml`. |
+| `dimension` | yes | A dimension code from `standard/rules/dimensions.yaml`. |
 | `sub_dimension` | yes | A sub-dimension code under that dimension. |
 | `maturity_level` | yes | `0`–`3`: the lowest tier at which the rule is required. Assigned by the membership test in [[maturity-matrix\|Maturity Matrix]] §2. |
 | `severity` | yes | How bad a violation is once the rule applies. See §4. |
@@ -307,16 +307,16 @@ Rules for change:
 Every change to the rule set goes through the same loop, so it can be reviewed before it is enforced and traced afterwards.
 
 1. **Propose.** A new rule is added with `status: proposed`. It appears in the rule browser and the comment server but is never evaluated.
-2. **Review.** Reviewers comment on the rule, or on its whole sub-dimension, in the comment server (`python3 tools/server.py`). Comments are stored in `reviews/comments.yaml` with a target, author, time, and status.
+2. **Review.** Reviewers comment on the rule, or on its whole sub-dimension, in the comment server (`python3 tools/server.py`). Comments are stored in `standard/reviews/comments.yaml` with a target, author, time, and status.
 3. **Resolve.** Each comment is answered by a change to the rule or by a reply, then marked resolved. A rule with open comments does not become active.
 4. **Activate.** The rule becomes `active` in a minor release, with an `effective_from` date, a source document that states it, and a changelog entry.
 5. **Track.** The changelog lists every rule that was added, changed, moved, or retired, by ID. Existing rules are challenged the same way: comment, resolve, release.
 
-`reviews/comments.yaml` is committed with the rule set, so the discussion behind a change stays with the change.
+`standard/reviews/comments.yaml` is committed with the rule set, so the discussion behind a change stays with the change.
 
 ### Recurring review
 
-Every rule is re-read on a schedule, whether or not anything prompted it. The record of that lives in `reviews/rule-reviews.yaml`, one entry per rule, written by the Rule Manager.
+Every rule is re-read on a schedule, whether or not anything prompted it. The record of that lives in `standard/reviews/rule-reviews.yaml`, one entry per rule, written by the Rule Manager.
 
 ```yaml
 - rule_id: OPERATIONS_ERROR_HANDLING_003

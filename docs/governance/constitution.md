@@ -2,7 +2,7 @@
 
 The rules about rules. This document governs the rule set itself: what a rule is, how rules are written, how they are placed, how they change, and how they are checked.
 
-An app is never assessed against the constitution. The rule set is. Each article below is backed by [[meta|META]] rules in `rules/meta.yaml`, and `python3 tools/validate.py` checks the ones a tool can check on every change.
+An app is never assessed against the constitution. The rule set is. Each article below is backed by [[meta|META]] rules in `standard/rules/meta.yaml`, and `python3 tools/validate.py` checks the ones a tool can check on every change.
 
 ## Where it sits
 
@@ -10,7 +10,7 @@ An app is never assessed against the constitution. The rule set is. Each article
 |---|---|---|
 | **Constitution** (this document, [[meta\|META]] rules) | What a rule is and how the rule set changes | The rule set |
 | **Maturity matrix** ([[maturity-matrix\|Maturity Matrix]]) | What an app looks like at each tier | Rule authors |
-| **Pillars and rules** ([dimensions.yaml](../../rules/dimensions.yaml), `rules/`) | What is checked | Apps |
+| **Pillars and rules** ([dimensions.yaml](../../standard/rules/dimensions.yaml), `standard/rules/`) | What is checked | Apps |
 | **Findings** ([[rule-schema\|Rule Schema]]) | What was found | The enforcement agents |
 
 The discipline documents ([[objective-quality|Objective Quality]] and the others) and [[foundations|Foundations]] are the sources the rules are drawn from.

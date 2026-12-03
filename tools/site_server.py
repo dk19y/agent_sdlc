@@ -1,12 +1,12 @@
-"""Standards studio: serves catalog/index.html, keeps the comments made on it, and lets the
+"""Standards studio: serves site/index.html, keeps the comments made on it, and lets the
 page create, change and delete the things it shows.
 
 Usage: python3 tools/site_server.py [--port 8767]
 
-What can be edited is what lives in flow/tags.yaml and flow/documents.yaml: tags, tag groups, things,
+What can be edited is what lives in standard/flow/tags.yaml and standard/flow/documents.yaml: tags, tag groups, things,
 roles, functions and autonomy levels. Every save copies the file to .history/ first, rebuilds
 the page, and is undone if the rebuild fails, so a save can never leave the page broken.
-Rules and tiers are not edited here; they stay in rules/*.yaml and maturity-matrix.md.
+Rules and tiers are not edited here; they stay in standard/rules/*.yaml and maturity-matrix.md.
 
 A comment points at one place on the page. With its text it records what was on screen: the
 view, the tier, the tags, the autonomy level, the element under the pointer and where it was.
@@ -27,7 +27,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT / "catalog" / "index.html"
+PAGE = ROOT / "site" / "index.html"
 MAX_BODY = 64 * 1024
 MAX_TEXT = 4000
 # What the page may send with a comment. Anything else is dropped.
@@ -36,9 +36,9 @@ FIELDS = ("text", "view", "tier", "tags", "auto", "agent", "selector", "snippet"
 
 # Each kind of thing the page may edit: the file it lives in and the key it sits under there.
 KINDS = {
-    "tags": ("flow/tags.yaml", "tags"), "groups": ("flow/tags.yaml", "groups"),
-    "documents": ("flow/documents.yaml", "documents"), "roles": ("flow/documents.yaml", "roles"),
-    "functions": ("flow/documents.yaml", "functions"), "autonomy": ("flow/documents.yaml", "autonomy"),
+    "tags": ("standard/flow/tags.yaml", "tags"), "groups": ("standard/flow/tags.yaml", "groups"),
+    "documents": ("standard/flow/documents.yaml", "documents"), "roles": ("standard/flow/documents.yaml", "roles"),
+    "functions": ("standard/flow/documents.yaml", "functions"), "autonomy": ("standard/flow/documents.yaml", "autonomy"),
 }
 KEY = re.compile(r"[a-z][a-z0-9_-]{0,39}")
 
@@ -116,7 +116,7 @@ class Store:
     """Reads and writes site-comments.yaml. One writer at a time."""
 
     def __init__(self, path=None):
-        self.path = Path(path) if path else ROOT / "reviews" / "site-comments.yaml"
+        self.path = Path(path) if path else ROOT / "standard" / "reviews" / "site-comments.yaml"
         self.lock = threading.Lock()
 
     def comments(self):

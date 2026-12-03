@@ -50,7 +50,7 @@ def fingerprint(rule):
 
 
 def load_reviews(path=None):
-    path = path or ROOT / "reviews" / "rule-reviews.yaml"
+    path = path or ROOT / "standard" / "reviews" / "rule-reviews.yaml"
     items = ((yaml.safe_load(path.read_text()) or {}).get("reviews") or []) if path.exists() else []
     return {item["rule_id"]: item for item in items}
 
@@ -72,10 +72,10 @@ def doc(name):
 
 def load():
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-    tree = yaml.load((ROOT / "rules" / "dimensions.yaml").read_text(), Loader=loader)["dimensions"]
+    tree = yaml.load((ROOT / "standard" / "rules" / "dimensions.yaml").read_text(), Loader=loader)["dimensions"]
     rules = []
     for dim in tree:
-        rules += yaml.load((ROOT / "rules" / f"{dim.lower()}.yaml").read_text(), Loader=loader)["rules"]
+        rules += yaml.load((ROOT / "standard" / "rules" / f"{dim.lower()}.yaml").read_text(), Loader=loader)["rules"]
     return tree, rules
 
 
@@ -163,14 +163,14 @@ def meta_findings(tree, rules):
     over = [(RULESET, f"{share:.1f}% of active rules rely on attestation; the limit is 5%")] if share > 5 else []
     record("META_TIERS_006", over, f"{share:.1f}% of active rules rely on attestation", "attestation share is over 5%")
 
-    comments_path = ROOT / "reviews" / "comments.yaml"
+    comments_path = ROOT / "standard" / "reviews" / "comments.yaml"
     comments = (yaml.safe_load(comments_path.read_text()) or {}).get("comments", []) if comments_path.exists() else []
     targets = {r["id"] for r in rules} | {f"{d}_{s}" for d in tree for s in tree[d]["sub_dimensions"]}
     bad_comments = [(RULESET, f"comment {c['id']} targets unknown {c['target']}") for c in comments if c["target"] not in targets]
     record("META_CHANGE_002", bad_comments, "comments all target existing rules or groups", "{n} comment problems")
 
-    version = (ROOT / "VERSION").read_text().strip()
-    newest = re.search(r"^## (\S+)", (ROOT / "CHANGELOG.md").read_text(), re.M)
+    version = (ROOT / "standard" / "VERSION").read_text().strip()
+    newest = re.search(r"^## (\S+)", (ROOT / "standard" / "CHANGELOG.md").read_text(), re.M)
     mismatch = [] if newest and newest[1] == version else [
         (RULESET, f"VERSION is {version}, newest changelog entry is {newest[1] if newest else 'missing'}")]
     record("META_CHANGE_003", mismatch, f"VERSION {version} matches the changelog", "VERSION and changelog disagree")
@@ -245,7 +245,7 @@ def main():
     tree, rules = load()
     errors = structural_errors(tree, rules, fact_vocabulary())
     status = Counter(r["status"] for r in rules)
-    print(f"Rule set {(ROOT / 'VERSION').read_text().strip()}: {len(rules)} rules "
+    print(f"Rule set {(ROOT / 'standard' / 'VERSION').read_text().strip()}: {len(rules)} rules "
           f"({', '.join(f'{n} {s}' for s, n in sorted(status.items()))}) in {len(tree)} pillars, "
           f"{sum(len(d['sub_dimensions']) for d in tree.values())} sub-dimensions\n")
     print(f"Structure: {'OK' if not errors else f'{len(errors)} ERRORS'}")

@@ -7,7 +7,7 @@
 # status: draft, 2026-11-23. Not yet approved by the owner.
 #
 # A document's standard is not written here. `rules` lists rule-id prefixes; the rules
-# themselves stay in rules/*.yaml. `sections` are quoted from the rule or template named in
+# themselves stay in standard/rules/*.yaml. `sections` are quoted from the rule or template named in
 # `sections_from`. An entry marked `proposed: true` has no rule behind it yet.
 
 roles:           # the owner's four, plus the owner and a draft observer; `owns` is draft wording

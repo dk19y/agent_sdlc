@@ -2,11 +2,11 @@
 
 The level above the rules. It describes **what an app looks like at each maturity tier**, in each dimension, the way an engineering competency matrix describes what an engineer looks like at each level.
 
-The rules in `rules/` are the evidence for this matrix: every rule belongs to exactly one cell (its dimension and its tier). If a rule does not help prove the description in its cell, it is in the wrong cell or the description is wrong.
+The rules in `standard/rules/` are the evidence for this matrix: every rule belongs to exactly one cell (its dimension and its tier). If a rule does not help prove the description in its cell, it is in the wrong cell or the description is wrong.
 
 - The rules about rules: [[constitution|Constitution]]
 - Rule records and reports: [[rule-schema|Rule Schema]]
-- Dimension tree: [dimensions.yaml](../../rules/dimensions.yaml)
+- Dimension tree: [dimensions.yaml](../../standard/rules/dimensions.yaml)
 - Rule index: [[rules|Rules]]
 
 ## 1. The four tiers

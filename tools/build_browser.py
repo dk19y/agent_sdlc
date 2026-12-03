@@ -1,6 +1,6 @@
-"""Build catalog/engineering/index.html: one self-contained white page to browse the rule catalog by tier.
+"""Build site/engineering/index.html: one self-contained white page to browse the rule catalog by tier.
 
-Reads catalog/engineering (written by tools/build_catalog.py): the rules and facets.yaml.
+Reads site/engineering (written by tools/build_catalog.py): the rules and facets.yaml.
 Every word shown comes from those files. Run build_catalog.py first.
 
 Usage: python3 tools/build_browser.py   (run from the repository root)
@@ -384,7 +384,7 @@ def tiers(matrix):
 
 def main():
     """Reads the catalog that tools/build_catalog.py wrote, and writes the browser beside it."""
-    catalog = ROOT / "catalog" / "engineering"
+    catalog = ROOT / "site" / "engineering"
     spec = yaml.safe_load((catalog / "facets.yaml").read_text())
     rules = []
     for discipline in spec["facets"]["discipline"]["values"]:

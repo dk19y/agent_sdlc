@@ -32,13 +32,13 @@ Around that loop sits a second one that governs the rules themselves: a constitu
 
 | | Count | Where |
 |---|---|---|
-| Rules | 585 (468 active, 117 proposed) | `rules/*.yaml` |
-| Pillars | 13: quality, testing, release, design, operations, UI, ownership, docs, environment, security, AI, collaboration, and rules about rules | `rules/dimensions.yaml` |
+| Rules | 585 (468 active, 117 proposed) | `standard/rules/*.yaml` |
+| Pillars | 13: quality, testing, release, design, operations, UI, ownership, docs, environment, security, AI, collaboration, and rules about rules | `standard/rules/dimensions.yaml` |
 | Tiers | 4: T0 prototype, T1 team, T2 production, T3 critical | [maturity-matrix](docs/governance/maturity-matrix.md) |
 | Discipline documents | 8, the prose the rules are drawn from | `docs/disciplines/` |
-| Flow documents | 21, with 6 roles and 4 autonomy levels | `flow/documents.yaml` |
+| Flow documents | 21, with 6 roles and 4 autonomy levels | `standard/flow/documents.yaml` |
 | Reading chapters | 20, each a question a reviewer faces | `docs/reading/` |
-| Checkers | 1: `spec-lint` | `checkers/spec-lint/` |
+| Checkers | 1: `spec-lint` | `tools/spec-lint/` |
 
 A rule looks like this:
 
@@ -64,7 +64,7 @@ A rule looks like this:
 | See what a change has to produce | [docs/flow/flow.md](docs/flow/flow.md) |
 | Find out which tier an app is | [maturity-matrix](docs/governance/maturity-matrix.md) §3 |
 | See every rule on one page | [docs/governance/rules.md](docs/governance/rules.md) |
-| Browse and filter rules in a browser | open `catalog/index.html` locally |
+| Browse and filter rules in a browser | open `site/index.html` locally |
 | Understand how a rule is written and changed | [constitution](docs/governance/constitution.md), [rule-schema](docs/governance/rule-schema.md), [intake](docs/governance/intake.md) |
 | Review, comment on and bless rules | `python3 tools/server.py`, then http://localhost:8765 |
 | Lint a spec | below |
@@ -74,7 +74,7 @@ A rule looks like this:
 `spec-lint` checks the document at the Define stage: that the required sections exist, that each requirement is one testable sentence in EARS form ("When X, the System shall Y"), that every requirement has an acceptance check, and that every domain word is declared.
 
 ```bash
-cd checkers/spec-lint && go build -o bin/spec-lint .
+cd tools/spec-lint && go build -o bin/spec-lint .
 bin/spec-lint check testdata/vault-bad/upload-files.md
 ```
 
@@ -84,31 +84,31 @@ upload-files.md:10  GLOSS-02 warning REQ-2 shows "document" for [[Upload]], whic
 terms/User.md:4     GLOSS-04 error   "User" has unknown kind "person"
 ```
 
-A spec can carry its own glossary, or sit in a vault where each domain term is a note and a requirement names it with a link. The rules and both formats are in [checkers/spec-lint/rules.md](checkers/spec-lint/rules.md). Rules that need judgment, such as whether a response is testable, are answered by a model and then guarded by the binary; the steps are in [SKILL.md](checkers/spec-lint/SKILL.md).
+A spec can carry its own glossary, or sit in a vault where each domain term is a note and a requirement names it with a link. The rules and both formats are in [tools/spec-lint/rules.md](tools/spec-lint/rules.md). Rules that need judgment, such as whether a response is testable, are answered by a model and then guarded by the binary; the steps are in [SKILL.md](tools/spec-lint/SKILL.md).
 
 ## Layout
 
 ```
-docs/        the vault: everything meant to be read
+docs/        read: the vault
   disciplines/  governance/  foundations/  reading/  agents/  decisions/    written by people
   rules/  areas/  pillars/  tiers/  flow/                                   generated, one note each
-rules/       the rule records, one YAML file per pillar; the source of truth
-flow/        the documents, roles, autonomy levels and tags of the flow
-reviews/     comments, decisions and recurring reviews of the rules
-checkers/    tools that check a document against the standard
-tools/       validator, Rule Manager, and builders for the index, vault, catalog and site
-catalog/     the generated standards site and rule browser
-examples/    a sample documentation set
+standard/    edit: the source of truth
+  rules/       the rule records, one YAML file per pillar
+  flow/        the documents, roles, autonomy levels and tags of the flow
+  reviews/     comments, decisions and recurring reviews of the rules
+  VERSION  CHANGELOG.md
+tools/       run: validator, Rule Manager, builders, and spec-lint/
+site/        generated: the standards site and rule browser
 ```
 
-Edit the YAML in `rules/` and `flow/` and the notes people write. Everything else is rebuilt from them.
+Edit the YAML in `standard/` and the notes people write. Everything else is rebuilt from them.
 
 ## What is real and what is not yet
 
 | Works today | Draft or missing |
 |---|---|
 | The rule set, its validator and the Rule Manager | Only 51 of 468 active rules have a current review |
-| The vault, with a check that every link resolves | The flow in `flow/documents.yaml` is not yet approved |
+| The vault, with a check that every link resolves | The flow in `standard/flow/documents.yaml` is not yet approved |
 | `spec-lint`, deterministic and model-judged rules | No tool here assesses an app against the rules and gives a tier verdict |
 | The catalog and standards site | No rule names `spec-lint` as its check, and its results are not yet in the rule set's finding format |
 
@@ -121,7 +121,7 @@ python3 tools/validate.py       # the rule set against its constitution
 python3 tools/build_index.py    # docs/governance/rules.md
 python3 tools/build_vault.py    # the generated notes, then check every link
 python3 tools/build_catalog.py && python3 tools/build_browser.py && python3 tools/build_site.py
-cd checkers/spec-lint && go test ./...
+cd tools/spec-lint && go test ./...
 ```
 
-File names are lower case with hyphens. The conventions for notes and links are in [docs/governance/vault.md](docs/governance/vault.md). A change to a rule goes through [intake](docs/governance/intake.md) and gets a line in [CHANGELOG.md](CHANGELOG.md).
+File names are lower case with hyphens. The conventions for notes and links are in [docs/governance/vault.md](docs/governance/vault.md). A change to a rule goes through [intake](docs/governance/intake.md) and gets a line in [CHANGELOG.md](standard/CHANGELOG.md).

@@ -632,9 +632,9 @@ class Store:
 
     def __init__(self, root=ROOT, comments_path=None, decisions_path=None, reviews_path=None):
         self.root = Path(root)
-        self.comments_path = Path(comments_path) if comments_path else self.root / "reviews" / "comments.yaml"
-        self.decisions_path = Path(decisions_path) if decisions_path else self.root / "reviews" / "decisions.yaml"
-        self.reviews_path = Path(reviews_path) if reviews_path else self.root / "reviews" / "rule-reviews.yaml"
+        self.comments_path = Path(comments_path) if comments_path else self.root / "standard" / "reviews" / "comments.yaml"
+        self.decisions_path = Path(decisions_path) if decisions_path else self.root / "standard" / "reviews" / "decisions.yaml"
+        self.reviews_path = Path(reviews_path) if reviews_path else self.root / "standard" / "reviews" / "rule-reviews.yaml"
         self.lock = threading.Lock()
         self.undo_entries = {}
 
@@ -665,7 +665,7 @@ class Store:
     def findings(self, tree, rules):
         """Validator findings plus every review file under reviews/, each with its recorded decision."""
         found = validate.all_findings(tree, rules)
-        for path in sorted((self.root / "reviews").glob("*/*.yaml")):
+        for path in sorted((self.root / "standard" / "reviews").glob("*/*.yaml")):
             review = yaml.safe_load(path.read_text()) or {}
             for item in review.get("findings") or []:
                 found.append({"source": f"review:{path.parent.name}", "meta_rule": item.get("meta_rule", ""),
@@ -810,7 +810,7 @@ def make_handler(store):
                         rule["review"] = store.review_view(rule, reviews.get(rule["id"]))
                     meta ={r["id"]: r["title"] for r in rules if r["dimension"] == "META"} | {"STRUCTURE": "Record structure"}
                     return self._send(200, {
-                        "version": (store.root / "VERSION").read_text().strip(), "dimensions": dimensions, "rules": rules,
+                        "version": (store.root / "standard" / "VERSION").read_text().strip(), "dimensions": dimensions, "rules": rules,
                         "comments": store.comments(), "findings": store.findings(tree, rules), "meta": meta,
                         "matrix": store.matrix(), "default_author": default_author(),
                         "review_interval_days": validate.REVIEW_INTERVAL_DAYS})

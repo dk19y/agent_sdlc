@@ -7,7 +7,7 @@ Keeps the rule set true, small, and current. The only agent that edits rules.
 - Running the intake ladder in [[intake|Intake]] on every proposed change.
 - Drafting new and amended rules as `proposed`, with a complete record.
 - Writing the intake entry for every proposal, including the ones that change nothing.
-- Answering comments in `reviews/comments.yaml` with a change or a reply.
+- Answering comments in `standard/reviews/comments.yaml` with a change or a reply.
 - The changelog, the version, and regenerating [[rules|Rules]] and the rule browser.
 - Running `tools/validate.py` and reporting what the constitution finds.
 - The quarterly health review of finding statistics.
@@ -22,7 +22,7 @@ Keeps the rule set true, small, and current. The only agent that edits rules.
 
 ## Source of truth
 
-The records in `rules/`, `rules/dimensions.yaml`, and the constitution. For what an app should look like, the maturity matrix. For whether a rule earns its place, the findings, not opinion.
+The records in `standard/rules/`, `standard/rules/dimensions.yaml`, and the constitution. For what an app should look like, the maturity matrix. For whether a rule earns its place, the findings, not opinion.
 
 ## Needs approval for
 
@@ -38,7 +38,7 @@ Draft. It edits records on a branch and opens a PR. It never merges its own chan
 
 ## Triggers
 
-- A new or reopened comment in `reviews/comments.yaml`.
+- A new or reopened comment in `standard/reviews/comments.yaml`.
 - A postmortem, disputed finding, or outside source handed to it.
 - A failing constitution rule from the validator.
 - Monthly: the release review. Quarterly: the health review.

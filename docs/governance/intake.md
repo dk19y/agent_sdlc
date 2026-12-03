@@ -11,7 +11,7 @@ The process is fed by signals, not by someone remembering to review the rules.
 | Source | The signal | Usual outcome |
 |---|---|---|
 | **Incident or postmortem** | The detection review names a check that would have caught it. | New rule, or an existing rule moved to a lower tier. |
-| **Comment** | An open comment on a rule or sub-dimension in `reviews/comments.yaml`. | Amend the rule, or reply and resolve. |
+| **Comment** | An open comment on a rule or sub-dimension in `standard/reviews/comments.yaml`. | Amend the rule, or reply and resolve. |
 | **Disputed finding** | A team shows that a `fail` was wrong. | Amend the statement or the check instructions. |
 | **Waivers** | The same rule is waived by many apps. | Wrong tier, or wrong rule: amend or retire. |
 | **Finding statistics** | A rule never fails, or is always `unknown`. | Automate it, fix its check, or retire it. |

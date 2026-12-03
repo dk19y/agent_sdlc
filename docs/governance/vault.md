@@ -18,7 +18,7 @@ Status: draft. A convention, not yet a rule. Making any of it a rule goes throug
 | `rules/`, `areas/`, `pillars/`, `tiers/` | `tools/build_vault.py` | One note per rule, per sub-dimension, per pillar and per tier. |
 | `flow/` | `tools/build_vault.py` | [[flow\|Flow]], and one note per document, role, autonomy level and tag. |
 
-A generated note is replaced on every build. To change one, change its source: `rules/*.yaml` or `flow/*.yaml`.
+A generated note is replaced on every build. To change one, change its source: `standard/rules/*.yaml` or `standard/flow/*.yaml`.
 
 ## 2. Names
 
@@ -41,7 +41,7 @@ A rule's id stays as it is everywhere else: `QUALITY_VOCABULARY_002` in the reco
 - A link points at the file name and shows readable words: `[[design-discipline|Design Discipline]] §5`. The section stays outside the link.
 - A rule is linked by its id alone: `[[meta-rule-form-001]]`.
 - Inside a table, write the bar as `\|`.
-- A file that is not a note, such as `rules/dimensions.yaml`, keeps an ordinary Markdown link.
+- A file that is not a note, such as `standard/rules/dimensions.yaml`, keeps an ordinary Markdown link.
 - Text inside a code fence is never linked.
 - A reading chapter quotes a rule as `> “the statement” [[rule-id]]`. The check below fails when the rule's statement has changed since it was quoted.
 
@@ -68,4 +68,4 @@ Two rules become mechanical once the terms are notes:
 | [[quality-vocabulary-003]] | A domain noun is declared when its link resolves to a term note. |
 | [[docs-traceability-001]] | A document links to its predecessor, and the link resolves. |
 
-`checkers/spec-lint` reads a spec kept this way. The note format and the rules it applies are in `checkers/spec-lint/rules.md`, under "Vault document shape"; a worked example is in `checkers/spec-lint/testdata/vault/`.
+`tools/spec-lint` reads a spec kept this way. The note format and the rules it applies are in `tools/spec-lint/rules.md`, under "Vault document shape"; a worked example is in `tools/spec-lint/testdata/vault/`.

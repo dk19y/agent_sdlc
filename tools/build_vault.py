@@ -6,7 +6,7 @@ Usage: python3 tools/build_vault.py           (write the notes, then check every
 
 docs/ is an Obsidian vault. People write the notes in disciplines/, governance/, foundations/,
 agents/, decisions/ and reading/. Everything else under docs/ is written here from
-rules/*.yaml and flow/*.yaml, and is replaced on every run: change the source, never the
+standard/rules/*.yaml and standard/flow/*.yaml, and is replaced on every run: change the source, never the
 note. Names and links follow tools/notes.py.
 """
 import re
@@ -77,12 +77,12 @@ def chapters():
 def build():
     tree, rules = validate.load()
     by_id = {r["id"]: r for r in rules}
-    flow = yaml.safe_load((ROOT / "flow" / "documents.yaml").read_text())
-    registry = yaml.safe_load((ROOT / "flow" / "tags.yaml").read_text())
+    flow = yaml.safe_load((ROOT / "standard" / "flow" / "documents.yaml").read_text())
+    registry = yaml.safe_load((ROOT / "standard" / "flow" / "tags.yaml").read_text())
     documents, roles, levels = flow["documents"], flow["roles"], flow["autonomy"]
     tags = registry["tags"]
     matrix = Store().matrix()
-    version = (ROOT / "VERSION").read_text().strip()
+    version = (ROOT / "standard" / "VERSION").read_text().strip()
     shown = titles()
     for folder in GENERATED:
         shutil.rmtree(DOCS / folder, ignore_errors=True)
@@ -130,7 +130,7 @@ def build():
         if check.get("tool_hint"):
             body += ["", f"Tool: {check['tool_hint']}"]
         body += ["", "## Usual fix", "", r["remediation"]]
-        note(f"rules/{r['dimension'].lower()}", r["id"], properties, "\n".join(body), f"`rules/{r['dimension'].lower()}.yaml`")
+        note(f"rules/{r['dimension'].lower()}", r["id"], properties, "\n".join(body), f"`standard/rules/{r['dimension'].lower()}.yaml`")
 
     for code, a in areas.items():
         dim = code.split("_")[0]
@@ -139,7 +139,7 @@ def build():
         if read_with[code]:
             body += ["", "## Read with", "", *(f"- {link(n, q)}" for n, q in read_with[code])]
         note("areas", code, {"aliases": [code, a["name"], f"{a['name']} · {dim}"], "tags": ["area"], "pillar": dim, "rules": len(mine)},
-             "\n".join(body), f"`rules/dimensions.yaml` and `rules/{dim.lower()}.yaml`")
+             "\n".join(body), f"`standard/rules/dimensions.yaml` and `standard/rules/{dim.lower()}.yaml`")
 
     for dim, d in tree.items():
         mine = [r for r in rules if r["dimension"] == dim]
@@ -156,7 +156,7 @@ def build():
                  *(f"| {link(f'{dim}_{s}', v['name'])} | {cell(v['definition'])} | {sum(r['sub_dimension'] == s for r in mine)} |"
                    for s, v in d["sub_dimensions"].items())]
         note("pillars", dim, {"aliases": [dim, d["name"]], "tags": ["pillar"], "rules": len(mine)}, "\n".join(body),
-             "`rules/dimensions.yaml` and [[maturity-matrix]]")
+             "`standard/rules/dimensions.yaml` and [[maturity-matrix]]")
 
     for n, t in enumerate(tiers()):
         mine = [r for r in rules if r["maturity_level"] == n and r["dimension"] != "META"]
@@ -168,7 +168,7 @@ def build():
             if rows:
                 body += [f"**{link(dim, d['name'])}** ({len(rows)}): " + " · ".join(link(r["id"], r["title"]) for r in rows), ""]
         note("tiers", t["code"], {"aliases": [t["code"], t["name"], f"{t['code']} {t['name']}"], "tags": ["tier"], "rules": len(mine)},
-             "\n".join(body), "[[rule-schema]], [[maturity-matrix]] and `rules/*.yaml`")
+             "\n".join(body), "[[rule-schema]], [[maturity-matrix]] and `standard/rules/*.yaml`")
 
     required_by = defaultdict(list)      # document -> what asks for it
     for c in flow["changes"].values():
@@ -200,7 +200,7 @@ def build():
         if mine:
             body += ["", "## Its standard", "", rule_table(mine)]
         note("flow/documents", d["name"], {"aliases": list(dict.fromkeys([d["name"], d["short"]])), "tags": ["document"],
-             "from_tier": "T" + str(d["from_tier"]), "proposed": bool(d.get("proposed"))}, "\n".join(body), "`flow/documents.yaml`")
+             "from_tier": "T" + str(d["from_tier"]), "proposed": bool(d.get("proposed"))}, "\n".join(body), "`standard/flow/documents.yaml`")
 
     for key, r in roles.items():
         does = lambda field: [d["name"] for d in documents.values() if d[field]["role"] in (key, "any")]
@@ -209,11 +209,11 @@ def build():
         for title, names in (("Writes", does("written_by")), ("Checks", does("checked_by")), ("Receives", gets)):
             if names:
                 body += [f"**{title}.** " + " · ".join(map(link, names)), ""]
-        note("flow/roles", r["name"], {"aliases": [r["name"]], "tags": ["role"], "kind": r["kind"]}, "\n".join(body), "`flow/documents.yaml`")
+        note("flow/roles", r["name"], {"aliases": [r["name"]], "tags": ["role"], "kind": r["kind"]}, "\n".join(body), "`standard/flow/documents.yaml`")
 
     for key, a in levels.items():
         body = [f"# {a['name']}", "", f"> {a['means']}", "", "An autonomy level. Before work starts, the [[Owner]] specifies:", "", *(f"- {s}" for s in a["specify"])]
-        note("flow/autonomy", a["name"], {"aliases": [a["name"]], "tags": ["autonomy"]}, "\n".join(body), "`flow/documents.yaml`")
+        note("flow/autonomy", a["name"], {"aliases": [a["name"]], "tags": ["autonomy"]}, "\n".join(body), "`standard/flow/documents.yaml`")
 
     for key, t in tags.items():
         brings = []
@@ -228,7 +228,7 @@ def build():
         ])]
         if brings:
             body += ["", "## Brings", "", *brings]
-        note("flow/tags", t["name"], {"aliases": [t["name"]], "tags": ["system-tag"], "group": t["group"]}, "\n".join(body), "`flow/tags.yaml`")
+        note("flow/tags", t["name"], {"aliases": [t["name"]], "tags": ["system-tag"], "group": t["group"]}, "\n".join(body), "`standard/flow/tags.yaml`")
 
     kinds = ["| Kind of change | Requires | Rule |", "|---|---|---|"]
     for c in flow["changes"].values():
@@ -249,7 +249,7 @@ def build():
         "## Tags", "", "What is true of a system beyond its tier and autonomy level.", "",
         *(f"- {link(t['name'])}: {t['means']}" for t in tags.values()), "",
         "## Functions", "", "The kind of work an agent does: " + ", ".join(f["name"] for f in flow["functions"].values()) + "."]),
-        "`flow/documents.yaml` and `flow/tags.yaml`")
+        "`standard/flow/documents.yaml` and `standard/flow/tags.yaml`")
 
     count = lambda status: sum(r["status"] == status for r in rules)
     (DOCS / "home.md").write_text(relink("\n".join([
