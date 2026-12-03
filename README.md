@@ -5,7 +5,7 @@
 
 # Plumb
 
-**A standard you can check.**
+**A standard you can check.** Read it at https://dk19y.github.io/agent_sdlc/
 
 Plumb is a written engineering standard for software built by one owner directing AI agents, and the tools that check work against it. A plumb line shows whether a wall is true without anyone's opinion; the rules here are written to do the same for a change.
 
@@ -106,6 +106,7 @@ standard/    edit: the source of truth
   VERSION  CHANGELOG.md
 tools/       run: validator, Rule Manager, builders, and spec-lint/
 site/        generated: the standards site and rule browser
+.github/     the workflow that builds and publishes the public site on every push
 ```
 
 Edit the YAML in `standard/` and the notes people write. Everything else is rebuilt from them.
@@ -128,6 +129,7 @@ python3 tools/validate.py       # the rule set against its constitution
 python3 tools/build_index.py    # docs/governance/rules.md
 python3 tools/build_vault.py    # the generated notes, then check every link
 python3 tools/build_catalog.py && python3 tools/build_browser.py && python3 tools/build_site.py
+python3 tools/build_pages.py    # the public site, into _site/ (also needs markdown-it-py)
 cd tools/spec-lint && go test ./...
 ```
 
