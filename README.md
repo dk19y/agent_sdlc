@@ -5,9 +5,9 @@
 
 # Plumb
 
-**A standard you can check.** Read it at https://dk19y.github.io/agent_sdlc/
+**An opinionated way to build, test and verify software (SDLC) using agents.** Read it at https://dk19y.github.io/agent_sdlc/
 
-Plumb is a written engineering standard for software built by one owner directing AI agents, and the tools that check work against it. A plumb line shows whether a wall is true without anyone's opinion; the rules here are written to do the same for a change.
+Plumb is a written standard you can check, for software built by one owner directing AI agents, and the tools that check work against it. A plumb line shows whether a wall is true without anyone's opinion; the rules here are written to do the same for a change.
 
 It answers three questions for any change:
 

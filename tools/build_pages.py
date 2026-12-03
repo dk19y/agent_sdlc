@@ -32,9 +32,8 @@ KINDS = {"rules": ("Rule", "rules"), "areas": ("Area", "rules"), "pillars": ("Pi
          "decisions": ("Decision", "home"), "": ("Start", "home")}
 
 CSS = """
-:root { --ink: #0c0c0d; --text: #2b2b30; --muted: #77777d; --faint: #a9a9ae; --line: #e8e8eb; --wash: #f6f6f7; --paper: #fff; --accent: #d4351c;
+:root { --ink: #0c0c0d; --text: #2b2b30; --muted: #77777d; --faint: #a9a9ae; --line: #e8e8eb; --wash: #f6f6f7; --paper: #fff; --accent: #d4351c; color-scheme: light;
   --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace }
-@media (prefers-color-scheme: dark) { :root { --ink: #f2f2f3; --text: #d0d0d4; --muted: #94949a; --faint: #66666c; --line: #2a2a2e; --wash: #19191b; --paper: #0f0f10; --accent: #f0553a } }
 * { box-sizing: border-box }
 body { margin: 0; background: var(--paper); color: var(--text); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased }
 a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px }
@@ -111,7 +110,7 @@ def page(title, body, base, description=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(description or 'Plumb: a standard you can check.')}">
+<meta name="description" content="{html.escape(description or 'Plumb: an opinionated way to build, test and verify software (SDLC) using agents.')}">
 <link rel="icon" href="{base}plumb-mark.svg">
 <link rel="stylesheet" href="{base}plumb.css">
 <header class="top"><div class="bar">
@@ -188,9 +187,9 @@ def landing(notes, rules, tree):
 <section class="hero">
   {MARK}
   <h1>Plumb</h1>
-  <p class="tag">A standard you can check.</p>
-  <p>A written engineering standard for software built by one owner directing AI agents, and the tools that check work against it.
-  A plumb line shows whether a wall is true without anyone's opinion; the rules here are written to do the same for a change.</p>
+  <p class="tag">An opinionated way to build, test and verify software (SDLC) using agents.</p>
+  <p>A written standard you can check, for software built by one owner directing AI agents: what has to be written, what good looks like,
+  and who checks it. A plumb line shows whether a wall is true without anyone's opinion; the rules here are written to do the same for a change.</p>
 </section>
 <div class="three">
   <div><b>What has to be written?</b><span>The documents a change produces, from a one-line request to a postmortem, and who writes and checks each.</span></div>
@@ -244,7 +243,7 @@ def main():
                       "s": " ".join([note["title"], name, *aliases, quote[1] if quote else ""]).lower()})
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
     (OUT / "plumb.css").write_text(CSS.strip() + "\n")
-    (OUT / "index.html").write_text(page("Plumb: a standard you can check", landing(notes, rules, tree), ""))
+    (OUT / "index.html").write_text(page("Plumb: an opinionated way to build, test and verify software using agents", landing(notes, rules, tree), ""))
     shutil.copyfile(DOCS / "brand" / "plumb-mark.svg", OUT / "plumb-mark.svg")
     # The two pages built by build_site.py and build_browser.py keep their own design. Here they get a way back,
     # and lose the comment button, which needs the local server.
