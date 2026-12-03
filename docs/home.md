@@ -1,4 +1,4 @@
-# Engineering standards 0.7.0
+# The Plumb standard 0.7.0
 
 585 rules (468 active, 117 proposed) in 13 pillars and 93 areas. This folder is an Obsidian vault: open it, follow the links, or look at the graph.
 

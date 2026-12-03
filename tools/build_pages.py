@@ -1,6 +1,6 @@
-"""Build the public site into _site/. The standards page from site/ is the front page. Behind it
-sit every note of the vault as a page with working links, backlinks and search, the rule browser,
-and an About page.
+"""Build the public site into _site/. The front page is the standards page from site/, opened on
+its Flow view under a short statement of what this is. Behind it sits every note of the vault as
+a page with working links, backlinks and search.
 
 Usage: python3 tools/build_pages.py   (needs PyYAML and markdown-it-py)
 
@@ -66,18 +66,6 @@ th, td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); vertical
 hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0 12px } hr + h2 { border-top: 0; margin-top: 0; padding-top: 6px } .gen { color: var(--muted); font-size: 13px }
 .back { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px } .back h2 { all: unset; display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px }
 .back a { display: inline-block; margin: 0 14px 4px 0 }
-.hero { padding: 56px 0 8px } .hero h1 { font-size: clamp(40px, 7vw, 64px); margin: 18px 0 10px } .hero .tag { font-size: 22px; color: var(--ink); margin: 0 0 14px } .hero p { max-width: 62ch }
-.hero svg { height: 84px; width: auto }
-.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; margin: 36px 0 8px } .three div { border-top: 1px solid var(--ink); padding: 12px 0 }
-.three b { display: block; color: var(--ink) } .three span { font-size: 14.5px }
-.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin: 18px 0; padding: 0; list-style: none; counter-reset: s }
-.stages li { counter-increment: s; border: 1px solid var(--line); padding: 10px 12px; font-size: 13px; line-height: 1.4; color: var(--muted) }
-.stages li::before { content: counter(s); font: 11.5px var(--mono); color: var(--faint); display: block } .stages b { display: block; color: var(--ink); font-size: 15px }
-.stages li.gate { border-top: 2px solid var(--accent); padding-top: 9px } .note { font-size: 13.5px; color: var(--muted) } .note i { font-style: normal; color: var(--accent) }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 16px 0 }
-.cards a { display: block; border: 1px solid var(--line); padding: 14px 16px; text-decoration: none } .cards a:hover { border-color: var(--ink) }
-.cards b { display: block; color: var(--ink) } .cards span { font-size: 14px; color: var(--muted) }
-.nums { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 20px 0 } .nums b { display: block; font: 28px var(--mono); color: var(--ink); font-variant-numeric: tabular-nums } .nums span { font-size: 13px; color: var(--muted) }
 """
 
 MARK = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 2 24 60" aria-hidden="true"><circle cx="20" cy="8" r="4" fill="var(--accent)"/>'
@@ -103,8 +91,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.find')) show([
 
 
 def page(title, body, base, description=""):
-    nav = [("Standards", "index.html"), ("Read", "notes/home.html"), ("Flow", "notes/flow.html"), ("Rules", "notes/rules.html"),
-           ("Tiers", "notes/maturity-matrix.html"), ("Rule browser", "rule-browser.html"), ("About", "about.html"), ("GitHub", REPO)]
+    nav = [("Flow", "index.html"), ("Rules", "index.html#rules"), ("Docs", "notes/home.html"), ("GitHub", REPO)]
     links = "".join(f'<a href="{href if href.startswith("http") else base + href}">{name}</a>' for name, href in nav)
     return f"""<!doctype html>
 <html lang="en">
@@ -171,46 +158,59 @@ def to_markdown(text, note, notes, links):
     return "\n".join(out)
 
 
-def landing(notes, rules, tree):
-    count = lambda kind: sum(n["kind"] == kind for n in notes.values())
-    active = sum(r["status"] == "active" for r in rules)
-    stages = [("Ask", "request", 0), ("Define", "spec, PRD", 1), ("Design", "mocks, design doc, ADR", 1), ("Build", "code, tests", 0),
-              ("Review", "PR, check record", 0), ("Release", "changelog", 1), ("Operate", "runbook, postmortem", 1)]
-    cards = [("Start with a question", "20 chapters, each a decision a reviewer faces.", "notes/home.html"),
-             ("See what a change must produce", "Every document, who writes it, who checks it.", "notes/flow.html"),
-             ("Find your app's tier", "Four questions place an app from T0 to T3.", "notes/maturity-matrix.html"),
-             ("Read every rule", "All the rules on one page, by pillar and area.", "notes/rules.html"),
-             ("Filter rules in a browser", "By tier, pillar, how it is checked and more.", "rule-browser.html"),
-             ("Compose a standard", "Pick a tier, tags and autonomy level; see the flow.", "index.html"),
-             ("How a rule is written", "The constitution, the record format, intake.", "notes/constitution.html"),
-             ("Lint a spec", "spec-lint: EARS requirements, glossary as types.", REPO + "/tree/" + BRANCH + "/tools/spec-lint")]
-    return f"""
-<section class="hero">
-  {MARK}
-  <h1>Plumb</h1>
-  <p class="tag">An opinionated way to build, test and verify software (SDLC) using agents.</p>
-  <p>A written standard you can check, for software built by one owner directing AI agents: what has to be written, what good looks like,
-  and who checks it. A plumb line shows whether a wall is true without anyone's opinion; the rules here are written to do the same for a change.</p>
-</section>
-<div class="three">
-  <div><b>What has to be written?</b><span>The documents a change produces, from a one-line request to a postmortem, and who writes and checks each.</span></div>
-  <div><b>What does good look like?</b><span>{len(rules)} rules, each a pass condition two reviewers would judge the same way, sorted into four tiers.</span></div>
-  <div><b>Who checks it?</b><span>A tool where a tool can decide, an agent where judgment is needed, a person only where nothing else works.</span></div>
-</div>
-<h2>How a change moves</h2>
-<ol class="stages">{"".join(f'<li class="{"gate" if gate else ""}"><b>{name}</b>{what}</li>' for name, what, gate in stages)}</ol>
-<p class="note">Each stage produces a document, and each document is held to rules before the next stage starts. <i>Red</i> marks the stages whose documents the owner checks in person; the rest are checked by an agent.
-What goes wrong in production comes back as a proposed rule.</p>
-<h2>What is in it</h2>
-<div class="nums">
-  <div><b>{len(rules)}</b><span>rules, {active} active</span></div><div><b>{len(tree)}</b><span>pillars</span></div><div><b>{count('Area')}</b><span>areas</span></div>
-  <div><b>4</b><span>tiers</span></div><div><b>{count('Document')}</b><span>flow documents</span></div><div><b>{count('Reading')}</b><span>reading chapters</span></div>
-</div>
-<h2>Where to start</h2>
-<div class="cards">{"".join(f'<a href="{href}"><b>{name}</b><span>{what}</span></a>' for name, what, href in cards)}</div>
-<p class="note">Version {(ROOT / 'standard' / 'VERSION').read_text().strip()}. A draft: tiers, rules and the flow can still change in any release.
-The source is on <a href="{REPO}">GitHub</a>.</p>
+FRONT_CSS = """
+.ph { max-width: 1440px; margin: 0 auto; padding: 0 32px 8px }
+.ph a { color: var(--muted); text-decoration: none } .ph a:hover { color: var(--ink) }
+.ph-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; padding: 14px 0; font-size: 14px }
+.ph-top .name { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 650; font-size: 17px; margin-right: auto }
+.ph-top svg { height: 26px; width: auto; color: var(--ink) }
+.ph h1 { font-size: clamp(32px, 3.9vw, 52px); line-height: 1.06; letter-spacing: -.028em; color: var(--ink); font-weight: 650; max-width: 22ch; margin: 30px 0 16px; text-wrap: balance }
+.ph .say { font-size: 19px; line-height: 1.5; color: var(--text); max-width: 34em; margin: 0 }
+.ph-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 40px; margin: 34px 0 0 }
+.ph-how div { border-top: 1px solid var(--ink); padding: 12px 0 14px } .ph-how div.you { border-top-color: var(--accent) }
+.ph-how b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px } .ph-how span { color: var(--text) }
+.ph .try { margin: 14px 0 16px; max-width: none; color: var(--muted); font-size: 14px } .ph .try b { color: var(--ink); font-weight: 600 }
+.pf { max-width: 1440px; margin: 0 auto; padding: 0 32px 72px 248px }
+.pf h2 { margin: 0 0 4px; padding-top: 28px; border-top: 1px solid var(--line) } .pf > p { color: var(--muted) }
+.pf-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0 28px }
+.pf-links a { display: block; border: 1px solid var(--line); padding: 14px 16px; text-decoration: none; color: var(--muted); font-size: 14px } .pf-links a:hover { border-color: var(--ink) }
+.pf-links b { display: block; color: var(--ink); font-size: 15px }
+@media (max-width: 900px) { .pf { padding-left: 32px } }
+#cmt { display: none }
 """
+
+
+def front(rules, tree, notes):
+    """What goes above and below the standards page: what this is, how to read the flow, where to go next."""
+    gate = [r for r in rules if r["status"] == "active" and r["dimension"] != "META" and r["cadence"] in ("commit", "pr")]
+    by_tool = sum(r["check"]["method"] == "tool" for r in gate)
+    count = lambda kind: sum(n["kind"] == kind for n in notes.values())
+    version = (ROOT / "standard" / "VERSION").read_text().strip()
+    above = f"""<style>{FRONT_CSS}</style>
+<script>if (!location.hash) history.replaceState(null, '', '#flow')</script>
+<div class="ph">
+  <div class="ph-top"><a class="name" href="index.html">{MARK}Plumb</a><a href="#flow">Flow</a><a href="#rules">Rules</a><a href="notes/home.html">Docs</a><a href="{REPO}">GitHub</a></div>
+  <h1>An opinionated way to build, test and verify software using agents.</h1>
+  <p class="say">Give it one line. Plumb lays out the whole life cycle: every document that gets written, every gate it has to pass, and the exact instructions each agent receives.</p>
+  <div class="ph-how">
+    <div><b>Agents do the work.</b><span>One writes, another reviews, a third keeps the record. No agent checks its own work.</span></div>
+    <div><b>Scripts check what a script can.</b><span>{by_tool} of the {len(gate)} rules that gate a merge are decided by a tool, before anyone spends attention on the change.</span></div>
+    <div class="you"><b>You decide at the red boxes.</b><span>How many there are is up to you: approve every plan, or hear only when something fails.</span></div>
+  </div>
+  <p class="try"><b>Try it.</b> Change the request, the tier or the autonomy level, and the flow below redraws.</p>
+</div>"""
+    links = [("Start with a question", f"{count('Reading')} short chapters, each a decision a reviewer faces.", "notes/home.html"),
+             ("Read the rules", f"{len(rules)} rules in {len(tree)} pillars, each a pass condition.", "notes/rules.html"),
+             ("Find your tier", "Four questions place an app from prototype to critical.", "notes/maturity-matrix.html"),
+             ("See how a rule is made", "The constitution, the record format and intake.", "notes/constitution.html"),
+             ("Lint a spec", "Requirements a test can be written against, checked by a tool.", f"{REPO}/tree/{BRANCH}/tools/spec-lint")]
+    below = f"""<div class="pf">
+  <h2>Behind the flow</h2>
+  <p>Everything above is assembled from written rules. They are all here to read.</p>
+  <div class="pf-links">{"".join(f'<a href="{href}"><b>{name}</b>{what}</a>' for name, what, href in links)}</div>
+  <p>Plumb {version}, a draft. Source on <a href="{REPO}">GitHub</a>.</p>
+</div>"""
+    return above, below
 
 
 def main():
@@ -244,23 +244,19 @@ def main():
                       "s": " ".join([note["title"], name, *aliases, quote[1] if quote else ""]).lower()})
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
     (OUT / "plumb.css").write_text(CSS.strip() + "\n")
-    (OUT / "about.html").write_text(page("About Plumb", landing(notes, rules, tree), ""))
     shutil.copyfile(DOCS / "brand" / "plumb-mark.svg", OUT / "plumb-mark.svg")
-    # The two pages built by build_site.py and build_browser.py keep their own design. The standards page leads the
-    # site. Each gets one line above it that names the site and leads to the rest, and loses the comment button,
-    # which needs the local server.
-    links = [("Read the standard", "notes/home.html"), ("Rule browser", "rule-browser.html"), ("About", "about.html"), ("GitHub", REPO)]
-    strip = ('<style>.plumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 9px 32px; border-bottom: 1px solid #e8e8eb; font: 13.5px -apple-system, '
-             'BlinkMacSystemFont, "Inter", sans-serif; color: #77777d; --accent: #d4351c } .plumb a { color: #77777d; text-decoration: none } .plumb a:hover { color: #0c0c0d } '
-             '.plumb .name { display: inline-flex; align-items: center; gap: 7px; color: #0c0c0d; font-weight: 650; font-size: 15px } .plumb svg { height: 22px } '
-             '.plumb nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-left: auto } #cmt { display: none }</style>'
-             f'<div class="plumb"><a class="name" href="index.html">{MARK}Plumb</a><span class="line">An opinionated way to build, test and verify software (SDLC) using agents.</span>'
-             '<nav>' + "".join(f'<a href="{href}">{name}</a>' for name, href in links) + '</nav></div>')
-    for source, name in ((ROOT / "site" / "index.html", "index.html"), (ROOT / "site" / "engineering" / "index.html", "rule-browser.html")):
-        text = source.read_text().replace("<title>Engineering standards", "<title>Plumb: engineering standards", 1)
-        (OUT / name).write_text(text.replace("</style>", "</style>" + strip, 1))
+    # The standards page built by build_site.py keeps its own design and leads the site. It opens on its Flow view,
+    # takes the site's name, and loses the comment button, which needs the local server.
+    above, below = front(rules, tree, notes)
+    text = (ROOT / "site" / "index.html").read_text()
+    for old, new in (("<title>Engineering standards", "<title>Plumb: an opinionated way to build, test and verify software using agents"),
+                     ('<span class="brand">Engineering standards', '<span class="brand">Plumb'), ("</style>", "</style>" + above), ("</html>", below + "</html>")):
+        if text.count(old) < 1:
+            raise SystemExit(f"site/index.html no longer contains {old!r}; build_pages.py needs to follow build_site.py")
+        text = text.replace(old, new, 1)
+    (OUT / "index.html").write_text(text)
     (OUT / ".nojekyll").write_text("")
-    print(f"wrote {OUT.relative_to(ROOT)}/: the standards page in front, {len(notes)} note pages, the rule browser and an About page")
+    print(f"wrote {OUT.relative_to(ROOT)}/: the flow in front and {len(notes)} note pages behind it")
 
 
 if __name__ == "__main__":

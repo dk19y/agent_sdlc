@@ -253,7 +253,7 @@ def build():
 
     count = lambda status: sum(r["status"] == status for r in rules)
     (DOCS / "home.md").write_text(relink("\n".join([
-        f"# Engineering standards {version}", "",
+        f"# The Plumb standard {version}", "",
         f"{len(rules)} rules ({count('active')} active, {count('proposed')} proposed) in {len(tree)} pillars and {len(areas)} areas. "
         "This folder is an Obsidian vault: open it, follow the links, or look at the graph.", "",
         "## Start with a question", "", *(f"- {link(name)}" for name, _, _ in chapters()), "",

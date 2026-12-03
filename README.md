@@ -5,17 +5,19 @@
 
 # Plumb
 
-**An opinionated way to build, test and verify software (SDLC) using agents.** Read it at https://dk19y.github.io/agent_sdlc/
+**An opinionated way to build, test and verify software (SDLC) using agents.**
 
-Plumb is a written standard you can check, for software built by one owner directing AI agents, and the tools that check work against it. A plumb line shows whether a wall is true without anyone's opinion; the rules here are written to do the same for a change.
+Give it one line. Plumb lays out the whole life cycle: every document that gets written, every gate it has to pass, and the exact instructions each agent receives.
 
-It answers three questions for any change:
+**[Try the flow → dk19y.github.io/agent_sdlc](https://dk19y.github.io/agent_sdlc/)**
 
-1. **What has to be written?** The documents a change produces, from a one-line request to a postmortem, and who writes and checks each.
-2. **What does good look like?** 585 rules, each a pass condition two reviewers would judge the same way, sorted into four maturity tiers.
-3. **Who checks it?** Tools where a tool can decide, an agent where judgment is needed, a person only where nothing else works.
+[![The flow for one request at tier T1: the owner gives one line, agents write and review, scripts check, and the owner decides at two red gates.](docs/brand/flow.png)](https://dk19y.github.io/agent_sdlc/)
 
-Version 0.7.0. A draft: tiers, rules and the flow can still change in any release.
+- **Agents do the work.** One writes, another reviews, a third keeps the record. No agent checks its own work.
+- **Scripts check what a script can.** Most of the rules that gate a merge are decided by a tool, before anyone spends attention on the change.
+- **You decide at the red boxes.** How many there are is up to you: approve every plan, or hear only when something fails.
+
+Behind the flow is a written standard: 585 rules, each a pass condition two reviewers would judge the same way, sorted into four maturity tiers. Version 0.7.0, a draft.
 
 ## How it fits together
 
