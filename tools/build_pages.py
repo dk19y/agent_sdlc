@@ -1,5 +1,6 @@
-"""Build the public site into _site/: a landing page, every note of the vault as a page with
-working links, backlinks and search, and the standards page and rule browser from site/.
+"""Build the public site into _site/. The standards page from site/ is the front page. Behind it
+sit every note of the vault as a page with working links, backlinks and search, the rule browser,
+and an About page.
 
 Usage: python3 tools/build_pages.py   (needs PyYAML and markdown-it-py)
 
@@ -102,8 +103,8 @@ document.addEventListener('click', e => { if (!e.target.closest('.find')) show([
 
 
 def page(title, body, base, description=""):
-    nav = [("Start", "notes/home.html"), ("Flow", "notes/flow.html"), ("Rules", "notes/rules.html"), ("Tiers", "notes/maturity-matrix.html"),
-           ("Standards page", "standards.html"), ("Rule browser", "rule-browser.html"), ("GitHub", REPO)]
+    nav = [("Standards", "index.html"), ("Read", "notes/home.html"), ("Flow", "notes/flow.html"), ("Rules", "notes/rules.html"),
+           ("Tiers", "notes/maturity-matrix.html"), ("Rule browser", "rule-browser.html"), ("About", "about.html"), ("GitHub", REPO)]
     links = "".join(f'<a href="{href if href.startswith("http") else base + href}">{name}</a>' for name, href in nav)
     return f"""<!doctype html>
 <html lang="en">
@@ -180,7 +181,7 @@ def landing(notes, rules, tree):
              ("Find your app's tier", "Four questions place an app from T0 to T3.", "notes/maturity-matrix.html"),
              ("Read every rule", "All the rules on one page, by pillar and area.", "notes/rules.html"),
              ("Filter rules in a browser", "By tier, pillar, how it is checked and more.", "rule-browser.html"),
-             ("Compose a standard", "Pick a tier, tags and autonomy level; see the flow.", "standards.html"),
+             ("Compose a standard", "Pick a tier, tags and autonomy level; see the flow.", "index.html"),
              ("How a rule is written", "The constitution, the record format, intake.", "notes/constitution.html"),
              ("Lint a spec", "spec-lint: EARS requirements, glossary as types.", REPO + "/tree/" + BRANCH + "/tools/spec-lint")]
     return f"""
@@ -243,19 +244,23 @@ def main():
                       "s": " ".join([note["title"], name, *aliases, quote[1] if quote else ""]).lower()})
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
     (OUT / "plumb.css").write_text(CSS.strip() + "\n")
-    (OUT / "index.html").write_text(page("Plumb: an opinionated way to build, test and verify software using agents", landing(notes, rules, tree), ""))
+    (OUT / "about.html").write_text(page("About Plumb", landing(notes, rules, tree), ""))
     shutil.copyfile(DOCS / "brand" / "plumb-mark.svg", OUT / "plumb-mark.svg")
-    # The two pages built by build_site.py and build_browser.py keep their own design. Here they get a way back,
-    # and lose the comment button, which needs the local server.
-    strip = ('<style>.plumb-back { display: flex; align-items: center; gap: 8px; padding: 8px 32px; border-bottom: 1px solid #e8e8eb; font: 13px -apple-system, '
-             'BlinkMacSystemFont, "Inter", sans-serif; color: #77777d; text-decoration: none; --accent: #d4351c } .plumb-back b { color: #0c0c0d } '
-             '.plumb-back svg { height: 20px; color: #0c0c0d } #cmt { display: none }</style>'
-             f'<a class="plumb-back" href="index.html">{MARK}<b>Plumb</b> Back to the standard</a>')
-    for source, name in ((ROOT / "site" / "index.html", "standards.html"), (ROOT / "site" / "engineering" / "index.html", "rule-browser.html")):
-        text = source.read_text()
+    # The two pages built by build_site.py and build_browser.py keep their own design. The standards page leads the
+    # site. Each gets one line above it that names the site and leads to the rest, and loses the comment button,
+    # which needs the local server.
+    links = [("Read the standard", "notes/home.html"), ("Rule browser", "rule-browser.html"), ("About", "about.html"), ("GitHub", REPO)]
+    strip = ('<style>.plumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 9px 32px; border-bottom: 1px solid #e8e8eb; font: 13.5px -apple-system, '
+             'BlinkMacSystemFont, "Inter", sans-serif; color: #77777d; --accent: #d4351c } .plumb a { color: #77777d; text-decoration: none } .plumb a:hover { color: #0c0c0d } '
+             '.plumb .name { display: inline-flex; align-items: center; gap: 7px; color: #0c0c0d; font-weight: 650; font-size: 15px } .plumb svg { height: 22px } '
+             '.plumb nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-left: auto } #cmt { display: none }</style>'
+             f'<div class="plumb"><a class="name" href="index.html">{MARK}Plumb</a><span class="line">An opinionated way to build, test and verify software (SDLC) using agents.</span>'
+             '<nav>' + "".join(f'<a href="{href}">{name}</a>' for name, href in links) + '</nav></div>')
+    for source, name in ((ROOT / "site" / "index.html", "index.html"), (ROOT / "site" / "engineering" / "index.html", "rule-browser.html")):
+        text = source.read_text().replace("<title>Engineering standards", "<title>Plumb: engineering standards", 1)
         (OUT / name).write_text(text.replace("</style>", "</style>" + strip, 1))
     (OUT / ".nojekyll").write_text("")
-    print(f"wrote {OUT.relative_to(ROOT)}/: {len(notes)} note pages, a landing page, the standards page and the rule browser")
+    print(f"wrote {OUT.relative_to(ROOT)}/: the standards page in front, {len(notes)} note pages, the rule browser and an About page")
 
 
 if __name__ == "__main__":
