@@ -3,14 +3,14 @@ page create, change and delete the things it shows.
 
 Usage: python3 tools/site_server.py [--port 8767]
 
-What can be edited is what lives in flow/TAGS.yaml and flow/DOCUMENTS.yaml: tags, tag groups, things,
+What can be edited is what lives in flow/tags.yaml and flow/documents.yaml: tags, tag groups, things,
 roles, functions and autonomy levels. Every save copies the file to .history/ first, rebuilds
 the page, and is undone if the rebuild fails, so a save can never leave the page broken.
-Rules and tiers are not edited here; they stay in rules/*.yaml and MATURITY_MATRIX.md.
+Rules and tiers are not edited here; they stay in rules/*.yaml and maturity-matrix.md.
 
 A comment points at one place on the page. With its text it records what was on screen: the
 view, the tier, the tags, the autonomy level, the element under the pointer and where it was.
-That is enough for `tools/comment_shots.mjs` to redraw the same screen and cut out the area.
+That is enough for `tools/comment-shots.mjs` to redraw the same screen and cut out the area.
 Comments are saved in site-comments.yaml. The server listens on this machine only.
 """
 import argparse
@@ -36,15 +36,15 @@ FIELDS = ("text", "view", "tier", "tags", "auto", "agent", "selector", "snippet"
 
 # Each kind of thing the page may edit: the file it lives in and the key it sits under there.
 KINDS = {
-    "tags": ("flow/TAGS.yaml", "tags"), "groups": ("flow/TAGS.yaml", "groups"),
-    "documents": ("flow/DOCUMENTS.yaml", "documents"), "roles": ("flow/DOCUMENTS.yaml", "roles"),
-    "functions": ("flow/DOCUMENTS.yaml", "functions"), "autonomy": ("flow/DOCUMENTS.yaml", "autonomy"),
+    "tags": ("flow/tags.yaml", "tags"), "groups": ("flow/tags.yaml", "groups"),
+    "documents": ("flow/documents.yaml", "documents"), "roles": ("flow/documents.yaml", "roles"),
+    "functions": ("flow/documents.yaml", "functions"), "autonomy": ("flow/documents.yaml", "autonomy"),
 }
 KEY = re.compile(r"[a-z][a-z0-9_-]{0,39}")
 
 
 class Studio:
-    """Changes TAGS.yaml and DOCUMENTS.yaml one entry at a time, and keeps the page in step."""
+    """Changes tags.yaml and documents.yaml one entry at a time, and keeps the page in step."""
 
     def __init__(self, root=ROOT):
         self.root = Path(root)

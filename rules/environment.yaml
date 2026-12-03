@@ -1,0 +1,779 @@
+rules:
+- id: ENVIRONMENT_SETUP_001
+  title: One-command setup
+  dimension: ENVIRONMENT
+  sub_dimension: SETUP
+  maturity_level: 1
+  severity: medium
+  statement: One command (`make setup`) installs toolchain, dependencies, hooks, and codegen.
+  rationale: Multi-step manual setup wastes days per new contributor and produces environments that differ from each other.
+  source:
+    doc: ownership-and-docs.md
+    section: §5
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Find the setup entry point (Makefile target, task runner, or script) and read what it does; pass if a single documented command installs the toolchain and dependencies, installs git hooks, and runs codegen where the project has it, with no extra manual steps in the README.
+  cadence: nightly
+  remediation: Add a setup target that chains toolchain install, dependency install, hook install, and codegen.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: DOCS_ONBOARDING_001
+- id: ENVIRONMENT_SETUP_002
+  title: Pinned toolchain versions
+  dimension: ENVIRONMENT
+  sub_dimension: SETUP
+  maturity_level: 1
+  severity: medium
+  statement: Toolchain versions are pinned (devcontainer, Nix, `mise`, `asdf`, `.tool-versions`).
+  rationale: Unpinned toolchains cause failures that reproduce on one machine and not on another.
+  source:
+    doc: ownership-and-docs.md
+    section: §5
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Look for a toolchain pin file (devcontainer config, flake.nix, mise or asdf config, .tool-versions, or a language-specific version file); pass if every language runtime and major build tool the project uses has an exact version pinned there.
+    tool_hint: File-existence and version-format check in CI
+  cadence: pr
+  remediation: Add a toolchain version file that pins every runtime and build tool the project uses.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: DOCS_ONBOARDING_003
+- id: ENVIRONMENT_SETUP_003
+  title: A new worktree is ready in one command
+  dimension: ENVIRONMENT
+  sub_dimension: SETUP
+  maturity_level: 1
+  severity: low
+  statement: A fresh worktree becomes runnable with one command and no manual copying of untracked files.
+  rationale: If each worktree needs hand setup, actors skip isolation and share one directory.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that the setup command works from a fresh worktree without copying files such as local env files by hand.
+  cadence: nightly
+  remediation: Make the setup command create local config from committed templates.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.3.0
+  revised: 0.4.0
+  formerly: COLLABORATION_WORKSPACES_006
+- id: ENVIRONMENT_SETUP_004
+  title: Clean-checkout setup is tested in CI
+  dimension: ENVIRONMENT
+  sub_dimension: SETUP
+  maturity_level: 2
+  severity: medium
+  statement: A CI job runs the setup command on a fresh checkout and fails if it does not produce a working environment.
+  rationale: Setup scripts rot silently because nobody re-runs them on a clean machine.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Look for a CI job that runs setup from a clean checkout and then a smoke command.
+    tool_hint: Scheduled CI job
+  cadence: pr
+  remediation: Add a scheduled CI job that clones, runs setup, and runs the smoke test.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_SETUP_005
+  title: Local dependencies start with one command
+  dimension: ENVIRONMENT
+  sub_dimension: SETUP
+  maturity_level: 1
+  severity: medium
+  statement: Every service the app needs locally (database, queue, cache, emulators) starts with one documented command.
+  rationale: A contributor or agent who has to assemble dependencies by hand rarely gets a faithful environment.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that the documented dev command brings up every dependency the app's config refers to.
+    tool_hint: Compose file or dev container
+  cadence: nightly
+  remediation: Define local dependencies in a compose file started by the dev command.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_SETUP_006
+  title: Local development needs no real secrets
+  dimension: ENVIRONMENT
+  sub_dimension: SETUP
+  maturity_level: 1
+  severity: high
+  statement: The app runs and its tests pass locally using committed templates and local stand-ins; no production or shared secret is required.
+  rationale: If development needs real secrets, they get copied to laptops and into agent contexts.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check local config templates and test setup for required real credentials; pass if every external dependency has a local stand-in or fake.
+  cadence: nightly
+  remediation: Provide a committed env template with safe defaults and fakes for external services.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_DEV_LOOP_001
+  title: Standard dev, test, and lint commands
+  dimension: ENVIRONMENT
+  sub_dimension: DEV_LOOP
+  maturity_level: 1
+  severity: medium
+  statement: '`make dev`, `make test`, and `make lint` work identically for everyone.'
+  rationale: When each person runs the project differently, results cannot be compared and failures cannot be reproduced.
+  source:
+    doc: ownership-and-docs.md
+    section: §5
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that dev, test, and lint entry points (make targets or equivalents) exist, are documented, and do not depend on undeclared machine state such as globally installed tools or personal paths; pass if all three exist and run from a clean checkout after setup.
+  cadence: nightly
+  remediation: Add dev, test, and lint targets that use only the pinned toolchain and repo-local configuration.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: DOCS_ONBOARDING_002
+- id: ENVIRONMENT_DEV_LOOP_002
+  title: Same commands locally and in CI
+  dimension: ENVIRONMENT
+  sub_dimension: DEV_LOOP
+  maturity_level: 1
+  severity: medium
+  statement: The same commands run locally and in CI.
+  rationale: When CI runs different commands from developers, failures cannot be reproduced locally and are debugged by pushing commits.
+  source:
+    doc: ownership-and-docs.md
+    section: §5
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Compare the CI workflow steps with the documented local commands; pass if CI invokes the same build, test, and lint entry points (for example make test and make lint) and does not carry its own inline versions of that logic.
+  cadence: nightly
+  remediation: Change the CI steps to call the same make targets or scripts that developers run locally.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: DOCS_ONBOARDING_005
+- id: ENVIRONMENT_DEV_LOOP_003
+  title: Tests for a change run in minutes
+  dimension: ENVIRONMENT
+  sub_dimension: DEV_LOOP
+  maturity_level: 2
+  severity: low
+  statement: The tests for a changed module can be run on their own locally and finish in under 5 minutes.
+  rationale: A slow loop pushes people and agents to skip running tests before pushing.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that a documented command runs a subset of tests and that its recent duration is under the limit.
+  cadence: nightly
+  remediation: Add a focused test target and move slow suites to a separate stage.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_HOOKS_001
+  title: Hooks versioned and auto-installed
+  dimension: ENVIRONMENT
+  sub_dimension: HOOKS
+  maturity_level: 1
+  severity: medium
+  statement: Hooks are versioned in the repo and installed automatically.
+  rationale: Hooks that each developer must set up by hand are missing or outdated on some machines.
+  source:
+    doc: release-discipline.md
+    section: §2
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Look for a committed hook configuration (pre-commit, lefthook, husky, or a hooks directory) and a setup step that installs it without a separate manual command, such as a package prepare script or bootstrap target; pass when both exist.
+  cadence: nightly
+  remediation: Commit the hook configuration and install it from the standard setup or dependency-install step.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: RELEASE_HOOKS_001
+- id: ENVIRONMENT_HOOKS_002
+  title: pre-commit runs the cheap checks
+  dimension: ENVIRONMENT
+  sub_dimension: HOOKS
+  maturity_level: 1
+  severity: medium
+  statement: pre-commit runs format, lint, type check, secret scan, large-file check, and glossary check.
+  rationale: Catching cheap mistakes before they enter history is faster than waiting for CI to reject them.
+  source:
+    doc: release-discipline.md
+    section: §2
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read the pre-commit stage of the hook configuration and confirm it runs a formatter, a linter, a type check on changed files, a secret scanner, a large-file check, and the glossary banned-synonym check; pass when all six are present or the missing ones do not apply to the languages in the repo.
+  cadence: nightly
+  remediation: Add the missing checks to the pre-commit stage of the hook configuration.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: RELEASE_HOOKS_002
+- id: ENVIRONMENT_HOOKS_003
+  title: commit-msg hook validates the message
+  dimension: ENVIRONMENT
+  sub_dimension: HOOKS
+  maturity_level: 1
+  severity: low
+  statement: commit-msg checks message format, subject length, and issue reference.
+  rationale: Rejecting a malformed message at commit time is cheaper than rewriting history after CI fails.
+  source:
+    doc: release-discipline.md
+    section: §2
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read the commit-msg stage of the hook configuration and the linter config it calls; pass when it enforces the conventional format, the subject length limit, and the presence of an issue reference.
+    tool_hint: commitlint or gitlint wired into the commit-msg hook
+  cadence: nightly
+  remediation: Add a commit-msg hook that runs a commit linter configured with all three rules.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: RELEASE_HOOKS_003
+- id: ENVIRONMENT_HOOKS_004
+  title: pre-push runs tests and codegen sync
+  dimension: ENVIRONMENT
+  sub_dimension: HOOKS
+  maturity_level: 1
+  severity: medium
+  statement: pre-push runs unit tests, focused regression tests, and IDL generated-code sync.
+  rationale: Running tests before push keeps broken builds off shared branches and out of the CI queue.
+  source:
+    doc: release-discipline.md
+    section: §2
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read the pre-push stage of the hook configuration and confirm it runs unit tests, regression tests for the changed area, and, where the repo has an IDL, a check that generated code is in sync; pass when all applicable items are present.
+  cadence: nightly
+  remediation: Add a pre-push hook that runs the unit and focused regression test targets and the codegen diff check.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: RELEASE_HOOKS_004
+- id: ENVIRONMENT_HOOKS_005
+  title: Checkout and merge hooks refresh environment
+  dimension: ENVIRONMENT
+  sub_dimension: HOOKS
+  maturity_level: 2
+  severity: low
+  statement: post-checkout and post-merge refresh dependencies and codegen.
+  rationale: A local environment left stale after switching branches causes failures that have nothing to do with the change being made.
+  source:
+    doc: release-discipline.md
+    section: §2
+  applies_when:
+  - has_dependencies
+  check:
+    method: agent
+    evidence: repo
+    how: Read the post-checkout and post-merge stages of the hook configuration; pass when both reinstall dependencies when the lockfile changed and regenerate code when generator inputs changed (the codegen part applies only if the repo has code generation).
+  cadence: nightly
+  remediation: Add post-checkout and post-merge hooks that detect lockfile or generator-input changes and run the install and codegen commands.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: RELEASE_HOOKS_005
+- id: ENVIRONMENT_HOOKS_006
+  title: pre-commit finishes under 10 seconds
+  dimension: ENVIRONMENT
+  sub_dimension: HOOKS
+  maturity_level: 1
+  severity: low
+  statement: pre-commit completes in under 10 seconds.
+  rationale: Slow hooks get bypassed, which removes the feedback they were added to give.
+  source:
+    doc: release-discipline.md
+    section: §2
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Time the pre-commit stage against a typical small staged change on a warm cache; pass when wall-clock time is under 10 seconds.
+    tool_hint: time around the hook runner, e.g. time pre-commit run or time lefthook run pre-commit
+  cadence: pr
+  remediation: Limit pre-commit checks to changed files and move anything slower to pre-push or CI.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: RELEASE_HOOKS_006
+- id: ENVIRONMENT_HOOKS_007
+  title: CI re-runs every hook check
+  dimension: ENVIRONMENT
+  sub_dimension: HOOKS
+  maturity_level: 1
+  severity: high
+  statement: CI re-runs every hook check, so `--no-verify` cannot bypass them.
+  rationale: Hooks can be skipped locally, so a check that runs only in a hook is not enforced at all.
+  source:
+    doc: release-discipline.md
+    section: §2
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: List every check in the pre-commit, commit-msg, and pre-push hook configuration and match each to a job or step in the CI configuration that runs on pull requests; pass when no hook check is missing from CI.
+    tool_hint: Running the hook runner itself in CI, e.g. pre-commit run --all-files
+  cadence: nightly
+  remediation: Add a CI job that runs the same hook configuration over the whole change, plus the commit-message lint and tests.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: RELEASE_HOOKS_007
+- id: ENVIRONMENT_VERIFIABILITY_001
+  title: One command reaches a known state
+  dimension: ENVIRONMENT
+  sub_dimension: VERIFIABILITY
+  maturity_level: 1
+  severity: medium
+  statement: One command puts the app into a known, seeded state and is safe to run repeatedly.
+  rationale: Without a known starting state, no two verification runs mean the same thing.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Look for a seed or reset command; run it twice and confirm it succeeds both times.
+  cadence: nightly
+  remediation: Add an idempotent seed command to the standard dev commands.
+  exception_policy: allowlist
+  pack: base
+  tags:
+  - verification
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_VERIFIABILITY_002
+  title: Critical flows run by name
+  dimension: ENVIRONMENT
+  sub_dimension: VERIFIABILITY
+  maturity_level: 2
+  severity: high
+  statement: Each critical user flow can be exercised end to end by one named command that exits non-zero on failure.
+  rationale: An agent that must improvise a script each time verifies something different each time.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Compare the list of critical flows with the named verification commands; each flow needs one, and a deliberate failure must return non-zero.
+  cadence: nightly
+  remediation: Add one verification command per critical flow under a single entry point.
+  exception_policy: allowlist
+  pack: base
+  tags:
+  - verification
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_VERIFIABILITY_003
+  title: Verification commands are deterministic and explicit
+  dimension: ENVIRONMENT
+  sub_dimension: VERIFIABILITY
+  maturity_level: 2
+  severity: medium
+  statement: Verification commands give the same result for the same input and print what they did, not only whether they passed.
+  rationale: A check that flickers or says only 'ok' cannot be trusted or debugged.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Run each verification command twice from the seeded state and compare results; check the output names the steps performed.
+  cadence: nightly
+  remediation: Remove time, randomness, and network dependence from the commands and log each step.
+  exception_policy: allowlist
+  pack: base
+  tags:
+  - verification
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_VERIFIABILITY_004
+  title: Proof can be captured by command
+  dimension: ENVIRONMENT
+  sub_dimension: VERIFIABILITY
+  maturity_level: 2
+  severity: low
+  statement: A command captures proof of a flow (screenshot, recording, or measured output) in a form that can be attached to a PR.
+  rationale: If producing proof is manual, PRs arrive without it.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Look for a command that writes a screenshot, recording, or measurement file for a named flow or page.
+  cadence: nightly
+  remediation: Add a capture command to the verification entry point.
+  exception_policy: allowlist
+  pack: base
+  tags:
+  - verification
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_VERIFIABILITY_005
+  title: A feature map exists and is current
+  dimension: ENVIRONMENT
+  sub_dimension: VERIFIABILITY
+  maturity_level: 2
+  severity: medium
+  statement: A machine-readable feature map lists the app's features, how to reach each, its flows, and its invariants, and it changes in the same PR as the feature.
+  rationale: An agent that has to guess how to reach a feature tests the wrong thing.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that the feature map exists, parses, and covers the routes or entry points found in the code; sample recent feature PRs for a matching map change.
+  cadence: nightly
+  remediation: Create the feature map and add it to the PR checklist for feature changes.
+  exception_policy: allowlist
+  pack: base
+  tags:
+  - verification
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_VERIFIABILITY_006
+  title: Stated invariants are checked by a command
+  dimension: ENVIRONMENT
+  sub_dimension: VERIFIABILITY
+  maturity_level: 2
+  severity: high
+  statement: Every invariant listed in the feature map is asserted by a test or a check command.
+  rationale: An invariant that exists only in prose or a prompt is enforced by nothing.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: For each invariant in the feature map, find the test or check that asserts it.
+  cadence: nightly
+  remediation: Add an assertion for each unchecked invariant to the check command.
+  exception_policy: allowlist
+  pack: base
+  tags:
+  - verification
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_VERIFIABILITY_007
+  title: Destructive verification targets only disposable environments
+  dimension: ENVIRONMENT
+  sub_dimension: VERIFIABILITY
+  maturity_level: 1
+  severity: high
+  statement: Seeding, fuzzing, and any other verification that writes data can only target a disposable environment, never production.
+  rationale: A verification run does real work against whatever it is pointed at.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that seed, reset, and fuzz commands refuse to run against production configuration.
+  cadence: nightly
+  remediation: Make the commands check the target environment and abort unless it is marked disposable.
+  exception_policy: none
+  pack: base
+  tags:
+  - verification
+  status: proposed
+  since: 0.4.0
+- id: ENVIRONMENT_ONBOARDING_001
+  title: Day-one PR, time measured
+  dimension: ENVIRONMENT
+  sub_dimension: ONBOARDING
+  maturity_level: 2
+  severity: low
+  statement: A new engineer can open a PR on day one; time to first PR is measured.
+  rationale: Time to first PR is the direct measure of whether setup and docs actually work for a newcomer.
+  source:
+    doc: ownership-and-docs.md
+    section: §5
+  applies_when: []
+  check:
+    method: attestation
+    evidence: human
+    how: Ask for or look for the team's record of time to first PR for recent joiners (onboarding tracker or metric); pass if it is tracked and recent joiners opened a PR on their first day, and report unknown if no record is available.
+  cadence: quarterly
+  remediation: Record time to first PR for each new joiner and fix the setup or docs problems they report.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: DOCS_ONBOARDING_004
+- id: ENVIRONMENT_ONBOARDING_002
+  title: CONTRIBUTING.md covers the workflow
+  dimension: ENVIRONMENT
+  sub_dimension: ONBOARDING
+  maturity_level: 1
+  severity: low
+  statement: '`CONTRIBUTING.md` explains branching, commit format, review process, and links the discipline docs.'
+  rationale: Contributors need one place that says how changes are expected to be made.
+  source:
+    doc: ownership-and-docs.md
+    section: §5
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read CONTRIBUTING.md; pass if it covers the branching model, commit message format, and review process and links to the discipline documents.
+  cadence: nightly
+  remediation: Add the missing sections and links to CONTRIBUTING.md.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: DOCS_ONBOARDING_006
+- id: ENVIRONMENT_AGENT_INSTRUCTIONS_001
+  title: Agent instruction file at repo root
+  dimension: ENVIRONMENT
+  sub_dimension: AGENT_INSTRUCTIONS
+  maturity_level: 1
+  severity: medium
+  statement: The repo root has a checked-in `AGENTS.md` and/or `CLAUDE.md`.
+  rationale: Agents work from written context, and without an instruction file they guess the project's commands and conventions.
+  source:
+    doc: ai-assisted-development.md
+    section: §1
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: tool
+    evidence: repo
+    how: Check that AGENTS.md or CLAUDE.md exists at the repository root, is tracked by git, and is not empty. Pass if at least one does.
+    tool_hint: File-existence check in CI
+  cadence: pr
+  remediation: Add an AGENTS.md at the repo root starting from the skeleton in AI_ASSISTED_DEVELOPMENT.md §1.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: AI_INSTRUCTIONS_001
+- id: ENVIRONMENT_AGENT_INSTRUCTIONS_002
+  title: Instruction file links all discipline docs
+  dimension: ENVIRONMENT
+  sub_dimension: AGENT_INSTRUCTIONS
+  maturity_level: 1
+  severity: medium
+  statement: The instruction file links to all discipline docs.
+  rationale: The discipline docs are the rules agents are expected to follow, and an agent only reads the ones it is pointed to.
+  source:
+    doc: ai-assisted-development.md
+    section: §1
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: tool
+    evidence: repo
+    how: Parse the links in the root instruction file and check for OBJECTIVE_QUALITY, TESTING_PHILOSOPHY, RELEASE_DISCIPLINE, DESIGN_DISCIPLINE, OPERATIONAL_READINESS, UI_DISCIPLINE, and OWNERSHIP_AND_DOCS. Pass if every one is linked and every link resolves.
+    tool_hint: Markdown link checker plus a required-links list
+  cadence: pr
+  remediation: Add a "Read first" section to the instruction file that links each discipline doc.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: AI_INSTRUCTIONS_002
+- id: ENVIRONMENT_AGENT_INSTRUCTIONS_003
+  title: Instruction file documents exact commands
+  dimension: ENVIRONMENT
+  sub_dimension: AGENT_INSTRUCTIONS
+  maturity_level: 1
+  severity: medium
+  statement: It documents the exact commands for setup, build, test, lint, format, and codegen.
+  rationale: An agent that has to guess the test or lint command either runs the wrong one or skips verification.
+  source:
+    doc: ai-assisted-development.md
+    section: §1
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Read the instruction file for a literal command for each of setup, build, test, lint, format, and codegen, and confirm each command's target exists in the Makefile, package scripts, or task runner. Pass if all are present and valid; codegen may be omitted when the repo generates no code.
+  cadence: nightly
+  remediation: Add a Commands section listing one copy-pasteable command per task.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: AI_INSTRUCTIONS_003
+- id: ENVIRONMENT_AGENT_INSTRUCTIONS_004
+  title: Instruction file requires glossary terms
+  dimension: ENVIRONMENT
+  sub_dimension: AGENT_INSTRUCTIONS
+  maturity_level: 2
+  severity: low
+  statement: It points to `GLOSSARY.yaml` and requires glossary terms.
+  rationale: Agents produce plausible synonyms by default, so they keep to the domain vocabulary only when told where it is and that it is mandatory.
+  source:
+    doc: ai-assisted-development.md
+    section: §1
+  applies_when:
+  - uses_ai_agents
+  - has_domain_model
+  check:
+    method: agent
+    evidence: repo
+    how: Read the instruction file for a reference to GLOSSARY.yaml and a statement that glossary terms must be used and banned synonyms avoided. Pass if both are present and the referenced file exists.
+  cadence: nightly
+  remediation: Add a line to the instruction file pointing to GLOSSARY.yaml and telling agents to use its terms and never its banned synonyms.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: AI_INSTRUCTIONS_004
+- id: ENVIRONMENT_AGENT_INSTRUCTIONS_005
+  title: Instruction file links architecture and ADRs
+  dimension: ENVIRONMENT
+  sub_dimension: AGENT_INSTRUCTIONS
+  maturity_level: 2
+  severity: low
+  statement: It links to `docs/architecture/` and `docs/adr/`.
+  rationale: An agent that has not seen the recorded decisions will contradict them or re-solve problems that are already settled.
+  source:
+    doc: ai-assisted-development.md
+    section: §1
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: tool
+    evidence: repo
+    how: Check that the instruction file references docs/architecture/ and docs/adr/ and that both paths exist in the repo. Pass if both are referenced and present.
+    tool_hint: Markdown link checker plus a required-links list
+  cadence: pr
+  remediation: Add links to docs/architecture/ and docs/adr/ with a note that accepted ADRs must not be contradicted without proposing a new one.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: AI_INSTRUCTIONS_005
+- id: ENVIRONMENT_AGENT_INSTRUCTIONS_006
+  title: Instruction file states agent prohibitions
+  dimension: ENVIRONMENT
+  sub_dimension: AGENT_INSTRUCTIONS
+  maturity_level: 1
+  severity: high
+  statement: It states what agents must never do.
+  rationale: Agents do whatever completes the task unless the limits are written down, including disabling checks and touching secrets.
+  source:
+    doc: ai-assisted-development.md
+    section: §1
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Read the instruction file for an explicit list of prohibitions. Pass if it covers at least pushing to protected branches or force-pushing, disabling tests, lint rules, or type checks to make CI pass, adding dependencies without justification, and touching secrets or production config.
+  cadence: nightly
+  remediation: Add a Never section listing the prohibited actions from AI_ASSISTED_DEVELOPMENT.md §4.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: AI_INSTRUCTIONS_006
+- id: ENVIRONMENT_AGENT_INSTRUCTIONS_007
+  title: Instruction file short, owned, kept current
+  dimension: ENVIRONMENT
+  sub_dimension: AGENT_INSTRUCTIONS
+  maturity_level: 2
+  severity: medium
+  statement: It is short, owned in CODEOWNERS, and reviewed when tooling or conventions change.
+  rationale: A long or stale instruction file gets ignored or followed wrongly, and a file with no owner goes stale.
+  source:
+    doc: ai-assisted-development.md
+    section: §1
+  applies_when:
+  - uses_ai_agents
+  check:
+    method: agent
+    evidence: repo
+    how: Check that CODEOWNERS has an entry covering the instruction file, that the file is concise (roughly under 200 lines, with detail linked rather than inlined), and that its commands still match the current build config and its last change is not older than the last change to the build or lint tooling. Pass if all three hold.
+  cadence: nightly
+  remediation: Add the instruction file to CODEOWNERS, cut it down to links and commands, and update it in the same PR as any tooling or convention change.
+  exception_policy: allowlist
+  pack: ai
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: AI_INSTRUCTIONS_007

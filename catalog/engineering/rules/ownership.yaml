@@ -27,7 +27,7 @@ rules:
   corrective_action: Add CODEOWNERS rules for the unowned paths and a CI job that fails when any path has no owner.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §1
   references:
   - work: Conway's Law
@@ -63,7 +63,7 @@ rules:
   corrective_action: Replace individual owners with the team handle and keep individuals only as additional contacts.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §1
   references:
   - work: Conway's Law
@@ -100,7 +100,7 @@ rules:
   corrective_action: Add a second active member to each undersized group or merge it into a larger owning team.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §1
   references:
   - work: Conway's Law
@@ -138,7 +138,7 @@ rules:
   corrective_action: Enable the require-review-from-code-owners setting on the default and release branches.
   waiver_policy: not_waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §1
   references:
   - work: Conway's Law
@@ -176,7 +176,7 @@ rules:
     their paths.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §1
   references:
   - work: Conway's Law
@@ -213,7 +213,7 @@ rules:
   corrective_action: Add explicit CODEOWNERS rules assigning each sensitive path to the group accountable for it.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §1
   references:
   - work: Conway's Law
@@ -250,7 +250,7 @@ rules:
   corrective_action: Add a catalog-info.yaml at the root of each service that lacks one.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §2
   references:
   - work: Don't Make Me Think
@@ -299,7 +299,7 @@ rules:
   corrective_action: Fill in the missing fields in the catalog entry.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §2
   references:
   - work: Don't Make Me Think
@@ -349,7 +349,7 @@ rules:
   corrective_action: Add a CI job that validates every catalog file against the catalog schema.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §2
   references:
   - work: Don't Make Me Think
@@ -397,7 +397,7 @@ rules:
   corrective_action: File a tech-debt issue for each untracked TODO and reference the issue number in the comment.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -434,7 +434,7 @@ rules:
   corrective_action: Add a tech-debt issue template with the four fields and complete them on existing items.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -471,7 +471,7 @@ rules:
     as features.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -507,7 +507,7 @@ rules:
     plan each cycle against it.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -543,7 +543,7 @@ rules:
   corrective_action: File a tech-debt issue for each exception entry and record the issue reference in the entry.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -580,7 +580,7 @@ rules:
   corrective_action: Add a scheduled job that records the three numbers and publishes them on a team dashboard.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -617,7 +617,7 @@ rules:
     owner.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §9
   references:
   - work: Don't Make Me Think
@@ -667,7 +667,7 @@ rules:
     date.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §8
   references:
   - work: Software Engineering at Google
@@ -704,7 +704,7 @@ rules:
   corrective_action: Add the deprecation annotation with a message naming the replacement to each deprecated API.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §8
   references:
   - work: Software Engineering at Google
@@ -743,7 +743,7 @@ rules:
     removal date.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §8
   references:
   - work: Software Engineering at Google
@@ -781,7 +781,7 @@ rules:
     issue.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §8
   references:
   - work: Software Engineering at Google

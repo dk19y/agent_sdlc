@@ -37,9 +37,9 @@ func TestFrontmatter(t *testing.T) {
 
 // The vault fixture is upload-good.md with its glossary moved into term notes.
 func TestVaultSpecIsClean(t *testing.T) {
-	d := fixture(t, filepath.Join("vault", "Upload files.md"))
+	d := fixture(t, filepath.Join("vault", "upload-files.md"))
 	if n := len(d.Glossary.Terms); n != 8 {
-		t.Fatalf("read %d term notes, want 8 (Upload PRD.md has no kind and is not a term)", n)
+		t.Fatalf("read %d term notes, want 8 (upload-prd.md has no kind and is not a term)", n)
 	}
 	if got, want := d.Requirements[1].Text, "If the Upload's size exceeds 10 MB, then the Web App shall reject the file with status 413."; got != want {
 		t.Errorf("REQ-2 = %q, want %q", got, want)
@@ -57,7 +57,7 @@ func TestVaultSpecIsClean(t *testing.T) {
 }
 
 func TestVaultBadSpecFindings(t *testing.T) {
-	d := fixture(t, filepath.Join("vault-bad", "Upload files.md"))
+	d := fixture(t, filepath.Join("vault-bad", "upload-files.md"))
 	want := []string{
 		":9:GLOSS-09",          // [[Queue]] is no term
 		":10:GLOSS-02",         // [[Upload|document]] shows a word that is not an alias

@@ -2,7 +2,7 @@
 
 Usage: python3 tools/similar.py "Every outbound request sets a timeout"
 
-Step 3 of the intake ladder (INTAKE.md): before adding a rule, read what is already there.
+Step 3 of the intake ladder (intake.md): before adding a rule, read what is already there.
 The match is lexical (TF-IDF over each rule's title, statement, and rationale), so it gives
 a shortlist to read, not a verdict.
 """
@@ -35,10 +35,10 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     proposal = " ".join(sys.argv[1:])
-    tree = yaml.safe_load((ROOT / "rules" / "DIMENSIONS.yaml").read_text())["dimensions"]
+    tree = yaml.safe_load((ROOT / "rules" / "dimensions.yaml").read_text())["dimensions"]
     rules = []
     for dim in tree:
-        rules += yaml.safe_load((ROOT / "rules" / f"{dim}.yaml").read_text())["rules"]
+        rules += yaml.safe_load((ROOT / "rules" / f"{dim.lower()}.yaml").read_text())["rules"]
 
     docs = [tokens(f"{r['title']} {r['statement']} {r['rationale']}") for r in rules]
     frequency = Counter(w for doc in docs for w in set(doc))

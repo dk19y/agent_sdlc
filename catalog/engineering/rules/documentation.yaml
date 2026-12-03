@@ -27,7 +27,7 @@ rules:
   corrective_action: Move engineering docs from wikis and external tools into Markdown files in the repo.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §3
   references:
   - work: Don't Make Me Think
@@ -61,7 +61,7 @@ rules:
   corrective_action: Create the missing standard files and move existing docs into the standard docs subfolders.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §3
   references:
   - work: Don't Make Me Think
@@ -96,7 +96,7 @@ rules:
   corrective_action: Add the missing sections to each README from a shared README template.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §3
   references:
   - work: Don't Make Me Think
@@ -127,7 +127,7 @@ rules:
   corrective_action: Classify each doc by type, split the mixed ones, and place them under the matching folder.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §3
   references:
   - work: Don't Make Me Think
@@ -161,7 +161,7 @@ rules:
   corrective_action: Generate the reference from IDL or code in the build and delete the hand-written copies.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §3
   references:
   - work: Don't Make Me Think
@@ -194,7 +194,7 @@ rules:
     the same PR.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §3
   references:
   - work: Don't Make Me Think
@@ -226,7 +226,7 @@ rules:
   corrective_action: Add a link checker over all Markdown files to CI.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §3
   references:
   - work: Don't Make Me Think
@@ -259,7 +259,7 @@ rules:
   corrective_action: Add Markdown lint, spell check, and a glossary banned-synonym check to the docs CI job.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §3
   references:
   - work: Don't Make Me Think
@@ -293,7 +293,7 @@ rules:
     or deletion.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §3
   references:
   - work: Don't Make Me Think
@@ -324,7 +324,7 @@ rules:
   corrective_action: Add the docs, ADR, and dependency line to the pull request template.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §9
   references:
   - work: Don't Make Me Think
@@ -373,7 +373,7 @@ rules:
   corrective_action: Add C4 context and container diagrams to docs/architecture.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §4
   references:
   - work: Domain-Driven Design
@@ -404,7 +404,7 @@ rules:
   corrective_action: Add a C4 component diagram for each complex container.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §4
   references:
   - work: Domain-Driven Design
@@ -436,7 +436,7 @@ rules:
   corrective_action: Rewrite image-only or externally hosted diagrams in a diagram-as-code format under docs/architecture.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §4
   references:
   - work: Domain-Driven Design
@@ -469,7 +469,7 @@ rules:
   corrective_action: Rename diagram elements to glossary terms and update the diagrams to match the current architecture.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §4
   references:
   - work: Domain-Driven Design
@@ -504,7 +504,7 @@ rules:
     and the translations between them.
   waiver_policy: waivable
   source:
-    doc: FOUNDATIONS.md
+    doc: foundations.md
     section: §5
   references: []
 - identifier: each-design-artifact-links-to-its-predecessor
@@ -535,7 +535,7 @@ rules:
   corrective_action: Add a Links entry to each artifact's metadata pointing at the artifact it derives from.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §1
   references:
   - work: A Philosophy of Software Design
@@ -601,7 +601,7 @@ rules:
   corrective_action: 'Add a required design-link field to the PR template that accepts a link or "N/A: <reason>".'
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §1
   references:
   - work: A Philosophy of Software Design
@@ -670,7 +670,7 @@ rules:
     and fails without a linked design doc or ADR.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §9
   references:
   - work: A Philosophy of Software Design

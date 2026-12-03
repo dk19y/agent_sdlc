@@ -1,0 +1,174 @@
+# tags.yaml
+#
+# What a system is composed of, beyond its tier and its autonomy level.
+#
+# status: draft, 2026-11-23. Not yet approved by the owner.
+#
+# The model has two fixed dimensions and one open one:
+#   tier      how much is at stake                maturity-matrix.md
+#   autonomy  how much a person watches           the rule "Every agent lane has a named autonomy level"
+#   tags      everything else true of the system  this file
+#
+# A tag must be defined here before it is used. A tag can:
+#   packs, facts  switch on the rules of a pack, or make an `applies_when` fact true (rule-schema.md §3, §5)
+#   implies       turn on other tags
+#   min_tier      set the lowest tier the system may declare
+#   standard      name an outside standard that applies; its text is not restated here
+#   brings        from a tier, require a thing (a document in documents.yaml), a declared gate
+#                 before merge or release, or an observer
+# Every `brings` line names its source. "owner" means the owner said it on that date and no
+# rule states it yet. A tag with nothing under `brings` has no requirements written yet.
+
+groups:
+  system: {name: System, asks: "What is it?"}
+  data:   {name: Data, asks: "What data does it touch?"}
+  demand: {name: Demands, asks: "What must it be provably good at?"}
+
+tags:
+  user-interface:
+    group: system
+    name: User interface
+    icon: app-window
+    means: A person sees and uses it.
+    packs: [ui]
+    facts: [has_ui]
+    brings:
+      - {from: 2, thing: prd, source: DESIGN_REQUIRED_ARTIFACTS_001}
+      - {from: 2, thing: mocks, source: DESIGN_REQUIRED_ARTIFACTS_001}
+      - {from: 2, thing: design_doc, when: if it takes more than a week, source: DESIGN_REQUIRED_ARTIFACTS_001}
+
+  web-app:
+    group: system
+    name: Web app
+    icon: globe
+    means: Its interface is delivered in a browser.
+    implies: [user-interface]
+    packs: [web]
+
+  mobile-app:
+    group: system
+    name: Mobile app
+    icon: smartphone
+    means: Its interface is an app on a phone or tablet, shipped through a store.
+    implies: [user-interface]
+
+  desktop-app:
+    group: system
+    name: Desktop app
+    icon: monitor
+    means: Its interface is an app installed on a computer.
+    implies: [user-interface]
+
+  service:
+    group: system
+    name: Service
+    icon: server
+    means: It is deployed and serves requests or runs jobs in production.
+    packs: [service]
+    facts: [is_service]
+    brings:
+      - {from: 2, thing: prd, source: DESIGN_REQUIRED_ARTIFACTS_002}
+      - {from: 2, thing: design_doc, source: DESIGN_REQUIRED_ARTIFACTS_002}
+      - {from: 2, thing: adr, source: DESIGN_REQUIRED_ARTIFACTS_002}
+      - {from: 2, thing: api_review, source: DESIGN_REQUIRED_ARTIFACTS_002}
+      - {from: 2, thing: threat_model, source: DESIGN_REQUIRED_ARTIFACTS_002}
+      - {from: 2, thing: load_test_report, source: "OPERATIONS_READINESS_002; owner, 2026-11-23"}
+
+  library:
+    group: system
+    name: Library or API
+    icon: package
+    means: Other people's code calls it through a public interface.
+    facts: [has_public_api]
+    brings:
+      - {from: 2, thing: design_doc, source: DESIGN_REQUIRED_ARTIFACTS_003}
+      - {from: 2, thing: api_review, source: DESIGN_REQUIRED_ARTIFACTS_003}
+
+  device:
+    group: system
+    name: Device
+    icon: cpu
+    means: It runs inside a device, where an update is hard or impossible.
+
+  datastore:
+    group: data
+    name: Datastore
+    icon: database
+    means: It owns persistent data or a schema.
+    facts: [has_datastore]
+    brings:
+      - {from: 1, thing: correctness_proof, source: "owner, 2026-11-23"}
+      - {from: 2, thing: design_doc, source: DESIGN_REQUIRED_ARTIFACTS_005}
+
+  personal-data:
+    group: data
+    name: Personal data
+    icon: user
+    means: It holds personal or customer data.
+    facts: [handles_sensitive_data]
+    min_tier: 2           # maturity-matrix.md §3, "What data does it touch?"
+    brings:
+      - {from: 2, thing: threat_model, source: DESIGN_REQUIRED_ARTIFACTS_005}
+
+  financial-data:
+    group: data
+    name: Financial data
+    icon: banknote
+    means: It stores or moves money, balances or payment details.
+    facts: [handles_sensitive_data]
+    min_tier: 3           # maturity-matrix.md §3, "Regulated data (financial, health, and similar)"
+    brings:
+      - {from: 2, gate: Every change to money or a balance is written to an audit log., at: release, source: "owner, 2026-11-23"}
+      - {from: 2, observer: compliance, source: "owner, 2026-11-23"}
+
+  health-data:
+    group: data
+    name: Health data
+    icon: heart-pulse
+    means: It stores or processes a person's health information.
+    implies: [personal-data]
+    facts: [handles_sensitive_data]
+    min_tier: 3           # maturity-matrix.md §3, "Regulated data (financial, health, and similar)"
+    standard: HIPAA
+    brings:
+      - {from: 2, gate: The evidence HIPAA asks for is on record., at: release, source: "owner, 2026-11-23"}
+      - {from: 2, observer: compliance, source: "owner, 2026-11-23"}
+
+  correctness:
+    group: demand
+    name: Correctness
+    icon: check-check
+    means: Its invariants must be proven, not only tested.
+    facts: [has_formal_proofs]
+    brings:
+      - {from: 1, thing: correctness_proof, source: "owner, 2026-11-23"}
+
+  concurrency:
+    group: demand
+    name: Concurrency
+    icon: split
+    means: It has shared state touched by more than one thing at once.
+    facts: [is_concurrent]
+
+  latency:
+    group: demand
+    name: Latency
+    icon: timer
+    means: It has stated latency, throughput or resource requirements.
+    facts: [is_performance_sensitive]
+    brings:
+      - {from: 2, thing: load_test_report, source: "owner, 2026-11-23"}
+
+  scale:
+    group: demand
+    name: Scale
+    icon: trending-up
+    means: It must hold as load or data grows by an order of magnitude.
+    brings:
+      - {from: 2, thing: load_test_report, source: "owner, 2026-11-23"}
+
+  availability:
+    group: demand
+    name: Availability
+    icon: activity
+    means: It has a stated uptime it must meet.

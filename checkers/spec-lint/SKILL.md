@@ -5,7 +5,7 @@ description: Lint a SPEC.md, standalone or in a vault of linked term notes — d
 
 # /spec-lint — Lint a spec
 
-Rules and the two document shapes (v0, and a spec in a vault whose notes are its glossary): `/Users/dhana/agent_sdlc/checkers/spec-lint/RULES.md`. The steps are the same for both; give the spec file, not the folder.
+Rules and the two document shapes (v0, and a spec in a vault whose notes are its glossary): `/Users/dhana/agent_sdlc/checkers/spec-lint/rules.md`. The steps are the same for both; give the spec file, not the folder.
 
 ## Steps
 

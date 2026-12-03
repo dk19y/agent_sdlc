@@ -31,7 +31,7 @@ rules:
   corrective_action: Add a setup target that chains toolchain install, dependency install, hook install, and codegen.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -66,7 +66,7 @@ rules:
   corrective_action: Add a toolchain version file that pins every runtime and build tool the project uses.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -212,7 +212,7 @@ rules:
   corrective_action: Add dev, test, and lint targets that use only the pinned toolchain and repo-local configuration.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -247,7 +247,7 @@ rules:
   corrective_action: Change the CI steps to call the same make targets or scripts that developers run locally.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -309,7 +309,7 @@ rules:
     step.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §2
   references:
   - work: Software Engineering at Google
@@ -343,7 +343,7 @@ rules:
   corrective_action: Add the missing checks to the pre-commit stage of the hook configuration.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §2
   references:
   - work: Software Engineering at Google
@@ -377,7 +377,7 @@ rules:
   corrective_action: Add a commit-msg hook that runs a commit linter configured with all three rules.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §2
   references:
   - work: Software Engineering at Google
@@ -412,7 +412,7 @@ rules:
     diff check.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §2
   references:
   - work: Software Engineering at Google
@@ -449,7 +449,7 @@ rules:
     run the install and codegen commands.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §2
   references:
   - work: Software Engineering at Google
@@ -483,7 +483,7 @@ rules:
   corrective_action: Limit pre-commit checks to changed files and move anything slower to pre-push or CI.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §2
   references:
   - work: Software Engineering at Google
@@ -519,7 +519,7 @@ rules:
     lint and tests.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §2
   references:
   - work: Software Engineering at Google
@@ -756,7 +756,7 @@ rules:
   corrective_action: Record time to first PR for each new joiner and fix the setup or docs problems they report.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -789,7 +789,7 @@ rules:
   corrective_action: Add the missing sections and links to CONTRIBUTING.md.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -826,7 +826,7 @@ rules:
     §1.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §1
   references: []
 - identifier: instruction-file-links-all-discipline-docs
@@ -859,7 +859,7 @@ rules:
   corrective_action: Add a "Read first" section to the instruction file that links each discipline doc.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §1
   references: []
 - identifier: instruction-file-documents-exact-commands
@@ -890,7 +890,7 @@ rules:
   corrective_action: Add a Commands section listing one copy-pasteable command per task.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §1
   references: []
 - identifier: instruction-file-requires-glossary-terms
@@ -923,7 +923,7 @@ rules:
     terms and never its banned synonyms.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §1
   references: []
 - identifier: instruction-file-links-architecture-and-adrs
@@ -956,7 +956,7 @@ rules:
     without proposing a new one.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §1
   references: []
 - identifier: instruction-file-states-agent-prohibitions
@@ -988,7 +988,7 @@ rules:
   corrective_action: Add a Never section listing the prohibited actions from AI_ASSISTED_DEVELOPMENT.md §4.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §1
   references: []
 - identifier: instruction-file-short-owned-kept-current
@@ -1021,6 +1021,6 @@ rules:
     the same PR as any tooling or convention change.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §1
   references: []

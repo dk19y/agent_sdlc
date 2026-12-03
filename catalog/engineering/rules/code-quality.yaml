@@ -31,7 +31,7 @@ rules:
     and engineering review the terms.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §1
   references:
   - work: Domain-Driven Design
@@ -75,7 +75,7 @@ rules:
     if the banned word is in fact a distinct concept.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §1
   references:
   - work: Domain-Driven Design
@@ -117,7 +117,7 @@ rules:
     terms.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §1
   references:
   - work: Domain-Driven Design
@@ -162,7 +162,7 @@ rules:
     through review.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §1
   references:
   - work: Domain-Driven Design
@@ -206,7 +206,7 @@ rules:
     suffix to the glossary if a legitimate one is missing.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §1
   references:
   - work: Domain-Driven Design
@@ -249,7 +249,7 @@ rules:
     if they are real domain concepts.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §1
   references:
   - work: Domain-Driven Design
@@ -292,7 +292,7 @@ rules:
   corrective_action: Add the term and its definition to GLOSSARY.yaml in the same PR and request glossary review.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §1
   references:
   - work: Domain-Driven Design
@@ -337,7 +337,7 @@ rules:
     own glossary.
   waiver_policy: waivable
   source:
-    doc: FOUNDATIONS.md
+    doc: foundations.md
     section: §5
   references: []
 - identifier: public-boundaries-defined-in-an-idl
@@ -368,7 +368,7 @@ rules:
     against it.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -410,7 +410,7 @@ rules:
   corrective_action: Fix the reported IDL errors and add the compile step to CI so it cannot regress.
   waiver_policy: not_waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -453,7 +453,7 @@ rules:
   corrective_action: Regenerate from the IDL and commit the result, and never hand-edit generated files.
   waiver_policy: not_waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -496,7 +496,7 @@ rules:
   corrective_action: Revert the incompatible change or introduce it in a new API version and deprecate the old one.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -539,7 +539,7 @@ rules:
     without it.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -581,7 +581,7 @@ rules:
     modules tracked in the exceptions allowlist.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §3
   references:
   - work: Domain-Driven Design
@@ -619,7 +619,7 @@ rules:
     it cannot drop.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §3
   references:
   - work: Domain-Driven Design
@@ -655,7 +655,7 @@ rules:
   corrective_action: Replace the catch-all type with a concrete type, a generic, or a named union.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §3
   references:
   - work: Domain-Driven Design
@@ -694,7 +694,7 @@ rules:
     type error.
   waiver_policy: not_waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §3
   references:
   - work: Domain-Driven Design
@@ -734,7 +734,7 @@ rules:
     signatures.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §3
   references:
   - work: Domain-Driven Design
@@ -771,7 +771,7 @@ rules:
   corrective_action: Split the file along its responsibilities into smaller modules.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -807,7 +807,7 @@ rules:
   corrective_action: Extract the distinct steps of the function into named helper functions.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -845,7 +845,7 @@ rules:
     to remove paths.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -882,7 +882,7 @@ rules:
   corrective_action: Flatten nested conditionals and extract nested blocks into separate functions.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -919,7 +919,7 @@ rules:
   corrective_action: Group related parameters into a named options or request type.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -956,7 +956,7 @@ rules:
   corrective_action: Use guard clauses and early returns, or extract the inner block into its own function.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -992,7 +992,7 @@ rules:
   corrective_action: Extract the duplicated blocks into a shared function or module, starting with the largest clones.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -1030,7 +1030,7 @@ rules:
   corrective_action: Enable the linter's naming rule and rename the flagged identifiers.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1071,7 +1071,7 @@ rules:
   corrective_action: Rename short identifiers to a word that says what the value is.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1114,7 +1114,7 @@ rules:
     where they apply.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1156,7 +1156,7 @@ rules:
   corrective_action: Rename the identifier to say how it differs from the original, or delete the superseded version.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1198,7 +1198,7 @@ rules:
   corrective_action: Rename each boolean with a predicate prefix (for example active becomes isActive).
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1238,7 +1238,7 @@ rules:
   corrective_action: Fix or justify each warning and set the linter to fail on warnings in CI.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §6
   references:
   - work: A Philosophy of Software Design
@@ -1283,7 +1283,7 @@ rules:
     and CI.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §6
   references:
   - work: A Philosophy of Software Design
@@ -1329,7 +1329,7 @@ rules:
     behind an interface.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §6
   references:
   - work: A Philosophy of Software Design
@@ -1376,7 +1376,7 @@ rules:
     the imports that violate them.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §6
   references:
   - work: A Philosophy of Software Design
@@ -1423,7 +1423,7 @@ rules:
     and outputs.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §6
   references:
   - work: A Philosophy of Software Design
@@ -1468,7 +1468,7 @@ rules:
   corrective_action: Delete the unused code, since version control keeps it if it is ever needed again.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §6
   references:
   - work: A Philosophy of Software Design
@@ -1513,7 +1513,7 @@ rules:
     and delete the comment.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §6
   references:
   - work: A Philosophy of Software Design
@@ -1561,7 +1561,7 @@ rules:
     suppressions.
   waiver_policy: not_waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §6
   references:
   - work: A Philosophy of Software Design
@@ -1606,7 +1606,7 @@ rules:
     the tool configs read from it.
   waiver_policy: not_waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -1647,7 +1647,7 @@ rules:
   corrective_action: Add the missing reason and owner to each entry, or delete the entry and fix the violation.
   waiver_policy: not_waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -1690,7 +1690,7 @@ rules:
     each cycle.
   waiver_policy: not_waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -1733,7 +1733,7 @@ rules:
     and naming rules.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §8
   references:
   - work: A Philosophy of Software Design
@@ -1775,7 +1775,7 @@ rules:
     branch.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §8
   references:
   - work: A Philosophy of Software Design
@@ -1817,7 +1817,7 @@ rules:
     see the trend.
   waiver_policy: waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §8
   references:
   - work: A Philosophy of Software Design
@@ -1858,7 +1858,7 @@ rules:
     no manual override.
   waiver_policy: not_waivable
   source:
-    doc: OBJECTIVE_QUALITY.md
+    doc: objective-quality.md
     section: §8
   references:
   - work: A Philosophy of Software Design

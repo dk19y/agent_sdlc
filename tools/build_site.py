@@ -2,7 +2,7 @@
 """Build catalog/index.html, the standards page: for a tier and a kind of app, the things that
 are produced, the flow that produces them, who owns what, and the rules.
 
-Reads flow/DOCUMENTS.yaml, flow/TAGS.yaml and catalog/engineering (run build_catalog.py, then build_browser.py, first;
+Reads flow/documents.yaml, flow/tags.yaml and catalog/engineering (run build_catalog.py, then build_browser.py, first;
 the rules view is the catalog browser, carried inside this page). The instructions on
 the page are assembled by plain string templates from the tier, the kind of change, the autonomy
 level, the prescription level and the agent; no model is involved.
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog" / "engineering"
 OUT = ROOT / "catalog" / "index.html"
 
-# The flow has code for exactly these four autonomy levels; their wording is in DOCUMENTS.yaml.
+# The flow has code for exactly these four autonomy levels; their wording is in documents.yaml.
 LEVELS = ["investigate", "draft", "merge_on_green", "unattended"]
 
 # Rules quoted on the page, by their former identifier.
@@ -878,8 +878,8 @@ render();
 
 def main():
     facets = yaml.safe_load((CATALOG / "facets.yaml").read_text())["facets"]
-    source = yaml.safe_load((ROOT / "flow" / "DOCUMENTS.yaml").read_text())
-    registry = yaml.safe_load((ROOT / "flow" / "TAGS.yaml").read_text())
+    source = yaml.safe_load((ROOT / "flow" / "documents.yaml").read_text())
+    registry = yaml.safe_load((ROOT / "flow" / "tags.yaml").read_text())
     icons = {path.stem: re.search(r"<svg[^>]*>(.*)</svg>", path.read_text(), re.S).group(1).strip() for path in sorted((ROOT / "tools" / "icons").glob("*.svg"))}
     # A tag is used only if it is defined, and it may only point at things that exist.
     for key, tag in registry["tags"].items():
@@ -891,18 +891,18 @@ def main():
         problems += ["a line under brings with no thing, gate or observer" for b in tag.get("brings", []) if not any(k in b for k in ("thing", "gate", "observer"))]
         problems += [f"group {tag['group']}"] if tag["group"] not in registry["groups"] else []
         if problems:
-            raise SystemExit(f"TAGS.yaml, {key}: not defined: {problems}")
+            raise SystemExit(f"tags.yaml, {key}: not defined: {problems}")
     for key, doc in source["documents"].items():
         people = [doc["written_by"], doc["checked_by"]]
         problems = [f"role {w['role']}" for w in people if w["role"] not in source["roles"] and w["role"] != "any"]
         problems += [f"function {w['function']}" for w in people if w.get("function") and w["function"] not in source["functions"]]
         problems += [f"role {r}" for r in doc["goes_to"] if r not in source["roles"]]
         if problems:
-            raise SystemExit(f"DOCUMENTS.yaml, {key}: not defined: {problems}")
+            raise SystemExit(f"documents.yaml, {key}: not defined: {problems}")
     missing = [k for k in LEVELS if k not in source["autonomy"]] + [k for k in ("owner", "communicator", "bookkeeper", "builder", "reviewer", "observer") if k not in source["roles"]]
     missing += [f"icon {a['icon']}" for a in source["autonomy"].values() if a["icon"] not in icons]
     if missing:
-        raise SystemExit(f"DOCUMENTS.yaml: the flow needs these and they are not defined: {missing}")
+        raise SystemExit(f"documents.yaml: the flow needs these and they are not defined: {missing}")
     rules = []
     for path in sorted((CATALOG / "rules").glob("*.yaml")):
         rules += yaml.safe_load(path.read_text())["rules"]
@@ -921,7 +921,7 @@ def main():
         found = sorted((name for name in former if any(name.startswith(p) for p in prefixes)))
         unmatched = [p for p in prefixes if not any(name.startswith(p) for name in former)]
         if unmatched:
-            raise SystemExit(f"DOCUMENTS.yaml, {key}: no rule matches {unmatched}")
+            raise SystemExit(f"documents.yaml, {key}: no rule matches {unmatched}")
         docs[key] = {**doc, "rules": [{"title": former[n]["title"], "tier": tier(former[n])} for n in found]}
     rules = [r for r in rules if r["applicability"] != "meta"]
     at_gate = lambda r: r["verification_frequency"] in ("commit", "pr")

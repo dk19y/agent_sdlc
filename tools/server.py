@@ -653,8 +653,8 @@ class Store:
         return {r["id"] for r in rules} | {f"{d}_{s}" for d in tree for s in tree[d]["sub_dimensions"]}
 
     def matrix(self):
-        """Parse MATURITY_MATRIX.md into {pillar: [T0, T1, T2, T3]} cell descriptions."""
-        text, cells = next((self.root / "docs").rglob("MATURITY_MATRIX.md")).read_text(), {}
+        """Parse maturity-matrix.md into {pillar: [T0, T1, T2, T3]} cell descriptions."""
+        text, cells = next((self.root / "docs").rglob("maturity-matrix.md")).read_text(), {}
         for section in re.split(r"^### ", text, flags=re.M)[1:]:
             head = re.match(r"([A-Z_]+): ", section)
             rows = dict(re.findall(r"^\| \*\*T(\d)\*\* \| (.*) \|$", section.split("\n## ")[0], re.M))

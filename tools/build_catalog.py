@@ -2,7 +2,7 @@
 
 Usage: python3 tools/build_catalog.py   (run from the repository root)
 
-Reads rules/*.yaml, rules/DIMENSIONS.yaml, VERSION, and MATURITY_MATRIX.md, RULE_SCHEMA.md and FOUNDATIONS.md under docs/. Writes
+Reads rules/*.yaml, rules/dimensions.yaml, VERSION, and maturity-matrix.md, rule-schema.md and foundations.md under docs/. Writes
 catalog/engineering/rules/<discipline>.yaml, catalog/engineering/facets.yaml and a README. The source
 files are never changed. Every word of every rule is the source's own; this script only renames
 fields and a few values, takes each rule's identifier from its title, and derives one field (determinism)
@@ -32,10 +32,10 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "catalog" / "engineering"
 
 
-def doc(name):
-    """A document under docs/ as plain Markdown: each [[link]] reduced to its words."""
+def doc(name, words=True):
+    """A document under docs/ as plain Markdown: each [[link]] reduced to the words it shows, or to the note it names."""
     text = next((ROOT / "docs").rglob(name)).read_text()
-    return re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text)
+    return re.sub(r"\[\[([^\]|\\]+)(?:\\?\|([^\]]*))?\]\]", lambda m: m[2] if words and m[2] else m[1], text)
 
 # How judgement is derived. It is a first pass from fields the source already has, to be corrected by hand.
 DETERMINISM = [
@@ -48,7 +48,7 @@ WAIVER = {"none": "not_waivable", "allowlist": "waivable"}
 
 
 def foundations(text):
-    """The ideas FOUNDATIONS.md records: the work each comes from, and the discipline document and section it lands in."""
+    """The ideas foundations.md records: the work each comes from, and the discipline document and section it lands in."""
     ideas, work, author = [], None, None
     for line in text.split("\n"):
         if line.startswith("## 5."):
@@ -59,7 +59,7 @@ def foundations(text):
             idea, meaning, lands = [cell.strip() for cell in line.split("|")[1:4]]
             places = []
             for part in lands.split(","):
-                found = re.match(r"\s*([A-Z_]+)(?:\s+(§\d+))?", part)
+                found = re.match(r"\s*([a-z][a-z-]+)(?:\s+(§\d+))?", part)
                 if found:
                     places.append((found.group(1) + ".md", found.group(2)))
             ideas.append({"work": work.strip(), "author": author.strip(), "idea": idea.strip("*"), "meaning": meaning, "places": places})
@@ -188,14 +188,14 @@ def facets(tree, matrix, schema, rules):
 
 
 def main():
-    tree = yaml.safe_load((ROOT / "rules" / "DIMENSIONS.yaml").read_text())["dimensions"]
-    source = [rule for code in tree for rule in yaml.safe_load((ROOT / "rules" / f"{code}.yaml").read_text())["rules"]]
+    tree = yaml.safe_load((ROOT / "rules" / "dimensions.yaml").read_text())["dimensions"]
+    source = [rule for code in tree for rule in yaml.safe_load((ROOT / "rules" / f"{code.lower()}.yaml").read_text())["rules"]]
     names = {rule["id"]: slug(rule["title"]) for rule in source}
     clashes = {name for name in names.values() if list(names.values()).count(name) > 1}
     if clashes:
         raise SystemExit(f"two rules would share a name; retitle one: {sorted(clashes)}")
 
-    ideas = foundations(doc("FOUNDATIONS.md"))
+    ideas = foundations(doc("foundations.md", words=False))
     rules = [clean(rule, names, tree, ideas) for rule in source]
     version = (ROOT / "VERSION").read_text().strip()
     (OUT / "rules").mkdir(parents=True, exist_ok=True)
@@ -204,7 +204,7 @@ def main():
         subject = slug(d["name"])
         mine = [rule for rule in rules if rule["discipline"] == subject]
         (OUT / "rules" / f"{subject}.yaml").write_text(dump({"discipline": subject, "name": d["name"], "means": d["definition"], "rules": mine}))
-    (OUT / "facets.yaml").write_text(dump({"version": version, "facets": facets(tree, doc("MATURITY_MATRIX.md"), doc("RULE_SCHEMA.md"), rules)}))
+    (OUT / "facets.yaml").write_text(dump({"version": version, "facets": facets(tree, doc("maturity-matrix.md"), doc("rule-schema.md"), rules)}))
 
     counts = {name: sum(rule["determinism"] == name for rule in rules) for name, _ in DETERMINISM}
     (OUT / "README.md").write_text(f"""# Engineering standards, rule set {version}
@@ -221,7 +221,7 @@ A rule's `identifier` is taken from its title. Its old id is under `former_ident
 It has no written meaning yet.
 """)
     cited = sum(bool(rule["references"]) for rule in rules)
-    print(f"wrote {OUT} with {len(rules)} rules; determinism: {counts}; {cited} rules have a reference from FOUNDATIONS.md, {len(rules) - cited} have none")
+    print(f"wrote {OUT} with {len(rules)} rules; determinism: {counts}; {cited} rules have a reference from foundations.md, {len(rules) - cited} have none")
 
 
 if __name__ == "__main__":

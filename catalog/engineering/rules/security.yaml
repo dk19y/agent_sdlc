@@ -29,7 +29,7 @@ rules:
     and add a pre-commit secret scan.
   waiver_policy: not_waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §1
   references:
   - work: Tidy First?
@@ -63,7 +63,7 @@ rules:
     out of client code.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §8
   references:
   - work: The Design of Everyday Things
@@ -121,7 +121,7 @@ rules:
     two builds match.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §8
   references:
   - work: The Pragmatic Programmer
@@ -162,7 +162,7 @@ rules:
   corrective_action: Restrict publish credentials to the CI release pipeline and remove them from individual accounts.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §8
   references:
   - work: The Pragmatic Programmer
@@ -203,7 +203,7 @@ rules:
   corrective_action: Add a signing step to the release pipeline and document how consumers verify signatures.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §8
   references:
   - work: The Pragmatic Programmer
@@ -245,7 +245,7 @@ rules:
   corrective_action: Generate signed provenance in the hosted release pipeline and publish it with each artifact.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §8
   references:
   - work: The Pragmatic Programmer
@@ -287,7 +287,7 @@ rules:
   corrective_action: Add SBOM generation to the release pipeline and attach the result to every release.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §8
   references:
   - work: The Pragmatic Programmer
@@ -328,7 +328,7 @@ rules:
   corrective_action: Upgrade or replace the affected dependencies and add the scan as a required CI check.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §8
   references:
   - work: The Pragmatic Programmer
@@ -370,7 +370,7 @@ rules:
     that lack one.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §6
   references:
   - work: Software Engineering at Google
@@ -404,7 +404,7 @@ rules:
     it.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §6
   references:
   - work: Software Engineering at Google
@@ -438,7 +438,7 @@ rules:
   corrective_action: Add a dependency health check to the PR process and record its result in the PR.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §6
   references:
   - work: Software Engineering at Google
@@ -473,7 +473,7 @@ rules:
     of the update PRs.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §6
   references:
   - work: Software Engineering at Google
@@ -506,7 +506,7 @@ rules:
   corrective_action: Add an unused-dependency check to CI and remove the dependencies it reports.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §6
   references:
   - work: Software Engineering at Google
@@ -538,7 +538,7 @@ rules:
   corrective_action: Replace trivial dependencies with standard-library calls or a small local function.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §6
   references:
   - work: Software Engineering at Google
@@ -571,7 +571,7 @@ rules:
     reference and update procedure.
   waiver_policy: waivable
   source:
-    doc: OWNERSHIP_AND_DOCS.md
+    doc: ownership-and-docs.md
     section: §6
   references:
   - work: Software Engineering at Google
@@ -606,7 +606,7 @@ rules:
   corrective_action: Align all modules on one version through a shared version catalog or workspace-level constraint.
   waiver_policy: waivable
   source:
-    doc: FOUNDATIONS.md
+    doc: foundations.md
     section: §5
   references: []
 - identifier: lockfiles-committed-and-dependencies-pinned
@@ -636,7 +636,7 @@ rules:
   corrective_action: Commit the lockfiles, switch CI to frozen installs, and pin images and actions by digest.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §8
   references:
   - work: The Pragmatic Programmer
@@ -678,7 +678,7 @@ rules:
     and link it from the design doc.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §8
   references:
   - work: A Philosophy of Software Design
@@ -742,7 +742,7 @@ rules:
   corrective_action: Add an assets list and a data-flow diagram with marked trust boundaries to the threat model.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §8
   references:
   - work: A Philosophy of Software Design
@@ -805,7 +805,7 @@ rules:
   corrective_action: Go through each trust boundary against the six STRIDE categories and record the threats found.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §8
   references:
   - work: A Philosophy of Software Design
@@ -868,7 +868,7 @@ rules:
   corrective_action: Add a mitigation to each open threat, or record it as an accepted risk with a named owner.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §8
   references:
   - work: A Philosophy of Software Design
@@ -933,7 +933,7 @@ rules:
     set.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §8
   references:
   - work: A Philosophy of Software Design
@@ -1000,7 +1000,7 @@ rules:
     affected logs.
   waiver_policy: not_waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §3
   references:
   - work: The Design of Everyday Things
@@ -1043,7 +1043,7 @@ rules:
     pipeline.
   waiver_policy: not_waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §9
   references:
   - work: The Design of Everyday Things
@@ -1085,7 +1085,7 @@ rules:
     or sending events.
   waiver_policy: not_waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §8
   references:
   - work: The Design of Everyday Things
@@ -1143,7 +1143,7 @@ rules:
     one shared wrapper component.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §8
   references:
   - work: The Design of Everyday Things
@@ -1201,7 +1201,7 @@ rules:
     or give them nonces.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §8
   references:
   - work: The Design of Everyday Things

@@ -28,7 +28,7 @@ rules:
   corrective_action: Add unit tests for the untested modules, starting with the ones that hold the most logic.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -62,7 +62,7 @@ rules:
     collaborators.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -94,7 +94,7 @@ rules:
   corrective_action: Write an end-to-end test for each primary workflow that lacks one.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -126,7 +126,7 @@ rules:
     fixes that lack one.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -158,7 +158,7 @@ rules:
   corrective_action: Add test cases for minimum, maximum, empty, and invalid inputs to each input-handling function.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -191,7 +191,7 @@ rules:
   corrective_action: Add property-based tests for round-trip, idempotence, and ordering invariants of the core logic.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -225,7 +225,7 @@ rules:
     on any difference.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -257,7 +257,7 @@ rules:
     and add tests asserting them.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -291,7 +291,7 @@ rules:
     against both.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -324,7 +324,7 @@ rules:
     corpus.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -357,7 +357,7 @@ rules:
   corrective_action: Configure a mutation-testing tool on the core modules and strengthen tests where mutants survive.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -390,7 +390,7 @@ rules:
     update command.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -422,7 +422,7 @@ rules:
     results.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -455,7 +455,7 @@ rules:
   corrective_action: Add tests that force each error condition and assert the returned error, state, and cleanup.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §1
   references:
   - work: Working Effectively with Legacy Code
@@ -488,7 +488,7 @@ rules:
     entry point.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §2
   references:
   - work: Working Effectively with Legacy Code
@@ -520,7 +520,7 @@ rules:
     seams.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §2
   references:
   - work: Working Effectively with Legacy Code
@@ -551,7 +551,7 @@ rules:
   corrective_action: Move test data setup into fixtures or factories that create and tear down state for each test.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §2
   references:
   - work: Working Effectively with Legacy Code
@@ -584,7 +584,7 @@ rules:
     and randomness explicitly.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §2
   references:
   - work: Working Effectively with Legacy Code
@@ -617,7 +617,7 @@ rules:
     that consumes them.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §2
   references:
   - work: Working Effectively with Legacy Code
@@ -651,7 +651,7 @@ rules:
     operation in turn.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §3
   references:
   - work: Designing Data-Intensive Applications
@@ -684,7 +684,7 @@ rules:
   corrective_action: Add tests that kill the process at varied points during writes and check invariants after restart.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §3
   references:
   - work: Designing Data-Intensive Applications
@@ -717,7 +717,7 @@ rules:
   corrective_action: Enable a race detector in CI and add concurrent tests for each piece of shared state.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §3
   references:
   - work: Designing Data-Intensive Applications
@@ -751,7 +751,7 @@ rules:
   corrective_action: Write down the guarantees and add history-checking tests for each one.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §3
   references:
   - work: Designing Data-Intensive Applications
@@ -783,7 +783,7 @@ rules:
   corrective_action: Add stress tests that exceed each documented limit and assert the expected degradation behavior.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §3
   references:
   - work: Designing Data-Intensive Applications
@@ -815,7 +815,7 @@ rules:
     or rising errors.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §3
   references:
   - work: Designing Data-Intensive Applications
@@ -848,7 +848,7 @@ rules:
   corrective_action: Add CI jobs that build and run the tests with sanitizers enabled and fix what they report.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §3
   references:
   - work: Designing Data-Intensive Applications
@@ -882,7 +882,7 @@ rules:
     entry point.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §3
   references:
   - work: Designing Data-Intensive Applications
@@ -915,7 +915,7 @@ rules:
     tested instead.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §4
   references:
   - work: The Pragmatic Programmer
@@ -956,7 +956,7 @@ rules:
     specification.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §4
   references:
   - work: The Pragmatic Programmer
@@ -998,7 +998,7 @@ rules:
     as in source-and-generated-implementations-compared.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §4
   references:
   - work: The Pragmatic Programmer
@@ -1041,7 +1041,7 @@ rules:
     implementations.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §4
   references:
   - work: The Pragmatic Programmer
@@ -1083,7 +1083,7 @@ rules:
     on unlisted ones.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §4
   references:
   - work: The Pragmatic Programmer
@@ -1126,7 +1126,7 @@ rules:
   corrective_action: Add layout assertions and round-trip tests for every type and function that crosses the boundary.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §4
   references:
   - work: The Pragmatic Programmer
@@ -1170,7 +1170,7 @@ rules:
     claim that overstates what is proven.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §4
   references:
   - work: The Pragmatic Programmer
@@ -1211,7 +1211,7 @@ rules:
   corrective_action: Add microbenchmarks for each hot-path operation using the language's standard benchmark harness.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1252,7 +1252,7 @@ rules:
     and resource figures.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1295,7 +1295,7 @@ rules:
     set threshold over baseline.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1335,7 +1335,7 @@ rules:
   corrective_action: Parameterize the benchmarks over workload size and concurrency and record the scaling curve.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1376,7 +1376,7 @@ rules:
     store them with each run.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1418,7 +1418,7 @@ rules:
   corrective_action: Add the missing platforms to the CI matrix or remove them from the supported list.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1460,7 +1460,7 @@ rules:
     and test vectors.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1501,7 +1501,7 @@ rules:
     threshold.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1541,7 +1541,7 @@ rules:
   corrective_action: Add an explicit assertion to each test that lacks one, or delete the test.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1581,7 +1581,7 @@ rules:
     in failure output.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1620,7 +1620,7 @@ rules:
   corrective_action: Log the seed and configuration at the start of every randomized test and accept a seed override.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1660,7 +1660,7 @@ rules:
   corrective_action: Enable random test ordering in CI and remove shared state from the tests that fail under it.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1700,7 +1700,7 @@ rules:
     such bug.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1741,7 +1741,7 @@ rules:
     beside any coverage threshold.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1782,7 +1782,7 @@ rules:
     within a set time.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1822,7 +1822,7 @@ rules:
     fast.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1863,7 +1863,7 @@ rules:
   corrective_action: Add the missing test stages to the pull-request workflow and make them required checks.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1904,7 +1904,7 @@ rules:
     benchmarks, and route its failures to the team.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1945,7 +1945,7 @@ rules:
   corrective_action: Create a weekly workflow for the deep validation suites and assign an owner to triage its failures.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1986,7 +1986,7 @@ rules:
     until it passes.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -2026,7 +2026,7 @@ rules:
   corrective_action: Make the release job depend on the required test jobs so it cannot run when they fail.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -2067,7 +2067,7 @@ rules:
   corrective_action: Add the proof build as a required step of the release pipeline.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -2106,7 +2106,7 @@ rules:
   corrective_action: Fix the open critical findings, or remove the affected functionality, before the release proceeds.
   waiver_policy: not_waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -2146,7 +2146,7 @@ rules:
     check them.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -2187,7 +2187,7 @@ rules:
   corrective_action: Run the full compatibility matrix on the release candidate and block the release on any failure.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -2228,7 +2228,7 @@ rules:
     or explicitly accepted.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -2270,7 +2270,7 @@ rules:
     retention period.
   waiver_policy: waivable
   source:
-    doc: TESTING_PHILOSOPHY.md
+    doc: testing-philosophy.md
     section: §7
   references:
   - work: The Pragmatic Programmer

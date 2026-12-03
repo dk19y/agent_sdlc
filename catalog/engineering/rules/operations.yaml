@@ -29,7 +29,7 @@ rules:
     inject the active trace ID into every log record.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §1
   references:
   - work: The Design of Everyday Things
@@ -72,7 +72,7 @@ rules:
     service name and version.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §1
   references:
   - work: The Design of Everyday Things
@@ -115,7 +115,7 @@ rules:
     log event, and span for each core flow.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §11
   references:
   - work: The Design of Everyday Things
@@ -157,7 +157,7 @@ rules:
     route.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -199,7 +199,7 @@ rules:
     and errors.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -241,7 +241,7 @@ rules:
     call records rate, errors, and duration labeled by dependency.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -285,7 +285,7 @@ rules:
     age of the oldest unprocessed item.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -328,7 +328,7 @@ rules:
     evictions and report size.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -369,7 +369,7 @@ rules:
     term for that outcome.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -409,7 +409,7 @@ rules:
   corrective_action: Register a build_info gauge at startup populated from build-time variables.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -450,7 +450,7 @@ rules:
   corrective_action: Rename non-conforming metrics to the convention and add a metric-name lint to CI.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -493,7 +493,7 @@ rules:
     from them.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -536,7 +536,7 @@ rules:
     and move per-request detail to logs or traces.
   waiver_policy: not_waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -576,7 +576,7 @@ rules:
   corrective_action: Rename labels to the standard set in the shared instrumentation middleware.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -616,7 +616,7 @@ rules:
   corrective_action: Map errors to a fixed enum of codes or classes and use that value as the metric label.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -657,7 +657,7 @@ rules:
   corrective_action: Add the description and unit arguments to each metric declaration.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -700,7 +700,7 @@ rules:
     any match.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §11
   references:
   - work: The Design of Everyday Things
@@ -742,7 +742,7 @@ rules:
   corrective_action: Route all logging through a wrapper that injects the common fields and requires an event name.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §3
   references:
   - work: The Design of Everyday Things
@@ -784,7 +784,7 @@ rules:
     for the log level.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §3
   references:
   - work: The Design of Everyday Things
@@ -826,7 +826,7 @@ rules:
     them.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §3
   references:
   - work: The Design of Everyday Things
@@ -867,7 +867,7 @@ rules:
     where one is missing.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §3
   references:
   - work: The Design of Everyday Things
@@ -907,7 +907,7 @@ rules:
   corrective_action: Remove logging from intermediate layers and log at the boundary where the error is handled.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §3
   references:
   - work: The Design of Everyday Things
@@ -950,7 +950,7 @@ rules:
     and stack trace.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §3
   references:
   - work: The Design of Everyday Things
@@ -992,7 +992,7 @@ rules:
     logging.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §3
   references:
   - work: The Design of Everyday Things
@@ -1032,7 +1032,7 @@ rules:
   corrective_action: Replace per-item logs with a per-batch summary, or apply sampling to the high-volume statement.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §3
   references:
   - work: The Design of Everyday Things
@@ -1073,7 +1073,7 @@ rules:
   corrective_action: Rename events and fields to the glossary terms, or add the missing term to the glossary.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §3
   references:
   - work: The Design of Everyday Things
@@ -1115,7 +1115,7 @@ rules:
     message headers and across async task hand-offs.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §4
   references:
   - work: The Design of Everyday Things
@@ -1156,7 +1156,7 @@ rules:
     span.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §4
   references:
   - work: The Design of Everyday Things
@@ -1198,7 +1198,7 @@ rules:
     client wrapper.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §4
   references:
   - work: The Design of Everyday Things
@@ -1239,7 +1239,7 @@ rules:
   corrective_action: Wrap each significant internal step in a named span.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §4
   references:
   - work: The Design of Everyday Things
@@ -1282,7 +1282,7 @@ rules:
     spans and attributes.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §4
   references:
   - work: The Design of Everyday Things
@@ -1323,7 +1323,7 @@ rules:
   corrective_action: Set error status and record the exception in the span wrapper so every failure path is covered.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §4
   references:
   - work: The Design of Everyday Things
@@ -1366,7 +1366,7 @@ rules:
     the worker starts processing.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §4
   references:
   - work: The Design of Everyday Things
@@ -1407,7 +1407,7 @@ rules:
     and slow requests.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §4
   references:
   - work: The Design of Everyday Things
@@ -1448,7 +1448,7 @@ rules:
     document each code.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §5
   references:
   - work: Release It!
@@ -1485,7 +1485,7 @@ rules:
   corrective_action: Add an error class to the base error type and record it as a label on error metrics.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §5
   references:
   - work: Release It!
@@ -1522,7 +1522,7 @@ rules:
   corrective_action: Route outbound calls through a shared client factory that requires a timeout argument.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §5
   references:
   - work: Release It!
@@ -1560,7 +1560,7 @@ rules:
     and a retryable-error filter.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §5
   references:
   - work: Release It!
@@ -1598,7 +1598,7 @@ rules:
     load shedding at the entry point.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §5
   references:
   - work: Release It!
@@ -1639,7 +1639,7 @@ rules:
     the degradation in metrics.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §5
   references:
   - work: Release It!
@@ -1675,7 +1675,7 @@ rules:
   corrective_action: Use the language's error-wrapping mechanism so the original error is attached as the cause.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §5
   references:
   - work: Release It!
@@ -1713,7 +1713,7 @@ rules:
   corrective_action: Add static rules for client constructors and metric names and make them required CI checks.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §11
   references:
   - work: The Design of Everyday Things
@@ -1754,7 +1754,7 @@ rules:
   corrective_action: Add a liveness endpoint that reports only in-process health and move dependency checks to readiness.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §6
   references:
   - work: The Design of Everyday Things
@@ -1796,7 +1796,7 @@ rules:
     to the load balancer or orchestrator probe.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §6
   references:
   - work: The Design of Everyday Things
@@ -1838,7 +1838,7 @@ rules:
     state.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §6
   references:
   - work: The Design of Everyday Things
@@ -1881,7 +1881,7 @@ rules:
     flushing telemetry, and then exiting.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §6
   references:
   - work: The Design of Everyday Things
@@ -1921,7 +1921,7 @@ rules:
     validation fails.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §6
   references:
   - work: The Design of Everyday Things
@@ -1964,7 +1964,7 @@ rules:
     export current flag state as a metric or endpoint.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §6
   references:
   - work: The Design of Everyday Things
@@ -2006,7 +2006,7 @@ rules:
     for each.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2042,7 +2042,7 @@ rules:
   corrective_action: Rewrite each SLI query on top of the standard request count and duration histogram metrics.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2079,7 +2079,7 @@ rules:
     releases when the budget is exhausted.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2117,7 +2117,7 @@ rules:
     from them.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2153,7 +2153,7 @@ rules:
   corrective_action: Export the dashboards to definition files in the repository and deploy them from CI.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2191,7 +2191,7 @@ rules:
   corrective_action: Create the dashboard from the standard template and add any missing panels.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2227,7 +2227,7 @@ rules:
   corrective_action: Add a pipeline step and a flag-system webhook that post annotations to the dashboard tool.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2265,7 +2265,7 @@ rules:
     to tickets or dashboards.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2302,7 +2302,7 @@ rules:
     into the remaining ones.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2339,7 +2339,7 @@ rules:
   corrective_action: Add a runbook link annotation to every alert rule and enforce it with an alert-rule lint.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2375,7 +2375,7 @@ rules:
   corrective_action: Move alert rules into files in the repository and deploy them from CI.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2413,7 +2413,7 @@ rules:
   corrective_action: Add rule tests with synthetic input series for each paging alert and run them in CI.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §7
   references:
   - work: Site Reliability Engineering
@@ -2450,7 +2450,7 @@ rules:
     links.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §8
   references:
   - work: The Design of Everyday Things
@@ -2491,7 +2491,7 @@ rules:
   corrective_action: Write the missing entries from the runbook template, starting with paging alerts.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §8
   references:
   - work: The Design of Everyday Things
@@ -2531,7 +2531,7 @@ rules:
   corrective_action: Add a common-operations page with the exact commands for each operation.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §8
   references:
   - work: The Design of Everyday Things
@@ -2571,7 +2571,7 @@ rules:
   corrective_action: Add a debug-tooling page with the steps for each of the three tasks.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §8
   references:
   - work: The Design of Everyday Things
@@ -2613,7 +2613,7 @@ rules:
   corrective_action: Add the checklist to the launch or PR template and make its completion a release gate.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §9
   references:
   - work: The Design of Everyday Things
@@ -2655,7 +2655,7 @@ rules:
     the results with the service.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §9
   references:
   - work: The Design of Everyday Things
@@ -2696,7 +2696,7 @@ rules:
   corrective_action: Add the observability line to the pull request template.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §11
   references:
   - work: The Design of Everyday Things
@@ -2738,7 +2738,7 @@ rules:
     the cause to an individual.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §10
   references:
   - work: Site Reliability Engineering
@@ -2772,7 +2772,7 @@ rules:
   corrective_action: Add a postmortem template with the required sections and use it for every incident.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §10
   references:
   - work: Site Reliability Engineering
@@ -2807,7 +2807,7 @@ rules:
     log, or alert.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §10
   references:
   - work: Site Reliability Engineering
@@ -2839,7 +2839,7 @@ rules:
   corrective_action: File an issue for each action item with an assignee and due date, and link it from the postmortem.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §10
   references:
   - work: Site Reliability Engineering
@@ -2872,7 +2872,7 @@ rules:
     permanent suite.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §10
   references:
   - work: Site Reliability Engineering
@@ -2905,7 +2905,7 @@ rules:
     shared archive.
   waiver_policy: waivable
   source:
-    doc: OPERATIONAL_READINESS.md
+    doc: operational-readiness.md
     section: §10
   references:
   - work: Site Reliability Engineering
@@ -2940,6 +2940,6 @@ rules:
     prioritize automation when the cap is exceeded.
   waiver_policy: waivable
   source:
-    doc: FOUNDATIONS.md
+    doc: foundations.md
     section: §5
   references: []

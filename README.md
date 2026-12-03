@@ -2,25 +2,26 @@
 
 How a change goes from a one-line request to running in production when an owner directs agents: the documents written along the way, the standard each one is held to, and the tools that check it.
 
-Start at [docs/Home.md](docs/Home.md). `docs/` is an Obsidian vault: open that folder in Obsidian to follow the `[[links]]` and see the graph.
+Start at [docs/home.md](docs/home.md). `docs/` is an Obsidian vault: open that folder in Obsidian to follow the `[[links]]` and see the graph.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `docs/` | The vault. Discipline and governance documents written by people, plus one generated note per rule, area, pillar, tier, document, role and reading chapter. Conventions: [docs/governance/VAULT.md](docs/governance/VAULT.md). |
-| `rules/` | The rule records, one YAML file per pillar, and `DIMENSIONS.yaml`, the tree they sit in. The source of truth for every rule. |
-| `flow/` | `DOCUMENTS.yaml` and `TAGS.yaml`: every document that passes between the owner and the agents, the roles, the autonomy levels, and what a tag brings. Draft. |
+| `docs/` | The vault. Discipline documents, governance and reading chapters written by people, plus one generated note per rule, area, pillar, tier, document and role. Conventions: [docs/governance/vault.md](docs/governance/vault.md). |
+| `rules/` | The rule records, one YAML file per pillar, and `dimensions.yaml`, the tree they sit in. The source of truth for every rule. |
+| `flow/` | `documents.yaml` and `tags.yaml`: every document that passes between the owner and the agents, the roles, the autonomy levels, and what a tag brings. Draft. |
 | `reviews/` | Comments, decisions and recurring reviews of the rules. |
-| `checkers/spec-lint/` | Lints a spec: structure, EARS requirement syntax, glossary as types. Reads a standalone `SPEC.md` or a spec in a vault of linked term notes. |
+| `checkers/spec-lint/` | Lints a spec: structure, EARS requirement syntax, glossary as types. Reads a standalone spec or one in a vault of linked term notes. |
 | `tools/` | The validator, the Rule Manager, and the builders for the index, vault, catalog and site. |
 | `catalog/` | The generated standards site and rule browser. |
-| `apogee/` | The reading chapters and views, in Apogee's format. Source for `docs/reading/` and for `tools/build_apogee.py`. |
 | `examples/` | A sample documentation set laid out by purpose. |
+
+File names are lower case with hyphens. The exceptions are the conventional ones (`README.md`, `CHANGELOG.md`, `VERSION`, `SKILL.md`), Python modules, and a spec's term notes, which are named as the term is written.
 
 ## The flow
 
-Each stage produces a document, and each document has a gate before the next stage starts. The full table, with who writes and checks each document, is [docs/flow/Flow.md](docs/flow/Flow.md).
+Each stage produces a document, and each document has a gate before the next stage starts. The full table, with who writes and checks each document, is [docs/flow/flow.md](docs/flow/flow.md).
 
 | Stage | Document | Gate | Gate exists today |
 |---|---|---|---|
@@ -38,22 +39,22 @@ A second loop governs the rules, not any app: the constitution, intake, and the 
 
 ```bash
 python3 tools/validate.py            # the rule set against its constitution
-python3 tools/build_index.py         # docs/governance/RULES.md
+python3 tools/build_index.py         # docs/governance/rules.md
 python3 tools/build_vault.py         # the generated notes, then check every link
 python3 tools/build_catalog.py && python3 tools/build_browser.py && python3 tools/build_site.py   # catalog/
 
 cd checkers/spec-lint && go build -o bin/spec-lint . && go test ./...
-bin/spec-lint check "testdata/vault/Upload files.md"
+bin/spec-lint check testdata/vault/upload-files.md
 ```
 
-The Python tools need PyYAML and markdown-it-py. The semantic rules of `spec-lint` need a model; the steps are in [checkers/spec-lint/SKILL.md](checkers/spec-lint/SKILL.md).
+The Python tools need PyYAML. The semantic rules of `spec-lint` need a model; the steps are in [checkers/spec-lint/SKILL.md](checkers/spec-lint/SKILL.md).
 
 ## Not joined yet
 
 The rule set and the checker sit side by side. These decisions would join them; none has been made.
 
-1. **The spec is not a document in `flow/DOCUMENTS.yaml`.** Either add it, or name it the required form of the one-pager from T1.
+1. **The spec is not a document in `flow/documents.yaml`.** Either add it, or name it the required form of the one-pager from T1.
 2. **No rule names spec-lint.** Rules such as `DESIGN_PRD_001` and `QUALITY_VOCABULARY_003` cover what it checks. Pointing them at it goes through intake.
 3. **Where the terms live.** The rule set expects a `GLOSSARY.yaml` per bounded context. A spec in a vault takes its terms from notes. One has to become the source of the other.
-4. **Two result vocabularies.** spec-lint reports error, warning, info; a finding in RULE_SCHEMA §7 is pass, fail, unknown with a severity.
+4. **Two result vocabularies.** spec-lint reports error, warning, info; a finding in the rule schema §7 is pass, fail, unknown with a severity.
 5. **Traceability stops at the spec.** Nothing checks that the acceptance check named for a `REQ-n` exists or ran.

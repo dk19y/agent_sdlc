@@ -67,5 +67,5 @@ Closed vocabulary lives on exactly the four fields a tool reads to make a decisi
 ## Next
 
 - When ready, translate the first 5-10 evaluators into the schema (`is_prd` + `is_design_doc` + `is_code_review_comment`).
-- Decide where evaluators live in the pillar tree. Candidate: a new `PROMPTBOOK` pillar, or a sub-dimension under an existing pillar like [[QUALITY]] or [[COLLABORATION]].
+- Decide where evaluators live in the pillar tree. Candidate: a new `PROMPTBOOK` pillar, or a sub-dimension under an existing pillar like [[quality|QUALITY]] or [[collaboration|COLLABORATION]].
 - No code to write yet. Design frozen; implementation on hold.

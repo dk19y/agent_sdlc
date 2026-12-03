@@ -1,0 +1,1397 @@
+rules:
+- id: TESTING_CORE_001
+  title: Unit tests cover functions and components
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 1
+  severity: high
+  statement: Unit tests verify individual functions and components.
+  rationale: Without unit tests, defects in individual functions surface only through slower tests that cannot point to the cause.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Map source modules to unit test files; pass if every module with non-trivial logic has unit tests that exercise it in isolation and those tests run in CI.
+    tool_hint: Per-module coverage report
+  cadence: nightly
+  remediation: Add unit tests for the untested modules, starting with the ones that hold the most logic.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_002
+  title: Integration tests cover component interactions
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 1
+  severity: high
+  statement: Integration tests verify components work together.
+  rationale: Components that pass their unit tests can still fail when wired together because of mismatched assumptions at the boundary.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Find tests that exercise two or more real components together (for example handler plus datastore, or module plus its real collaborator); pass if each major component boundary has at least one such test running in CI.
+  cadence: nightly
+  remediation: Add integration tests for each component boundary that has none, using real or faithful fake collaborators.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_003
+  title: End-to-end tests cover user workflows
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 2
+  severity: medium
+  statement: End-to-end tests verify complete user workflows.
+  rationale: Only an end-to-end test shows that a complete workflow works from the user's entry point to the final result.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: List the primary user workflows from the README, PRD, or docs and find end-to-end tests that drive each one through the external interface; pass if every primary workflow has one.
+  cadence: nightly
+  remediation: Write an end-to-end test for each primary workflow that lacks one.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_004
+  title: Every fixed bug has a regression test
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 1
+  severity: high
+  statement: Every fixed bug has a permanent regression test.
+  rationale: A bug fixed without a test can return unnoticed in a later change.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Sample recent bug-fix commits from git history and check whether each adds or changes a test that fails without the fix; pass if all sampled fixes include one.
+  cadence: nightly
+  remediation: Add a test that reproduces the bug in the same change as the fix, and backfill tests for recent fixes that lack one.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_005
+  title: Boundary and edge cases are tested
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 1
+  severity: medium
+  statement: Boundary and edge-case tests cover limits, empty inputs, and invalid inputs.
+  rationale: Defects cluster at limits and in empty or invalid inputs, which example-based happy-path tests do not reach.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: For a sample of functions that accept input, check that tests include limit values, empty inputs, and invalid inputs; pass if the sampled functions each have such cases.
+  cadence: nightly
+  remediation: Add test cases for minimum, maximum, empty, and invalid inputs to each input-handling function.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_006
+  title: Property-based tests verify invariants
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 2
+  severity: medium
+  statement: Property-based tests verify general invariants over generated inputs.
+  rationale: Generated inputs find cases that hand-written examples miss.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Look for a property-based testing library in the test dependencies and for tests that state invariants over generated inputs; pass if the core logic with clear invariants (parsers, serializers, data structures, pure transformations) has such tests.
+    tool_hint: Presence of Hypothesis, QuickCheck, proptest, fast-check, or jqwik in test dependencies
+  cadence: nightly
+  remediation: Add property-based tests for round-trip, idempotence, and ordering invariants of the core logic.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_007
+  title: Differential tests against independent implementation
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 3
+  severity: medium
+  statement: Differential tests compare outputs against an independent implementation.
+  rationale: An independent implementation acts as an oracle for inputs where the correct output is not known in advance.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when:
+  - has_reference_implementation
+  check:
+    method: agent
+    evidence: repo
+    how: Find tests that feed the same inputs to this implementation and to the independent one and compare the outputs; pass if such tests exist and run in CI.
+  cadence: nightly
+  remediation: Add a differential test harness that runs shared inputs through both implementations and fails on any difference.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_008
+  title: Metamorphic tests check preserved relationships
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 3
+  severity: medium
+  statement: Metamorphic tests check that equivalent transformations preserve expected relationships.
+  rationale: Metamorphic relations detect wrong results when no oracle for the correct output exists.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Look for tests that apply an equivalent transformation to an input and assert the expected relationship between the two outputs; pass if at least the core query or transformation logic has such tests.
+  cadence: nightly
+  remediation: Identify transformations that should not change the result, or should change it predictably, and add tests asserting them.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_009
+  title: Model-based tests against reference state machine
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 3
+  severity: medium
+  statement: Model-based tests compare behavior against a simplified reference state machine.
+  rationale: Stateful bugs depend on operation sequences that example tests rarely cover.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when:
+  - has_reference_implementation
+  check:
+    method: agent
+    evidence: repo
+    how: Find tests that apply generated operation sequences to both the system and a simplified model and compare the resulting state; pass if the stateful components have such tests.
+    tool_hint: Stateful property-testing support (Hypothesis stateful, proptest-state-machine, quickcheck-state-machine)
+  cadence: nightly
+  remediation: Write a simplified model of the stateful component and a test that runs random operation sequences against both.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_010
+  title: Fuzz tests exercise input handling
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 3
+  severity: high
+  statement: Fuzz tests exercise input handling with unexpected inputs.
+  rationale: Unexpected inputs expose crashes and correctness bugs in input handling that are often exploitable.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Find fuzz targets for each entry point that parses or decodes untrusted input, and a CI or scheduled job that runs them; pass if every such entry point has a target that is run regularly.
+    tool_hint: libFuzzer, AFL++, cargo-fuzz, go test -fuzz, Jazzer, or OSS-Fuzz integration
+  cadence: nightly
+  remediation: Add a fuzz target for each untrusted-input entry point and run it on a schedule with a persisted corpus.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_011
+  title: Mutation testing measures assertion strength
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 3
+  severity: medium
+  statement: Mutation testing measures whether assertions actually detect defects.
+  rationale: Tests can execute code without checking it, and only introduced defects show whether assertions would catch a real one.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Look for mutation-testing configuration and a recent report or scheduled job; pass if mutation testing is run at least on a sample of core modules and surviving mutants are reviewed.
+    tool_hint: mutmut, Stryker, PIT, cargo-mutants, or go-mutesting
+  cadence: nightly
+  remediation: Configure a mutation-testing tool on the core modules and strengthen tests where mutants survive.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_012
+  title: Golden tests compare against approved references
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 2
+  severity: low
+  statement: Snapshot / golden tests compare outputs against approved references.
+  rationale: Approved reference outputs make unintended changes to large or structured outputs visible in review.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Where the app produces structured or rendered output (reports, generated code, serialized formats), find snapshot or golden files and tests that compare against them; pass if such outputs are covered and reference updates go through review.
+  cadence: nightly
+  remediation: Add golden files for the stable outputs and a test that fails on any difference, with an explicit update command.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_013
+  title: Tests assert behavior, not implementation
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 1
+  severity: medium
+  statement: Tests assert behavior, not implementation details.
+  rationale: Tests coupled to implementation details break on every refactor and stop signalling real behavior changes.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Sample tests and check what they assert; pass if they check observable outputs, state, or effects through public interfaces rather than private members, internal call order, or exact internal structure.
+  cadence: nightly
+  remediation: Rewrite implementation-coupled tests to exercise the public interface and assert on observable results.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_CORE_014
+  title: Failure paths tested as rigorously as success
+  dimension: TESTING
+  sub_dimension: CORE
+  maturity_level: 2
+  severity: high
+  statement: Failure paths are tested as rigorously as success paths.
+  rationale: Error handling runs rarely in normal use, so untested failure paths fail when they are needed most.
+  source:
+    doc: testing-philosophy.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: For a sample of functions with error handling, check that tests trigger each error branch (invalid input, dependency failure, timeout) and assert the resulting behavior; pass if the sampled error branches are covered.
+    tool_hint: Branch coverage report filtered to error-handling branches
+  cadence: nightly
+  remediation: Add tests that force each error condition and assert the returned error, state, and cleanup.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_ISOLATION_001
+  title: Dependencies are injectable for tests
+  dimension: TESTING
+  sub_dimension: ISOLATION
+  maturity_level: 1
+  severity: medium
+  statement: Dependencies are injectable so they can be replaced in tests.
+  rationale: Code that constructs its own dependencies cannot be tested without the real dependency.
+  source:
+    doc: testing-philosophy.md
+    section: §2
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check how components obtain clocks, randomness, network clients, datastores, and file access; pass if these are passed in or resolved through a replaceable seam rather than constructed or imported as fixed globals inside the logic.
+  cadence: nightly
+  remediation: Pass dependencies in through constructors or parameters and wire the real ones at the application entry point.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_ISOLATION_002
+  title: Test doubles isolate code from dependencies
+  dimension: TESTING
+  sub_dimension: ISOLATION
+  maturity_level: 1
+  severity: medium
+  statement: Test doubles (mocks, stubs, fakes, spies) isolate code from its dependencies.
+  rationale: Tests that use real dependencies are slow and fail for reasons unrelated to the code under test.
+  source:
+    doc: testing-philosophy.md
+    section: §2
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that unit tests replace external dependencies (network, datastore, clock, third-party services) with mocks, stubs, fakes, or spies; pass if no unit test reaches a real external dependency.
+  cadence: nightly
+  remediation: Replace real dependencies in unit tests with fakes or stubs supplied through the injection seams.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_ISOLATION_003
+  title: Fixtures establish consistent initial state
+  dimension: TESTING
+  sub_dimension: ISOLATION
+  maturity_level: 1
+  severity: low
+  statement: Fixtures establish consistent initial data and state.
+  rationale: Ad hoc or leftover state makes test results depend on what ran before.
+  source:
+    doc: testing-philosophy.md
+    section: §2
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that tests needing data or state build it through shared fixtures, factories, or setup functions; pass if tests do not rely on state left by other tests or on manually prepared environments.
+  cadence: nightly
+  remediation: Move test data setup into fixtures or factories that create and tear down state for each test.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_ISOLATION_004
+  title: Tests are hermetic
+  dimension: TESTING
+  sub_dimension: ISOLATION
+  maturity_level: 2
+  severity: high
+  statement: 'Tests are hermetic: no uncontrolled external dependencies.'
+  rationale: Tests with uncontrolled external dependencies fail unpredictably and cannot be reproduced.
+  source:
+    doc: testing-philosophy.md
+    section: §2
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check the default test suite for calls to live networks, shared databases, wall-clock time, or machine-specific paths; pass if the suite runs with network access disabled and uses only dependencies it starts or fakes itself.
+    tool_hint: Run the suite in a no-network sandbox (Bazel sandbox, pytest-socket, container with networking disabled)
+  cadence: nightly
+  remediation: Replace live external dependencies with fakes or locally started instances and control time and randomness explicitly.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_ISOLATION_005
+  title: Failures replay deterministically from saved inputs
+  dimension: TESTING
+  sub_dimension: ISOLATION
+  maturity_level: 3
+  severity: medium
+  statement: Failures can be replayed deterministically from saved inputs, seeds, and traces.
+  rationale: A failure that cannot be reproduced cannot be diagnosed or confirmed fixed.
+  source:
+    doc: testing-philosophy.md
+    section: §2
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that randomized, fuzz, and concurrency test harnesses save the failing input, seed, and any execution trace, and offer a documented command to rerun from them; pass if a saved failure can be replayed with the same outcome.
+  cadence: nightly
+  remediation: Make the harness persist inputs, seeds, and traces on failure and add a replay entry point that consumes them.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELIABILITY_001
+  title: Fault injection fails allocations, disk, and network
+  dimension: TESTING
+  sub_dimension: RELIABILITY
+  maturity_level: 3
+  severity: high
+  statement: Fault injection deliberately fails allocations, disk operations, and network requests.
+  rationale: Resource failures are rare in testing but certain in production, and unexercised handling for them is usually wrong.
+  source:
+    doc: testing-philosophy.md
+    section: §3
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Find tests or harnesses that deliberately fail memory allocation, disk operations, and network requests and assert the system's response; pass if each of the resource types the app uses has injected-failure tests.
+    tool_hint: Failpoint libraries, Toxiproxy, or an injectable allocator and I/O layer
+  cadence: nightly
+  remediation: Add an injection layer for allocation, disk, and network operations and tests that fail each operation in turn.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELIABILITY_002
+  title: Crash-recovery tests verify recoverable state
+  dimension: TESTING
+  sub_dimension: RELIABILITY
+  maturity_level: 3
+  severity: high
+  statement: Crash-recovery tests verify state is recoverable after unexpected termination.
+  rationale: Without crash tests, a process kill or power loss can leave persistent data unrecoverable without anyone knowing beforehand.
+  source:
+    doc: testing-philosophy.md
+    section: §3
+  applies_when:
+  - has_datastore
+  check:
+    method: agent
+    evidence: repo
+    how: Find tests that terminate the process abruptly during writes and then restart and verify the persisted state; pass if such tests exist for each durable write path.
+  cadence: nightly
+  remediation: Add tests that kill the process at varied points during writes and check invariants after restart.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELIABILITY_003
+  title: Concurrency tests detect races and deadlocks
+  dimension: TESTING
+  sub_dimension: RELIABILITY
+  maturity_level: 2
+  severity: high
+  statement: Concurrency tests detect races, deadlocks, and incorrect interleavings.
+  rationale: Races and deadlocks depend on timing and rarely show up in ordinary single-threaded tests.
+  source:
+    doc: testing-philosophy.md
+    section: §3
+  applies_when:
+  - is_concurrent
+  check:
+    method: agent
+    evidence: repo
+    how: Check that CI runs the tests under a race detector or schedule-exploring tool and that shared-state code has tests with concurrent callers; pass if both are present.
+    tool_hint: ThreadSanitizer, go test -race, loom, jcstress, or a deterministic scheduler
+  cadence: nightly
+  remediation: Enable a race detector in CI and add concurrent tests for each piece of shared state.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELIABILITY_004
+  title: Consistency tests verify stated guarantees
+  dimension: TESTING
+  sub_dimension: RELIABILITY
+  maturity_level: 3
+  severity: high
+  statement: Consistency tests verify the stated transactional or linearizability guarantees.
+  rationale: A stated consistency guarantee that is never checked is relied on by callers without evidence that it holds.
+  source:
+    doc: testing-philosophy.md
+    section: §3
+  applies_when:
+  - has_datastore
+  check:
+    method: agent
+    evidence: repo
+    how: Find the documented transactional or linearizability guarantees, then find tests that run concurrent operations and check histories against them; pass if each stated guarantee has such a test.
+    tool_hint: Jepsen, Elle, Porcupine, or an isolation-level test suite
+  cadence: nightly
+  remediation: Write down the guarantees and add history-checking tests for each one.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELIABILITY_005
+  title: Stress tests exceed normal operating limits
+  dimension: TESTING
+  sub_dimension: RELIABILITY
+  maturity_level: 3
+  severity: medium
+  statement: Stress tests push beyond normal operating limits.
+  rationale: Behavior beyond normal limits is unknown until tested, and overload is when corruption and cascading failure occur.
+  source:
+    doc: testing-philosophy.md
+    section: §3
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Find tests or load scripts that drive the system past its documented limits (load, data size, connections) and assert it degrades without corruption or crash; pass if such tests exist and have a scheduled run.
+  cadence: nightly
+  remediation: Add stress tests that exceed each documented limit and assert the expected degradation behavior.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELIABILITY_006
+  title: Soak tests run sustained workloads
+  dimension: TESTING
+  sub_dimension: RELIABILITY
+  maturity_level: 3
+  severity: medium
+  statement: Soak tests run sustained workloads to uncover leaks and cumulative failures.
+  rationale: Leaks and cumulative failures only appear after long run times that short tests never reach.
+  source:
+    doc: testing-philosophy.md
+    section: §3
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Find a long-duration test (hours or more) that runs a steady workload while tracking memory, handles, and error rates; pass if it exists and has a scheduled run.
+  cadence: nightly
+  remediation: Add a soak test that runs a representative workload for hours and fails on resource growth or rising errors.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELIABILITY_007
+  title: Sanitizers check memory safety
+  dimension: TESTING
+  sub_dimension: RELIABILITY
+  maturity_level: 2
+  severity: high
+  statement: Memory-safety checks (sanitizers) detect invalid access, leaks, and undefined behavior.
+  rationale: Invalid memory access and undefined behavior often produce no visible failure in normal test runs.
+  source:
+    doc: testing-philosophy.md
+    section: §3
+  applies_when:
+  - is_memory_unsafe
+  check:
+    method: agent
+    evidence: repo
+    how: Check CI configuration for jobs that run the test suite under address, undefined-behavior, and leak sanitizers (or equivalent); pass if those jobs exist and cover the memory-unsafe code.
+    tool_hint: ASan, UBSan, MSan, LSan, Valgrind, or Miri
+  cadence: nightly
+  remediation: Add CI jobs that build and run the tests with sanitizers enabled and fix what they report.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELIABILITY_008
+  title: Security tests cover inputs, permissions, trust boundaries
+  dimension: TESTING
+  sub_dimension: RELIABILITY
+  maturity_level: 2
+  severity: high
+  statement: Security tests cover input handling, permissions, and trust boundaries.
+  rationale: Authorization and input-validation defects are not exercised by functional tests that act as a legitimate user.
+  source:
+    doc: testing-philosophy.md
+    section: §3
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Find tests that send malicious or malformed input, attempt actions without the required permission, and cross each trust boundary as an untrusted caller; pass if each entry point and permission check has negative tests.
+  cadence: nightly
+  remediation: Add negative tests for every permission check and for injection and malformed input at each entry point.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_FORMAL_VERIFICATION_001
+  title: Critical invariants are formally proven
+  dimension: TESTING
+  sub_dimension: FORMAL_VERIFICATION
+  maturity_level: 3
+  severity: medium
+  statement: Critical invariants are formally proven where feasible.
+  rationale: A proof covers all inputs for an invariant, which no finite set of tests can do.
+  source:
+    doc: testing-philosophy.md
+    section: §4
+  applies_when:
+  - has_formal_proofs
+  check:
+    method: agent
+    evidence: repo
+    how: Find the documented list of critical invariants and the proof files for each; pass if every listed invariant has a machine-checked proof or a recorded reason why a proof is not feasible.
+  cadence: nightly
+  remediation: List the critical invariants and add a machine-checked proof for each, or record why it is tested instead.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_FORMAL_VERIFICATION_002
+  title: Refinement proofs link implementation to specification
+  dimension: TESTING
+  sub_dimension: FORMAL_VERIFICATION
+  maturity_level: 3
+  severity: medium
+  statement: Refinement proofs show the implementation conforms to its abstract specification.
+  rationale: Proofs about a specification say nothing about the implementation unless the two are formally connected.
+  source:
+    doc: testing-philosophy.md
+    section: §4
+  applies_when:
+  - has_formal_proofs
+  check:
+    method: agent
+    evidence: repo
+    how: Find the abstract specification and the theorem stating that the implementation refines it; pass if the theorem exists, is checked in CI, and covers the verified components.
+  cadence: nightly
+  remediation: State and prove a refinement theorem between each verified implementation and its abstract specification.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_FORMAL_VERIFICATION_003
+  title: Translation validation for generated code
+  dimension: TESTING
+  sub_dimension: FORMAL_VERIFICATION
+  maturity_level: 3
+  severity: high
+  statement: Translation validation shows generated or optimized code preserves source behavior.
+  rationale: A translator or optimizer bug can change behavior that was proven only for the source.
+  source:
+    doc: testing-philosophy.md
+    section: §4
+  applies_when:
+  - has_formal_proofs
+  - has_codegen
+  check:
+    method: agent
+    evidence: repo
+    how: Identify each step that generates or optimizes code from verified source and look for a verified translator, per-output validation, or a documented justification; pass if every such step has one.
+  cadence: nightly
+  remediation: Add translation validation for each generation step, or test the generated code independently as in TESTING_FORMAL_VERIFICATION_004.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_FORMAL_VERIFICATION_004
+  title: Source and generated implementations compared
+  dimension: TESTING
+  sub_dimension: FORMAL_VERIFICATION
+  maturity_level: 3
+  severity: high
+  statement: Source and generated implementations are compared on identical inputs.
+  rationale: Running both implementations on the same inputs detects translation errors that a proof of the source cannot.
+  source:
+    doc: testing-philosophy.md
+    section: §4
+  applies_when:
+  - has_formal_proofs
+  - has_codegen
+  check:
+    method: agent
+    evidence: repo
+    how: Find tests that run the source-level implementation and the generated implementation on the same inputs and compare outputs; pass if such tests exist for each generated component and run in CI.
+  cadence: nightly
+  remediation: Add a cross-language differential test that feeds shared inputs to the source and generated implementations.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_FORMAL_VERIFICATION_005
+  title: Proofs are audited for assumptions
+  dimension: TESTING
+  sub_dimension: FORMAL_VERIFICATION
+  maturity_level: 3
+  severity: high
+  statement: Proofs are audited for axioms, assumptions, trusted dependencies, and incomplete parts.
+  rationale: An unreviewed axiom or incomplete proof can make a verified result unsound without any visible sign.
+  source:
+    doc: testing-philosophy.md
+    section: §4
+  applies_when:
+  - has_formal_proofs
+  check:
+    method: agent
+    evidence: repo
+    how: Search the proof sources for axioms, admitted or incomplete proofs, and trusted dependencies, and compare against a maintained audit record; pass if every one found is listed and justified in that record.
+    tool_hint: 'Proof assistant axiom listing (for example Lean #print axioms) plus a search for sorry or admit'
+  cadence: nightly
+  remediation: Create an audit record of axioms, assumptions, and trusted code, and add a CI check that fails on unlisted ones.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_FORMAL_VERIFICATION_006
+  title: FFI and ABI boundaries are tested
+  dimension: TESTING
+  sub_dimension: FORMAL_VERIFICATION
+  maturity_level: 2
+  severity: high
+  statement: FFI / ABI tests verify layouts, calling conventions, and ownership across language boundaries.
+  rationale: Layout, calling-convention, and ownership mismatches across languages cause memory corruption that neither compiler detects.
+  source:
+    doc: testing-philosophy.md
+    section: §4
+  applies_when:
+  - has_ffi
+  check:
+    method: agent
+    evidence: repo
+    how: For each language boundary, find tests that check struct layout and size, calling convention, and which side owns and frees each value; pass if every exported or imported interface has such tests.
+    tool_hint: Layout assertions (static_assert on size and offset, bindgen layout tests) and sanitizer runs across the boundary
+  cadence: nightly
+  remediation: Add layout assertions and round-trip tests for every type and function that crosses the boundary.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_FORMAL_VERIFICATION_007
+  title: Proof of source not extended to generated code
+  dimension: TESTING
+  sub_dimension: FORMAL_VERIFICATION
+  maturity_level: 3
+  severity: high
+  statement: A proof of source is never taken as proof of generated code; the translation boundary is verified or independently tested.
+  rationale: A proof applies to the artifact it was written about, and generated C or Rust is a different artifact.
+  source:
+    doc: testing-philosophy.md
+    section: §4
+  applies_when:
+  - has_formal_proofs
+  - has_codegen
+  check:
+    method: agent
+    evidence: repo
+    how: Read the correctness claims in docs and release notes and check the evidence for generated code; pass if no claim rests on the source proof alone and each translation boundary is either verified or independently tested.
+  cadence: nightly
+  remediation: Verify the translation step or add independent tests of the generated code, and correct any claim that overstates what is proven.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_PERFORMANCE_001
+  title: Microbenchmarks measure individual operations
+  dimension: TESTING
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: low
+  statement: Microbenchmarks measure individual operations and algorithms.
+  rationale: Microbenchmarks locate which operation caused a slowdown.
+  source:
+    doc: testing-philosophy.md
+    section: §5
+  applies_when:
+  - is_performance_sensitive
+  check:
+    method: agent
+    evidence: repo
+    how: Find benchmark code for the hot-path operations and algorithms; pass if the operations named in the performance requirements each have a microbenchmark that can be run with one command.
+    tool_hint: Benchmark harness (Criterion, Google Benchmark, JMH, go test -bench, pytest-benchmark)
+  cadence: nightly
+  remediation: Add microbenchmarks for each hot-path operation using the language's standard benchmark harness.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_PERFORMANCE_002
+  title: Macrobenchmarks measure realistic workloads
+  dimension: TESTING
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: medium
+  statement: Macrobenchmarks measure realistic complete workloads.
+  rationale: Operation-level numbers do not predict how a complete workload performs.
+  source:
+    doc: testing-philosophy.md
+    section: §5
+  applies_when:
+  - is_performance_sensitive
+  check:
+    method: agent
+    evidence: repo
+    how: Find a benchmark that runs a complete, realistic workload end to end and reports the metrics named in the performance requirements; pass if one exists and is runnable from the repo.
+  cadence: nightly
+  remediation: Add a workload benchmark modelled on production usage that reports the required latency, throughput, and resource figures.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_PERFORMANCE_003
+  title: Performance regressions detected automatically
+  dimension: TESTING
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: high
+  statement: Performance regressions between revisions are detected automatically.
+  rationale: Without automatic comparison, small slowdowns accumulate across revisions until a stated requirement is missed.
+  source:
+    doc: testing-philosophy.md
+    section: §5
+  applies_when:
+  - is_performance_sensitive
+  check:
+    method: agent
+    evidence: repo
+    how: Check CI and scheduled job definitions for a step that runs benchmarks on new revisions and compares against a baseline with a failure or alert threshold; pass if such a step exists and is active.
+    tool_hint: Continuous benchmarking tool or CI benchmark-comparison step
+  cadence: nightly
+  remediation: Add a CI or nightly job that runs the benchmarks and fails or alerts when results exceed a set threshold over baseline.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_PERFORMANCE_004
+  title: Scalability is measured under increasing load
+  dimension: TESTING
+  sub_dimension: PERFORMANCE
+  maturity_level: 3
+  severity: medium
+  statement: Scalability is measured as workload, CPU count, or concurrency increases.
+  rationale: Contention and super-linear costs only appear when load or parallelism is increased.
+  source:
+    doc: testing-philosophy.md
+    section: §5
+  applies_when:
+  - is_performance_sensitive
+  check:
+    method: agent
+    evidence: repo
+    how: Find benchmarks or reports that vary workload size, CPU count, or concurrency and record the results at each step; pass if at least the dimensions relevant to the stated requirements are measured.
+  cadence: nightly
+  remediation: Parameterize the benchmarks over workload size and concurrency and record the scaling curve.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_PERFORMANCE_005
+  title: Resource usage is tracked
+  dimension: TESTING
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: medium
+  statement: Memory, CPU, allocations, I/O, and startup cost are tracked.
+  rationale: Resource growth degrades a system even when latency figures look unchanged.
+  source:
+    doc: testing-philosophy.md
+    section: §5
+  applies_when:
+  - is_performance_sensitive
+  check:
+    method: agent
+    evidence: platform
+    how: Check that benchmark runs record memory, CPU, allocations, I/O, and startup time and that the results are stored over time in a benchmark history or dashboard; pass if all five are recorded per run.
+  cadence: weekly
+  remediation: Extend the benchmark harness to record memory, CPU, allocation, I/O, and startup figures and store them with each run.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_PERFORMANCE_006
+  title: Behavior verified across supported platforms
+  dimension: TESTING
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: high
+  statement: Behavior is verified across supported operating systems, architectures, and compilers.
+  rationale: A platform that is claimed as supported but never tested breaks without notice.
+  source:
+    doc: testing-philosophy.md
+    section: §5
+  applies_when:
+  - is_multi_platform
+  check:
+    method: agent
+    evidence: repo
+    how: Compare the documented list of supported operating systems, architectures, and compilers or runtimes with the CI test matrix; pass if every supported combination, or a documented representative subset, runs the test suite.
+    tool_hint: CI matrix definition
+  cadence: nightly
+  remediation: Add the missing platforms to the CI matrix or remove them from the supported list.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_PERFORMANCE_007
+  title: Conformance to external standards is tested
+  dimension: TESTING
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: high
+  statement: Conformance to external protocols and standards is tested.
+  rationale: Deviations from a standard cause interoperability failures with other implementations.
+  source:
+    doc: testing-philosophy.md
+    section: §5
+  applies_when:
+  - implements_standard
+  check:
+    method: agent
+    evidence: repo
+    how: Identify each external protocol or standard implemented and find a conformance suite or tests derived from the specification; pass if each one has such tests running in CI.
+    tool_hint: Official conformance or interoperability test suite for the standard
+  cadence: nightly
+  remediation: Integrate the standard's conformance suite, or write tests from the specification's requirements and test vectors.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_PERFORMANCE_008
+  title: Benchmarks use controlled, repeated measurements
+  dimension: TESTING
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: medium
+  statement: Performance comparisons use controlled environments and repeated measurements.
+  rationale: Single measurements on noisy machines produce differences that are not real and hide ones that are.
+  source:
+    doc: testing-philosophy.md
+    section: §5
+  applies_when:
+  - is_performance_sensitive
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect the benchmark harness and its CI job; pass if runs are repeated with a reported spread or statistical test, and the job uses a fixed, dedicated environment rather than shared machines.
+  cadence: nightly
+  remediation: Run benchmarks on dedicated hardware with warm-up and repetitions, and compare using a statistical threshold.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_TEST_QUALITY_001
+  title: Every test has an assertion or oracle
+  dimension: TESTING
+  sub_dimension: TEST_QUALITY
+  maturity_level: 1
+  severity: high
+  statement: Every test has a clear assertion or correctness oracle.
+  rationale: A test without an assertion passes regardless of whether the code is correct.
+  source:
+    doc: testing-philosophy.md
+    section: §6
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Scan test functions for ones that contain no assertion, expected-failure check, or comparison against an oracle; pass if none are found.
+    tool_hint: Assertion-required lint rule (for example jest/expect-expect, SonarQube rule for tests without assertions)
+  cadence: nightly
+  remediation: Add an explicit assertion to each test that lacks one, or delete the test.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_TEST_QUALITY_002
+  title: Failures report enough to reproduce
+  dimension: TESTING
+  sub_dimension: TEST_QUALITY
+  maturity_level: 1
+  severity: medium
+  statement: Every failure reports enough information to reproduce it.
+  rationale: A failure that does not say what input caused it costs a debugging session to rediscover.
+  source:
+    doc: testing-philosophy.md
+    section: §6
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Sample assertion messages and test output on failure; pass if a failure shows the inputs, expected and actual values, and any seed or configuration needed to rerun it.
+  cadence: nightly
+  remediation: Use assertions that print expected and actual values and include inputs, seeds, and configuration in failure output.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_TEST_QUALITY_003
+  title: Randomized tests record their seeds
+  dimension: TESTING
+  sub_dimension: TEST_QUALITY
+  maturity_level: 2
+  severity: medium
+  statement: Randomized tests record their seeds and relevant configuration.
+  rationale: A randomized failure cannot be reproduced without the seed that produced it.
+  source:
+    doc: testing-philosophy.md
+    section: §6
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Find tests that use random data, property-based generation, fuzzing, or shuffled order and check that each prints or stores its seed and configuration and accepts a seed to rerun; pass if all do.
+  cadence: nightly
+  remediation: Log the seed and configuration at the start of every randomized test and accept a seed override.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_TEST_QUALITY_004
+  title: Tests are independent of execution order
+  dimension: TESTING
+  sub_dimension: TEST_QUALITY
+  maturity_level: 1
+  severity: medium
+  statement: Tests are independent and safe to run in any order.
+  rationale: Order-dependent tests fail when run alone, in parallel, or after an unrelated test is added.
+  source:
+    doc: testing-philosophy.md
+    section: §6
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run the test suite in randomized order, or read CI output showing that it runs that way; pass if the suite passes under shuffled order.
+    tool_hint: Random-order runner (pytest-randomly, go test -shuffle, jest --randomize, RSpec --order random)
+  cadence: pr
+  remediation: Enable random test ordering in CI and remove shared state from the tests that fail under it.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_TEST_QUALITY_005
+  title: Fuzz and production bugs become regression tests
+  dimension: TESTING
+  sub_dimension: TEST_QUALITY
+  maturity_level: 2
+  severity: high
+  statement: Bugs found by fuzzing or in production become regression tests.
+  rationale: A bug found once by fuzzing or in production will be reintroduced unless a test holds the fix in place.
+  source:
+    doc: testing-philosophy.md
+    section: §6
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Sample closed bugs that came from fuzzing or production incidents in the issue tracker and postmortems, and look for a linked regression test or corpus entry; pass if every sampled bug has one.
+  cadence: weekly
+  remediation: Add the crashing input or failing scenario to the regression suite as part of closing each such bug.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_TEST_QUALITY_006
+  title: Coverage measured to find gaps
+  dimension: TESTING
+  sub_dimension: TEST_QUALITY
+  maturity_level: 1
+  severity: medium
+  statement: Coverage is measured and used to find gaps, not as the sole quality measure.
+  rationale: Coverage shows which code is never executed by tests but does not show that executed code is checked.
+  source:
+    doc: testing-philosophy.md
+    section: §6
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that CI produces a coverage report and that the quality gates are not coverage alone; pass if coverage is reported per change and other test-quality checks exist alongside it.
+    tool_hint: Coverage tool with report upload (coverage.py, JaCoCo, llvm-cov, Istanbul)
+  cadence: nightly
+  remediation: Publish coverage reports in CI, review uncovered areas, and keep other test-quality checks beside any coverage threshold.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_TEST_QUALITY_007
+  title: Flaky tests are quarantined and investigated
+  dimension: TESTING
+  sub_dimension: TEST_QUALITY
+  maturity_level: 2
+  severity: medium
+  statement: Flaky tests are quarantined and investigated, never silently ignored.
+  rationale: Ignored flaky tests teach the team to disregard failures and hide real defects.
+  source:
+    doc: testing-philosophy.md
+    section: §6
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Find skipped, retried, or quarantined tests in the repo and CI settings and check each for a linked tracking issue with an owner; pass if every one is tracked and there are no blanket retries or silent skips.
+    tool_hint: CI flaky-test detection or test analytics
+  cadence: weekly
+  remediation: Move flaky tests to a quarantine set with a tracking issue and owner, and fix or delete them within a set time.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_STAGES_001
+  title: Fast tests on every change, expensive separately
+  dimension: TESTING
+  sub_dimension: STAGES
+  maturity_level: 1
+  severity: medium
+  statement: Fast tests run on every change; expensive tests run separately.
+  rationale: A slow default suite gets skipped, and expensive tests that block every change get removed.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that tests are divided into a fast set run on every change and slower sets run on other triggers, using markers, directories, or separate CI jobs; pass if the split exists and the fast set finishes in minutes.
+  cadence: nightly
+  remediation: Tag slow tests and move them to scheduled or pre-release jobs, keeping the per-change suite fast.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_STAGES_002
+  title: PRs run the core test stages
+  dimension: TESTING
+  sub_dimension: STAGES
+  maturity_level: 2
+  severity: high
+  statement: Every PR runs unit, integration, property-based, differential, and sanitizer tests.
+  rationale: Defects not caught at the pull request reach main and are more expensive to trace back.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read the CI workflow triggered on pull requests; pass if it runs unit, integration, and property-based tests, plus differential tests where a reference implementation exists and sanitizers where memory-unsafe code exists.
+    tool_hint: CI workflow definitions and required status checks
+  cadence: nightly
+  remediation: Add the missing test stages to the pull-request workflow and make them required checks.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_STAGES_003
+  title: Nightly runs cover fuzzing, matrix, mutation, benchmarks
+  dimension: TESTING
+  sub_dimension: STAGES
+  maturity_level: 3
+  severity: medium
+  statement: Nightly runs cover fuzzing, the compatibility matrix, mutation samples, and benchmarks.
+  rationale: Tests too slow for pull requests are never run unless they have a schedule.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read the scheduled CI workflows; pass if a daily job runs fuzzing, the broad compatibility matrix, mutation-testing samples, and benchmarks, leaving out only those that do not apply to the app.
+    tool_hint: CI schedule definitions and recent run history
+  cadence: nightly
+  remediation: Create a nightly workflow that runs fuzzing, the compatibility matrix, mutation samples, and benchmarks, and route its failures to the team.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_STAGES_004
+  title: Weekly deep validation runs
+  dimension: TESTING
+  sub_dimension: STAGES
+  maturity_level: 3
+  severity: medium
+  statement: Weekly deep validation covers fault injection, crash recovery, concurrency, stress, and extended fuzzing.
+  rationale: The most expensive reliability tests find the most severe defects and need a guaranteed slot to run.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read the scheduled CI workflows; pass if a weekly job runs fault injection, crash recovery, concurrency, stress, and extended fuzzing, leaving out only those that do not apply to the app.
+    tool_hint: CI schedule definitions and recent run history
+  cadence: nightly
+  remediation: Create a weekly workflow for the deep validation suites and assign an owner to triage its failures.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_STAGES_005
+  title: Release qualification runs complete suites
+  dimension: TESTING
+  sub_dimension: STAGES
+  maturity_level: 2
+  severity: high
+  statement: Release qualification runs the complete regression, security, compatibility, performance, and soak suites.
+  rationale: A release that skips the full suites ships with whatever only those suites would have caught.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Inspect the release pipeline and the records of the most recent release; pass if the complete regression, security, compatibility, performance, and soak suites ran against the release candidate before it shipped.
+  cadence: weekly
+  remediation: Add a release-qualification stage that runs every suite against the candidate and blocks publishing until it passes.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELEASE_CRITERIA_001
+  title: Release requires passing correctness and regression tests
+  dimension: TESTING
+  sub_dimension: RELEASE_CRITERIA
+  maturity_level: 1
+  severity: high
+  statement: No release unless all required correctness and regression tests pass.
+  rationale: Releasing with failing tests ships known defects to users.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Check the release pipeline and the last few releases; pass if publishing is gated on the required correctness and regression suites and each released commit shows them passing.
+    tool_hint: Release pipeline gate on required checks
+  cadence: release
+  remediation: Make the release job depend on the required test jobs so it cannot run when they fail.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELEASE_CRITERIA_002
+  title: Release requires passing proof checks
+  dimension: TESTING
+  sub_dimension: RELEASE_CRITERIA
+  maturity_level: 3
+  severity: high
+  statement: No release unless formal proof checks pass, where applicable.
+  rationale: A release whose proofs do not check carries verification claims that are false.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when:
+  - has_formal_proofs
+  check:
+    method: agent
+    evidence: platform
+    how: Check the release pipeline and the last few releases; pass if the proof checker ran on the released commit and passed with no unaudited incomplete proofs.
+    tool_hint: Proof build as a required release check
+  cadence: release
+  remediation: Add the proof build as a required step of the release pipeline.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELEASE_CRITERIA_003
+  title: No release with critical safety or security failures
+  dimension: TESTING
+  sub_dimension: RELEASE_CRITERIA
+  maturity_level: 2
+  severity: critical
+  statement: No release with unresolved critical memory-safety or security failures.
+  rationale: Shipping a known critical memory-safety or security failure exposes users to exploitation.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: At release time, check sanitizer, fuzzing, and security test results and the issue tracker for open critical memory-safety or security findings affecting the release; pass if none are open.
+  cadence: release
+  remediation: Fix the open critical findings, or remove the affected functionality, before the release proceeds.
+  exception_policy: none
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELEASE_CRITERIA_004
+  title: Release requires recovery and fault-injection results
+  dimension: TESTING
+  sub_dimension: RELEASE_CRITERIA
+  maturity_level: 3
+  severity: high
+  statement: No release unless recovery and fault-injection requirements are satisfied.
+  rationale: A release that has not passed recovery testing may lose data or fail to restart after a fault in production.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Find the documented recovery and fault-injection requirements and the results of those suites for the release candidate; pass if the requirements are written down and the latest results satisfy them.
+  cadence: release
+  remediation: Define the recovery and fault-injection requirements and gate the release on the suites that check them.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELEASE_CRITERIA_005
+  title: Release requires meeting compatibility requirements
+  dimension: TESTING
+  sub_dimension: RELEASE_CRITERIA
+  maturity_level: 2
+  severity: high
+  statement: No release unless compatibility requirements are met.
+  rationale: A release that fails on a supported platform breaks the users on that platform.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when:
+  - is_multi_platform
+  check:
+    method: agent
+    evidence: platform
+    how: Check the compatibility matrix results for the release candidate against the documented supported platforms; pass if every supported combination passed.
+    tool_hint: Compatibility matrix as a required release check
+  cadence: release
+  remediation: Run the full compatibility matrix on the release candidate and block the release on any failure.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELEASE_CRITERIA_006
+  title: Performance regressions resolved before release
+  dimension: TESTING
+  sub_dimension: RELEASE_CRITERIA
+  maturity_level: 2
+  severity: medium
+  statement: Performance regressions are reviewed and accepted or fixed before release.
+  rationale: An unreviewed regression can violate a stated performance requirement after release.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when:
+  - is_performance_sensitive
+  check:
+    method: agent
+    evidence: platform
+    how: Compare benchmark results for the release candidate with the previous release and check each regression for a fix or a recorded acceptance with a named approver; pass if none is unreviewed.
+  cadence: release
+  remediation: Add a release checklist step that lists benchmark regressions and requires each to be fixed or explicitly accepted.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: TESTING_RELEASE_CRITERIA_007
+  title: Test results and failure artifacts are retained
+  dimension: TESTING
+  sub_dimension: RELEASE_CRITERIA
+  maturity_level: 2
+  severity: medium
+  statement: Test results and reproducible failure artifacts are retained.
+  rationale: Without retained results and artifacts, past failures cannot be reproduced and release decisions cannot be audited.
+  source:
+    doc: testing-philosophy.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Check CI artifact settings and the storage for past releases; pass if test results and failure artifacts (logs, crashing inputs, seeds, core dumps) are stored with a stated retention period and can be retrieved for a past release.
+  cadence: release
+  remediation: Configure CI to upload test reports and failure artifacts to durable storage with a defined retention period.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0

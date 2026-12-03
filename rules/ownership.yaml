@@ -1,0 +1,462 @@
+rules:
+- id: OWNERSHIP_CODE_OWNERS_001
+  title: Every path has a code owner
+  dimension: OWNERSHIP
+  sub_dimension: CODE_OWNERS
+  maturity_level: 1
+  severity: high
+  statement: Every path matches a CODEOWNERS rule; CI fails on unowned paths.
+  rationale: Code with no owner has nobody accountable for reviewing changes to it or fixing it when it breaks.
+  source:
+    doc: ownership-and-docs.md
+    section: §1
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Evaluate every tracked file against the CODEOWNERS file and confirm the CI configuration has a job that fails on unmatched paths; pass if no file is unowned and the job exists.
+    tool_hint: CODEOWNERS coverage checker in CI (e.g. codeowners-validator, github-codeowners audit)
+  cadence: pr
+  remediation: Add CODEOWNERS rules for the unowned paths and a CI job that fails when any path has no owner.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_CODE_OWNERS_002
+  title: Owners are teams, not individuals
+  dimension: OWNERSHIP
+  sub_dimension: CODE_OWNERS
+  maturity_level: 2
+  severity: medium
+  statement: Owners are teams or groups; individuals only as secondary contacts.
+  rationale: Ownership tied to one person disappears when that person changes teams, goes on leave, or leaves.
+  source:
+    doc: ownership-and-docs.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Parse the owners on each CODEOWNERS rule; pass if every rule lists at least one team or group handle and no rule is owned only by individual accounts.
+    tool_hint: CODEOWNERS validator configured to require a team handle per rule
+  cadence: nightly
+  remediation: Replace individual owners with the team handle and keep individuals only as additional contacts.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_CODE_OWNERS_003
+  title: Owning groups have at least two members
+  dimension: OWNERSHIP
+  sub_dimension: CODE_OWNERS
+  maturity_level: 2
+  severity: medium
+  statement: Every owning group has at least 2 active members.
+  rationale: A group with one active member is a single person in practice, so reviews stall whenever that person is away.
+  source:
+    doc: ownership-and-docs.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: For each team named in CODEOWNERS, read its membership from the source-control platform and count members with recent review or commit activity; pass if every team has at least two.
+    tool_hint: Script against the platform's team-membership API
+  cadence: weekly
+  remediation: Add a second active member to each undersized group or merge it into a larger owning team.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_CODE_OWNERS_004
+  title: Branch protection requires code-owner approval
+  dimension: OWNERSHIP
+  sub_dimension: CODE_OWNERS
+  maturity_level: 1
+  severity: high
+  statement: Branch protection requires CODEOWNERS approval.
+  rationale: A CODEOWNERS file that is not enforced is only documentation, and changes can merge without the owner seeing them.
+  source:
+    doc: ownership-and-docs.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Read the branch protection or ruleset settings for the default and release branches; pass if review from code owners is required and administrators cannot bypass it without a recorded override.
+    tool_hint: Platform API query for branch protection (e.g. gh api repos/OWNER/REPO/branches/main/protection) or OpenSSF Scorecard Branch-Protection check
+  cadence: weekly
+  remediation: Enable the require-review-from-code-owners setting on the default and release branches.
+  exception_policy: none
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_CODE_OWNERS_005
+  title: Stale owners are flagged
+  dimension: OWNERSHIP
+  sub_dimension: CODE_OWNERS
+  maturity_level: 3
+  severity: medium
+  statement: Owners who have left or been inactive for 90 days are flagged.
+  rationale: Ownership records decay as people move, and a stale owner means review requests go to someone who will not answer.
+  source:
+    doc: ownership-and-docs.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Look for a scheduled job or report that compares CODEOWNERS entries and team membership with organization membership and last activity; pass if it exists, ran recently, and flagged owners have open follow-up items.
+    tool_hint: Scheduled script using the platform's membership and activity APIs
+  cadence: weekly
+  remediation: Add a scheduled job that flags departed or 90-day-inactive owners and opens an issue to reassign their paths.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_CODE_OWNERS_006
+  title: Sensitive paths have dedicated owners
+  dimension: OWNERSHIP
+  sub_dimension: CODE_OWNERS
+  maturity_level: 2
+  severity: high
+  statement: IDL, `docs/adr/`, security code, CI config, and the release pipeline have dedicated owners.
+  rationale: Changes to contracts, security code, and the build and release path have wide blast radius and need review by people accountable for those areas.
+  source:
+    doc: ownership-and-docs.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read CODEOWNERS for explicit rules covering IDL files, docs/adr/, security-relevant code, CI configuration, and release pipeline files; pass if each category that exists in the repo has its own rule naming a specific owning group rather than falling through to a catch-all.
+  cadence: nightly
+  remediation: Add explicit CODEOWNERS rules assigning each sensitive path to the group accountable for it.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_CATALOG_001
+  title: Every service has a catalog file
+  dimension: OWNERSHIP
+  sub_dimension: CATALOG
+  maturity_level: 2
+  severity: medium
+  statement: Every deployable service has a `catalog-info.yaml` at its root.
+  rationale: During an incident, responders need one known place to find who owns a service and how to reach them.
+  source:
+    doc: ownership-and-docs.md
+    section: §2
+  applies_when:
+  - is_service
+  check:
+    method: tool
+    evidence: repo
+    how: Identify each deployable unit from deployment manifests, Dockerfiles, or build targets and check for catalog-info.yaml or the project's stated equivalent at its root; pass if every deployable has one.
+    tool_hint: CI script that maps deployables to catalog files
+  cadence: pr
+  remediation: Add a catalog-info.yaml at the root of each service that lacks one.
+  exception_policy: allowlist
+  pack: service
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_CATALOG_002
+  title: Catalog entry has all required fields
+  dimension: OWNERSHIP
+  sub_dimension: CATALOG
+  maturity_level: 2
+  severity: medium
+  statement: The catalog entry has name, description, owner team, lifecycle, tier, dependencies, APIs, and links.
+  rationale: A partial entry cannot answer who owns the service, how critical it is, or what breaks when it does.
+  source:
+    doc: ownership-and-docs.md
+    section: §2
+  applies_when:
+  - is_service
+  check:
+    method: agent
+    evidence: repo
+    how: Read each catalog-info.yaml; pass if all eight fields are present with real values, the owner is a team, and the links to dashboards, runbooks, and design docs resolve.
+    tool_hint: JSON Schema validation of catalog-info.yaml
+  cadence: nightly
+  remediation: Fill in the missing fields in the catalog entry.
+  exception_policy: allowlist
+  pack: service
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_CATALOG_003
+  title: CI validates the catalog schema
+  dimension: OWNERSHIP
+  sub_dimension: CATALOG
+  maturity_level: 3
+  severity: low
+  statement: CI validates the catalog schema.
+  rationale: Without validation, catalog entries become malformed or incomplete and tooling that reads them fails silently.
+  source:
+    doc: ownership-and-docs.md
+    section: §2
+  applies_when:
+  - is_service
+  check:
+    method: tool
+    evidence: repo
+    how: Find the CI step that validates catalog-info.yaml files against a schema; pass if it exists, runs on every PR, and is passing.
+    tool_hint: Schema validator in CI (e.g. Backstage entity validator, check-jsonschema)
+  cadence: pr
+  remediation: Add a CI job that validates every catalog file against the catalog schema.
+  exception_policy: allowlist
+  pack: service
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_TECH_DEBT_001
+  title: Debt tracked as labeled issues
+  dimension: OWNERSHIP
+  sub_dimension: TECH_DEBT
+  maturity_level: 1
+  severity: medium
+  statement: Debt is recorded as issues with a `tech-debt` label, not only as TODO comments.
+  rationale: Debt that exists only in code comments cannot be counted, ranked, or scheduled.
+  source:
+    doc: ownership-and-docs.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Query the issue tracker for the tech-debt label and search the code for TODO, FIXME, and HACK comments; pass if the label is in use and the comments reference an issue, in the form TODO(#123).
+    tool_hint: Lint rule requiring an issue reference on TODO comments, plus an issue-tracker label query
+  cadence: weekly
+  remediation: File a tech-debt issue for each untracked TODO and reference the issue number in the comment.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_TECH_DEBT_002
+  title: Debt items state what, why, and costs
+  dimension: OWNERSHIP
+  sub_dimension: TECH_DEBT
+  maturity_level: 2
+  severity: low
+  statement: Each debt item states what, why it exists, cost of keeping it, and cost of fixing it.
+  rationale: Debt cannot be ranked against feature work without knowing what it costs to keep and what it costs to fix.
+  source:
+    doc: ownership-and-docs.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Sample open issues labeled tech-debt; pass if each describes the debt, why it was incurred, the ongoing cost of leaving it, and an estimate of the fix.
+    tool_hint: Issue template with required fields for the tech-debt label
+  cadence: weekly
+  remediation: Add a tech-debt issue template with the four fields and complete them on existing items.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_TECH_DEBT_003
+  title: Debt ranked regularly with feature work
+  dimension: OWNERSHIP
+  sub_dimension: TECH_DEBT
+  maturity_level: 2
+  severity: medium
+  statement: Debt is reviewed and ranked regularly alongside feature work.
+  rationale: Debt kept in a separate list that is never prioritized is never paid down.
+  source:
+    doc: ownership-and-docs.md
+    section: §7
+  applies_when: []
+  check:
+    method: attestation
+    evidence: platform
+    how: Look in the issue tracker for evidence that tech-debt issues carry priorities and appear in the same backlog or planning boards as features, with recent ranking activity; pass if so, otherwise ask the team to attest to its review cadence.
+  cadence: quarterly
+  remediation: Include tech-debt issues in the regular planning session and rank them in the same backlog as features.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_TECH_DEBT_004
+  title: Fixed capacity share for debt and maintenance
+  dimension: OWNERSHIP
+  sub_dimension: TECH_DEBT
+  maturity_level: 2
+  severity: medium
+  statement: A fixed share of capacity (e.g. 15–20%) goes to debt and maintenance.
+  rationale: Without a reserved share, debt work loses to feature work in every planning cycle.
+  source:
+    doc: ownership-and-docs.md
+    section: §7
+  applies_when: []
+  check:
+    method: attestation
+    evidence: human
+    how: Ask the team for its stated capacity share for debt and maintenance and where it is written down; pass if a share is documented and recent iterations show closed tech-debt issues roughly in line with it.
+  cadence: quarterly
+  remediation: Agree a capacity share for debt and maintenance, write it into the team's planning doc, and plan each cycle against it.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_TECH_DEBT_005
+  title: Quality exceptions are tracked as debt
+  dimension: OWNERSHIP
+  sub_dimension: TECH_DEBT
+  maturity_level: 2
+  severity: medium
+  statement: Entries in `quality-exceptions.yaml` are tracked as debt items.
+  rationale: An exception with no debt item is a permanent waiver that nobody is asked to remove.
+  source:
+    doc: ownership-and-docs.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read quality-exceptions.yaml; pass if every entry references an issue, and spot-check that the referenced issues exist, are open, and carry the tech-debt label.
+    tool_hint: Schema check requiring an issue reference on every exception entry
+  cadence: nightly
+  remediation: File a tech-debt issue for each exception entry and record the issue reference in the entry.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_TECH_DEBT_006
+  title: Debt trend reported over time
+  dimension: OWNERSHIP
+  sub_dimension: TECH_DEBT
+  maturity_level: 3
+  severity: low
+  statement: Debt count, age, and exception-allowlist size are reported over time.
+  rationale: A point-in-time count does not show whether debt is being paid down or accumulating.
+  source:
+    doc: ownership-and-docs.md
+    section: §7
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Look for a dashboard or recurring report that shows open tech-debt issue count, issue age, and the number of entries in quality-exceptions.yaml as a time series; pass if all three are tracked and the data is current.
+    tool_hint: Scheduled job exporting issue-tracker and allowlist counts to a dashboard
+  cadence: weekly
+  remediation: Add a scheduled job that records the three numbers and publishes them on a team dashboard.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_TECH_DEBT_007
+  title: Quarterly ownership and debt audit
+  dimension: OWNERSHIP
+  sub_dimension: TECH_DEBT
+  maturity_level: 3
+  severity: low
+  statement: A quarterly audit covers stale owners, stale docs, debt trend, and overdue deprecations.
+  rationale: Ownership, docs, debt, and deprecations all decay slowly, and only a scheduled review catches what per-PR checks cannot.
+  source:
+    doc: ownership-and-docs.md
+    section: §9
+  applies_when: []
+  check:
+    method: attestation
+    evidence: platform
+    how: Look for a dated audit record, such as a recurring issue or a document, from within the last quarter; pass if it covers all four topics and its findings have follow-up items.
+  cadence: quarterly
+  remediation: Create a recurring quarterly audit issue with a checklist for the four topics and an assigned owner.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_DEPRECATION_001
+  title: Deprecations announced in CHANGELOG with dates
+  dimension: OWNERSHIP
+  sub_dimension: DEPRECATION
+  maturity_level: 2
+  severity: medium
+  statement: Deprecations are announced in CHANGELOG with replacement and removal date.
+  rationale: Consumers can only migrate in time if they are told what replaces the deprecated item and when it goes away.
+  source:
+    doc: ownership-and-docs.md
+    section: §8
+  applies_when:
+  - has_public_api
+  check:
+    method: agent
+    evidence: repo
+    how: List the deprecated items marked in code and find each in CHANGELOG.md; pass if every one has an entry that names its replacement and a removal date or version.
+  cadence: nightly
+  remediation: Add a Deprecated entry to the CHANGELOG for each item, stating the replacement and the removal date.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_DEPRECATION_002
+  title: Deprecated APIs annotated with replacement
+  dimension: OWNERSHIP
+  sub_dimension: DEPRECATION
+  maturity_level: 2
+  severity: medium
+  statement: Deprecated APIs are annotated in code with their replacement.
+  rationale: An annotation warns callers at compile or lint time, where a changelog entry alone is easily missed.
+  source:
+    doc: ownership-and-docs.md
+    section: §8
+  applies_when:
+  - has_public_api
+  check:
+    method: agent
+    evidence: repo
+    how: Take the deprecations listed in the CHANGELOG and docs and find each symbol, endpoint, or IDL element in code; pass if each carries the language's or IDL's deprecation marker with a message naming the replacement.
+    tool_hint: Lint rule requiring a message on deprecation annotations
+  cadence: nightly
+  remediation: Add the deprecation annotation with a message naming the replacement to each deprecated API.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_DEPRECATION_003
+  title: Deprecated paths emit usage metrics
+  dimension: OWNERSHIP
+  sub_dimension: DEPRECATION
+  maturity_level: 3
+  severity: medium
+  statement: Deprecated paths emit usage metrics so removal is data-driven.
+  rationale: Without usage data, removal is either unsafe or postponed indefinitely because nobody knows who still calls the path.
+  source:
+    doc: ownership-and-docs.md
+    section: §8
+  applies_when:
+  - has_public_api
+  - is_service
+  check:
+    method: agent
+    evidence: repo
+    how: For each deprecated endpoint or code path, look for a counter or log emitted when it is invoked, labeled so callers can be identified; pass if every deprecated path is instrumented.
+  cadence: nightly
+  remediation: Emit a usage counter labeled by caller from every deprecated path and review it before the removal date.
+  exception_policy: allowlist
+  pack: service
+  status: active
+  since: 0.1.0
+- id: OWNERSHIP_DEPRECATION_004
+  title: Deprecated code removed on schedule
+  dimension: OWNERSHIP
+  sub_dimension: DEPRECATION
+  maturity_level: 2
+  severity: medium
+  statement: Deprecated code is removed on schedule.
+  rationale: Deprecated code that stays keeps costing maintenance and makes future removal dates less credible.
+  source:
+    doc: ownership-and-docs.md
+    section: §8
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Compare the removal date or version announced for each deprecation with today's date and the current version; pass if no deprecated item is still present past its announced removal, or each overdue one has a tracked tech-debt issue with a new date.
+    tool_hint: CI check that fails when a deprecation annotation's removal date or version has passed
+  cadence: nightly
+  remediation: Remove the overdue deprecated code, or re-announce a new date and track the delay as a tech-debt issue.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0

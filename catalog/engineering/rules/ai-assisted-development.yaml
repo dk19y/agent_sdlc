@@ -29,7 +29,7 @@ rules:
   corrective_action: Remove author- or label-based skips from CI and require the same status checks for all PRs.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §2
   references: []
 - identifier: agent-changes-include-tests-that-detect-revert
@@ -60,7 +60,7 @@ rules:
     merging.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §2
   references: []
 - identifier: test-weakening-needs-human-justification
@@ -91,7 +91,7 @@ rules:
     and get reviewer sign-off on that point.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §2
   references: []
 - identifier: new-suppressions-justified-and-flagged
@@ -123,7 +123,7 @@ rules:
     that require a reason on each suppression.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §2
   references: []
 - identifier: no-hallucinated-apis
@@ -156,7 +156,7 @@ rules:
     settings that hide unresolved imports.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §2
   references: []
 - identifier: new-packages-verified-as-real-and-intended
@@ -190,7 +190,7 @@ rules:
     a dependency review check on every manifest change.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §2
   references: []
 - identifier: mutation-testing-samples-agent-written-tests
@@ -221,7 +221,7 @@ rules:
   corrective_action: Add a mutation testing job scoped to files changed in agent-assisted PRs and publish the score.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §2
   references: []
 - identifier: agent-code-matches-surrounding-code
@@ -252,7 +252,7 @@ rules:
     of the files it touches.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §2
   references: []
 - identifier: ci-flags-test-weakening-and-suppressions
@@ -285,7 +285,7 @@ rules:
     and marks the PR when any of them gets worse.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §8
   references: []
 - identifier: independent-human-approval-of-agent-prs
@@ -316,7 +316,7 @@ rules:
     exclude bot accounts from counting as approvers.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §3
   references: []
 - identifier: reviewers-read-the-diff-not-the-summary
@@ -346,7 +346,7 @@ rules:
     that reading them is practical.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §3
   references: []
 - identifier: attribution-trailer-on-agent-assisted-commits
@@ -378,7 +378,7 @@ rules:
     instruction file.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §3
   references: []
 - identifier: pr-discloses-agent-generated-parts-and-verification
@@ -406,7 +406,7 @@ rules:
   corrective_action: Fill in the AI-assisted section of the PR template for every agent-assisted PR.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §3
   references: []
 - identifier: pr-explains-why-not-just-what
@@ -435,7 +435,7 @@ rules:
   corrective_action: Have the human author write the motivation and link the issue before requesting review.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §3
   references: []
 - identifier: pr-template-has-ai-assistance-section
@@ -464,7 +464,7 @@ rules:
   corrective_action: Add an AI-assisted section with the three prompts to the PR template.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §8
   references: []
 - identifier: least-privilege-versioned-agent-permissions
@@ -495,7 +495,7 @@ rules:
     scopes to the minimum.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §4
   references: []
 - identifier: no-production-access-for-agents
@@ -526,7 +526,7 @@ rules:
     or non-production identities.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §4
   references: []
 - identifier: protected-git-operations-require-a-human
@@ -558,7 +558,7 @@ rules:
     for push, tag, and release commands to the agent permission config.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §4
   references: []
 - identifier: agent-commands-run-sandboxed
@@ -587,7 +587,7 @@ rules:
   corrective_action: Run agents in a dev container or ephemeral CI runner and enable the agent tool's sandbox mode.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §4
   references: []
 - identifier: secrets-excluded-from-agent-context
@@ -617,7 +617,7 @@ rules:
     from agent job environments.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §4
   references: []
 - identifier: untrusted-content-treated-as-data
@@ -649,7 +649,7 @@ rules:
     human approval before they take any action.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §4
   references: []
 - identifier: agent-actions-logged-with-triggering-user
@@ -678,7 +678,7 @@ rules:
   corrective_action: Turn on run and audit logging for agent workflows and record the triggering actor in each run.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §4
   references: []
 - identifier: only-approved-ai-tools-for-classification
@@ -710,7 +710,7 @@ rules:
     for unapproved tools.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §5
   references: []
 - identifier: no-restricted-data-to-unapproved-services
@@ -741,7 +741,7 @@ rules:
     the security incident process, and block the endpoint.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §5
   references: []
 - identifier: license-check-for-reproduced-third-party-code
@@ -774,7 +774,7 @@ rules:
     license any matched code.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §5
   references: []
 - identifier: humans-own-design-decisions-and-approval
@@ -804,7 +804,7 @@ rules:
     to change status to accepted.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §6
   references: []
 - identifier: agents-implement-against-approved-design
@@ -835,7 +835,7 @@ rules:
     an agent to implement.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §6
   references: []
 - identifier: ai-review-never-replaces-human-approval
@@ -866,7 +866,7 @@ rules:
   corrective_action: Configure the AI reviewer to comment only, or exclude bot accounts from required approvals.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §6
   references: []
 - identifier: mechanical-refactors-split-no-behavior-change
@@ -897,7 +897,7 @@ rules:
     its own PR.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §6
   references: []
 - identifier: human-required-for-mitigation-actions
@@ -929,7 +929,7 @@ rules:
     any mitigation they propose.
   waiver_policy: not_waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §6
   references: []
 - identifier: track-share-of-agent-assisted-prs
@@ -960,7 +960,7 @@ rules:
     to the engineering metrics dashboard.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §7
   references: []
 - identifier: compare-revert-and-defect-rates
@@ -990,7 +990,7 @@ rules:
     by the agent-assisted label.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §7
   references: []
 - identifier: compare-review-time-and-pr-size
@@ -1020,7 +1020,7 @@ rules:
     dashboard.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §7
   references: []
 - identifier: count-test-weakening-and-suppression-incidents
@@ -1049,7 +1049,7 @@ rules:
     report.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §7
   references: []
 - identifier: track-mutation-score-of-agent-written-tests
@@ -1078,7 +1078,7 @@ rules:
   corrective_action: Archive the mutation testing results from each run and chart the score for agent-assisted changes.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §7
   references: []
 - identifier: tighten-guardrails-when-agent-defects-rise
@@ -1108,7 +1108,7 @@ rules:
     change with the metric that prompted it.
   waiver_policy: waivable
   source:
-    doc: AI_ASSISTED_DEVELOPMENT.md
+    doc: ai-assisted-development.md
     section: §7
   references: []
 - identifier: every-standing-agent-has-a-written-role

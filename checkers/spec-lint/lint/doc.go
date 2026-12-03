@@ -8,7 +8,7 @@
 //	Acceptance    - REQ-n[, REQ-m]: <how it is checked>
 //
 // Everything else is free prose. A spec with no "## Glossary" takes its terms
-// from the notes of the vault it sits in (vault.go). See ../RULES.md.
+// from the notes of the vault it sits in (vault.go). See ../rules.md.
 package lint
 
 import (

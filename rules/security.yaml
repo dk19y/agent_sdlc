@@ -1,0 +1,749 @@
+rules:
+- id: SECURITY_SECRETS_001
+  title: No secrets in any commit
+  dimension: SECURITY
+  sub_dimension: SECRETS
+  maturity_level: 0
+  severity: critical
+  statement: No credentials, keys, or tokens in any commit.
+  rationale: A secret in git history is readable by everyone with repository access and stays there after the file is changed.
+  source:
+    doc: release-discipline.md
+    section: §1
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Run a secret scanner over the full git history and the working tree; pass if it reports no credentials, keys, or tokens other than documented test dummies.
+    tool_hint: gitleaks, TruffleHog, or detect-secrets over full history
+  cadence: commit
+  remediation: Revoke and rotate the exposed secret, remove it from the code, load it from a secret manager, and add a pre-commit secret scan.
+  exception_policy: none
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_SECRETS_002
+  title: CI scans bundles for secrets
+  dimension: SECURITY
+  sub_dimension: SECRETS
+  maturity_level: 1
+  severity: high
+  statement: CI scans bundles for keys and tokens.
+  rationale: Anything in a client bundle is delivered to every user, so a key included there is public.
+  source:
+    doc: ui-discipline.md
+    section: §8
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Read the CI configuration for a step that scans the built client bundles for keys and tokens and fails the build on a finding; pass if the step exists and runs on every build that can be deployed.
+    tool_hint: Secret scanner run against the build output directory
+  cadence: nightly
+  remediation: Add a CI step that runs a secret scanner on the build output and move any server-side keys out of client code.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: SECURITY_SUPPLY_CHAIN_001
+  title: Builds are bit-for-bit reproducible
+  dimension: SECURITY
+  sub_dimension: SUPPLY_CHAIN
+  maturity_level: 3
+  severity: medium
+  statement: Building the same tag twice produces bit-identical artifacts.
+  rationale: A reproducible build lets anyone confirm that a published artifact came from the tagged source.
+  source:
+    doc: release-discipline.md
+    section: §8
+  applies_when:
+  - has_releases
+  check:
+    method: tool
+    evidence: repo
+    how: Build the same release tag twice in clean environments and compare artifact digests, or read the output of a CI job that does so; pass if the digests are identical.
+    tool_hint: Rebuild-and-compare job using diffoscope or reprotest
+  cadence: release
+  remediation: Pin the toolchain and remove timestamps, build paths, and unordered inputs from the build until two builds match.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_SUPPLY_CHAIN_002
+  title: Release artifacts built by CI only
+  dimension: SECURITY
+  sub_dimension: SUPPLY_CHAIN
+  maturity_level: 2
+  severity: high
+  statement: Release artifacts are built by CI only, never on developer machines.
+  rationale: An artifact built on a developer machine has unknown inputs and cannot be audited or reproduced.
+  source:
+    doc: release-discipline.md
+    section: §8
+  applies_when:
+  - has_releases
+  check:
+    method: agent
+    evidence: platform
+    how: Check who can publish to the package registry, artifact store, and release page, and how recent releases were produced; pass if only the CI release pipeline has publish rights and recent artifacts trace to pipeline runs.
+  cadence: release
+  remediation: Restrict publish credentials to the CI release pipeline and remove them from individual accounts.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_SUPPLY_CHAIN_003
+  title: Release artifacts are signed
+  dimension: SECURITY
+  sub_dimension: SUPPLY_CHAIN
+  maturity_level: 3
+  severity: high
+  statement: Binaries, packages, and container images are signed.
+  rationale: Without a signature, consumers cannot tell an authentic artifact from a tampered one.
+  source:
+    doc: release-discipline.md
+    section: §8
+  applies_when:
+  - has_releases
+  check:
+    method: tool
+    evidence: platform
+    how: Verify the signatures of the latest released binaries, packages, and container images against the project's documented identity or key; pass if every artifact type verifies.
+    tool_hint: cosign verify, gpg --verify, or the package registry's signature verification
+  cadence: release
+  remediation: Add a signing step to the release pipeline and document how consumers verify signatures.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_SUPPLY_CHAIN_004
+  title: Build provenance attestation is published
+  dimension: SECURITY
+  sub_dimension: SUPPLY_CHAIN
+  maturity_level: 3
+  severity: medium
+  statement: Build provenance attestation is published (SLSA level 2 or higher).
+  rationale: Provenance records which source and builder produced an artifact, which is needed to detect a compromised build.
+  source:
+    doc: release-discipline.md
+    section: §8
+  applies_when:
+  - has_releases
+  check:
+    method: tool
+    evidence: platform
+    how: Fetch the provenance attestation for the latest release artifacts and verify it; pass if a valid attestation exists that names the source revision and a hosted builder, meeting SLSA level 2 or higher.
+    tool_hint: slsa-verifier, cosign verify-attestation, or gh attestation verify
+  cadence: release
+  remediation: Generate signed provenance in the hosted release pipeline and publish it with each artifact.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_SUPPLY_CHAIN_005
+  title: SBOM published with every release
+  dimension: SECURITY
+  sub_dimension: SUPPLY_CHAIN
+  maturity_level: 3
+  severity: medium
+  statement: An SBOM is published with every release.
+  rationale: Without an SBOM, consumers cannot determine whether a newly disclosed vulnerability affects a given release.
+  source:
+    doc: release-discipline.md
+    section: §8
+  applies_when:
+  - has_releases
+  check:
+    method: agent
+    evidence: platform
+    how: Inspect the assets of the most recent releases for an SBOM in SPDX or CycloneDX format; pass if every release has one generated for that release's artifacts.
+    tool_hint: Syft, CycloneDX generators, or the SPDX tools in the release pipeline
+  cadence: release
+  remediation: Add SBOM generation to the release pipeline and attach the result to every release.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_SUPPLY_CHAIN_006
+  title: No critical or high CVEs shipped
+  dimension: SECURITY
+  sub_dimension: SUPPLY_CHAIN
+  maturity_level: 2
+  severity: critical
+  statement: No unresolved critical or high CVEs in shipped dependencies.
+  rationale: A known critical or high vulnerability in a shipped dependency is a documented way to attack the product.
+  source:
+    doc: release-discipline.md
+    section: §8
+  applies_when:
+  - has_dependencies
+  check:
+    method: tool
+    evidence: repo
+    how: Run a vulnerability scanner against the lockfiles and shipped images, or read the latest CI scan output; pass if there are no critical or high findings without a fix or a recorded not-affected justification.
+    tool_hint: osv-scanner, Trivy, Grype, npm audit, pip-audit, or cargo audit
+  cadence: release
+  remediation: Upgrade or replace the affected dependencies and add the scan as a required CI check.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DEPENDENCIES_001
+  title: New dependencies are justified
+  dimension: SECURITY
+  sub_dimension: DEPENDENCIES
+  maturity_level: 1
+  severity: medium
+  statement: New direct dependencies are justified in the PR; major ones require an ADR.
+  rationale: Every dependency adds maintenance, security, and licensing obligations that should be accepted deliberately.
+  source:
+    doc: ownership-and-docs.md
+    section: §6
+  applies_when:
+  - has_dependencies
+  check:
+    method: agent
+    evidence: platform
+    how: Find recent pull requests that added a direct dependency to a manifest and read their descriptions; pass if each states why the dependency is needed, and each new framework, datastore, or runtime has an ADR in the repo.
+  cadence: weekly
+  remediation: Add a dependency-justification line to the PR template and write ADRs for the major dependencies that lack one.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DEPENDENCIES_002
+  title: Only allowlisted licenses, enforced in CI
+  dimension: SECURITY
+  sub_dimension: DEPENDENCIES
+  maturity_level: 2
+  severity: high
+  statement: Only allowlisted licenses are used; CI blocks others.
+  rationale: A dependency under an unapproved license can impose distribution or disclosure obligations on the product.
+  source:
+    doc: ownership-and-docs.md
+    section: §6
+  applies_when:
+  - has_dependencies
+  check:
+    method: tool
+    evidence: repo
+    how: Find the license allowlist configuration and the CI job that checks dependencies against it, then run the check or read its output; pass if the job exists, fails on violations, and currently reports none.
+    tool_hint: cargo-deny, license-checker, go-licenses, ORT, or FOSSA
+  cadence: pr
+  remediation: Define the license allowlist, add a blocking CI check, and replace dependencies that violate it.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DEPENDENCIES_003
+  title: New dependencies evaluated for health
+  dimension: SECURITY
+  sub_dimension: DEPENDENCIES
+  maturity_level: 2
+  severity: medium
+  statement: New dependencies are evaluated for maintenance activity, maintainer count, and security history.
+  rationale: An unmaintained or single-maintainer dependency is a likely source of unpatched vulnerabilities and takeover risk.
+  source:
+    doc: ownership-and-docs.md
+    section: §6
+  applies_when:
+  - has_dependencies
+  check:
+    method: agent
+    evidence: platform
+    how: For recent pull requests that added a dependency, look for a recorded evaluation of maintenance activity, maintainer count, and security history, such as a scorecard result or review comment; pass if each has one.
+    tool_hint: OpenSSF Scorecard
+  cadence: weekly
+  remediation: Add a dependency health check to the PR process and record its result in the PR.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DEPENDENCIES_004
+  title: Automated updates enabled, security SLA met
+  dimension: SECURITY
+  sub_dimension: DEPENDENCIES
+  maturity_level: 2
+  severity: high
+  statement: Automated update PRs are enabled; security updates merge within SLA (e.g. critical within 7 days).
+  rationale: Security fixes that are not merged promptly leave published vulnerabilities open.
+  source:
+    doc: ownership-and-docs.md
+    section: §6
+  applies_when:
+  - has_dependencies
+  check:
+    method: agent
+    evidence: platform
+    how: Check that an update bot is configured for every package ecosystem in the repo, and review open and recently merged security update PRs against the documented SLA; pass if the bot is active and no security update is older than the SLA.
+    tool_hint: Dependabot or Renovate configuration and its PR history
+  cadence: weekly
+  remediation: Enable Dependabot or Renovate for all ecosystems, document the merge SLA, and assign ownership of the update PRs.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DEPENDENCIES_005
+  title: CI flags unused dependencies
+  dimension: SECURITY
+  sub_dimension: DEPENDENCIES
+  maturity_level: 2
+  severity: low
+  statement: CI detects and flags unused dependencies.
+  rationale: Unused dependencies add attack surface and update work with no benefit.
+  source:
+    doc: ownership-and-docs.md
+    section: §6
+  applies_when:
+  - has_dependencies
+  check:
+    method: tool
+    evidence: repo
+    how: Check the CI configuration for an unused-dependency check and run it or read its output; pass if the check runs in CI and reports unused dependencies.
+    tool_hint: depcheck, knip, cargo-machete, deptry, or go mod tidy with a diff check
+  cadence: pr
+  remediation: Add an unused-dependency check to CI and remove the dependencies it reports.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DEPENDENCIES_006
+  title: Standard library preferred over trivial dependencies
+  dimension: SECURITY
+  sub_dimension: DEPENDENCIES
+  maturity_level: 1
+  severity: low
+  statement: The standard library is preferred; no dependencies for trivial functionality.
+  rationale: A dependency for trivial functionality carries the full cost of a dependency for almost no saved work.
+  source:
+    doc: ownership-and-docs.md
+    section: §6
+  applies_when:
+  - has_dependencies
+  check:
+    method: agent
+    evidence: repo
+    how: Review the direct dependencies and how each is used; pass if none is used only for functionality that the standard library provides or that a few lines of code would cover.
+  cadence: nightly
+  remediation: Replace trivial dependencies with standard-library calls or a small local function.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DEPENDENCIES_007
+  title: Vendored code has owner and upstream plan
+  dimension: SECURITY
+  sub_dimension: DEPENDENCIES
+  maturity_level: 2
+  severity: medium
+  statement: Vendored or forked code has an owner and an upstream-tracking plan.
+  rationale: Vendored code without an owner stops receiving upstream security fixes.
+  source:
+    doc: ownership-and-docs.md
+    section: §6
+  applies_when:
+  - has_dependencies
+  check:
+    method: agent
+    evidence: repo
+    how: Find vendored and forked code directories; pass if each is covered by a CODEOWNERS entry and has a note recording the upstream source, the version or commit, local changes, and how updates are pulled in.
+  cadence: nightly
+  remediation: Assign an owner in CODEOWNERS and add a README to each vendored directory with the upstream reference and update procedure.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DEPENDENCIES_008
+  title: One version of each dependency
+  dimension: SECURITY
+  sub_dimension: DEPENDENCIES
+  maturity_level: 3
+  severity: medium
+  statement: One version of each dependency across the codebase.
+  rationale: Multiple versions of one dependency cause conflicting behavior between modules and multiply patching work.
+  source:
+    doc: foundations.md
+    section: §5
+  gap: true
+  applies_when:
+  - has_dependencies
+  check:
+    method: tool
+    evidence: repo
+    how: List the resolved versions of every dependency across all manifests and lockfiles in the codebase; pass if no dependency appears at more than one version, apart from recorded exceptions.
+    tool_hint: cargo tree -d, npm ls or pnpm dedupe --check, syncpack, or a single version catalog
+  cadence: pr
+  remediation: Align all modules on one version through a shared version catalog or workspace-level constraint.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DEPENDENCIES_009
+  title: Lockfiles committed and dependencies pinned
+  dimension: SECURITY
+  sub_dimension: DEPENDENCIES
+  maturity_level: 1
+  severity: high
+  statement: Lockfiles are committed; dependencies are pinned to exact versions or hashes.
+  rationale: Unpinned dependencies let a build change, or pull in compromised code, without any change in the repository.
+  source:
+    doc: release-discipline.md
+    section: §8
+  applies_when:
+  - has_dependencies
+  check:
+    method: agent
+    evidence: repo
+    how: Check that every package manifest has a committed lockfile, that CI installs in frozen or locked mode, and that dependencies without lockfile support (container base images, CI actions, downloaded tools) are pinned to exact versions or digests; pass if all hold.
+    tool_hint: Frozen install in CI (npm ci, cargo --locked, pip --require-hashes, go mod verify)
+  cadence: nightly
+  remediation: Commit the lockfiles, switch CI to frozen installs, and pin images and actions by digest.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_THREAT_MODEL_001
+  title: Threat model exists when required
+  dimension: SECURITY
+  sub_dimension: THREAT_MODEL
+  maturity_level: 2
+  severity: high
+  statement: A threat model exists when a design crosses a trust boundary, handles PII or secrets, or adds an external dependency.
+  rationale: Threats found at design time cost far less to address than vulnerabilities found after release.
+  source:
+    doc: design-discipline.md
+    section: §8
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Identify designs in docs/design that cross a trust boundary, handle PII or secrets, or add an external dependency, and look for a threat model section or linked document for each; pass if each has one, and report not applicable if no design meets the conditions.
+  cadence: nightly
+  remediation: Write a threat model for each qualifying design using the DESIGN_DISCIPLINE section 8 template and link it from the design doc.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_THREAT_MODEL_002
+  title: Threat model lists assets, boundaries, data flow
+  dimension: SECURITY
+  sub_dimension: THREAT_MODEL
+  maturity_level: 2
+  severity: medium
+  statement: The threat model lists assets and trust boundaries with a data-flow diagram.
+  rationale: Threats cannot be enumerated completely without knowing what is protected and where untrusted data enters.
+  source:
+    doc: design-discipline.md
+    section: §8
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read each threat model; pass if it lists the assets being protected, marks where untrusted input enters, and includes a data-flow diagram showing the trust boundaries.
+  cadence: nightly
+  remediation: Add an assets list and a data-flow diagram with marked trust boundaries to the threat model.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_THREAT_MODEL_003
+  title: Threats enumerated using STRIDE
+  dimension: SECURITY
+  sub_dimension: THREAT_MODEL
+  maturity_level: 3
+  severity: medium
+  statement: Threats are enumerated using STRIDE.
+  rationale: A fixed set of categories prevents whole classes of threat from being overlooked.
+  source:
+    doc: design-discipline.md
+    section: §8
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read each threat model; pass if threats are listed under all six STRIDE categories for each trust boundary, with an explicit note where a category does not apply.
+  cadence: nightly
+  remediation: Go through each trust boundary against the six STRIDE categories and record the threats found.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_THREAT_MODEL_004
+  title: Every threat has mitigation or owned risk
+  dimension: SECURITY
+  sub_dimension: THREAT_MODEL
+  maturity_level: 2
+  severity: high
+  statement: Every threat has a mitigation or an accepted risk with an owner.
+  rationale: A threat that is listed but not mitigated or accepted is a known weakness nobody is responsible for.
+  source:
+    doc: design-discipline.md
+    section: §8
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: For every threat listed in each threat model, check for a stated control or an accepted-risk entry that names an owner; pass if no threat lacks both.
+  cadence: nightly
+  remediation: Add a mitigation to each open threat, or record it as an accepted risk with a named owner.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_THREAT_MODEL_005
+  title: Data classified, PII identified, retention stated
+  dimension: SECURITY
+  sub_dimension: THREAT_MODEL
+  maturity_level: 2
+  severity: high
+  statement: Data is classified, PII fields are identified, and retention is stated.
+  rationale: Data that is not classified is not protected to the level it needs, and PII without a retention period is kept indefinitely.
+  source:
+    doc: design-discipline.md
+    section: §8
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read the data classification section of each threat model or design doc; pass if each data set has a classification level, PII fields are named, and a retention period is given.
+  cadence: nightly
+  remediation: Add a data classification table with the level, PII fields, and retention period for each data set.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DATA_PROTECTION_001
+  title: No sensitive data in logs
+  dimension: SECURITY
+  sub_dimension: DATA_PROTECTION
+  maturity_level: 1
+  severity: critical
+  statement: No passwords, tokens, keys, card numbers, or unredacted PII in logs; redaction is enforced in the logging library.
+  rationale: Logs are widely readable and retained for long periods, so sensitive data written to them is exposed.
+  source:
+    doc: operational-readiness.md
+    section: §3
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that the shared logging library applies redaction to sensitive fields, then search log statements for passwords, tokens, keys, card numbers, and PII fields passed unredacted; pass if redaction is enforced in the library and no such statements are found.
+    tool_hint: Semgrep rules on logging calls and a sensitive-data scan over sampled log output
+  cadence: nightly
+  remediation: Enforce field redaction in the logging library, remove the offending log statements, and purge affected logs.
+  exception_policy: none
+  pack: base
+  status: active
+  since: 0.1.0
+- id: SECURITY_DATA_PROTECTION_002
+  title: No sensitive data in metrics or traces
+  dimension: SECURITY
+  sub_dimension: DATA_PROTECTION
+  maturity_level: 2
+  severity: critical
+  statement: No sensitive data in metric labels or span attributes.
+  rationale: Telemetry backends are broadly accessible and often run by third parties, so sensitive values sent there are disclosed.
+  source:
+    doc: operational-readiness.md
+    section: §9
+  applies_when:
+  - is_service
+  check:
+    method: agent
+    evidence: repo
+    how: Search metric label definitions and span attribute assignments for user identifiers, emails, tokens, request bodies, or other sensitive values; pass if none are found.
+    tool_hint: Semgrep rules on metric and tracing calls, or attribute filtering in the telemetry collector
+  cadence: nightly
+  remediation: Remove or hash the sensitive labels and attributes and add an attribute allowlist to the telemetry pipeline.
+  exception_policy: none
+  pack: service
+  status: active
+  since: 0.1.0
+- id: SECURITY_DATA_PROTECTION_003
+  title: Analytics and tracking respect consent
+  dimension: SECURITY
+  sub_dimension: DATA_PROTECTION
+  maturity_level: 2
+  severity: high
+  statement: Analytics and tracking respect user consent settings.
+  rationale: Tracking users without consent violates their stated choice and privacy law in many jurisdictions.
+  source:
+    doc: ui-discipline.md
+    section: §8
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Find where analytics and tracking scripts are loaded and events are sent; pass if every one is gated on the user's stored consent state and nothing is sent before consent or after it is withdrawn.
+    tool_hint: Browser network inspection with consent declined
+  cadence: nightly
+  remediation: Route all analytics and tracking through one wrapper that checks consent before loading scripts or sending events.
+  exception_policy: none
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: SECURITY_WEB_001
+  title: No unsanitized HTML injection
+  dimension: SECURITY
+  sub_dimension: WEB
+  maturity_level: 1
+  severity: high
+  statement: No `innerHTML` / `dangerouslySetInnerHTML` without sanitization; lint-enforced.
+  rationale: Unsanitized HTML insertion is the most direct route to cross-site scripting.
+  source:
+    doc: ui-discipline.md
+    section: §8
+  applies_when:
+  - has_ui
+  check:
+    method: tool
+    evidence: repo
+    how: Confirm a lint rule banning raw HTML sinks is enabled in the lint configuration and run the linter; pass if the rule is on and every remaining use passes its input through an approved sanitizer.
+    tool_hint: ESLint react/no-danger or eslint-plugin-no-unsanitized, or equivalent Semgrep rules
+  cadence: pr
+  remediation: Render the content as text, or pass it through a vetted sanitizer such as DOMPurify inside one shared wrapper component.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: SECURITY_WEB_002
+  title: Strict Content Security Policy deployed
+  dimension: SECURITY
+  sub_dimension: WEB
+  maturity_level: 2
+  severity: high
+  statement: A strict Content Security Policy is deployed; no inline scripts without nonces.
+  rationale: A strict policy limits what injected script can do when another defense fails.
+  source:
+    doc: ui-discipline.md
+    section: §8
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: platform
+    how: Fetch the response headers of the deployed app and read the Content-Security-Policy; pass if script sources are restricted without unsafe-inline or wildcards and every inline script carries a nonce or hash.
+    tool_hint: CSP Evaluator or Mozilla Observatory
+  cadence: weekly
+  remediation: Deploy a nonce-based policy, starting in report-only mode, and move inline scripts to files or give them nonces.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: SECURITY_ABUSE_001
+  title: Trust-bearing state is decided on the server
+  dimension: SECURITY
+  sub_dimension: ABUSE
+  maturity_level: 1
+  severity: high
+  statement: Scores, balances, permissions, prices, and eligibility are computed and enforced on the server and never trusted from the client.
+  rationale: Anything a user can change with browser tools will be changed.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - is_service
+  check:
+    method: agent
+    evidence: repo
+    how: Find where trust-bearing values are computed and validated; fail if the server accepts them from the client without recomputing.
+  cadence: nightly
+  remediation: Move the computation to the server and treat client values as requests.
+  exception_policy: none
+  pack: service
+  status: proposed
+  since: 0.4.0
+- id: SECURITY_ABUSE_002
+  title: User text is hostile input, even to agents
+  dimension: SECURITY
+  sub_dimension: ABUSE
+  maturity_level: 1
+  severity: high
+  statement: User-submitted text is validated before use, and any pipeline that feeds it to a model treats it as data and guards against prompt injection.
+  rationale: Text from users reaches databases, pages, and now agents that can act on it.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Trace user-supplied text to where it is stored, rendered, or passed to a model; check for validation and for instructions that mark it as untrusted data.
+  cadence: nightly
+  remediation: Validate at the boundary and wrap user text as data in every prompt that includes it.
+  exception_policy: none
+  pack: base
+  status: proposed
+  since: 0.4.0
+- id: SECURITY_ABUSE_003
+  title: Repeatable free actions are bounded
+  dimension: SECURITY
+  sub_dimension: ABUSE
+  maturity_level: 2
+  severity: medium
+  statement: Every action a user can repeat at no cost has a rate limit, a cap, or a recorded review showing it cannot be exploited.
+  rationale: Every free repeatable action is an exploit until shown otherwise.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - is_service
+  check:
+    method: agent
+    evidence: repo
+    how: List user actions with no cost or limit and check each for a rate limit, cap, or recorded abuse review.
+  cadence: nightly
+  remediation: Add limits, and ask of each action what happens when it is done a thousand times.
+  exception_policy: allowlist
+  pack: service
+  status: proposed
+  since: 0.4.0
+- id: SECURITY_ABUSE_004
+  title: Public input ships with abuse controls
+  dimension: SECURITY
+  sub_dimension: ABUSE
+  maturity_level: 2
+  severity: high
+  statement: Any form or endpoint open to the public ships with rate limiting, input validation, and, where content is shown to others, moderation.
+  rationale: Abuse arrives within hours of launch; controls added afterwards arrive too late.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - is_service
+  check:
+    method: agent
+    evidence: repo
+    how: List public forms and unauthenticated endpoints and check each for rate limiting, validation, and moderation where content is displayed.
+  cadence: nightly
+  remediation: Put shared rate-limit and validation middleware in front of every public input.
+  exception_policy: allowlist
+  pack: service
+  status: proposed
+  since: 0.4.0
+- id: SECURITY_ABUSE_005
+  title: Debug paths do not ship to clients
+  dimension: SECURITY
+  sub_dimension: ABUSE
+  maturity_level: 2
+  severity: high
+  statement: Debug panels and internal-only code paths are excluded from client builds; hiding them behind a feature flag does not count.
+  rationale: A flag is a runtime check the user controls, not a security boundary.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect the production client build for debug panels or internal tools reachable by toggling a flag.
+    tool_hint: Bundle inspection
+  cadence: nightly
+  remediation: Strip debug code at build time instead of gating it at runtime.
+  exception_policy: allowlist
+  pack: ui
+  status: proposed
+  since: 0.4.0

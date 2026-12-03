@@ -30,7 +30,7 @@ rules:
     PRs and tracking issue.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -96,7 +96,7 @@ rules:
     doc.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -161,7 +161,7 @@ rules:
   corrective_action: Link a design doc on API-changing PRs and route them to the API owners through CODEOWNERS.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -228,7 +228,7 @@ rules:
     justified.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -294,7 +294,7 @@ rules:
     PII fields are touched.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -358,7 +358,7 @@ rules:
   corrective_action: Write the missing artifacts and have every affected team review them before further work merges.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -421,7 +421,7 @@ rules:
   corrective_action: Write a design doc for the change that states what cannot be undone and how the risk is contained.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §2
   references:
   - work: A Philosophy of Software Design
@@ -486,7 +486,7 @@ rules:
   corrective_action: Adopt a PRD template with the eight sections and fill in the ones that are missing.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §3
   references:
   - work: A Philosophy of Software Design
@@ -550,7 +550,7 @@ rules:
     metric.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §3
   references:
   - work: A Philosophy of Software Design
@@ -614,7 +614,7 @@ rules:
     of the four areas.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §3
   references:
   - work: A Philosophy of Software Design
@@ -679,7 +679,7 @@ rules:
   corrective_action: Add or update the GLOSSARY.yaml entries in the same change that introduces the term.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §3
   references:
   - work: A Philosophy of Software Design
@@ -742,7 +742,7 @@ rules:
   corrective_action: Assign a named owner to every open question in the PRD.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §3
   references:
   - work: A Philosophy of Software Design
@@ -808,7 +808,7 @@ rules:
     PRD header.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §3
   references:
   - work: A Philosophy of Software Design
@@ -981,7 +981,7 @@ rules:
   corrective_action: Stop implementation on unapproved UI, get the mock approved, and link it from the PR.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -1045,7 +1045,7 @@ rules:
   corrective_action: Add the mock link to the PRD, the design doc metadata, and the PR template's design field.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -1109,7 +1109,7 @@ rules:
   corrective_action: Add the missing state frames to the mock before implementation continues.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -1173,7 +1173,7 @@ rules:
   corrective_action: Add edge-content variants of each affected screen to the mock.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -1237,7 +1237,7 @@ rules:
   corrective_action: Add frames for the missing breakpoints or record in the PRD which form factors are out of scope.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -1305,7 +1305,7 @@ rules:
     a design-system request.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -1370,7 +1370,7 @@ rules:
     and labels.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -1436,7 +1436,7 @@ rules:
   corrective_action: Replace banned synonyms in the mock copy with the glossary term.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -1501,7 +1501,7 @@ rules:
     implementation PRs.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §4
   references:
   - work: A Philosophy of Software Design
@@ -1566,7 +1566,7 @@ rules:
   corrective_action: Move design docs into docs/design/ and rename them to the YYYY-MM-<slug>.md pattern.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1607,7 +1607,7 @@ rules:
   corrective_action: Add a design-doc template to docs/design/ and bring existing docs in line with it.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1647,7 +1647,7 @@ rules:
     each.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1686,7 +1686,7 @@ rules:
   corrective_action: Add a subsection for each of the six concerns and state the impact or why there is none.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1725,7 +1725,7 @@ rules:
   corrective_action: Add a Testing strategy section naming the test techniques and the behaviors each will cover.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1765,7 +1765,7 @@ rules:
     stages, and undo procedure.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1806,7 +1806,7 @@ rules:
   corrective_action: Add an Observability section listing the signals and SLOs the design introduces or changes.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1846,7 +1846,7 @@ rules:
     doc.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1887,7 +1887,7 @@ rules:
     requesting review.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1928,7 +1928,7 @@ rules:
     reviewer before changing status to Approved.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -1969,7 +1969,7 @@ rules:
     doc's open questions.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -2008,7 +2008,7 @@ rules:
   corrective_action: Update the status field in the PR that completes or abandons the design.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -2048,7 +2048,7 @@ rules:
   corrective_action: Write an ADR or amend the design doc to describe the deviation and why it was made.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §5
   references:
   - work: A Philosophy of Software Design
@@ -2090,7 +2090,7 @@ rules:
     an issue for each.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §9
   references:
   - work: A Philosophy of Software Design
@@ -2156,7 +2156,7 @@ rules:
     decision.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §6
   references:
   - work: Release It!
@@ -2188,7 +2188,7 @@ rules:
   corrective_action: Renumber conflicting ADRs to the next free number and update every reference to them.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §6
   references:
   - work: Release It!
@@ -2221,7 +2221,7 @@ rules:
     it.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §6
   references:
   - work: Release It!
@@ -2253,7 +2253,7 @@ rules:
   corrective_action: Add the missing link on whichever side of the supersede pair lacks it.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §6
   references:
   - work: Release It!
@@ -2285,7 +2285,7 @@ rules:
   corrective_action: Add an index generation script and a CI step that fails when docs/adr/README.md is out of date.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §6
   references:
   - work: Release It!
@@ -2319,7 +2319,7 @@ rules:
     they are known.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §6
   references:
   - work: Release It!
@@ -2352,7 +2352,7 @@ rules:
     links.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §9
   references:
   - work: A Philosophy of Software Design
@@ -2419,7 +2419,7 @@ rules:
     on the default branch.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -2477,7 +2477,7 @@ rules:
   corrective_action: Adopt or write an API style guide, encode it in an API linter, and fix the reported violations.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -2535,7 +2535,7 @@ rules:
   corrective_action: Define one shared error type and route every error response through it.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -2595,7 +2595,7 @@ rules:
     page size on the server.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -2653,7 +2653,7 @@ rules:
   corrective_action: Add an idempotency-key parameter to non-idempotent mutations and deduplicate on it in the handler.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -2711,7 +2711,7 @@ rules:
     through its deprecation period.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -2771,7 +2771,7 @@ rules:
     to GLOSSARY.yaml.
   waiver_policy: waivable
   source:
-    doc: DESIGN_DISCIPLINE.md
+    doc: design-discipline.md
     section: §7
   references:
   - work: A Philosophy of Software Design
@@ -2830,6 +2830,6 @@ rules:
     on with contract tests.
   waiver_policy: waivable
   source:
-    doc: FOUNDATIONS.md
+    doc: foundations.md
     section: §5
   references: []

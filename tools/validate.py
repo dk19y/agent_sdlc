@@ -28,7 +28,7 @@ PACKS = {"base", "service", "ui", "web", "ai", "meta"}
 STATUSES = {"proposed", "active", "deprecated", "retired"}
 STRUCTURAL = {"META_RULE_FORM_003", "META_TREE_001", "META_CHANGE_001", "META_CHECKING_001"}
 
-# Field standards, RULE_SCHEMA.md "Field standards".
+# Field standards, rule-schema.md "Field standards".
 OBLIGATION = re.compile(r"\b(should|shall|must|ought to|needs? to|ha(?:s|ve) to)\b", re.I)
 TASTE = re.compile(r"\b(clean|appropriate(?:ly)?|proper(?:ly)?|good|reasonabl[ey]|adequate(?:ly)?|sufficient(?:ly)?|usable|"
                    r"graceful(?:ly)?|significant|meaningful|clear(?:ly)?|enough|trivial|complex|nice(?:ly)?)\b", re.I)
@@ -38,7 +38,7 @@ NOT_IMPERATIVE = {"The", "A", "An", "It", "This", "That", "There", "These", "Tho
 MAX_SENTENCE_WORDS = 40
 RULESET = "RULESET"
 
-# Recurring review, RULE_SCHEMA.md §12. A review blesses a rule's current text; changing any of these fields makes it stale.
+# Recurring review, rule-schema.md §12. A review blesses a rule's current text; changing any of these fields makes it stale.
 REVIEW_INTERVAL_DAYS = 90
 REVIEWED_FIELDS = ["title", "dimension", "sub_dimension", "maturity_level", "severity", "statement", "rationale",
                    "applies_when", "check", "cadence", "remediation", "exception_policy", "pack", "status"]
@@ -72,15 +72,15 @@ def doc(name):
 
 def load():
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-    tree = yaml.load((ROOT / "rules" / "DIMENSIONS.yaml").read_text(), Loader=loader)["dimensions"]
+    tree = yaml.load((ROOT / "rules" / "dimensions.yaml").read_text(), Loader=loader)["dimensions"]
     rules = []
     for dim in tree:
-        rules += yaml.load((ROOT / "rules" / f"{dim}.yaml").read_text(), Loader=loader)["rules"]
+        rules += yaml.load((ROOT / "rules" / f"{dim.lower()}.yaml").read_text(), Loader=loader)["rules"]
     return tree, rules
 
 
 def fact_vocabulary():
-    schema = doc("RULE_SCHEMA.md").read_text()
+    schema = doc("rule-schema.md").read_text()
     section = schema.split("`applies_when` vocabulary")[1].split("\n## ")[0]
     return set(re.findall(r"^\| `([a-z_]+)` \|", section, re.M))
 
@@ -154,8 +154,8 @@ def meta_findings(tree, rules):
             walls.append((d, f"{count} of {total} rules arrive at T{tier}"))
     record("META_TIERS_004", walls, "no tier brings more than 70% of a pillar", "{n} pillars get more than 70% of their rules at one tier")
 
-    matrix = doc("MATURITY_MATRIX.md").read_text()
-    missing = [(d, "has no section in MATURITY_MATRIX.md") for d in app_dims if f"### {d}:" not in matrix]
+    matrix = doc("maturity-matrix.md").read_text()
+    missing = [(d, "has no section in maturity-matrix.md") for d in app_dims if f"### {d}:" not in matrix]
     record("META_TIERS_005", missing, "every pillar has a matrix section", "{n} pillars have no matrix section")
 
     active = [r for r in app_rules if r["status"] == "active"]
@@ -178,9 +178,9 @@ def meta_findings(tree, rules):
     tombstones = [(r["id"], "retired with no retired_reason") for r in rules if r["status"] == "retired" and not r.get("retired_reason")]
     record("META_CHANGE_004", tombstones, "every retired rule has a reason", "{n} retired rules have no reason")
 
-    index = set(re.findall(r"^\| \[\[([A-Z0-9_]+_\d{3})\]\] \|", doc("RULES.md").read_text(), re.M))
-    drift = [(i, "differs between RULES.md and the records") for i in sorted(index ^ {r["id"] for r in rules})]
-    record("META_CHANGE_006", drift, "RULES.md matches the records", "{n} rules differ between RULES.md and the records")
+    index = {i.upper().replace("-", "_") for i in re.findall(r"^\| \[\[([a-z0-9-]+-\d{3})\]\] \|", doc("rules.md").read_text(), re.M)}
+    drift = [(i, "differs between rules.md and the records") for i in sorted(index ^ {r["id"] for r in rules})]
+    record("META_CHANGE_006", drift, "rules.md matches the records", "{n} rules differ between rules.md and the records")
 
     slow = [(r["id"], f"checked by a tool from the repo but only at cadence '{r['cadence']}'") for r in rules
             if r["check"]["method"] == "tool" and r["check"]["evidence"] == "repo" and r["cadence"] not in ("commit", "pr")]

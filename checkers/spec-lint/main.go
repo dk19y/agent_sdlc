@@ -9,7 +9,7 @@
 //	spec-lint verify [--json] SPEC.md answers.json guard model answers, print semantic findings
 //
 // Exit codes: 0 no error-severity findings, 1 error findings, 2 usage or I/O failure.
-// Rules: RULES.md. Skill workflow: SKILL.md.
+// Rules: rules.md. Skill workflow: SKILL.md.
 package main
 
 import (

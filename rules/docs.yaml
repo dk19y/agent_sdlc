@@ -1,0 +1,505 @@
+rules:
+- id: DOCS_STANDARDS_001
+  title: Docs in repo, reviewed by PR
+  dimension: DOCS
+  sub_dimension: STANDARDS
+  maturity_level: 1
+  severity: medium
+  statement: Engineering docs live in the repository as Markdown and go through PR review.
+  rationale: Docs kept outside the repo are not reviewed with the code and go stale without anyone noticing.
+  source:
+    doc: ownership-and-docs.md
+    section: §3
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that engineering docs exist as Markdown in the repo and that the README does not point to a wiki or external site as the primary documentation; pass if docs are in the repo and their git history shows changes arriving through merged PRs.
+  cadence: nightly
+  remediation: Move engineering docs from wikis and external tools into Markdown files in the repo.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_STANDARDS_002
+  title: Standard repository layout
+  dimension: DOCS
+  sub_dimension: STANDARDS
+  maturity_level: 2
+  severity: low
+  statement: The repo follows the standard layout (README, CONTRIBUTING, CODEOWNERS, GLOSSARY, CHANGELOG, `docs/` subfolders).
+  rationale: A predictable layout lets people and tools find documents without searching.
+  source:
+    doc: ownership-and-docs.md
+    section: §3
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Check for README.md, CONTRIBUTING.md, CODEOWNERS, GLOSSARY.yaml, CHANGELOG.md, and the docs subfolders the project needs (architecture, design, adr, runbooks, postmortems, guides, reference); pass if the root files exist and existing docs sit in the standard subfolders.
+    tool_hint: Repository structure linter (e.g. repolinter) or a file-existence script in CI
+  cadence: pr
+  remediation: Create the missing standard files and move existing docs into the standard docs subfolders.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_STANDARDS_003
+  title: README contract
+  dimension: DOCS
+  sub_dimension: STANDARDS
+  maturity_level: 1
+  severity: medium
+  statement: Every repo and top-level module README has purpose, owner, quickstart, how to test, and links to architecture and runbooks.
+  rationale: The README is the first thing a newcomer reads and decides whether they can use or change the code without asking someone.
+  source:
+    doc: ownership-and-docs.md
+    section: §3
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read the root README and the README of each top-level module; pass if each one states purpose and owner, gives a quickstart and how to run tests, and links to architecture docs and runbooks (or states that none apply).
+    tool_hint: Required-section check in the docs CI job
+  cadence: nightly
+  remediation: Add the missing sections to each README from a shared README template.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_STANDARDS_004
+  title: Docs organized by Diátaxis type
+  dimension: DOCS
+  sub_dimension: STANDARDS
+  maturity_level: 3
+  severity: low
+  statement: 'Docs are organized by Diátaxis type: tutorial, how-to, reference, explanation.'
+  rationale: Documents that mix learning, task, reference, and background content serve none of those readers well.
+  source:
+    doc: ownership-and-docs.md
+    section: §3
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Review the docs tree and sample documents; pass if each document is clearly a tutorial, how-to guide, reference, or explanation and is placed or labeled accordingly.
+  cadence: nightly
+  remediation: Classify each doc by type, split the mixed ones, and place them under the matching folder.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_STANDARDS_005
+  title: Generated API and config reference
+  dimension: DOCS
+  sub_dimension: STANDARDS
+  maturity_level: 2
+  severity: medium
+  statement: API and config reference is generated from IDL or code, never hand-maintained.
+  rationale: Hand-written reference drifts from the real interface and misleads its consumers.
+  source:
+    doc: ownership-and-docs.md
+    section: §3
+  applies_when:
+  - has_public_api
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect docs/reference and the build or CI config; pass if the reference files are produced by a generator from IDL or code (generation command present, output regenerated or diff-checked in CI) and no hand-edited API or config reference exists.
+    tool_hint: Doc generator with a CI check that regenerated output matches the committed files
+  cadence: nightly
+  remediation: Generate the reference from IDL or code in the build and delete the hand-written copies.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_STANDARDS_006
+  title: Docs change with code
+  dimension: DOCS
+  sub_dimension: STANDARDS
+  maturity_level: 2
+  severity: medium
+  statement: PRs that change public behavior, config, or APIs include doc updates.
+  rationale: Docs that are not updated in the same change are rarely updated later.
+  source:
+    doc: ownership-and-docs.md
+    section: §3
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Sample recent merged PRs that changed public behavior, config, or APIs; pass if each also changed the relevant docs or states why none were needed, and note whether CI flags such PRs when docs are untouched.
+    tool_hint: CI check that flags PRs touching API or config paths without touching docs (e.g. Danger)
+  cadence: weekly
+  remediation: Add a CI check that flags API or config changes without doc changes and update the docs in the same PR.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_STANDARDS_007
+  title: Link checking in CI
+  dimension: DOCS
+  sub_dimension: STANDARDS
+  maturity_level: 2
+  severity: low
+  statement: CI checks for broken internal and external links.
+  rationale: Broken links send readers to dead ends and are a sign the docs are not maintained.
+  source:
+    doc: ownership-and-docs.md
+    section: §3
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Read the CI workflow for a link-check step over the Markdown docs; pass if it checks both internal and external links and fails or reports on broken ones.
+    tool_hint: lychee or markdown-link-check
+  cadence: pr
+  remediation: Add a link checker over all Markdown files to CI.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_STANDARDS_008
+  title: Docs lint, spelling, and glossary checks
+  dimension: DOCS
+  sub_dimension: STANDARDS
+  maturity_level: 2
+  severity: low
+  statement: Markdown lint, spell check, and glossary banned-synonym check run on docs.
+  rationale: Automated checks keep docs consistent and in the shared vocabulary without spending reviewer attention on it.
+  source:
+    doc: ownership-and-docs.md
+    section: §3
+  applies_when: []
+  check:
+    method: tool
+    evidence: repo
+    how: Read the CI workflow and tool configs; pass if a Markdown linter, a spell checker, and a banned-synonym check against GLOSSARY.yaml all run on the docs in CI.
+    tool_hint: markdownlint, cspell or codespell, and Vale or a glossary script
+  cadence: pr
+  remediation: Add Markdown lint, spell check, and a glossary banned-synonym check to the docs CI job.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_STANDARDS_009
+  title: Docs have owners and freshness review
+  dimension: DOCS
+  sub_dimension: STANDARDS
+  maturity_level: 3
+  severity: medium
+  statement: Docs carry an owner; docs untouched for 12 months are reviewed or deleted.
+  rationale: Stale docs mislead readers, which is worse than having no docs.
+  source:
+    doc: ownership-and-docs.md
+    section: §3
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Check that each doc has an owner through front matter or a CODEOWNERS match, and use git log to list docs with no commit in 12 months; pass if every doc has an owner and each stale doc has a recorded review (reviewed date or audit record).
+    tool_hint: Script over git log last-modified dates and CODEOWNERS coverage
+  cadence: nightly
+  remediation: Assign owners to docs and run a scheduled job that lists docs older than 12 months for review or deletion.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_STANDARDS_010
+  title: PR template has docs line
+  dimension: DOCS
+  sub_dimension: STANDARDS
+  maturity_level: 2
+  severity: low
+  statement: The PR template has a line for docs updated, ADR linked, dependency justified, or N/A with a reason.
+  rationale: A template prompt makes authors decide about docs, ADRs, and dependencies on every change.
+  source:
+    doc: ownership-and-docs.md
+    section: §9
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read the pull request template in the repo; pass if it contains a line or checklist covering docs updated, ADR linked, dependency justified, or N/A with a reason.
+  cadence: nightly
+  remediation: Add the docs, ADR, and dependency line to the pull request template.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_ARCHITECTURE_001
+  title: C4 context and container diagrams
+  dimension: DOCS
+  sub_dimension: ARCHITECTURE
+  maturity_level: 2
+  severity: medium
+  statement: Every system has C4 context and container diagrams.
+  rationale: Without a current picture of the system and its parts, each newcomer and reviewer has to reconstruct it from the code.
+  source:
+    doc: ownership-and-docs.md
+    section: §4
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Look in docs/architecture for a context diagram (system, users, external systems) and a container diagram (deployable units, datastores, communication); pass if both exist and agree with the deployables and dependencies visible in the repo.
+  cadence: nightly
+  remediation: Add C4 context and container diagrams to docs/architecture.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_ARCHITECTURE_002
+  title: Component diagrams for complex containers
+  dimension: DOCS
+  sub_dimension: ARCHITECTURE
+  maturity_level: 3
+  severity: low
+  statement: Complex containers have a C4 component diagram.
+  rationale: A large container's internal structure cannot be read from the container diagram alone.
+  source:
+    doc: ownership-and-docs.md
+    section: §4
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Identify containers with many modules or several internal subsystems and look for a component diagram for each in docs/architecture; pass if each such container has one showing its major components.
+  cadence: nightly
+  remediation: Add a C4 component diagram for each complex container.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_ARCHITECTURE_003
+  title: Diagrams as code in docs/architecture
+  dimension: DOCS
+  sub_dimension: ARCHITECTURE
+  maturity_level: 2
+  severity: low
+  statement: Diagrams are written as code and versioned in `docs/architecture/`.
+  rationale: Diagrams kept as text can be diffed and reviewed with the change, while binary images and external tools go stale.
+  source:
+    doc: ownership-and-docs.md
+    section: §4
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: List the architecture diagrams; pass if each has a text source (Structurizr, Mermaid, PlantUML, D2) committed under docs/architecture, with any images rendered from that source.
+  cadence: nightly
+  remediation: Rewrite image-only or externally hosted diagrams in a diagram-as-code format under docs/architecture.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_ARCHITECTURE_004
+  title: Diagrams use glossary and stay current
+  dimension: DOCS
+  sub_dimension: ARCHITECTURE
+  maturity_level: 2
+  severity: medium
+  statement: Diagrams use glossary vocabulary and are updated in the same PR as the architectural change.
+  rationale: A diagram that disagrees with the system or its vocabulary misleads the people who rely on it.
+  source:
+    doc: ownership-and-docs.md
+    section: §4
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Compare diagram element names with GLOSSARY.yaml, and compare the diagrams with the current services, datastores, and dependencies; also check git history for commits that added or removed containers or dependencies. Pass if names are glossary terms, the diagrams match the code, and those changes touched the diagrams in the same PR.
+  cadence: nightly
+  remediation: Rename diagram elements to glossary terms and update the diagrams to match the current architecture.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_ARCHITECTURE_005
+  title: Context map of bounded contexts
+  dimension: DOCS
+  sub_dimension: ARCHITECTURE
+  maturity_level: 3
+  severity: medium
+  statement: A context map documents how bounded contexts relate and translate.
+  rationale: The same term can mean different things in different contexts, and undocumented translations between them cause integration bugs.
+  source:
+    doc: foundations.md
+    section: §5
+  gap: true
+  applies_when:
+  - has_domain_model
+  check:
+    method: agent
+    evidence: repo
+    how: Look in docs/architecture for a context map; pass if it names each bounded context, the relationships between them, and where and how terms or models are translated at the boundaries.
+  cadence: nightly
+  remediation: Write a context map in docs/architecture listing the bounded contexts, their relationships, and the translations between them.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+- id: DOCS_TRACEABILITY_001
+  title: Each design artifact links to its predecessor
+  dimension: DOCS
+  sub_dimension: TRACEABILITY
+  maturity_level: 2
+  severity: medium
+  statement: Every artifact (PRD, mocks, design doc, ADR, IDL) links to the one before it.
+  rationale: Without backward links a reader cannot trace a contract or decision to the requirement that motivated it.
+  source:
+    doc: design-discipline.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Sample recent design docs in docs/design/, ADRs in docs/adr/, and IDL files; confirm each carries a link to its upstream artifact (design doc to PRD and mocks, ADR to design doc, IDL to design doc or ADR). Pass if every sampled artifact has a resolvable upstream link.
+  cadence: nightly
+  remediation: Add a Links entry to each artifact's metadata pointing at the artifact it derives from.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: DESIGN_FLOW_001
+- id: DOCS_TRACEABILITY_002
+  title: PRs link a design artifact or justify absence
+  dimension: DOCS
+  sub_dimension: TRACEABILITY
+  maturity_level: 2
+  severity: medium
+  statement: Every PR links its design doc, ADR, or mock, or states why none was needed.
+  rationale: A PR with no stated design context forces reviewers to guess whether the change was ever designed.
+  source:
+    doc: design-discipline.md
+    section: §1
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: 'Confirm the PR template has a design-link field, then sample recently merged PRs; pass if each description links a design doc, ADR, or mock, or contains an explicit "N/A: <reason>".'
+    tool_hint: PR-description check in CI (e.g. Danger or a PR-template validator action)
+  cadence: weekly
+  remediation: 'Add a required design-link field to the PR template that accepts a link or "N/A: <reason>".'
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: DESIGN_FLOW_002
+- id: DOCS_TRACEABILITY_003
+  title: CI requires design link for structural additions
+  dimension: DOCS
+  sub_dimension: TRACEABILITY
+  maturity_level: 3
+  severity: medium
+  statement: CI requires a linked design doc or ADR for new IDL files, services, or top-level dependencies.
+  rationale: A convention that depends on reviewers remembering it lapses, so the highest-impact additions need a mechanical gate.
+  source:
+    doc: design-discipline.md
+    section: §9
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Read the CI configuration for a job that detects added IDL files, new service directories, or new entries in top-level dependency manifests and fails when the PR has no design doc or ADR link. Pass if such a job exists and is a required check.
+    tool_hint: Custom CI script or Danger rule keyed on changed paths
+  cadence: nightly
+  remediation: Add a CI job that inspects the diff for new IDL files, services, or top-level dependencies and fails without a linked design doc or ADR.
+  exception_policy: allowlist
+  pack: base
+  status: active
+  since: 0.1.0
+  revised: 0.4.0
+  formerly: DESIGN_FLOW_003
+- id: DOCS_TRACEABILITY_004
+  title: The artifact policy is stated in one place
+  dimension: DOCS
+  sub_dimension: TRACEABILITY
+  maturity_level: 1
+  severity: medium
+  statement: 'One document states which written artifact each kind of change requires: PRD, design doc, ADR, PR one-pager, and changelog entry.'
+  rationale: People and agents cannot follow a documentation policy that is spread across several files or held in someone's head.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Look for a single policy table, in CONTRIBUTING.md or linked from it, mapping change types to required artifacts.
+  cadence: nightly
+  remediation: Add the artifact policy table to CONTRIBUTING.md and link it from the agent instruction file.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.4.0
+- id: DOCS_TRACEABILITY_005
+  title: Any main commit traces back to its reason
+  dimension: DOCS
+  sub_dimension: TRACEABILITY
+  maturity_level: 2
+  severity: medium
+  statement: From any commit on main, the PR, the issue, and any design doc, ADR, or PRD behind it can be reached by following links.
+  rationale: When the chain breaks, the reason for a change is lost and the next change is made blind.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: platform
+    how: Sample commits on main and follow links from commit to PR to issue to design artifacts; pass if no sampled chain is broken.
+  cadence: weekly
+  remediation: Require the issue link in PRs and the design link in issues for changes the policy says need one.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.4.0
+- id: DOCS_TRACEABILITY_006
+  title: Decisions link to what implemented them
+  dimension: DOCS
+  sub_dimension: TRACEABILITY
+  maturity_level: 2
+  severity: low
+  statement: Every accepted ADR and every implemented design doc lists the PRs that implemented it.
+  rationale: Links that only point upward cannot answer what a decision actually changed.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when: []
+  check:
+    method: agent
+    evidence: repo
+    how: Sample accepted ADRs and implemented design docs for a list of implementing PRs.
+  cadence: nightly
+  remediation: Add an implemented-by section and fill it when the status changes.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.4.0
+- id: DOCS_TRACEABILITY_007
+  title: Changelog entries link to their changes
+  dimension: DOCS
+  sub_dimension: TRACEABILITY
+  maturity_level: 2
+  severity: low
+  statement: Every changelog entry links the PR or issue it came from.
+  rationale: A release note that cannot be traced to a change cannot be verified or reverted.
+  source:
+    doc: PROPOSED
+    section: '-'
+  applies_when:
+  - has_releases
+  check:
+    method: tool
+    evidence: repo
+    how: Parse the changelog and check each entry carries a PR or issue reference.
+    tool_hint: Changelog linter
+  cadence: pr
+  remediation: Generate entries from commits so the reference is always present.
+  exception_policy: allowlist
+  pack: base
+  status: proposed
+  since: 0.4.0

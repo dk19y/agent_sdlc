@@ -28,7 +28,7 @@ rules:
     on each before pushing.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §1
   references:
   - work: Tidy First?
@@ -61,7 +61,7 @@ rules:
   corrective_action: Add a commit-msg hook and a CI commit lint that reject messages outside the conventional format.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §1
   references:
   - work: Tidy First?
@@ -94,7 +94,7 @@ rules:
     offending commits before merge.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §1
   references:
   - work: Tidy First?
@@ -127,7 +127,7 @@ rules:
     body.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §1
   references:
   - work: Tidy First?
@@ -160,7 +160,7 @@ rules:
   corrective_action: Require an issue reference in the commit-msg hook and in the CI commit lint.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §1
   references:
   - work: Tidy First?
@@ -195,7 +195,7 @@ rules:
     detection fires without one.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §1
   references:
   - work: Tidy First?
@@ -230,7 +230,7 @@ rules:
     branch protection.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §1
   references:
   - work: Tidy First?
@@ -263,7 +263,7 @@ rules:
     check to pre-commit and CI.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §1
   references:
   - work: Tidy First?
@@ -298,7 +298,7 @@ rules:
     on top of it.
   waiver_policy: waivable
   source:
-    doc: FOUNDATIONS.md
+    doc: foundations.md
     section: §5
   references: []
 - identifier: main-is-always-releasable
@@ -327,7 +327,7 @@ rules:
     it in place.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §3
   references:
   - work: Accelerate
@@ -360,7 +360,7 @@ rules:
     for everyone.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §3
   references:
   - work: Accelerate
@@ -394,7 +394,7 @@ rules:
     for main.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §3
   references:
   - work: Accelerate
@@ -426,7 +426,7 @@ rules:
     a feature flag.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §3
   references:
   - work: Accelerate
@@ -459,7 +459,7 @@ rules:
   corrective_action: Update branches with git rebase onto main, and set pull.rebase in the documented git configuration.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §3
   references:
   - work: Accelerate
@@ -494,7 +494,7 @@ rules:
     of fixes from main.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §3
   references:
   - work: Accelerate
@@ -527,7 +527,7 @@ rules:
   corrective_action: Merge the fix to main first, then cherry-pick that commit to each affected release branch.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §3
   references:
   - work: Accelerate
@@ -561,7 +561,7 @@ rules:
     flag.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §3
   references:
   - work: Accelerate
@@ -595,7 +595,7 @@ rules:
     ruleset.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §3
   references:
   - work: Accelerate
@@ -628,7 +628,7 @@ rules:
     idle for more than 30 days.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §3
   references:
   - work: Accelerate
@@ -661,7 +661,7 @@ rules:
     cannot be split.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §4
   references:
   - work: Software Engineering at Google
@@ -693,7 +693,7 @@ rules:
   corrective_action: Set the required approving review count to at least 1 in branch protection for main.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §4
   references:
   - work: Software Engineering at Google
@@ -727,7 +727,7 @@ rules:
     for the release branch pattern.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §4
   references:
   - work: Software Engineering at Google
@@ -760,7 +760,7 @@ rules:
   corrective_action: Mark every PR-stage CI job as a required status check on main and remove any bypass permissions.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §4
   references:
   - work: Software Engineering at Google
@@ -793,7 +793,7 @@ rules:
   corrective_action: Enable the require-up-to-date setting or a merge queue on main.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §4
   references:
   - work: Software Engineering at Google
@@ -827,7 +827,7 @@ rules:
     PRs that leave them empty.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §4
   references:
   - work: Software Engineering at Google
@@ -859,7 +859,7 @@ rules:
   corrective_action: Enable the require-approval-of-most-recent-push setting and remove admin bypass on main.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §4
   references:
   - work: Software Engineering at Google
@@ -891,7 +891,7 @@ rules:
   corrective_action: Enable the require-conversation-resolution setting in branch protection for main.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §4
   references:
   - work: Software Engineering at Google
@@ -923,7 +923,7 @@ rules:
   corrective_action: Add commit-message lint and PR-size check jobs to the pull request CI workflow.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §11
   references:
   - work: The Pragmatic Programmer
@@ -1051,7 +1051,7 @@ rules:
     version string.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1093,7 +1093,7 @@ rules:
   corrective_action: Configure the release pipeline to add a pre-release suffix to every candidate or beta build.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1136,7 +1136,7 @@ rules:
     edits from the process.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1181,7 +1181,7 @@ rules:
     unless the bump is MAJOR when breaks are found.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §5
   references:
   - work: The Pragmatic Programmer
@@ -1223,7 +1223,7 @@ rules:
     release tag names.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1264,7 +1264,7 @@ rules:
   corrective_action: Create release tags with git tag -a or -s from the release pipeline.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1306,7 +1306,7 @@ rules:
     step before build and publish.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1350,7 +1350,7 @@ rules:
     an existing tag.
   waiver_policy: not_waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1392,7 +1392,7 @@ rules:
     commit succeeds.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1435,7 +1435,7 @@ rules:
     the pipeline.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §6
   references:
   - work: The Pragmatic Programmer
@@ -1477,7 +1477,7 @@ rules:
     not all green.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1520,7 +1520,7 @@ rules:
     run is clean.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1562,7 +1562,7 @@ rules:
   corrective_action: Merge the fix to main, then backport it with git cherry-pick -x so the origin hash is recorded.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1605,7 +1605,7 @@ rules:
     for release-branch PRs.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1647,7 +1647,7 @@ rules:
   corrective_action: Add the explanation to the PR description, and add a release-branch PR template field for it.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1690,7 +1690,7 @@ rules:
     next MINOR.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1733,7 +1733,7 @@ rules:
     when each one ends.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1775,7 +1775,7 @@ rules:
     line in the tag ruleset.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §7
   references:
   - work: The Pragmatic Programmer
@@ -1817,7 +1817,7 @@ rules:
     at least as long as the support window.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §8
   references:
   - work: The Pragmatic Programmer
@@ -1858,7 +1858,7 @@ rules:
   corrective_action: Move each remaining manual release step into the release pipeline and delete it from the runbook.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §11
   references:
   - work: The Pragmatic Programmer
@@ -1899,7 +1899,7 @@ rules:
     commits, and files issues for what it finds.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §11
   references:
   - work: The Pragmatic Programmer
@@ -1942,7 +1942,7 @@ rules:
     the four metrics from them.
   waiver_policy: waivable
   source:
-    doc: FOUNDATIONS.md
+    doc: foundations.md
     section: §5
   references: []
 - identifier: changelog-md-follows-keep-a-changelog
@@ -1971,7 +1971,7 @@ rules:
   corrective_action: Create or restructure CHANGELOG.md to the Keep a Changelog layout.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §9
   references:
   - work: The Pragmatic Programmer
@@ -2015,7 +2015,7 @@ rules:
     the release is published.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §9
   references:
   - work: The Pragmatic Programmer
@@ -2058,7 +2058,7 @@ rules:
     existing entries.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §9
   references:
   - work: The Pragmatic Programmer
@@ -2101,7 +2101,7 @@ rules:
     and in what order.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §9
   references:
   - work: The Pragmatic Programmer
@@ -2144,7 +2144,7 @@ rules:
     and remove it in a later release.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §9
   references:
   - work: The Pragmatic Programmer
@@ -2188,7 +2188,7 @@ rules:
     latency between stages.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §10
   references:
   - work: The Humane Interface
@@ -2228,7 +2228,7 @@ rules:
     when a flag lacks them or is past its date.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §10
   references:
   - work: The Humane Interface
@@ -2267,7 +2267,7 @@ rules:
     release, and checks health.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §10
   references:
   - work: The Humane Interface
@@ -2309,7 +2309,7 @@ rules:
     later release that drops the old schema.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §10
   references:
   - work: The Humane Interface
@@ -2349,7 +2349,7 @@ rules:
     deploys to artifacts produced by the release pipeline from a tag.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §10
   references:
   - work: The Humane Interface
@@ -2388,7 +2388,7 @@ rules:
     with those four fields.
   waiver_policy: waivable
   source:
-    doc: RELEASE_DISCIPLINE.md
+    doc: release-discipline.md
     section: §10
   references:
   - work: The Humane Interface

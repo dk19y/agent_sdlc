@@ -29,7 +29,7 @@ rules:
     to it.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §1
   references:
   - work: The Design of Everyday Things
@@ -87,7 +87,7 @@ rules:
   corrective_action: Replace literal style values with design tokens and enable the lint rule in CI.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §1
   references:
   - work: The Design of Everyday Things
@@ -146,7 +146,7 @@ rules:
     design system package.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §1
   references:
   - work: The Design of Everyday Things
@@ -206,7 +206,7 @@ rules:
   corrective_action: Add stories for the missing components, variants, and states.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §1
   references:
   - work: The Design of Everyday Things
@@ -263,7 +263,7 @@ rules:
   corrective_action: Add the missing documentation sections to each component's docs page.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §1
   references:
   - work: The Design of Everyday Things
@@ -320,7 +320,7 @@ rules:
   corrective_action: Adopt SemVer for the design system package and automate version bumps from commit types.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §1
   references:
   - work: The Design of Everyday Things
@@ -378,7 +378,7 @@ rules:
   corrective_action: Generate code tokens from the design-tool export and rename components so both sides match.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §1
   references:
   - work: The Design of Everyday Things
@@ -435,7 +435,7 @@ rules:
   corrective_action: Add a CODEOWNERS entry mapping the design system package path to the design system owner team.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §9
   references:
   - work: The Design of Everyday Things
@@ -491,7 +491,7 @@ rules:
   corrective_action: Add skeletons or progress indicators sized to match the loaded content.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -524,7 +524,7 @@ rules:
     view.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -558,7 +558,7 @@ rules:
     boundary.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -591,7 +591,7 @@ rules:
   corrective_action: Isolate each section's loading and error handling so one failure degrades only that section.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -623,7 +623,7 @@ rules:
   corrective_action: Show a confirmation message or visible state change on the success path of each mutation.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -657,7 +657,7 @@ rules:
   corrective_action: Add a permission-denied view and gate controls and routes on the same permission check.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -691,7 +691,7 @@ rules:
     retry, and an offline indicator.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -724,7 +724,7 @@ rules:
   corrective_action: Add edge-case stories or test fixtures for each content category to content-bearing components.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §2
   references:
   - work: The Design of Everyday Things
@@ -758,7 +758,7 @@ rules:
     dialog.
   waiver_policy: waivable
   source:
-    doc: FOUNDATIONS.md
+    doc: foundations.md
     section: §5
   references: []
 - identifier: zero-automated-accessibility-violations-in-ci
@@ -788,7 +788,7 @@ rules:
   corrective_action: Add an axe-core job over all stories and pages to CI and fix or allowlist each reported violation.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §3
   references:
   - work: The Humane Interface
@@ -823,7 +823,7 @@ rules:
     in overlays.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §3
   references:
   - work: The Humane Interface
@@ -858,7 +858,7 @@ rules:
   corrective_action: Replace role-annotated generic elements with the matching native element.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §3
   references:
   - work: The Humane Interface
@@ -892,7 +892,7 @@ rules:
   corrective_action: Add a visible label, an associated label element, or an aria-label to each unnamed control.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §3
   references:
   - work: The Humane Interface
@@ -926,7 +926,7 @@ rules:
     theme in CI.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §3
   references:
   - work: The Humane Interface
@@ -959,7 +959,7 @@ rules:
     globally.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §3
   references:
   - work: The Humane Interface
@@ -993,7 +993,7 @@ rules:
   corrective_action: Replace fixed widths with responsive layouts and add a 320px viewport test for key pages.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §3
   references:
   - work: The Humane Interface
@@ -1028,7 +1028,7 @@ rules:
     it and with which screen reader.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §3
   references:
   - work: The Humane Interface
@@ -1061,7 +1061,7 @@ rules:
   corrective_action: Move literal strings into message catalogs and enable the no-literal-string lint rule in CI.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §4
   references:
   - work: Don't Make Me Think
@@ -1095,7 +1095,7 @@ rules:
   corrective_action: Rewrite concatenated and hand-pluralized strings as single ICU messages with placeholders.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §4
   references:
   - work: Don't Make Me Think
@@ -1128,7 +1128,7 @@ rules:
   corrective_action: Replace manual formatting with Intl or i18n library formatters that take the active locale.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §4
   references:
   - work: Don't Make Me Think
@@ -1161,7 +1161,7 @@ rules:
   corrective_action: Add a pseudo-locale with text expansion and run visual tests against it in CI.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §4
   references:
   - work: Don't Make Me Think
@@ -1196,7 +1196,7 @@ rules:
     RTL locales.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §4
   references:
   - work: Don't Make Me Think
@@ -1230,7 +1230,7 @@ rules:
     glossary terms.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §4
   references:
   - work: Don't Make Me Think
@@ -1263,7 +1263,7 @@ rules:
     code owner review.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §4
   references:
   - work: Don't Make Me Think
@@ -1297,7 +1297,7 @@ rules:
     and removing render-blocking resources.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §5
   references:
   - work: The Design of Everyday Things
@@ -1354,7 +1354,7 @@ rules:
   corrective_action: Break up long main-thread tasks and defer non-urgent work in the slowest interaction handlers.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §5
   references:
   - work: The Design of Everyday Things
@@ -1411,7 +1411,7 @@ rules:
   corrective_action: Reserve space for images, embeds, and late-loading content with explicit dimensions or skeletons.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §5
   references:
   - work: The Design of Everyday Things
@@ -1469,7 +1469,7 @@ rules:
     heavy dependencies.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §5
   references:
   - work: The Design of Everyday Things
@@ -1526,7 +1526,7 @@ rules:
   corrective_action: Declare per-route budgets and split or lazy-load the code in routes that exceed them.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §5
   references:
   - work: The Design of Everyday Things
@@ -1584,7 +1584,7 @@ rules:
     with lazy loading.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §5
   references:
   - work: The Design of Everyday Things
@@ -1641,7 +1641,7 @@ rules:
   corrective_action: Add a blocking bundle-size step to the PR pipeline.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §5
   references:
   - work: The Design of Everyday Things
@@ -1698,7 +1698,7 @@ rules:
   corrective_action: Add a Lighthouse CI job covering the key pages with assertion thresholds.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §5
   references:
   - work: The Design of Everyday Things
@@ -1755,7 +1755,7 @@ rules:
   corrective_action: Convert route and heavy-component imports to dynamic imports.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §5
   references:
   - work: The Design of Everyday Things
@@ -1812,7 +1812,7 @@ rules:
   corrective_action: Add component tests for the interactive components that have none.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §6
   references:
   - work: Don't Make Me Think
@@ -1847,7 +1847,7 @@ rules:
     lint rules.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §6
   references:
   - work: Don't Make Me Think
@@ -1880,7 +1880,7 @@ rules:
   corrective_action: Run a visual regression tool over the full story set on every PR.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §6
   references:
   - work: Don't Make Me Think
@@ -1913,7 +1913,7 @@ rules:
     supplies fixture data.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §6
   references:
   - work: Don't Make Me Think
@@ -1946,7 +1946,7 @@ rules:
   corrective_action: Write end-to-end tests for each critical journey and run them in CI.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §6
   references:
   - work: Don't Make Me Think
@@ -1980,7 +1980,7 @@ rules:
   corrective_action: Add an explicit browserslist configuration that states the supported browsers and versions.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §6
   references:
   - work: Don't Make Me Think
@@ -2013,7 +2013,7 @@ rules:
   corrective_action: Add test projects for each declared browser engine and viewport and run them in CI.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §6
   references:
   - work: Don't Make Me Think
@@ -2045,7 +2045,7 @@ rules:
   corrective_action: Require screenshots and the mock link in UI PRs and have reviewers compare them before approving.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §6
   references:
   - work: Don't Make Me Think
@@ -2077,7 +2077,7 @@ rules:
   corrective_action: Add the mock link, screenshots, and accessibility notes fields to the pull request template.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §9
   references:
   - work: The Design of Everyday Things
@@ -2135,7 +2135,7 @@ rules:
     item to the release checklist.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §9
   references:
   - work: The Design of Everyday Things
@@ -2195,7 +2195,7 @@ rules:
     maps in the release pipeline.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §7
   references:
   - work: The Design of Everyday Things
@@ -2254,7 +2254,7 @@ rules:
   corrective_action: Add trace header propagation to the shared frontend HTTP client.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §7
   references:
   - work: The Design of Everyday Things
@@ -2313,7 +2313,7 @@ rules:
     route.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §7
   references:
   - work: The Design of Everyday Things
@@ -2372,7 +2372,7 @@ rules:
     the payloads.
   waiver_policy: waivable
   source:
-    doc: UI_DISCIPLINE.md
+    doc: ui-discipline.md
     section: §7
   references:
   - work: The Design of Everyday Things

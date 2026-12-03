@@ -1,0 +1,1309 @@
+rules:
+- id: UI_DESIGN_SYSTEM_001
+  title: Single design system package
+  dimension: UI
+  sub_dimension: DESIGN_SYSTEM
+  maturity_level: 2
+  severity: medium
+  statement: One design system package provides tokens and components.
+  rationale: Multiple sources of tokens and components drift apart and make the UI inconsistent.
+  source:
+    doc: ui-discipline.md
+    section: §1
+  applies_when:
+  - has_ui
+  - has_design_system
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect package manifests and UI imports; pass if tokens and shared components come from exactly one design system package and no second token set or parallel component library exists.
+  cadence: nightly
+  remediation: Consolidate tokens and shared components into one design system package and migrate imports to it.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_DESIGN_SYSTEM_002
+  title: Design tokens only, lint-enforced
+  dimension: UI
+  sub_dimension: DESIGN_SYSTEM
+  maturity_level: 2
+  severity: medium
+  statement: No hard-coded colors, spacing, font sizes, radii, shadows, or z-indexes; lint-enforced.
+  rationale: Hard-coded style values bypass the design system and break theming and consistency.
+  source:
+    doc: ui-discipline.md
+    section: §1
+  applies_when:
+  - has_ui
+  - has_design_system
+  check:
+    method: tool
+    evidence: repo
+    how: Confirm a style lint rule that rejects raw color, spacing, font-size, radius, shadow, and z-index values is configured and runs in CI; pass if it reports zero violations outside the token definitions.
+    tool_hint: Stylelint (declaration-strict-value) or an ESLint rule for styled code
+  cadence: pr
+  remediation: Replace literal style values with design tokens and enable the lint rule in CI.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_DESIGN_SYSTEM_003
+  title: Reuse components; new ones need approval
+  dimension: UI
+  sub_dimension: DESIGN_SYSTEM
+  maturity_level: 2
+  severity: medium
+  statement: Existing components are used; new ones need design approval and go into the design system.
+  rationale: Feature-local components duplicate existing ones and fragment the UI.
+  source:
+    doc: ui-discipline.md
+    section: §1
+  applies_when:
+  - has_ui
+  - has_design_system
+  check:
+    method: agent
+    evidence: platform
+    how: Look for reusable components defined in feature code that duplicate design system components, and sample recent PRs that added components; pass if new components live in the design system package and their PRs show design approval.
+  cadence: weekly
+  remediation: Replace duplicates with design system components and move approved new components into the design system package.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_DESIGN_SYSTEM_004
+  title: Stories for all variants and states
+  dimension: UI
+  sub_dimension: DESIGN_SYSTEM
+  maturity_level: 2
+  severity: medium
+  statement: Every component has stories for all variants and states.
+  rationale: Stories are the surface that visual and accessibility tests run against, so a missing story is an untested state.
+  source:
+    doc: ui-discipline.md
+    section: §1
+  applies_when:
+  - has_ui
+  - has_design_system
+  check:
+    method: agent
+    evidence: repo
+    how: List the design system components and their story files; pass if every component has a story file and its stories cover each variant prop value and each state (default, hover or focus, disabled, loading, error where applicable).
+    tool_hint: Storybook story coverage script
+  cadence: nightly
+  remediation: Add stories for the missing components, variants, and states.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_DESIGN_SYSTEM_005
+  title: Component documentation is complete
+  dimension: UI
+  sub_dimension: DESIGN_SYSTEM
+  maturity_level: 2
+  severity: low
+  statement: Every component documents props, usage guidance, do/don't examples, and accessibility behavior.
+  rationale: Undocumented components are misused or rebuilt.
+  source:
+    doc: ui-discipline.md
+    section: §1
+  applies_when:
+  - has_ui
+  - has_design_system
+  check:
+    method: agent
+    evidence: repo
+    how: Read the docs page or docs story of each design system component; pass if each one covers props, usage guidance, do and don't examples, and accessibility behavior.
+  cadence: nightly
+  remediation: Add the missing documentation sections to each component's docs page.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_DESIGN_SYSTEM_006
+  title: Design system follows SemVer
+  dimension: UI
+  sub_dimension: DESIGN_SYSTEM
+  maturity_level: 2
+  severity: medium
+  statement: The design system follows SemVer.
+  rationale: Consumers cannot upgrade safely when breaking changes are not signalled by the version.
+  source:
+    doc: ui-discipline.md
+    section: §1
+  applies_when:
+  - has_ui
+  - has_design_system
+  check:
+    method: agent
+    evidence: repo
+    how: Check the design system package version, tags, and changelog; pass if versions are valid SemVer and removed or changed props, components, and tokens appear only in major releases.
+  cadence: nightly
+  remediation: Adopt SemVer for the design system package and automate version bumps from commit types.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_DESIGN_SYSTEM_007
+  title: Design tool and code parity
+  dimension: UI
+  sub_dimension: DESIGN_SYSTEM
+  maturity_level: 3
+  severity: low
+  statement: Design-tool components and code components share names and tokens.
+  rationale: Mismatched names and tokens between design and code cause translation errors in every handoff.
+  source:
+    doc: ui-discipline.md
+    section: §1
+  applies_when:
+  - has_ui
+  - has_design_system
+  check:
+    method: agent
+    evidence: platform
+    how: Compare the component and token names in the design-tool library (or its exported token file) with those in the code package; pass if they match with no unmapped entries on either side.
+    tool_hint: Token export and sync pipeline (e.g. Style Dictionary, Tokens Studio)
+  cadence: weekly
+  remediation: Generate code tokens from the design-tool export and rename components so both sides match.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_DESIGN_SYSTEM_008
+  title: Design system changes need owner approval
+  dimension: UI
+  sub_dimension: DESIGN_SYSTEM
+  maturity_level: 2
+  severity: medium
+  statement: The design-system package requires design-system owner approval.
+  rationale: Unreviewed changes to shared components affect every screen that uses them.
+  source:
+    doc: ui-discipline.md
+    section: §9
+  applies_when:
+  - has_ui
+  - has_design_system
+  check:
+    method: agent
+    evidence: repo
+    how: Read CODEOWNERS; pass if the design system package path is assigned to the design system owner team, and note that enforcement also depends on branch protection requiring code owner approval.
+  cadence: nightly
+  remediation: Add a CODEOWNERS entry mapping the design system package path to the design system owner team.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_STATES_001
+  title: Loading state without layout shift
+  dimension: UI
+  sub_dimension: STATES
+  maturity_level: 1
+  severity: low
+  statement: Loading state uses skeletons or progress indicators with no layout shift.
+  rationale: Blank or jumping screens make the UI look broken and cause mis-clicks.
+  source:
+    doc: ui-discipline.md
+    section: §2
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: For each data-fetching view, find what renders while data is pending; pass if every such view renders a skeleton or progress indicator that reserves the space of the loaded content.
+  cadence: nightly
+  remediation: Add skeletons or progress indicators sized to match the loaded content.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_STATES_002
+  title: Empty state explains and guides
+  dimension: UI
+  sub_dimension: STATES
+  maturity_level: 1
+  severity: low
+  statement: Empty state explains why it is empty and what to do next.
+  rationale: A blank area leaves users unsure whether the screen failed or has no data.
+  source:
+    doc: ui-discipline.md
+    section: §2
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: For each list, table, and collection view, find the zero-items branch; pass if it renders text saying why it is empty and a next action or pointer.
+  cadence: nightly
+  remediation: Add an empty-state component with an explanation and a next-step action to each collection view.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_STATES_003
+  title: Human-readable errors with recovery
+  dimension: UI
+  sub_dimension: STATES
+  maturity_level: 1
+  severity: medium
+  statement: Error state shows a human-readable message and recovery action, never raw errors or stack traces.
+  rationale: Raw errors confuse users, give them no way forward, and can leak internal details.
+  source:
+    doc: ui-discipline.md
+    section: §2
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect error boundaries and request error handlers; pass if every failure path renders a written message with a recovery action (retry, go back, contact) and no path renders an exception message, response body, or stack trace.
+  cadence: nightly
+  remediation: Map errors to user-facing messages with a recovery action in a shared error component and error boundary.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_STATES_004
+  title: Partial data handled gracefully
+  dimension: UI
+  sub_dimension: STATES
+  maturity_level: 2
+  severity: medium
+  statement: Partial data or partial failure is handled gracefully.
+  rationale: One failed section should not blank or crash a screen whose other data loaded.
+  source:
+    doc: ui-discipline.md
+    section: §2
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: For views that combine several requests or optional fields, check the code and tests for the case where one source fails or a field is missing; pass if the rest of the view still renders and the failed part shows its own error or placeholder.
+  cadence: nightly
+  remediation: Isolate each section's loading and error handling so one failure degrades only that section.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_STATES_005
+  title: Success confirmation for user actions
+  dimension: UI
+  sub_dimension: STATES
+  maturity_level: 1
+  severity: low
+  statement: User-initiated actions get a success confirmation.
+  rationale: Without feedback users cannot tell whether an action worked and repeat it.
+  source:
+    doc: ui-discipline.md
+    section: §2
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Find the handlers for create, update, delete, and submit actions; pass if each success path produces a visible confirmation such as a toast, inline message, or clear state change.
+  cadence: nightly
+  remediation: Show a confirmation message or visible state change on the success path of each mutation.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_STATES_006
+  title: Permission-denied state is explained
+  dimension: UI
+  sub_dimension: STATES
+  maturity_level: 2
+  severity: medium
+  statement: Permission-denied state is explained; no broken or hidden-but-reachable controls.
+  rationale: Controls that fail silently or remain reachable without permission confuse users and can expose actions they should not trigger.
+  source:
+    doc: ui-discipline.md
+    section: §2
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect how 401 and 403 responses and role checks are rendered; pass if denied views explain the missing permission, and controls the user may not use are either removed from the DOM and routes or disabled with an explanation.
+  cadence: nightly
+  remediation: Add a permission-denied view and gate controls and routes on the same permission check.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_STATES_007
+  title: Offline and slow-network behavior defined
+  dimension: UI
+  sub_dimension: STATES
+  maturity_level: 2
+  severity: medium
+  statement: Behavior on network loss and high latency is defined.
+  rationale: Undefined network behavior shows up as frozen screens, lost input, and duplicate submissions.
+  source:
+    doc: ui-discipline.md
+    section: §2
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Look for request timeouts, retry or offline handling, and tests or mock states for offline and slow responses; pass if the mock or code defines what the user sees on network loss and on slow requests for the main flows.
+  cadence: nightly
+  remediation: Define offline and slow-network states in the mock and implement them with request timeouts, retry, and an offline indicator.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_STATES_008
+  title: Content edge cases are tested
+  dimension: UI
+  sub_dimension: STATES
+  maturity_level: 2
+  severity: medium
+  statement: 'Content edge cases are tested: long strings, missing fields, large numbers, pluralization, RTL.'
+  rationale: Real content breaks layouts that were only tried with ideal sample data.
+  source:
+    doc: ui-discipline.md
+    section: §2
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Search stories and tests for fixtures with long strings, missing optional fields, very large numbers, zero, one, and many counts, and RTL; pass if content-bearing components have cases for each category (RTL only where RTL locales are supported).
+  cadence: nightly
+  remediation: Add edge-case stories or test fixtures for each content category to content-bearing components.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_STATES_009
+  title: Undo instead of confirmation dialogs
+  dimension: UI
+  sub_dimension: STATES
+  maturity_level: 3
+  severity: medium
+  statement: Destructive actions are reversible (undo) rather than guarded by confirmation dialogs.
+  rationale: Users dismiss confirmation dialogs by habit, so only reversibility actually protects them from mistakes.
+  source:
+    doc: foundations.md
+    section: §5
+  gap: true
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: List the destructive actions (delete, archive, remove, overwrite) and how each is guarded; pass if each offers undo or restore (soft delete, trash, undo toast) and does not rely on a confirmation dialog alone.
+  cadence: nightly
+  remediation: Implement soft delete or a delayed commit with an undo action in place of the confirmation dialog.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_ACCESSIBILITY_001
+  title: Zero automated accessibility violations in CI
+  dimension: UI
+  sub_dimension: ACCESSIBILITY
+  maturity_level: 2
+  severity: high
+  statement: Zero axe-core (or equivalent) violations in CI on every page and component story.
+  rationale: Automated audits catch common accessibility defects before they reach users and stop regressions.
+  source:
+    doc: ui-discipline.md
+    section: §3
+  applies_when:
+  - has_ui
+  check:
+    method: tool
+    evidence: repo
+    how: Confirm a CI job runs axe-core or an equivalent engine against every page and component story and fails on any violation; pass if the job exists, covers all pages and stories, and its latest run reports zero violations.
+    tool_hint: axe-core via Storybook test runner, Playwright, or pa11y-ci
+  cadence: pr
+  remediation: Add an axe-core job over all stories and pages to CI and fix or allowlist each reported violation.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_ACCESSIBILITY_002
+  title: Full keyboard operability with visible focus
+  dimension: UI
+  sub_dimension: ACCESSIBILITY
+  maturity_level: 2
+  severity: high
+  statement: Every interactive element is keyboard reachable and operable, with visible focus and no traps.
+  rationale: Users who cannot use a pointer are locked out of anything that is not keyboard operable.
+  source:
+    doc: ui-discipline.md
+    section: §3
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Search for click handlers on non-interactive elements, positive or removed tabindex, focus outlines removed without replacement, and modals without focus management, and look for keyboard-driven tests of main flows; pass if none of these defects are found and custom widgets handle keyboard input.
+    tool_hint: eslint-plugin-jsx-a11y plus keyboard-only end-to-end tests
+  cadence: nightly
+  remediation: Use native interactive elements, restore visible focus styles, and manage focus entry and exit in overlays.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_ACCESSIBILITY_003
+  title: Native semantics before ARIA
+  dimension: UI
+  sub_dimension: ACCESSIBILITY
+  maturity_level: 1
+  severity: medium
+  statement: Native semantic elements are preferred; ARIA only where semantics are insufficient.
+  rationale: Native elements bring keyboard and assistive-technology behavior for free, while hand-rolled ARIA is often wrong.
+  source:
+    doc: ui-discipline.md
+    section: §3
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Search markup for generic elements given roles that a native element provides (for example a div with role button or link) and for redundant ARIA; pass if ARIA roles appear only on widgets with no native equivalent.
+    tool_hint: eslint-plugin-jsx-a11y (prefer-tag-over-role, no-redundant-roles)
+  cadence: nightly
+  remediation: Replace role-annotated generic elements with the matching native element.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_ACCESSIBILITY_004
+  title: Accessible name on every control
+  dimension: UI
+  sub_dimension: ACCESSIBILITY
+  maturity_level: 1
+  severity: high
+  statement: Every input, button, and icon-only control has an accessible name.
+  rationale: A control without a name is announced as an unlabeled button or field and cannot be used with a screen reader.
+  source:
+    doc: ui-discipline.md
+    section: §3
+  applies_when:
+  - has_ui
+  check:
+    method: tool
+    evidence: repo
+    how: Run the accessibility lint and axe name rules (label, button-name, link-name) over the UI code and stories; pass if they report no unnamed inputs, buttons, or icon-only controls.
+    tool_hint: eslint-plugin-jsx-a11y and axe-core name rules
+  cadence: pr
+  remediation: Add a visible label, an associated label element, or an aria-label to each unnamed control.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_ACCESSIBILITY_005
+  title: AA contrast in all themes
+  dimension: UI
+  sub_dimension: ACCESSIBILITY
+  maturity_level: 2
+  severity: medium
+  statement: Text and UI components meet WCAG AA contrast in all themes.
+  rationale: Low contrast makes content unreadable for users with low vision and in poor lighting.
+  source:
+    doc: ui-discipline.md
+    section: §3
+  applies_when:
+  - has_ui
+  check:
+    method: tool
+    evidence: repo
+    how: Confirm the automated accessibility run includes the color-contrast rule and executes once per theme (light, dark, high contrast as offered); pass if every theme reports zero contrast violations.
+    tool_hint: axe-core color-contrast rule run per theme, or a token contrast checker
+  cadence: pr
+  remediation: Adjust the failing color token pairs to meet AA ratios and run the contrast check for every theme in CI.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_ACCESSIBILITY_006
+  title: Animations respect reduced-motion preference
+  dimension: UI
+  sub_dimension: ACCESSIBILITY
+  maturity_level: 2
+  severity: medium
+  statement: Animations respect `prefers-reduced-motion`.
+  rationale: Motion can cause nausea or seizures for some users, who signal this through the system setting.
+  source:
+    doc: ui-discipline.md
+    section: §3
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Find CSS animations, transitions, and JavaScript animation calls; pass if a global or per-animation prefers-reduced-motion rule disables or reduces every non-essential animation.
+  cadence: nightly
+  remediation: Add a prefers-reduced-motion media query or motion token that disables non-essential animations globally.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_ACCESSIBILITY_007
+  title: Usable at 200% zoom and 320px
+  dimension: UI
+  sub_dimension: ACCESSIBILITY
+  maturity_level: 2
+  severity: medium
+  statement: The UI is usable at 200% zoom and 320px width without horizontal scrolling.
+  rationale: Users who zoom or use small screens lose content when layouts do not reflow.
+  source:
+    doc: ui-discipline.md
+    section: §3
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Look for visual or end-to-end tests at a 320px viewport and for fixed-width layouts or disabled zoom in the viewport meta tag; pass if key pages are tested at 320px with no horizontal overflow and zoom is not blocked.
+    tool_hint: Playwright viewport test asserting no horizontal overflow
+  cadence: nightly
+  remediation: Replace fixed widths with responsive layouts and add a 320px viewport test for key pages.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_ACCESSIBILITY_008
+  title: Manual screen reader check per release
+  dimension: UI
+  sub_dimension: ACCESSIBILITY
+  maturity_level: 2
+  severity: medium
+  statement: Critical flows are manually verified with at least one screen reader per release.
+  rationale: Automated checks catch only about a third of accessibility issues, so critical flows need a person using a screen reader.
+  source:
+    doc: ui-discipline.md
+    section: §3
+  applies_when:
+  - has_ui
+  check:
+    method: attestation
+    evidence: human
+    how: Look for a recorded attestation for the latest release (release checklist entry or test log) naming the screen reader, the flows covered, the tester, and the date; pass if one exists for the latest release and covers the declared critical flows.
+  cadence: quarterly
+  remediation: Add a screen reader pass over the critical flows to the release checklist and record who ran it and with which screen reader.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_I18N_001
+  title: User-facing text from message catalogs
+  dimension: UI
+  sub_dimension: I18N
+  maturity_level: 2
+  severity: medium
+  statement: All user-facing text comes from message catalogs; lint-enforced.
+  rationale: Hard-coded strings cannot be translated or reviewed as copy.
+  source:
+    doc: ui-discipline.md
+    section: §4
+  applies_when:
+  - has_ui
+  check:
+    method: tool
+    evidence: repo
+    how: Confirm a lint rule that rejects string literals in rendered UI is configured and runs in CI; pass if it reports zero violations.
+    tool_hint: eslint-plugin-i18next (no-literal-string) or eslint-plugin-formatjs
+  cadence: pr
+  remediation: Move literal strings into message catalogs and enable the no-literal-string lint rule in CI.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_I18N_002
+  title: ICU message format, no concatenation
+  dimension: UI
+  sub_dimension: I18N
+  maturity_level: 2
+  severity: medium
+  statement: Plurals, gender, and interpolation use ICU message format, never string concatenation.
+  rationale: Concatenated sentences cannot be reordered or pluralized correctly in other languages.
+  source:
+    doc: ui-discipline.md
+    section: §4
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Search UI code for translated strings joined with concatenation or template literals and for count-based ternaries choosing between strings; pass if none exist and catalogs use ICU plural, select, and placeholder syntax.
+    tool_hint: eslint-plugin-formatjs
+  cadence: nightly
+  remediation: Rewrite concatenated and hand-pluralized strings as single ICU messages with placeholders.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_I18N_003
+  title: Locale-aware formatting APIs
+  dimension: UI
+  sub_dimension: I18N
+  maturity_level: 2
+  severity: medium
+  statement: Dates, times, numbers, and currency are formatted via locale APIs.
+  rationale: Hand-formatted values are wrong or ambiguous for users in other locales.
+  source:
+    doc: ui-discipline.md
+    section: §4
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Search UI code for manual date, number, and currency formatting (hard-coded format patterns, toFixed, manual separators or currency symbols); pass if displayed values go through Intl or the i18n library's formatters with the active locale.
+  cadence: nightly
+  remediation: Replace manual formatting with Intl or i18n library formatters that take the active locale.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_I18N_004
+  title: Text expansion tolerance and pseudo-localization
+  dimension: UI
+  sub_dimension: I18N
+  maturity_level: 3
+  severity: low
+  statement: Layouts tolerate about 40% text expansion; pseudo-localization is tested in CI.
+  rationale: Translated text is often much longer than the source and truncates or overflows fixed layouts.
+  source:
+    doc: ui-discipline.md
+    section: §4
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Check the CI config for a job that renders the UI with a pseudo-locale that expands text by about 40% and compares snapshots or asserts no overflow; pass if the job exists and passes.
+    tool_hint: Pseudo-locale build plus visual regression run
+  cadence: nightly
+  remediation: Add a pseudo-locale with text expansion and run visual tests against it in CI.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_I18N_005
+  title: Logical CSS properties and RTL snapshots
+  dimension: UI
+  sub_dimension: I18N
+  maturity_level: 3
+  severity: low
+  statement: Logical CSS properties are used; RTL snapshots are tested where supported.
+  rationale: Physical left and right properties render mirrored layouts incorrectly in right-to-left languages.
+  source:
+    doc: ui-discipline.md
+    section: §4
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Search styles for physical direction properties (margin-left, padding-right, left, right, text-align left or right) and check for RTL visual snapshots if an RTL locale is supported; pass if styles use logical properties and RTL snapshots exist where RTL is supported.
+    tool_hint: stylelint-use-logical
+  cadence: nightly
+  remediation: Convert physical direction properties to logical ones and add RTL visual snapshots for supported RTL locales.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_I18N_006
+  title: UI copy uses glossary terms
+  dimension: UI
+  sub_dimension: I18N
+  maturity_level: 2
+  severity: low
+  statement: UI copy uses glossary terms; banned synonyms fail the build.
+  rationale: Different words for the same concept make users think they are different things.
+  source:
+    doc: ui-discipline.md
+    section: §4
+  applies_when:
+  - has_ui
+  check:
+    method: tool
+    evidence: repo
+    how: Confirm a CI check scans the message catalogs against the banned synonyms in GLOSSARY.yaml and fails the build on a match; pass if the check exists and reports zero matches.
+    tool_hint: Glossary banned-term scanner over message catalogs (e.g. Vale or a custom script)
+  cadence: pr
+  remediation: Add a banned-synonym check over the message catalogs to CI and replace the flagged terms with glossary terms.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_I18N_007
+  title: Copy changes reviewed by content owner
+  dimension: UI
+  sub_dimension: I18N
+  maturity_level: 2
+  severity: low
+  statement: User-facing copy changes are reviewed by the product or content owner.
+  rationale: Copy is part of the product and unreviewed wording drifts in tone, accuracy, and vocabulary.
+  source:
+    doc: ui-discipline.md
+    section: §4
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: platform
+    how: Check whether CODEOWNERS assigns the message catalog paths to a product or content owner and sample recent merged PRs that changed catalogs; pass if those PRs carry an approval from that owner.
+  cadence: weekly
+  remediation: Assign the message catalog paths to the product or content owner in CODEOWNERS and require code owner review.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_PERFORMANCE_001
+  title: LCP within 2.5 s at p75
+  dimension: UI
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: medium
+  statement: Largest Contentful Paint is at most 2.5 s at p75 for real users.
+  rationale: Slow main-content rendering makes users abandon the page.
+  source:
+    doc: ui-discipline.md
+    section: §5
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: platform
+    how: Read the real-user monitoring dashboard or field-data report for the last 28 days; pass if p75 LCP is at most 2.5 s overall and on each key route, and report unknown if no field data is accessible.
+    tool_hint: Real-user monitoring (web-vitals library, CrUX)
+  cadence: weekly
+  remediation: Optimize the largest above-the-fold element by preloading it, reducing server response time, and removing render-blocking resources.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_PERFORMANCE_002
+  title: INP within 200 ms at p75
+  dimension: UI
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: medium
+  statement: Interaction to Next Paint is at most 200 ms at p75.
+  rationale: Slow responses to input make the UI feel broken and lead to repeated clicks.
+  source:
+    doc: ui-discipline.md
+    section: §5
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: platform
+    how: Read the real-user monitoring dashboard or field-data report for the last 28 days; pass if p75 INP is at most 200 ms overall and on each key route, and report unknown if no field data is accessible.
+    tool_hint: Real-user monitoring (web-vitals library, CrUX)
+  cadence: weekly
+  remediation: Break up long main-thread tasks and defer non-urgent work in the slowest interaction handlers.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_PERFORMANCE_003
+  title: CLS within 0.1 at p75
+  dimension: UI
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: medium
+  statement: Cumulative Layout Shift is at most 0.1 at p75.
+  rationale: Content that moves while loading causes mis-clicks and lost reading position.
+  source:
+    doc: ui-discipline.md
+    section: §5
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: platform
+    how: Read the real-user monitoring dashboard or field-data report for the last 28 days; pass if p75 CLS is at most 0.1 overall and on each key route, and report unknown if no field data is accessible.
+    tool_hint: Real-user monitoring (web-vitals library, CrUX)
+  cadence: weekly
+  remediation: Reserve space for images, embeds, and late-loading content with explicit dimensions or skeletons.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_PERFORMANCE_004
+  title: Initial JS bundle within budget
+  dimension: UI
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: medium
+  statement: Initial compressed JS bundle is within the project budget (e.g. 170 KB).
+  rationale: Every extra kilobyte of initial script delays first render and interactivity, most on slow devices.
+  source:
+    doc: ui-discipline.md
+    section: §5
+  applies_when:
+  - has_ui
+  check:
+    method: tool
+    evidence: repo
+    how: Find the declared initial-bundle budget in the bundle-size tool config and run the tool or read its latest CI output; pass if a budget is declared and the compressed initial bundle is at or below it.
+    tool_hint: size-limit, bundlesize, or bundler performance budgets
+  cadence: pr
+  remediation: Declare an initial-bundle budget and reduce the bundle by code splitting and removing or replacing heavy dependencies.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_PERFORMANCE_005
+  title: Per-route JS within budget
+  dimension: UI
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: medium
+  statement: Per-route compressed JS is within the project budget.
+  rationale: A single heavy route slows every visit to it even when the initial bundle is small.
+  source:
+    doc: ui-discipline.md
+    section: §5
+  applies_when:
+  - has_ui
+  check:
+    method: tool
+    evidence: repo
+    how: Find the declared per-route budgets in the bundle-size tool config and run the tool or read its latest CI output; pass if every route chunk has a budget and is at or below it.
+    tool_hint: size-limit, bundlesize, or bundler performance budgets
+  cadence: pr
+  remediation: Declare per-route budgets and split or lazy-load the code in routes that exceed them.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_PERFORMANCE_006
+  title: Responsive, modern, lazy-loaded images
+  dimension: UI
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: low
+  statement: Images are responsive, in modern formats, and lazy-loaded below the fold.
+  rationale: Oversized and eagerly loaded images are the most common cause of slow pages and wasted bandwidth.
+  source:
+    doc: ui-discipline.md
+    section: §5
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect image usage and the image pipeline; pass if content images provide srcset or sizes (or use a framework image component), are served as WebP or AVIF, and below-the-fold images use lazy loading.
+    tool_hint: Lighthouse image audits
+  cadence: nightly
+  remediation: Route images through a shared image component or pipeline that emits responsive modern formats with lazy loading.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_PERFORMANCE_007
+  title: Builds fail on bundle budget breach
+  dimension: UI
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: medium
+  statement: Builds fail when bundle budgets are exceeded.
+  rationale: A budget that does not block the build is ignored and bundles grow without anyone deciding to let them.
+  source:
+    doc: ui-discipline.md
+    section: §5
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Read the CI workflow and bundle-size tool config; pass if a bundle-size step runs on every PR and exits non-zero when a budget is exceeded, without being marked optional or continue-on-error.
+    tool_hint: size-limit or bundlesize CI step
+  cadence: nightly
+  remediation: Add a blocking bundle-size step to the PR pipeline.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_PERFORMANCE_008
+  title: Lighthouse CI on key pages
+  dimension: UI
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: medium
+  statement: Lighthouse CI runs on key pages with thresholds.
+  rationale: Lab checks catch performance regressions before real users experience them.
+  source:
+    doc: ui-discipline.md
+    section: §5
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Read the Lighthouse CI config and CI workflow; pass if the job runs in CI, lists the key pages, and has assertions with numeric thresholds that fail the job.
+    tool_hint: Lighthouse CI (lhci assert)
+  cadence: nightly
+  remediation: Add a Lighthouse CI job covering the key pages with assertion thresholds.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_PERFORMANCE_009
+  title: Lazy-loaded routes and heavy components
+  dimension: UI
+  sub_dimension: PERFORMANCE
+  maturity_level: 2
+  severity: low
+  statement: Routes and heavy components are loaded lazily.
+  rationale: Loading code for screens the user has not opened slows the first screen.
+  source:
+    doc: ui-discipline.md
+    section: §5
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect the router configuration and imports of heavy components (editors, charts, maps); pass if routes use dynamic imports or framework route splitting and heavy components are loaded on demand.
+    tool_hint: Bundle analyzer output
+  cadence: nightly
+  remediation: Convert route and heavy-component imports to dynamic imports.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_TESTING_001
+  title: Component tests in isolation
+  dimension: UI
+  sub_dimension: TESTING
+  maturity_level: 1
+  severity: high
+  statement: Component tests cover component behavior in isolation.
+  rationale: Without component tests, UI behavior regressions are found only by hand or by slow end-to-end runs.
+  source:
+    doc: ui-discipline.md
+    section: §6
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Map components with behavior (state, events, conditional rendering) to test files; pass if each such component has tests that render it alone and assert its behavior, and the tests run in CI.
+    tool_hint: Testing Library with a coverage report
+  cadence: nightly
+  remediation: Add component tests for the interactive components that have none.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_TESTING_002
+  title: Query by role, label, or text
+  dimension: UI
+  sub_dimension: TESTING
+  maturity_level: 1
+  severity: medium
+  statement: Tests select elements by accessible role, label, or text, not class or DOM structure.
+  rationale: Selectors tied to classes and structure break on refactors and do not prove the element is accessible.
+  source:
+    doc: ui-discipline.md
+    section: §6
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Search UI tests for class, id, tag-path, and XPath selectors (querySelector, CSS locators, nth-child chains); pass if tests locate elements by role, label, or text, with test ids only where no accessible handle exists.
+    tool_hint: eslint-plugin-testing-library (no-container, no-node-access)
+  cadence: nightly
+  remediation: Replace structural selectors with role, label, or text queries and enable the testing-library lint rules.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_TESTING_003
+  title: Visual regression on every story
+  dimension: UI
+  sub_dimension: TESTING
+  maturity_level: 2
+  severity: medium
+  statement: Visual regression tests cover every story and state.
+  rationale: Unintended visual changes are invisible to behavioral tests.
+  source:
+    doc: ui-discipline.md
+    section: §6
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Read the visual regression config and CI workflow; pass if the tool snapshots all stories with none excluded without a recorded reason and the job runs on every PR.
+    tool_hint: Chromatic, Playwright screenshots, or Loki
+  cadence: nightly
+  remediation: Run a visual regression tool over the full story set on every PR.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_TESTING_004
+  title: Deterministic visual tests
+  dimension: UI
+  sub_dimension: TESTING
+  maturity_level: 2
+  severity: medium
+  statement: Visual tests freeze time, fonts, animations, and data.
+  rationale: Non-deterministic screenshots produce false diffs, and teams then stop trusting or reading them.
+  source:
+    doc: ui-discipline.md
+    section: §6
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect the visual test setup; pass if it mocks the clock, loads fixed fonts before capture, disables animations and transitions, and uses fixed fixture data instead of live or random data.
+  cadence: nightly
+  remediation: Add a shared visual-test setup that fixes the clock, preloads fonts, disables animations, and supplies fixture data.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_TESTING_005
+  title: End-to-end tests for critical journeys
+  dimension: UI
+  sub_dimension: TESTING
+  maturity_level: 2
+  severity: high
+  statement: End-to-end tests cover critical user journeys in real browsers.
+  rationale: Only tests through a real browser show that the critical journeys work with the pieces integrated.
+  source:
+    doc: ui-discipline.md
+    section: §6
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Find the declared list of critical journeys (PRD, test plan, or test tags) and the end-to-end suite; pass if each critical journey has an end-to-end test that runs in a real browser engine in CI.
+    tool_hint: Playwright or Cypress
+  cadence: nightly
+  remediation: Write end-to-end tests for each critical journey and run them in CI.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_TESTING_006
+  title: Supported browsers are declared
+  dimension: UI
+  sub_dimension: TESTING
+  maturity_level: 2
+  severity: low
+  statement: Supported browsers and versions are declared (e.g. `browserslist`).
+  rationale: Without a declared matrix, build targets and test coverage are guesses and support questions have no answer.
+  source:
+    doc: ui-discipline.md
+    section: §6
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Look for a browserslist entry, a .browserslistrc file, or an equivalent documented support matrix; pass if supported browsers and versions are stated explicitly and not left to tool defaults.
+    tool_hint: npx browserslist
+  cadence: nightly
+  remediation: Add an explicit browserslist configuration that states the supported browsers and versions.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_TESTING_007
+  title: Declared browser and viewport matrix tested
+  dimension: UI
+  sub_dimension: TESTING
+  maturity_level: 2
+  severity: medium
+  statement: The declared browser and viewport matrix is tested.
+  rationale: Browsers and viewports that are supported but never tested break without anyone noticing.
+  source:
+    doc: ui-discipline.md
+    section: §6
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Compare the declared browser and viewport matrix with the projects in the end-to-end or cross-browser test config that run in CI; pass if every declared browser engine and viewport class has a test project.
+    tool_hint: Playwright projects or a device cloud such as BrowserStack
+  cadence: nightly
+  remediation: Add test projects for each declared browser engine and viewport and run them in CI.
+  exception_policy: allowlist
+  pack: web
+  status: active
+  since: 0.1.0
+- id: UI_TESTING_008
+  title: Mock fidelity review before merge
+  dimension: UI
+  sub_dimension: TESTING
+  maturity_level: 2
+  severity: medium
+  statement: The implementation is compared to the approved mock before merge, with screenshots in the PR.
+  rationale: Differences from the approved design are cheapest to fix before the change merges.
+  source:
+    doc: ui-discipline.md
+    section: §6
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: platform
+    how: Sample recent merged PRs that changed UI; pass if each links the approved mock and includes screenshots of the implementation for comparison.
+  cadence: weekly
+  remediation: Require screenshots and the mock link in UI PRs and have reviewers compare them before approving.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_TESTING_009
+  title: PR template covers mock, screenshots, a11y
+  dimension: UI
+  sub_dimension: TESTING
+  maturity_level: 2
+  severity: low
+  statement: The PR template requires a link to the approved mock, screenshots of all states, and a11y notes.
+  rationale: A template prompt makes the evidence reviewers need a default part of every UI PR.
+  source:
+    doc: ui-discipline.md
+    section: §9
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Read the pull request template in the repo; pass if it has fields for the approved mock link, screenshots of all states, and accessibility notes.
+  cadence: nightly
+  remediation: Add the mock link, screenshots, and accessibility notes fields to the pull request template.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_TESTING_010
+  title: UI release gate
+  dimension: UI
+  sub_dimension: TESTING
+  maturity_level: 2
+  severity: high
+  statement: 'Release gate: no a11y violations, budgets met, critical flows verified with a screen reader.'
+  rationale: Checks that do not block a release get skipped under deadline pressure.
+  source:
+    doc: ui-discipline.md
+    section: §9
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: platform
+    how: Inspect the release pipeline or release checklist and the record for the latest release; pass if the release was blocked on a passing accessibility audit and performance budgets and the record includes a screen reader verification sign-off.
+  cadence: weekly
+  remediation: Make the accessibility audit and budget jobs required for release and add a screen reader sign-off item to the release checklist.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_OBSERVABILITY_001
+  title: Client error tracking with source maps
+  dimension: UI
+  sub_dimension: OBSERVABILITY
+  maturity_level: 2
+  severity: high
+  statement: Uncaught errors and failed requests are reported with release version and source maps.
+  rationale: Client-side failures happen on users' devices and are invisible and undiagnosable unless reported with a version and readable stack traces.
+  source:
+    doc: ui-discipline.md
+    section: §7
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Find the error-tracking initialization and the build or release pipeline; pass if global error and unhandled-rejection handlers and failed requests report to an error tracker, the release version is set, and source maps are uploaded for each release.
+    tool_hint: Error tracking SDK (e.g. Sentry) with a source map upload step
+  cadence: nightly
+  remediation: Initialize an error tracker with the release version, capture failed requests, and upload source maps in the release pipeline.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_OBSERVABILITY_002
+  title: Trace context on frontend requests
+  dimension: UI
+  sub_dimension: OBSERVABILITY
+  maturity_level: 2
+  severity: medium
+  statement: Frontend requests carry trace context to backends.
+  rationale: Without trace context a user-visible failure cannot be connected to the backend request that caused it.
+  source:
+    doc: ui-discipline.md
+    section: §7
+  applies_when:
+  - has_ui
+  - makes_outbound_calls
+  check:
+    method: agent
+    evidence: repo
+    how: Inspect the shared HTTP client or tracing setup in the frontend; pass if requests to the app's backends carry a traceparent header or the tracing system's equivalent.
+    tool_hint: OpenTelemetry web fetch and XHR instrumentation
+  cadence: nightly
+  remediation: Add trace header propagation to the shared frontend HTTP client.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_OBSERVABILITY_003
+  title: Real-user metrics collected per route
+  dimension: UI
+  sub_dimension: OBSERVABILITY
+  maturity_level: 2
+  severity: medium
+  statement: Core Web Vitals and key interaction timings are collected per route from real users.
+  rationale: Lab measurements do not show what real users experience on their own devices and networks.
+  source:
+    doc: ui-discipline.md
+    section: §7
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: Find the real-user monitoring instrumentation; pass if LCP, INP, CLS, and timings for key interactions are captured in production and sent to observability tagged with the route, and note that confirming data actually arrives requires the dashboard.
+    tool_hint: web-vitals library or a RUM SDK
+  cadence: nightly
+  remediation: Add real-user monitoring that reports Core Web Vitals and key interaction timings tagged by route.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
+- id: UI_OBSERVABILITY_004
+  title: Named analytics events without PII
+  dimension: UI
+  sub_dimension: OBSERVABILITY
+  maturity_level: 2
+  severity: high
+  statement: Key user actions are emitted as named events using glossary vocabulary, with no PII.
+  rationale: Analytics events are widely shared and long-lived, so personal data in them is a privacy exposure and inconsistent names make them unusable.
+  source:
+    doc: ui-discipline.md
+    section: §7
+  applies_when:
+  - has_ui
+  check:
+    method: agent
+    evidence: repo
+    how: List the analytics event calls and their payloads; pass if key user actions emit events, event names use glossary terms, and no payload contains personal data such as names, emails, free-text input, or raw identifiers.
+    tool_hint: Typed event schema or tracking plan validated in CI
+  cadence: nightly
+  remediation: Define events in a typed tracking plan that uses glossary names and remove personal data from the payloads.
+  exception_policy: allowlist
+  pack: ui
+  status: active
+  since: 0.1.0
