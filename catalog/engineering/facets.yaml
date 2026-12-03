@@ -576,7 +576,7 @@ facets:
       ai:
         means: Assessed when the app has AI agents contributing code or operating in its workflow.
       meta:
-        means: 'Assessed: Never. These are the `META` rules, applied to the rule set itself by `tools/validate.py`.'
+        means: 'Assessed: Never. These are the META rules, applied to the rule set itself by `tools/validate.py`.'
   conditions:
     label: Conditions
     asks: Under which conditions does it apply?

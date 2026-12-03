@@ -19,6 +19,7 @@ const (
 // Finding is one rule violation at one line.
 type Finding struct {
 	Rule       string   `json:"rule"`
+	File       string   `json:"file,omitempty"` // set when the line is in a term note, not in the spec
 	Line       int      `json:"line"`
 	Severity   Severity `json:"severity"`
 	Message    string   `json:"message"`
@@ -36,6 +37,7 @@ func Check(d *Doc) []Finding {
 	fs = append(fs, checkLexical(d)...)
 	fs = append(fs, checkEARS(d)...)
 	fs = append(fs, checkGlossary(d)...)
+	fs = append(fs, checkLinks(d)...)
 	fs = append(fs, checkTypes(d)...)
 	SortFindings(fs)
 	return fs
@@ -43,6 +45,9 @@ func Check(d *Doc) []Finding {
 
 func SortFindings(fs []Finding) {
 	sort.SliceStable(fs, func(i, j int) bool {
+		if fs[i].File != fs[j].File {
+			return fs[i].File < fs[j].File // the spec's own findings first
+		}
 		if fs[i].Line != fs[j].Line {
 			return fs[i].Line < fs[j].Line
 		}
@@ -75,6 +80,9 @@ func checkSections(d *Doc) []Finding {
 	var fs []Finding
 	for _, rs := range requiredSections {
 		s, ok := d.Sections[rs.name]
+		if !ok && rs.name == SecGlossary && len(d.Glossary.Terms) > 0 {
+			continue // the vault's term notes are the glossary
+		}
 		if !ok {
 			fs = append(fs, Finding{
 				Rule: "SPEC-01", Line: 1, Severity: rs.sev,
@@ -369,13 +377,13 @@ func checkGlossary(d *Doc) []Finding {
 		switch {
 		case t.RawKind == "":
 			fs = append(fs, Finding{
-				Rule: "GLOSS-04", Line: t.Line, Severity: SevError,
+				Rule: "GLOSS-04", File: t.Path, Line: t.Line, Severity: SevError,
 				Message:    fmt.Sprintf("%q has no kind", t.Name),
 				Suggestion: "add one of (actor), (entity), (value), (enum), (event), (feature)",
 			})
 		case t.Kind == "":
 			fs = append(fs, Finding{
-				Rule: "GLOSS-04", Line: t.Line, Severity: SevError,
+				Rule: "GLOSS-04", File: t.Path, Line: t.Line, Severity: SevError,
 				Message:    fmt.Sprintf("%q has unknown kind %q", t.Name, t.RawKind),
 				Suggestion: "use one of: actor, entity, value, enum, event, feature",
 			})
@@ -383,14 +391,14 @@ func checkGlossary(d *Doc) []Finding {
 		for _, f := range t.Flags {
 			if f != FlagFailure || t.Kind != KindEvent {
 				fs = append(fs, Finding{
-					Rule: "GLOSS-04", Line: t.Line, Severity: SevError,
+					Rule: "GLOSS-04", File: t.Path, Line: t.Line, Severity: SevError,
 					Message: fmt.Sprintf("%q has unknown flag %q (only events take \"failure\")", t.Name, f),
 				})
 			}
 		}
 		if strings.TrimSpace(t.Definition) == "" {
 			fs = append(fs, Finding{
-				Rule: "GLOSS-04", Line: t.Line, Severity: SevError,
+				Rule: "GLOSS-04", File: t.Path, Line: t.Line, Severity: SevError,
 				Message: fmt.Sprintf("%q has no definition", t.Name),
 			})
 		}
@@ -399,7 +407,7 @@ func checkGlossary(d *Doc) []Finding {
 			k := strings.ToLower(n)
 			if prev, dup := owner[k]; dup {
 				fs = append(fs, Finding{
-					Rule: "GLOSS-05", Line: t.Line, Severity: SevError,
+					Rule: "GLOSS-05", File: t.Path, Line: t.Line, Severity: SevError,
 					Message: fmt.Sprintf("%q is already declared by %q (line %d)", n, prev.Name, prev.Line),
 				})
 				continue
@@ -409,7 +417,7 @@ func checkGlossary(d *Doc) []Finding {
 
 		if t.Kind == KindEnum && len(t.Values) < 2 {
 			fs = append(fs, Finding{
-				Rule: "GLOSS-06", Line: t.Line, Severity: SevError,
+				Rule: "GLOSS-06", File: t.Path, Line: t.Line, Severity: SevError,
 				Message:    fmt.Sprintf("enum %q lists %d value(s); it needs at least 2", t.Name, len(t.Values)),
 				Suggestion: "start the definition with the values: \"pending, done, failed.\"",
 			})
@@ -419,7 +427,7 @@ func checkGlossary(d *Doc) []Finding {
 		def := reHas.ReplaceAllString(reAliases.ReplaceAllString(t.Definition, ""), "")
 		if containsWord(def, t.Name) {
 			fs = append(fs, Finding{
-				Rule: "GLOSS-07", Line: t.Line, Severity: SevWarning,
+				Rule: "GLOSS-07", File: t.Path, Line: t.Line, Severity: SevWarning,
 				Message: fmt.Sprintf("definition of %q uses the term itself", t.Name),
 			})
 		}
@@ -429,7 +437,7 @@ func checkGlossary(d *Doc) []Finding {
 				continue
 			}
 			fs = append(fs, Finding{
-				Rule: "GLOSS-08", Line: t.Line, Severity: SevError,
+				Rule: "GLOSS-08", File: t.Path, Line: t.Line, Severity: SevError,
 				Message:    fmt.Sprintf("attribute %q of %q has undeclared type %q", a.Name, t.Name, a.Type),
 				Suggestion: "declare it in the glossary or use a builtin (text, integer, number, boolean, timestamp, duration, bytes, id)",
 			})
@@ -472,9 +480,47 @@ func checkOrphans(d *Doc) []Finding {
 	for _, t := range d.Glossary.Terms {
 		if !used[t] {
 			fs = append(fs, Finding{
-				Rule: "GLOSS-03", Line: t.Line, Severity: SevInfo,
+				Rule: "GLOSS-03", File: t.Path, Line: t.Line, Severity: SevInfo,
 				Message: fmt.Sprintf("%q is declared but no requirement uses it", t.Name),
 			})
+		}
+	}
+	return fs
+}
+
+// ── GLOSS: links, when the terms are notes ───────────────────────────────────
+
+func checkLinks(d *Doc) []Finding {
+	g := d.Glossary
+	var fs []Finding
+	for _, r := range d.Requirements {
+		for _, l := range r.Links {
+			t := g.byName(l.Target)
+			if t == nil {
+				fs = append(fs, Finding{
+					Rule: "GLOSS-09", Line: r.Line, Severity: SevError,
+					Message:    fmt.Sprintf("%s links to [[%s]], which is not a declared term", r.ID, l.Target),
+					Suggestion: fmt.Sprintf("add a note named %q with a kind, or link an existing term", l.Target),
+				})
+				continue
+			}
+			if l.Shown != "" && g.Lookup(l.Shown) != t {
+				fs = append(fs, Finding{
+					Rule: "GLOSS-02", Line: r.Line, Severity: SevWarning,
+					Message:    fmt.Sprintf("%s shows %q for [[%s]], which is neither its name nor an alias", r.ID, l.Shown, t.Name),
+					Suggestion: fmt.Sprintf("use %q, or add %q to the aliases of the note", t.Name, l.Shown),
+				})
+			}
+		}
+	}
+	for _, t := range g.Terms {
+		for _, l := range t.Links {
+			if g.byName(l.Target) == nil {
+				fs = append(fs, Finding{
+					Rule: "GLOSS-09", File: t.Path, Line: l.Line, Severity: SevError,
+					Message: fmt.Sprintf("definition of %q links to [[%s]], which is not a declared term", t.Name, l.Target),
+				})
+			}
 		}
 	}
 	return fs

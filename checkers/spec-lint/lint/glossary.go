@@ -35,6 +35,7 @@ var builtinTypes = map[string]bool{
 
 type Term struct {
 	Name       string
+	Path       string // the term's note; empty when it is declared in the spec's own glossary
 	Line       int
 	Kind       Kind
 	RawKind    string // as written, for error messages when Kind is unknown
@@ -43,6 +44,7 @@ type Term struct {
 	Aliases    []string
 	Attributes []Attribute
 	Values     []string // enum values, lower-cased
+	Links      []Link   // links in the definition of a term note
 }
 
 type Attribute struct {

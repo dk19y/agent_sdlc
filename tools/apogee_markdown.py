@@ -1,9 +1,13 @@
 """Translate the collection's Markdown into native headings, paragraphs, lists and table rows."""
 import hashlib
+import re
 from collections import Counter
 
 from markdown_it import MarkdownIt
 from markdown_it.tree import SyntaxTreeNode
+
+# A vault link: [[NOTE]] or [[NOTE|words]]. A note with a page of its own stays a link; any other becomes its words.
+WIKILINK = re.compile(r"\[\[([^\]|\\]+)(?:\\?\|([^\]]*))?\]\]")
 
 
 def outline(path, source, titles, page_id):
@@ -12,6 +16,7 @@ def outline(path, source, titles, page_id):
     roots = []
     sections = [(0, {"children": roots, "id": page_id})]
     occurrences = Counter()
+    pages = {p.stem: title for p, title in titles.items() if p.suffix == ".md"}
 
     def words(node):
         if node.type == "link":
@@ -25,6 +30,8 @@ def outline(path, source, titles, page_id):
             return "\n"
         if node.children:
             return "".join(words(c) for c in node.children)
+        if node.type == "text":
+            return WIKILINK.sub(lambda m: "[[" + pages[m[1]] + "]]" if m[1] in pages else m[2] or m[1], node.content)
         return node.content
 
     def inline(node):

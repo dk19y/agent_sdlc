@@ -3,7 +3,7 @@ page create, change and delete the things it shows.
 
 Usage: python3 tools/site_server.py [--port 8767]
 
-What can be edited is what lives in TAGS.yaml and DOCUMENTS.yaml: tags, tag groups, things,
+What can be edited is what lives in flow/TAGS.yaml and flow/DOCUMENTS.yaml: tags, tag groups, things,
 roles, functions and autonomy levels. Every save copies the file to .history/ first, rebuilds
 the page, and is undone if the rebuild fails, so a save can never leave the page broken.
 Rules and tiers are not edited here; they stay in rules/*.yaml and MATURITY_MATRIX.md.
@@ -36,9 +36,9 @@ FIELDS = ("text", "view", "tier", "tags", "auto", "agent", "selector", "snippet"
 
 # Each kind of thing the page may edit: the file it lives in and the key it sits under there.
 KINDS = {
-    "tags": ("TAGS.yaml", "tags"), "groups": ("TAGS.yaml", "groups"),
-    "documents": ("DOCUMENTS.yaml", "documents"), "roles": ("DOCUMENTS.yaml", "roles"),
-    "functions": ("DOCUMENTS.yaml", "functions"), "autonomy": ("DOCUMENTS.yaml", "autonomy"),
+    "tags": ("flow/TAGS.yaml", "tags"), "groups": ("flow/TAGS.yaml", "groups"),
+    "documents": ("flow/DOCUMENTS.yaml", "documents"), "roles": ("flow/DOCUMENTS.yaml", "roles"),
+    "functions": ("flow/DOCUMENTS.yaml", "functions"), "autonomy": ("flow/DOCUMENTS.yaml", "autonomy"),
 }
 KEY = re.compile(r"[a-z][a-z0-9_-]{0,39}")
 
@@ -69,7 +69,7 @@ class Studio:
         change(content)
         history = self.root / ".history"
         history.mkdir(exist_ok=True)
-        shutil.copy2(path, history / f"{name}.{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}")
+        shutil.copy2(path, history / f"{Path(name).name}.{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}")
         path.write_text(head + yaml.safe_dump(content, sort_keys=False, allow_unicode=True, width=110))
         ok, message = self._rebuild()
         if not ok:
@@ -116,7 +116,7 @@ class Store:
     """Reads and writes site-comments.yaml. One writer at a time."""
 
     def __init__(self, path=None):
-        self.path = Path(path) if path else ROOT / "site-comments.yaml"
+        self.path = Path(path) if path else ROOT / "reviews" / "site-comments.yaml"
         self.lock = threading.Lock()
 
     def comments(self):

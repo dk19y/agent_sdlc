@@ -1,11 +1,11 @@
 ---
 name: spec-lint
-description: Lint a SPEC.md — document structure, EARS requirement syntax, glossary-as-types — then judge the semantic rules (undeclared nouns, event vs state, When vs If, testable response). Use when the user asks to lint, check or review a spec, or types /spec-lint <file>.
+description: Lint a SPEC.md, standalone or in a vault of linked term notes — document structure, EARS requirement syntax, glossary-as-types — then judge the semantic rules (undeclared nouns, event vs state, When vs If, testable response). Use when the user asks to lint, check or review a spec, or types /spec-lint <file>.
 ---
 
 # /spec-lint — Lint a spec
 
-Rules and the v0 document shape: `/Users/dhana/agent_sdlc/checkers/spec-lint/RULES.md`.
+Rules and the two document shapes (v0, and a spec in a vault whose notes are its glossary): `/Users/dhana/agent_sdlc/checkers/spec-lint/RULES.md`. The steps are the same for both; give the spec file, not the folder.
 
 ## Steps
 
@@ -36,6 +36,6 @@ Rules and the v0 document shape: `/Users/dhana/agent_sdlc/checkers/spec-lint/RUL
    /Users/dhana/agent_sdlc/checkers/spec-lint/bin/spec-lint verify --json <SPEC.md> <answers.json>
    ```
 
-6. **Report.** Merge the findings from steps 2 and 5, sorted by line. Show errors first, then warnings, then info, as `line · RULE · message`, with the suggestion underneath when there is one. End with counts per severity and how many model findings were dropped.
+6. **Report.** Merge the findings from steps 2 and 5, sorted by line. Show errors first, then warnings, then info, as `line · RULE · message`, with the suggestion underneath when there is one. A finding that carries a `file` is in a term note, not in the spec: show that file with the line. End with counts per severity and how many model findings were dropped.
 
    Do not edit the spec unless the user asks. If they ask for fixes, rewrite the flagged requirements one at a time and re-run from step 2.

@@ -4,7 +4,7 @@ Usage: python3 tools/server.py [--port 8765]
 
 Browse the tree, read a rule, see every problem found with it, decide each problem, and comment.
 Each page load reads the current files. Comments, finding decisions, and rule reviews
-are saved in comments.yaml, decisions.yaml, and rule-reviews.yaml.
+are saved in comments.yaml, decisions.yaml, and rule-reviews.yaml under reviews/.
 """
 import argparse
 import json
@@ -632,9 +632,9 @@ class Store:
 
     def __init__(self, root=ROOT, comments_path=None, decisions_path=None, reviews_path=None):
         self.root = Path(root)
-        self.comments_path = Path(comments_path) if comments_path else self.root / "comments.yaml"
-        self.decisions_path = Path(decisions_path) if decisions_path else self.root / "decisions.yaml"
-        self.reviews_path = Path(reviews_path) if reviews_path else self.root / "rule-reviews.yaml"
+        self.comments_path = Path(comments_path) if comments_path else self.root / "reviews" / "comments.yaml"
+        self.decisions_path = Path(decisions_path) if decisions_path else self.root / "reviews" / "decisions.yaml"
+        self.reviews_path = Path(reviews_path) if reviews_path else self.root / "reviews" / "rule-reviews.yaml"
         self.lock = threading.Lock()
         self.undo_entries = {}
 
@@ -654,7 +654,7 @@ class Store:
 
     def matrix(self):
         """Parse MATURITY_MATRIX.md into {pillar: [T0, T1, T2, T3]} cell descriptions."""
-        text, cells = (self.root / "MATURITY_MATRIX.md").read_text(), {}
+        text, cells = next((self.root / "docs").rglob("MATURITY_MATRIX.md")).read_text(), {}
         for section in re.split(r"^### ", text, flags=re.M)[1:]:
             head = re.match(r"([A-Z_]+): ", section)
             rows = dict(re.findall(r"^\| \*\*T(\d)\*\* \| (.*) \|$", section.split("\n## ")[0], re.M))

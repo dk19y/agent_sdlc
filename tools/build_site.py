@@ -2,7 +2,7 @@
 """Build catalog/index.html, the standards page: for a tier and a kind of app, the things that
 are produced, the flow that produces them, who owns what, and the rules.
 
-Reads DOCUMENTS.yaml and catalog/engineering (run build_catalog.py, then build_browser.py, first;
+Reads flow/DOCUMENTS.yaml, flow/TAGS.yaml and catalog/engineering (run build_catalog.py, then build_browser.py, first;
 the rules view is the catalog browser, carried inside this page). The instructions on
 the page are assembled by plain string templates from the tier, the kind of change, the autonomy
 level, the prescription level and the agent; no model is involved.
@@ -878,8 +878,8 @@ render();
 
 def main():
     facets = yaml.safe_load((CATALOG / "facets.yaml").read_text())["facets"]
-    source = yaml.safe_load((ROOT / "DOCUMENTS.yaml").read_text())
-    registry = yaml.safe_load((ROOT / "TAGS.yaml").read_text())
+    source = yaml.safe_load((ROOT / "flow" / "DOCUMENTS.yaml").read_text())
+    registry = yaml.safe_load((ROOT / "flow" / "TAGS.yaml").read_text())
     icons = {path.stem: re.search(r"<svg[^>]*>(.*)</svg>", path.read_text(), re.S).group(1).strip() for path in sorted((ROOT / "tools" / "icons").glob("*.svg"))}
     # A tag is used only if it is defined, and it may only point at things that exist.
     for key, tag in registry["tags"].items():

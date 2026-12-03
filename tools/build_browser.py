@@ -1,4 +1,4 @@
-"""Build rules-browser.html: one self-contained white page to browse the rule catalog by tier.
+"""Build catalog/engineering/index.html: one self-contained white page to browse the rule catalog by tier.
 
 Reads catalog/engineering (written by tools/build_catalog.py): the rules and facets.yaml.
 Every word shown comes from those files. Run build_catalog.py first.
@@ -391,9 +391,8 @@ def main():
         rules += yaml.safe_load((catalog / "rules" / f"{discipline}.yaml").read_text())["rules"]
     data = json.dumps({"version": spec["version"], "facets": spec["facets"], "rules": rules}, ensure_ascii=False, separators=(",", ":"))
     page = TEMPLATE.replace("__DATA__", data.replace("</", "<\\/"))
-    for out in (catalog / "index.html", ROOT / "rules-browser.html"):
-        out.write_text(page)
-    print(f"wrote {catalog / 'index.html'} with {len(rules)} rules ({len(page) // 1024} KB), and the same page to rules-browser.html")
+    (catalog / "index.html").write_text(page)
+    print(f"wrote {catalog / 'index.html'} with {len(rules)} rules ({len(page) // 1024} KB)")
 
 
 if __name__ == "__main__":

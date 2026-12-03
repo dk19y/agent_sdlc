@@ -7,7 +7,8 @@
 //	Requirements  REQ-n: <one sentence, EARS when behavioural>
 //	Acceptance    - REQ-n[, REQ-m]: <how it is checked>
 //
-// Everything else is free prose. See ../RULES.md.
+// Everything else is free prose. A spec with no "## Glossary" takes its terms
+// from the notes of the vault it sits in (vault.go). See ../RULES.md.
 package lint
 
 import (
@@ -32,6 +33,7 @@ type Doc struct {
 	Title        string
 	Sections     map[string]*Section // keyed by lower-cased heading
 	Glossary     *Glossary
+	Vault        string // the folder the term notes were read from; empty when the glossary is in the spec
 	Requirements []*Requirement
 	Acceptance   []*AcceptanceEntry
 }
@@ -62,7 +64,8 @@ func (s *Section) Body() string {
 type Requirement struct {
 	ID      string
 	Line    int
-	Text    string // the sentence, whitespace-normalised, continuation lines joined
+	Text    string // the sentence, whitespace-normalised, continuation lines joined, links reduced to their words
+	Links   []Link
 	BadID   string // set when the line looked like a requirement but the ID was malformed
 	EARS    *EARS  // nil when the requirement is free-form (not EARS)
 	EARSErr *EARSError
@@ -88,7 +91,14 @@ func ParseFile(path string) (*Doc, error) {
 	if err != nil {
 		return nil, fmt.Errorf("read spec: %w", err)
 	}
-	return Parse(path, string(data)), nil
+	d := Parse(path, string(data))
+	if _, inline := d.Sections[SecGlossary]; !inline {
+		d.Vault = vaultRoot(path)
+		if d.Glossary, err = loadTermNotes(d.Vault, path); err != nil {
+			return nil, fmt.Errorf("read term notes: %w", err)
+		}
+	}
+	return d, nil
 }
 
 // Parse never fails: anything it cannot understand becomes a lint finding later.
@@ -157,7 +167,7 @@ func parseRequirements(s *Section) []*Requirement {
 		}
 	}
 	for _, r := range out {
-		r.Text = normalizeSpace(r.Text)
+		r.Text, r.Links = stripLinks(normalizeSpace(r.Text), r.Line)
 	}
 	return out
 }

@@ -35,7 +35,7 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     proposal = " ".join(sys.argv[1:])
-    tree = yaml.safe_load((ROOT / "DIMENSIONS.yaml").read_text())["dimensions"]
+    tree = yaml.safe_load((ROOT / "rules" / "DIMENSIONS.yaml").read_text())["dimensions"]
     rules = []
     for dim in tree:
         rules += yaml.safe_load((ROOT / "rules" / f"{dim}.yaml").read_text())["rules"]

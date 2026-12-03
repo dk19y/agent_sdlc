@@ -1,5 +1,6 @@
 // spec-lint — lints SPEC.md files: document structure, EARS sentence shape,
 // glossary-as-types, plus semantic rules judged by a model outside the binary.
+// A spec either carries its own glossary or sits in a vault whose notes are its terms.
 //
 // Usage:
 //
@@ -148,7 +149,11 @@ func emit(out []fileFindings, asJSON bool) (int, error) {
 	}
 	for _, f := range out {
 		for _, x := range f.Findings {
-			fmt.Printf("%s:%d  %-8s %-7s %s\n", f.File, x.Line, x.Rule, x.Severity, x.Message)
+			file := f.File
+			if x.File != "" {
+				file = x.File
+			}
+			fmt.Printf("%s:%d  %-8s %-7s %s\n", file, x.Line, x.Rule, x.Severity, x.Message)
 			if x.Suggestion != "" {
 				fmt.Printf("    → %s\n", x.Suggestion)
 			}

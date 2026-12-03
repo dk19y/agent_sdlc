@@ -17,6 +17,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
 REQUIRED = ["id", "title", "dimension", "sub_dimension", "maturity_level", "severity", "statement", "rationale",
             "source", "applies_when", "check", "cadence", "remediation", "exception_policy", "pack", "status", "since"]
 SEVERITIES = {"critical", "high", "medium", "low"}
@@ -49,7 +50,7 @@ def fingerprint(rule):
 
 
 def load_reviews(path=None):
-    path = path or ROOT / "rule-reviews.yaml"
+    path = path or ROOT / "reviews" / "rule-reviews.yaml"
     items = ((yaml.safe_load(path.read_text()) or {}).get("reviews") or []) if path.exists() else []
     return {item["rule_id"]: item for item in items}
 
@@ -64,9 +65,14 @@ def review_state(rule, review, today=None):
     return "due" if age > REVIEW_INTERVAL_DAYS else "current"
 
 
+def doc(name):
+    """A document in the vault under docs/, found by its file name."""
+    return next(DOCS.rglob(name))
+
+
 def load():
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-    tree = yaml.load((ROOT / "DIMENSIONS.yaml").read_text(), Loader=loader)["dimensions"]
+    tree = yaml.load((ROOT / "rules" / "DIMENSIONS.yaml").read_text(), Loader=loader)["dimensions"]
     rules = []
     for dim in tree:
         rules += yaml.load((ROOT / "rules" / f"{dim}.yaml").read_text(), Loader=loader)["rules"]
@@ -74,7 +80,7 @@ def load():
 
 
 def fact_vocabulary():
-    schema = (ROOT / "RULE_SCHEMA.md").read_text()
+    schema = doc("RULE_SCHEMA.md").read_text()
     section = schema.split("`applies_when` vocabulary")[1].split("\n## ")[0]
     return set(re.findall(r"^\| `([a-z_]+)` \|", section, re.M))
 
@@ -148,7 +154,7 @@ def meta_findings(tree, rules):
             walls.append((d, f"{count} of {total} rules arrive at T{tier}"))
     record("META_TIERS_004", walls, "no tier brings more than 70% of a pillar", "{n} pillars get more than 70% of their rules at one tier")
 
-    matrix = (ROOT / "MATURITY_MATRIX.md").read_text()
+    matrix = doc("MATURITY_MATRIX.md").read_text()
     missing = [(d, "has no section in MATURITY_MATRIX.md") for d in app_dims if f"### {d}:" not in matrix]
     record("META_TIERS_005", missing, "every pillar has a matrix section", "{n} pillars have no matrix section")
 
@@ -157,7 +163,7 @@ def meta_findings(tree, rules):
     over = [(RULESET, f"{share:.1f}% of active rules rely on attestation; the limit is 5%")] if share > 5 else []
     record("META_TIERS_006", over, f"{share:.1f}% of active rules rely on attestation", "attestation share is over 5%")
 
-    comments_path = ROOT / "comments.yaml"
+    comments_path = ROOT / "reviews" / "comments.yaml"
     comments = (yaml.safe_load(comments_path.read_text()) or {}).get("comments", []) if comments_path.exists() else []
     targets = {r["id"] for r in rules} | {f"{d}_{s}" for d in tree for s in tree[d]["sub_dimensions"]}
     bad_comments = [(RULESET, f"comment {c['id']} targets unknown {c['target']}") for c in comments if c["target"] not in targets]
@@ -172,7 +178,7 @@ def meta_findings(tree, rules):
     tombstones = [(r["id"], "retired with no retired_reason") for r in rules if r["status"] == "retired" and not r.get("retired_reason")]
     record("META_CHANGE_004", tombstones, "every retired rule has a reason", "{n} retired rules have no reason")
 
-    index = set(re.findall(r"^\| ([A-Z0-9_]+_\d{3}) \|", (ROOT / "RULES.md").read_text(), re.M))
+    index = set(re.findall(r"^\| \[\[([A-Z0-9_]+_\d{3})\]\] \|", doc("RULES.md").read_text(), re.M))
     drift = [(i, "differs between RULES.md and the records") for i in sorted(index ^ {r["id"] for r in rules})]
     record("META_CHANGE_006", drift, "RULES.md matches the records", "{n} rules differ between RULES.md and the records")
 

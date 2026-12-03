@@ -2,7 +2,7 @@
 
 Usage: python3 tools/build_catalog.py   (run from the repository root)
 
-Reads rules/*.yaml, DIMENSIONS.yaml, MATURITY_MATRIX.md, RULE_SCHEMA.md, FOUNDATIONS.md and VERSION. Writes
+Reads rules/*.yaml, rules/DIMENSIONS.yaml, VERSION, and MATURITY_MATRIX.md, RULE_SCHEMA.md and FOUNDATIONS.md under docs/. Writes
 catalog/engineering/rules/<discipline>.yaml, catalog/engineering/facets.yaml and a README. The source
 files are never changed. Every word of every rule is the source's own; this script only renames
 fields and a few values, takes each rule's identifier from its title, and derives one field (determinism)
@@ -30,6 +30,12 @@ from build_browser import table, tiers
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "catalog" / "engineering"
+
+
+def doc(name):
+    """A document under docs/ as plain Markdown: each [[link]] reduced to its words."""
+    text = next((ROOT / "docs").rglob(name)).read_text()
+    return re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text)
 
 # How judgement is derived. It is a first pass from fields the source already has, to be corrected by hand.
 DETERMINISM = [
@@ -182,14 +188,14 @@ def facets(tree, matrix, schema, rules):
 
 
 def main():
-    tree = yaml.safe_load((ROOT / "DIMENSIONS.yaml").read_text())["dimensions"]
+    tree = yaml.safe_load((ROOT / "rules" / "DIMENSIONS.yaml").read_text())["dimensions"]
     source = [rule for code in tree for rule in yaml.safe_load((ROOT / "rules" / f"{code}.yaml").read_text())["rules"]]
     names = {rule["id"]: slug(rule["title"]) for rule in source}
     clashes = {name for name in names.values() if list(names.values()).count(name) > 1}
     if clashes:
         raise SystemExit(f"two rules would share a name; retitle one: {sorted(clashes)}")
 
-    ideas = foundations((ROOT / "FOUNDATIONS.md").read_text())
+    ideas = foundations(doc("FOUNDATIONS.md"))
     rules = [clean(rule, names, tree, ideas) for rule in source]
     version = (ROOT / "VERSION").read_text().strip()
     (OUT / "rules").mkdir(parents=True, exist_ok=True)
@@ -198,7 +204,7 @@ def main():
         subject = slug(d["name"])
         mine = [rule for rule in rules if rule["discipline"] == subject]
         (OUT / "rules" / f"{subject}.yaml").write_text(dump({"discipline": subject, "name": d["name"], "means": d["definition"], "rules": mine}))
-    (OUT / "facets.yaml").write_text(dump({"version": version, "facets": facets(tree, (ROOT / "MATURITY_MATRIX.md").read_text(), (ROOT / "RULE_SCHEMA.md").read_text(), rules)}))
+    (OUT / "facets.yaml").write_text(dump({"version": version, "facets": facets(tree, doc("MATURITY_MATRIX.md"), doc("RULE_SCHEMA.md"), rules)}))
 
     counts = {name: sum(rule["determinism"] == name for rule in rules) for name, _ in DETERMINISM}
     (OUT / "README.md").write_text(f"""# Engineering standards, rule set {version}
